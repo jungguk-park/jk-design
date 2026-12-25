@@ -1,0 +1,18 @@
+{
+  "kind": "element",
+  "title": "숫자 입력",
+  "summary": "더하기와 빼기 버튼, 쉼표 자동 표시, 억·만 단위 읽기를 갖춘 숫자 입력칸.",
+  "use": ["수량, 금액, 인원", "큰 금액은 korean을 켜서 0을 세지 않게 한다"],
+  "avoid": ["전화번호, 우편번호 같은 번호는 gy-input에 inputmode=numeric", "대략의 값은 gy-slider"],
+  "tags": ["form", "number", "stepper", "currency", "quantity"],
+  "attrs": {
+    "unit": "숫자 뒤에 붙는 단위",
+    "korean": "아래에 '128만 5,000원'처럼 읽기 쉬운 글을 보인다",
+    "data-size": "sm | md(기본) | lg",
+    "input min, max, step": "한계와 간격. 벗어난 값은 나갈 때 맞춰진다"
+  },
+  "events": { "gy-change": "값이 바뀜. detail.value(숫자 또는 null)" },
+  "methods": { "value": "숫자를 읽거나 바꾼다. 비어 있으면 null" },
+  "a11y": "위/아래 방향키로 한 칸, Shift나 Page 키로 열 칸씩 바뀐다. 단위까지 읽힌다. 버튼은 탭 순서에 넣지 않았다.",
+  "touch": "버튼을 누르고 있으면 점점 빠르게 바뀐다. 높이 44px, 숫자 자판이 뜬다."
+}

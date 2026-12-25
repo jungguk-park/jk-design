@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "독",
+  "summary": "포인터에 가까운 아이콘이 커지는 도구 막대. 커진 만큼 옆 아이콘이 비켜나고 이름이 위에 뜬다.",
+  "use": ["그림판, 지도, 포트폴리오처럼 화면 아래에 도구를 모을 때"],
+  "avoid": ["업무 화면의 주요 메뉴", "항목이 여덟 개를 넘을 때"],
+  "tags": ["dock", "toolbar", "magnify", "macos", "icon", "hover"],
+  "attrs": {
+    "label": "도구 막대 이름(스크린리더용)",
+    "zoom": "가장 커지는 배율. 기본 1.6"
+  },
+  "classes": { "a / button": "항목. aria-label이 이름표로 보인다", "hr": "구분선", "aria-pressed / aria-current": "켜져 있음을 점으로 표시" },
+  "a11y": "role=toolbar로 읽히고 Tab은 한 번만 멈춘다. 좌우 방향키, Home, End로 이동하며 초점이 간 항목도 커진다. 화면 아래에 붙이려면 바깥 요소에 position: sticky를 준다.",
+  "touch": "커지지 않고, 누르는 동안 이름이 보인다.",
+  "reduced": "커지지 않고 이름만 보인다."
+}

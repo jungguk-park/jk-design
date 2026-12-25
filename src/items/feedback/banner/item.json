@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "공지 띠",
+  "summary": "페이지 맨 위에 한 줄로 놓이는 공지. 닫으면 부드럽게 접히고, 같은 공지는 다시 보여 주지 않는다.",
+  "use": ["점검, 휴무, 배송 지연처럼 모든 방문자가 알아야 하는 소식"],
+  "avoid": ["한 화면에만 해당하는 안내는 alert", "광고를 여러 개 돌려 보여 주지 않는다"],
+  "tags": ["banner", "announcement", "notice", "dismissible", "top"],
+  "attrs": {
+    "remember": "닫은 것을 기억할 이름. 공지가 바뀌면 이름도 바꾼다. 없으면 새로고침 때 다시 보인다",
+    "tone": "ink(기본) | primary | accent | warning",
+    "no-close": "닫기 버튼을 두지 않는다"
+  },
+  "events": { "gy-dismiss": "닫을 때" },
+  "a11y": "role=region과 '공지' 이름이 붙는다. 닫으면 초점은 다음 요소로 자연스럽게 이어진다.",
+  "reduced": "접히는 움직임 없이 사라진다."
+}

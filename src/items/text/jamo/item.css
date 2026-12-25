@@ -1,0 +1,4 @@
+gy-jamo { position: relative; display: inline-block; max-width: 100%; }
+gy-jamo > canvas { position: absolute; max-width: none; pointer-events: none; }
+gy-jamo[data-flying] > .gy-jamo-word { opacity: 0; }
+@media print { gy-jamo > canvas { display: none; } gy-jamo[data-flying] > .gy-jamo-word { opacity: 1; } }

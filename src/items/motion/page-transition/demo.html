@@ -1,0 +1,17 @@
+<!-- @example 목록에서 상세로 -->
+<div data-gy-page-transition="wipe" style="max-width:26rem;height:32rem;overflow:clip;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-xl);background:var(--gy-surface)">
+  <section data-page id="trip-list" aria-label="여행 목록" style="height:100%;padding:1.5rem;display:grid;align-content:start;gap:1rem;outline:none;background:var(--gy-surface)">
+    <h3 class="gy-title">이번 달 걷기 길</h3>
+    <a href="#trip-sea" style="display:grid;gap:.6rem;text-decoration:none"><img src="{{media}}/sea.webp" alt="" width="1600" height="1000" style="aspect-ratio:16/10;object-fit:cover;border-radius:var(--gy-r-card)"><strong>묵호 등대길, 4.2km</strong></a>
+    <p class="gy-muted">바닷바람이 센 날은 오후 두 시 전에 출발하세요.</p>
+  </section>
+  <section data-page id="trip-sea" hidden aria-label="묵호 등대길" style="height:100%;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;outline:none;background:var(--gy-primary);color:var(--gy-on-primary)">
+    <a href="#trip-list" style="display:inline-flex;gap:.4rem;align-items:center;min-height:2.75rem;align-self:flex-start"><gy-icon name="arrow-left"></gy-icon>걷기 길 목록</a>
+    <div><h3 class="gy-title">묵호 등대길</h3><p style="margin-top:.75rem">묵호역에서 논골담길을 지나 등대까지 1시간 20분. 계단이 많아 유모차는 해안 도로로 돌아갑니다.</p></div>
+  </section>
+</div>
+<!-- @example 옆으로 넘기기 -->
+<div data-gy-page-transition="slide" style="max-width:26rem;height:15rem;overflow:clip;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-xl);background:var(--gy-surface)">
+  <section data-page id="step-a" aria-label="받는 곳" style="height:100%;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;outline:none;background:var(--gy-surface)"><div><h3>받는 곳을 확인해 주세요</h3><p class="gy-muted">전북 완주군 소양면 송광수만로 25</p></div><a class="gy-btn" data-variant="primary" href="#step-b">이 주소로 받기</a></section>
+  <section data-page id="step-b" hidden aria-label="받는 날" style="height:100%;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;outline:none;background:var(--gy-surface-2)"><div><h3>받는 날을 골라 주세요</h3><p class="gy-muted">가장 빠른 날은 3월 12일 목요일입니다.</p></div><a class="gy-btn" href="#step-a">주소 다시 고르기</a></section>
+</div>

@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "작은 도시",
+  "summary": "강을 낀 작은 도시 모형. 아파트, 상가, 기와집, 공원이 있고 차가 다닌다. 밝은 화면에서는 낮, 어두운 화면에서는 창마다 불이 켜진 밤이 된다.",
+  "use": ["부동산, 배달, 교통, 지역 서비스의 첫 화면", "도시 단위 업무를 설명하는 그림"],
+  "avoid": ["실제 위치를 보여 줄 때", "아주 작은 카드"],
+  "tags": ["3d", "three", "city", "isometric", "low-poly", "day-night", "traffic", "hero", "korean"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "차와 구름의 속도" },
+    "time": { "type": "enum", "default": "auto", "options": ["auto", "day", "night"], "desc": "auto는 화면의 밝음/어두움을 따른다" },
+    "traffic": { "type": "number", "default": 34, "min": 0, "max": 80, "step": 2, "desc": "차의 수" },
+    "seed": { "type": "number", "default": 6, "min": 1, "max": 99, "step": 1, "desc": "다른 배치" },
+    "zoom": { "type": "number", "default": 1, "min": 0.7, "max": 2.4, "step": 0.1, "desc": "크기" }
+  },
+  "touch": "좌우로 끌면 돈다.",
+  "reduced": "차와 구름이 멈춘다."
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "fx",
+  "title": "열 지도 흐름",
+  "summary": "온기가 피어오르고 식는다. 포인터가 닿은 자리는 손자국처럼 잠시 데워진다. 색은 테마의 네 색을 온도 순으로 잇는다.",
+  "use": ["에너지, 난방, 조리, 운동 화면", "차가움과 뜨거움을 보여 주는 첫 화면"],
+  "avoid": ["실제 온도 자료를 보이는 데 쓰지 않는다. 그때는 차트를 쓴다"],
+  "tags": ["background", "thermal", "interactive", "simulation", "gradient"],
+  "params": {
+    "speed": {"type": "number", "default": 0.9, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "heat": {"type": "number", "default": 0.55, "min": 0.1, "max": 1.2, "step": 0.05, "desc": "열원의 세기"},
+    "rise": {"type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "위로 오르는 힘"},
+    "cool": {"type": "number", "default": 0.45, "min": 0, "max": 1, "step": 0.05, "desc": "식는 빠르기"},
+    "lines": {"type": "number", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "desc": "같은 온도를 잇는 선"},
+    "touch": {"type": "number", "default": 0.7, "min": 0, "max": 1.5, "step": 0.05, "desc": "포인터가 데우는 정도"},
+    "quiet": {"type": "number", "default": 0.8, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "touch": "손가락이 닿은 자리가 데워졌다가 식는다.",
+  "a11y": "그래픽 가속(WebGL2)과 실수 텍스처가 없으면 테마 색 그라데이션만 보인다.",
+  "reduced": "열이 퍼진 한 장면에서 멈춘다."
+}

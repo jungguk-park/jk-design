@@ -1,0 +1,21 @@
+/* early light through a cedar stand, painted back to front in 14 depths */
+const vec2 LP=vec2(.42,1.25);
+float shaft(vec2 p){ vec2 d=p-LP; float a=atan(d.x,-d.y); float s=fb(vec2(a*7.,1.),4)*.7+fb(vec2(a*23.,4.),3)*.3; return smoothstep(.36,.74,s)*exp(-length(d)*.42); }
+float leafy(vec2 q,float s){ float m=0.; for(int k=0;k<3;k++){ vec2 g=q*s*(1.+.45*float(k))+float(k)*7.3; g=rt(.6+float(k))*g; vec2 i=floor(g); for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 c=i+vec2(x,y); vec2 d=g-c-vec2(h2(c+1.),h2(c+7.)); d=rt(h2(c+13.)*6.283)*d; float e=abs(d.y)-.17*(1.-d.x*d.x*4.); if(abs(d.x)<.5) m=max(m,smoothstep(.05,-.05,e)*step(.25,h2(c+19.))); } } return m; }
+float fern(vec2 q){ /* frond along +x, length 1 */ if(q.x<0.||q.x>1.) return 0.; q.y-=.34*q.x*(1.-q.x*.95)*1.; float w=.20*sin(pow(q.x,.7)*PI)*.9+.004; float s=abs(q.y); float x=q.x-s*.55; float c=abs(fract(x*17.)-.5)*2.; float lf=smoothstep(w,w*.9,s)*smoothstep(.82-.55*s/w,.62-.55*s/w,c); return max(lf,smoothstep(.007,.003,s)); }
+vec3 render(vec2 uv,vec2 p){
+  float g=exp(-dot((p-vec2(.38,.42))*vec2(.75,.72),(p-vec2(.38,.42))*vec2(.75,.72))*1.5); vec3 c=mix(vec3(.36,.52,.42),vec3(1.02,.94,.66),g); c+=.05*(fb(p*2.,4)-.5);
+  float sh=shaft(p);
+  for(int i=0;i<14;i++){ float z=float(i)/13.; float sc=mix(.30,3.1,pow(z,2.0)); float seed_=float(i)*17.; float gy=mix(-.18,-.98,pow(z,1.25)); vec3 ink=mix(vec3(.38,.53,.43),vec3(.032,.058,.043),pow(z,.62)); vec3 fogc=mix(vec3(.40,.55,.43),vec3(1.,.90,.60),g);
+    /* ground swell */
+    float gl=gy+.10*sc*(fb(vec2(p.x*1.3/sc+seed_,1.),4)-.5)+.012*sc*fb(vec2(p.x*22./sc,seed_),3); float gm=smoothstep(gl+.004,gl-.004,p.y); if(gm>0.){ vec3 gc=mix(vec3(.17,.30,.13),vec3(.045,.10,.045),z)*(.55+.9*fb(vec2(p.x*9./sc,(p.y-gl)*22./sc)+seed_,5)); gc+=vec3(.55,.52,.18)*smoothstep(.62,.80,fb(vec2(p.x*2.2/sc,(p.y-gl)*9./sc)+seed_*2.,4))*(.8-.4*z); gc=mix(gc,fogc*.86,(1.-z)*.62*exp((p.y-gl)*3.)); c=mix(c,gc,gm); }
+    /* trunks */
+    float cw=.52*sc+.05; float id=floor(p.x/cw+seed_*.37); for(int k=-1;k<=1;k++){ float n=id+float(k); float r=h2(vec2(n,seed_)),r2=h2(vec2(n,seed_+3.)); if(r<.22) continue; float x0=(n+.5+(r2-.5)*.85-seed_*.37)*cw; if(z>.75&&abs(x0-.30)<.62) continue; float lean=(r-.6)*.09; float y=p.y-gl; float x=p.x-x0-lean*y-.010*sc*sin(p.y*2./sc+r*20.); float w=sc*.040*(.65+.8*r2)*(1.-.10*y/sc)+sc*.05*exp(-max(y,0.)*13./sc); float m=smoothstep(w+.0022,w-.0022,abs(x))*step(-.03*sc,y); if(m<=0.) continue; float u=x/w; float bark=rg(vec2(u*2.6+r*30.+.3*fb(vec2(u*3.,p.y*6./sc),2),p.y*1.6/sc+r*9.),5); vec3 b=ink*(.60+.85*bark); b=mix(b,vec3(.12,.20,.08)*(.6+bark),z*.45*smoothstep(.45,.7,fb(vec2(u*1.5,p.y*3./sc)+r*40.,4))); float side=sign(LP.x-x0+.001); float rim=smoothstep(.25,1.,u*side)*(.30+.7*bark); b+=vec3(1.,.80,.42)*rim*mix(.24,.40,z)*exp(-abs(x0-.4)*.7); b*=1.-.40*smoothstep(.3,1.,-u*side); b=mix(b,fogc*.92,(1.-z)*(1.-z)*.80+.20*(1.-z)*exp(-max(y,0.)*3.)); c=mix(c,b,m);
+    }
+    /* needles and small boughs */
+    if(i>2&&i<13){ float hh=fb(vec2(p.x*1.6/sc+seed_,p.y*2.6/sc),4); float top=smoothstep(.10,.95,p.y+.75*(hh-.5)+.16*abs(p.x-.35)-.10*(1.-z)); float clump=smoothstep(.50,.66,fb(vec2(p.x*2.1/sc+seed_*3.,p.y*5.2/sc),5)+.30*(top-.55)); float l=leafy(p/sc+seed_,17.)*clump*step(.02,top); if(l>0.){ float lt=fb(p*7./sc+seed_,3); vec3 lc=mix(vec3(.10,.21,.10),vec3(.62,.68,.22),smoothstep(.42,.78,lt)*.85*exp(-length(p-LP)*.55)*1.3); lc=mix(lc*mix(1.1,.75,z),fogc*.95,(1.-z)*(1.-z)*.85); c=mix(c,lc,l*.95); } }
+    /* haze and beams between the layers */
+    c=mix(c,fogc,.055*(1.-z)); c+=vec3(1.,.83,.48)*sh*.036*(1.-.45*z)*(.6+.8*fb(p*2.5+seed_,3)); }
+  for(int i=0;i<34;i++){ float f=float(i); float r=h1(f*3.1),r2=h1(f*7.7+2.); vec2 o=vec2(-1.75+3.5*r,-1.06-.05*r2); if(abs(o.x-.25)<.55) o.y-=.12; float s=.34+.34*r2; vec2 q=p-o; float an=mix(2.5,.6,h1(f*5.+1.)); q=rt(an)*q/s; if(h1(f+60.)>.5) q.y=-q.y; q.y=-q.y; float m=fern(q); vec3 fc=mix(vec3(.025,.075,.035),vec3(.17,.34,.09),r2*.75*(.5+.7*q.x)); fc+=vec3(.42,.40,.12)*smoothstep(.35,1.,q.x)*exp(-abs(o.x-.4)*1.2)*.8; c=mix(c,fc,m); }
+  for(int i=0;i<40;i++){ float f=float(i); vec2 o=vec2(-1.5+3.*h1(f+100.),-.75+1.5*h1(f+200.)); float s=.0022+.005*h1(f+300.); c+=vec3(1.,.88,.5)*.55*smoothstep(s,s*.2,length(p-o))*shaft(o)*1.6; }
+  c*=1.-.16*dot(p*vec2(.55,.7),p*vec2(.55,.7)); c=mix(c,c*c*(3.-2.*c),.30); return c; }

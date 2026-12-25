@@ -1,0 +1,11 @@
+.gy-store-badges { display: flex; flex-wrap: wrap; gap: var(--gy-sp-3); }
+.gy-store-badge { --_bg: var(--gy-text); --_fg: var(--gy-bg); --_bd: transparent; display: inline-flex; align-items: center; gap: var(--gy-sp-3); min-height: 3.5rem; padding: var(--gy-sp-2) var(--gy-sp-6) var(--gy-sp-2) var(--gy-sp-4); border: var(--gy-border) solid var(--_bd); border-radius: var(--gy-r-control); background: var(--_bg); color: var(--_fg); text-decoration: none; line-height: 1.3; transition: background-color var(--gy-dur-1), translate var(--gy-dur-2) var(--gy-ease); }
+.gy-store-badge[data-tone="line"] { --_bg: var(--gy-surface); --_fg: var(--gy-text); --_bd: var(--gy-line-2); }
+.gy-store-badge:hover { background: color-mix(in oklab, var(--_bg) 86%, var(--_fg)); }
+.gy-store-badge:active { translate: 0 1px; }
+.gy-store-badge > gy-icon { width: 1.75rem; height: 1.75rem; }
+.gy-store-badge small { display: block; font-size: var(--gy-fs-xs); }
+.gy-store-badge b { font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); letter-spacing: -0.015em; }
+.gy-store-badge[aria-disabled="true"] { --_bg: transparent; --_fg: var(--gy-text-3); border-style: dashed; pointer-events: none; }
+.gy-store-badges[data-layout="stack"] { flex-direction: column; }
+@container (max-width: 25rem) { .gy-store-badge { flex: 1 1 100%; } }

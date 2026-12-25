@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "배지",
+  "summary": "상태나 분류를 나타내는 짧은 꼬리표와 개수 표시.",
+  "use": ["표와 목록에서 상태를 한눈에 보일 때", "메뉴 옆 읽지 않은 개수"],
+  "avoid": ["제목 위 장식용 알약으로 쓰지 않는다", "누를 수 있으면 chip을 쓴다"],
+  "tags": ["status", "label", "tag", "count", "pill", "dot"],
+  "classes": {
+    "gy-badge": "필수 기본 클래스",
+    "data-tone": "neutral(기본) | primary | accent | success | warning | danger | info",
+    "data-variant": "soft(기본) | solid | outline | text(바탕 없이 점과 글자만)",
+    "data-dot": "앞에 점",
+    "data-count": "숫자 전용 원형"
+  },
+  "a11y": "색만으로 뜻을 전하지 않도록 글자를 꼭 넣는다. 개수만 있을 때는 gy-sr로 '읽지 않은 알림' 같은 말을 덧붙인다."
+}

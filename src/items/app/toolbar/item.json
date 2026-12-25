@@ -1,0 +1,19 @@
+{
+  "kind": "element",
+  "title": "도구 막대",
+  "summary": "관련 버튼을 묶고 Tab 한 번으로 들어가 화살표로 옮겨 다닌다. 켜고 끄기와 하나만 고르기를 스스로 처리한다.",
+  "use": ["글 편집기, 지도, 이미지 편집 도구", "버튼이 세 개 이상 붙어 있을 때"],
+  "avoid": ["버튼 한두 개는 그냥 나란히 둔다"],
+  "tags": ["buttons", "roving", "editor", "toggle", "group"],
+  "attrs": {
+    "label": "도구 막대 이름 (필수)",
+    "orientation": "horizontal(기본) | vertical",
+    "data-floating": "떠 있는 막대 모양",
+    "button aria-pressed": "누르면 켜지고 꺼진다",
+    "[role=group][data-single]": "묶음 안에서 하나만 켜진다",
+    "button data-value": "이벤트로 전달되는 값",
+    "hr": "구분선"
+  },
+  "events": { "gy-action": "{value, pressed, button}" },
+  "a11y": "role=toolbar. 좌우(세로는 위아래) 화살표와 Home/End로 이동한다. 아이콘 버튼에는 aria-label과 title을 준다."
+}

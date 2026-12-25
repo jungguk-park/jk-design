@@ -1,0 +1,17 @@
+.gy-spinner { position: relative; display: inline-block; flex: none; width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
+.gy-spinner::before, .gy-spinner::after { content: ""; position: absolute; }
+.gy-spinner:is(:not([data-variant]), [data-variant="arc"])::before { inset: 0; border-radius: 50%; background: conic-gradient(#0000 8%, currentColor); mask: radial-gradient(closest-side, #0000 calc(100% - 0.17em), #000 calc(100% - 0.16em)); animation: gy-spin 800ms linear infinite; }
+.gy-spinner[data-variant="dots"]::before { --_g: radial-gradient(closest-side, currentColor 90%, #0000); inset: 0; background: var(--_g) 0 50%, var(--_g) 50% 50%, var(--_g) 100% 50%; background-size: 0.32em 0.32em; background-repeat: no-repeat; animation: gy-spin-dots 1100ms ease-in-out infinite; }
+.gy-spinner[data-variant="bars"]::before { --_g: linear-gradient(currentColor 0 0); inset: 0; background: var(--_g) 0 50%, var(--_g) 50% 50%, var(--_g) 100% 50%; background-size: 0.22em 40%; background-repeat: no-repeat; animation: gy-spin-bars 1000ms ease-in-out infinite; }
+.gy-spinner[data-variant="grain"]::before, .gy-spinner[data-variant="grain"]::after { inset: 0; border: 0.1em solid; border-color: currentColor currentColor #0000 #0000; border-radius: 50%; animation: gy-spin 1500ms cubic-bezier(0.5, 0.1, 0.4, 0.95) infinite; }
+.gy-spinner[data-variant="grain"]::after { inset: 0.24em; border-color: #0000 #0000 currentColor currentColor; animation-duration: 1000ms; animation-direction: reverse; }
+.gy-spinner[data-variant="fold"]::before { inset: 0.14em; border-radius: 0.12em; background: currentColor; animation: gy-spin-fold 1700ms var(--gy-ease-inout) infinite; }
+@keyframes gy-spin { to { rotate: 1turn; } }
+@keyframes gy-spin-dots { 0%, 60%, 100% { background-position: 0 50%, 50% 50%, 100% 50%; } 15% { background-position: 0 12%, 50% 50%, 100% 50%; } 30% { background-position: 0 50%, 50% 12%, 100% 50%; } 45% { background-position: 0 50%, 50% 50%, 100% 12%; } }
+@keyframes gy-spin-bars { 0%, 75%, 100% { background-size: 0.22em 40%, 0.22em 40%, 0.22em 40%; } 20% { background-size: 0.22em 100%, 0.22em 55%, 0.22em 40%; } 38% { background-size: 0.22em 55%, 0.22em 100%, 0.22em 55%; } 56% { background-size: 0.22em 40%, 0.22em 55%, 0.22em 100%; } }
+@keyframes gy-spin-fold { 0% { transform: perspective(4em); } 45%, 50% { transform: perspective(4em) rotateX(-180deg); } 95%, 100% { transform: perspective(4em) rotateX(-180deg) rotateY(-180deg); } }
+@keyframes gy-spin-breathe { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .gy-spinner::before, .gy-spinner::after { animation: none !important; }
+  .gy-spinner { animation: gy-spin-breathe 2.4s ease-in-out infinite; }
+}

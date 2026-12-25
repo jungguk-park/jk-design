@@ -1,0 +1,18 @@
+{
+  "kind": "media",
+  "title": "브라운관",
+  "summary": "휜 유리, 주사선, 형광점, 천천히 흐르는 밝은 띠로 오래된 화면을 재현한다.",
+  "use": ["게임, 영상, 복고 행사의 이미지나 영상"],
+  "avoid": ["작은 글자가 든 화면", "한 화면에 여러 개"],
+  "tags": ["crt", "retro", "scanline", "screen", "video"],
+  "touch": "그대로 동작한다.",
+  "reduced": "한 장면으로 정지한다.",
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "화면 흐름 속도" },
+    "curve": { "type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "유리가 휜 정도" },
+    "line": { "type": "number", "default": 3, "min": 2, "max": 8, "step": 0.5, "desc": "주사선 간격(px)" },
+    "mask": { "type": "number", "default": 0.55, "min": 0, "max": 1, "step": 0.05, "desc": "형광점 세기" },
+    "glow": { "type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "밝은 곳 번짐" },
+    "noise": { "type": "number", "default": 0.3, "min": 0, "max": 1, "step": 0.05, "desc": "잡음" }
+  }
+}

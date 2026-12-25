@@ -1,0 +1,15 @@
+{
+  "kind": "media",
+  "title": "젖은 화면",
+  "summary": "포인터가 지나간 자리가 물감처럼 밀렸다가 제자리로 돌아온다.",
+  "use": ["작품, 메뉴, 브랜드 사진 한두 장"],
+  "avoid": ["표나 글자가 든 이미지"],
+  "tags": ["hover", "liquid", "fluid", "trail", "pointer"],
+  "touch": "손가락으로 문지르면 밀린다.",
+  "reduced": "원본으로 정지한다.",
+  "params": {
+    "strength": { "type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "밀리는 정도" },
+    "chroma": { "type": "number", "default": 0.4, "min": 0, "max": 1, "step": 0.05, "desc": "색이 갈라지는 정도" },
+    "gloss": { "type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "물기의 반짝임" }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "조건 막대",
+  "summary": "검색, 선택 상자, 날짜, 적용된 조건과 결과 수를 한 줄에 모은다. 폼이라 JS 없이도 전송된다.",
+  "use": ["목록 위의 검색과 조건", "주소창에 조건을 남겨 공유할 때(GET 폼)"],
+  "avoid": ["조건이 여덟 개를 넘으면 옆 패널로 옮긴다"],
+  "tags": ["search", "filter", "form", "query", "facets"],
+  "classes": {
+    "gy-filter-bar": "form에 붙이는 필수 클래스",
+    "gy-filter-bar-search": "검색칸 label. 안에 gy-icon과 input",
+    "gy-filter-bar-field": "이름과 select 또는 input을 묶는 label",
+    "data-active": "field에 붙이면 값이 적용됨을 강조한다",
+    "gy-filter-bar-end": "오른쪽 끝 버튼 자리",
+    "gy-filter-bar-result": "아래 줄. 결과 수와 적용된 조건"
+  },
+  "a11y": "form에 role=search와 이름을 준다. 결과 수는 role=status로 두면 바뀔 때 읽힌다."
+}

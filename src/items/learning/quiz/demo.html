@@ -1,0 +1,38 @@
+<!-- @example 세 가지 문제 -->
+<gy-quiz label="초벌 이해 확인">
+  <fieldset>
+    <legend>600도까지 천천히 올려야 하는 까닭은 무엇일까요?</legend>
+    <label><input type="radio" name="q1"> 유약이 흘러내리지 않게 하려고</label>
+    <label><input type="radio" name="q1" data-correct> 흙 속 결정수가 빠져나갈 시간을 주려고</label>
+    <label><input type="radio" name="q1"> 전기 요금을 아끼려고</label>
+    <p data-explain>450도에서 600도 사이에 흙 속 물이 김으로 빠져나옵니다. 급하게 올리면 김이 갇혀 그릇이 터집니다.</p>
+  </fieldset>
+  <fieldset>
+    <legend>가마에 넣으면 안 되는 작품을 모두 고르세요.</legend>
+    <label><input type="checkbox" data-correct> 바닥이 아직 차가운 사발</label>
+    <label><input type="checkbox"> 일주일 말린 접시</label>
+    <label><input type="checkbox" data-correct> 금속 고리를 단 화병</label>
+    <p data-explain>바닥이 차가우면 물기가 남아 있습니다. 금속은 녹아서 선반에 붙습니다.</p>
+  </fieldset>
+  <fieldset>
+    <legend>유약을 바르기 전에 한 번 굽는 일을 무엇이라고 할까요?</legend>
+    <input type="text" data-answer="초벌|초벌구이|초벌 소성">
+    <p data-explain>초벌을 마친 그릇은 물에 풀리지 않고 유약을 잘 빨아들입니다.</p>
+  </fieldset>
+</gy-quiz>
+<!-- @example 한 문제씩 -->
+<gy-quiz label="도서관 이용 규칙" paged>
+  <fieldset>
+    <legend>책은 며칠 동안 빌릴 수 있을까요?</legend>
+    <label><input type="radio" name="p1"> 7일</label>
+    <label><input type="radio" name="p1" data-correct> 14일</label>
+    <label><input type="radio" name="p1"> 한 달</label>
+    <p data-explain>예약자가 없으면 7일을 한 번 더 연장할 수 있습니다.</p>
+  </fieldset>
+  <fieldset>
+    <legend>다른 도서관 책은 어디에서 신청할까요?</legend>
+    <label><input type="radio" name="p2" data-correct> 도서 검색 화면</label>
+    <label><input type="radio" name="p2"> 무인 대출기</label>
+    <p data-explain>검색 결과에서 소장 도서관을 고르고 받을 곳을 정합니다.</p>
+  </fieldset>
+</gy-quiz>

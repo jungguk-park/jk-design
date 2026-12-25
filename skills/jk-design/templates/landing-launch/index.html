@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko" data-theme="noir" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>밤그릇, 겨울 하늘을 천장에 비추는 백자 투영기</title>
+  <meta name="description" content="백자 사발 두 개를 맞대어 만든 별자리 투영기. 구멍 1,016개가 1월의 서울 하늘을 방 천장에 옮깁니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/marketing.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    :root { --gy-container: 85rem; }
+    .gy-site-header-in { background: none; border-color: transparent; backdrop-filter: none; }
+    .past .gy-site-header-in { background: color-mix(in oklab, var(--gy-bg) 88%, transparent); border-color: var(--gy-line); backdrop-filter: blur(14px); }
+
+    /* 이야기: 뒤에 장면이 붙어 있고 글이 지나간다 */
+    .story { display: grid; margin-top: -4rem; background: var(--gy-fx-bg); }
+    .sky { position: sticky; top: 0; height: 100dvh; overflow: clip; }
+    .story > * { grid-area: 1 / 1; min-width: 0; }
+    .sky gy-fx { position: absolute; inset: 0; }
+    /* 장면이 뜨기 전과 스크립트가 없을 때의 그림: 어두운 방의 백자 하나 */
+    .sky::before { content: ""; position: absolute; left: 70%; top: 45%; width: min(38vw, 60vh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 8% 22%, var(--gy-fx-4), color-mix(in oklab, var(--gy-fx-4) 30%, var(--gy-fx-bg)) 38%, var(--gy-fx-bg) 72%); opacity: 0.8; transition: opacity var(--gy-dur-4); }
+    .sky:has(.is-live)::before { opacity: 0; }
+    .sky::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--gy-fx-bg)); opacity: 0.7; pointer-events: none; }
+    .tag { position: absolute; left: 0; top: 0; z-index: 1; font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); color: var(--gy-text-2); white-space: nowrap; opacity: 0; will-change: transform; }
+    .tag[data-part]::before { content: ""; display: inline-block; width: 2.5rem; height: 1px; margin-right: 0.6rem; background: currentColor; vertical-align: 0.3em; }
+    [data-mode="dark"] .tag[data-part="lamp"] { color: var(--gy-fx-bg); } /* 불 켜진 사발 안쪽이 밝다 */
+    .beat { position: relative; min-height: 130dvh; display: grid; align-content: center; padding: 6rem max(var(--gy-gutter), (100% - var(--gy-container)) / 2); pointer-events: none; }
+    .beat > div { max-width: 25rem; display: grid; gap: var(--gy-sp-4); pointer-events: auto; }
+    .beat p:not(.clock) { color: var(--gy-text-2); }
+    .beat h2 { font-size: var(--gy-fs-4xl); }
+    .beat:nth-of-type(odd) > div { justify-self: end; }
+    .beat:first-of-type { min-height: 100dvh; align-content: end; padding-bottom: clamp(2rem, 8vh, 5rem); }
+    .beat:first-of-type > div { justify-self: stretch; max-width: none; }
+    .open-title { font-size: clamp(3rem, 9.6cqi, 9rem); line-height: 0.98; letter-spacing: -0.06em; }
+    .open-foot { display: flex; flex-wrap: wrap; gap: var(--gy-sp-5) var(--gy-sp-12); align-items: end; justify-content: space-between; margin-top: var(--gy-sp-4); }
+    .open-foot > p { max-width: 29em; font-size: var(--gy-fs-lg); }
+    .night { min-height: 230dvh; }
+    .night > div { position: sticky; top: 0; height: 100dvh; max-width: none; justify-self: stretch !important; align-content: end; padding-block: 6rem 3rem; margin-block: -6rem; }
+    .night p { max-width: 27em; }
+    .clock { font: var(--gy-fw-display) clamp(5rem, 21cqi, 19rem) / 0.8 var(--gy-font-display); letter-spacing: -0.07em; font-variant-numeric: tabular-nums; color: var(--gy-text); }
+    .night-text { display: flex; flex-wrap: wrap; gap: var(--gy-sp-4) var(--gy-sp-12); align-items: end; justify-content: space-between; }
+    .facts { display: grid; gap: var(--gy-sp-3); margin: 0; padding-top: var(--gy-sp-4); border-top: 1px solid var(--gy-line-2); font-size: var(--gy-fs-sm); }
+    .facts > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--gy-sp-3); }
+    .facts dt { color: var(--gy-text-3); } .facts dd { margin: 0; }
+
+    /* 방에 맞춰 보기 */
+    .room { display: grid; gap: var(--gy-sp-10); }
+    .room-draw { width: 100%; overflow: visible; }
+    .room-draw text { font-size: 15px; fill: var(--gy-text-2); }
+    .room-draw .big { font-size: 44px; font-weight: 560; letter-spacing: -0.04em; fill: var(--gy-text); }
+    .room-set { display: grid; gap: var(--gy-sp-5); max-width: 26rem; }
+    @container (min-width: 60rem) { .room { grid-template-columns: 22rem 1fr; gap: 6rem; align-items: end; } }
+
+    .kiln { display: grid; background: var(--gy-surface-2); }
+    .kiln img { width: 100%; height: 100%; min-height: 18rem; object-fit: cover; }
+    .kiln > div { padding: var(--gy-section) var(--gy-gutter); display: grid; gap: var(--gy-sp-5); align-content: center; }
+    .kiln p { max-width: 32em; color: var(--gy-text-2); }
+    @container (min-width: 60rem) { .kiln { grid-template-columns: 7fr 5fr; } .kiln > div { padding-inline: clamp(2rem, 5cqi, 5rem); } }
+
+    .order { display: grid; gap: var(--gy-sp-12); }
+    .order form { display: grid; gap: var(--gy-sp-5); }
+    .order fieldset { border: 0; margin: 0; padding: 0; }
+    .order legend { padding: 0 0 var(--gy-sp-3); font-weight: var(--gy-fw-medium); }
+    @container (min-width: 60rem) { .order { grid-template-columns: 1fr 26rem; gap: 6rem; } }
+
+    @container (max-width: 44rem) {
+      .beat { align-content: end; padding: 0; }
+      .beat > div, .beat:first-of-type > div { justify-self: stretch !important; max-width: none; padding: 5rem var(--gy-gutter) 4rem; background: linear-gradient(transparent, color-mix(in oklab, var(--gy-fx-bg) 88%, transparent) 5rem calc(100% - 4rem), transparent); }
+      .beat:first-of-type { padding-bottom: 0; }
+      .night > div { margin: 0; background-size: 100% 26rem; background-position: 0 100%; background-repeat: no-repeat; }
+      .room { gap: 0; }
+      .room-draw .big { font-size: 72px; } .room-draw text:not(.big) { display: none; }
+      .tag[data-part]::before { width: 1rem; margin-right: 0.4rem; }
+    }
+  </style>
+  <noscript><style>.beat { min-height: 70vh !important; } .night > div { height: auto !important; } .clock { display: none; } body > header { position: absolute !important; width: 100%; }</style></noscript>
+</head>
+<body>
+  <header class="gy-site-header">
+    <div class="gy-site-header-in">
+      <a class="gy-site-header-brand" href="#top">밤그릇</a>
+      <nav class="gy-site-header-nav" id="nav" popover aria-label="주 메뉴" onclick="if(event.target.closest('a')&&this.matches(':popover-open'))this.hidePopover()">
+        <ul><li><a href="#room">우리 방에 맞을까</a></li><li><a href="#kiln">만드는 곳</a></li><li><a href="#order">규격과 값</a></li><li><a href="#ask">질문</a></li></ul>
+      </nav>
+      <div class="gy-site-header-actions">
+        <button type="button" class="gy-btn" data-variant="ghost" data-icon data-gy-theme-wipe aria-label="방 불 끄기" title="방 불 켜고 끄기"><gy-icon name="lamp"></gy-icon></button>
+        <a href="#order" class="gy-btn">예약</a>
+        <button type="button" class="gy-site-header-toggle" popovertarget="nav" aria-label="메뉴"><gy-icon name="menu"></gy-icon></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="story" id="story">
+      <div class="sky" id="sky" aria-hidden="true">
+        <span class="tag" data-star="aur">마차부</span><span class="tag" data-star="tau">황소</span><span class="tag" data-star="ori">오리온</span><span class="tag" data-star="gem">쌍둥이</span><span class="tag" data-star="cma">큰개</span><span class="tag" data-star="cmi">작은개</span>
+        <span class="tag" data-part="top">위 사발</span><span class="tag" data-part="lamp">등</span><span class="tag" data-part="low">아래 사발</span><span class="tag" data-part="base">받침과 전지</span>
+      </div>
+
+      <div>
+      <section class="beat">
+        <div>
+          <h1 class="open-title">불을 끄면<br>겨울이 켜집니다</h1>
+          <div class="open-foot">
+            <p>밤그릇은 백자 사발 두 개를 맞대어 만든 별자리 투영기입니다. 사발에 뚫은 구멍 1,016개가 1월의 서울 하늘을 천장에 옮깁니다.</p>
+            <a class="gy-btn" data-variant="primary" data-size="lg" href="#order">첫 300대 예약하기</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat">
+        <div>
+          <h2>별 하나에<br>구멍 하나</h2>
+          <p>구멍의 지름이 별의 밝기입니다. 시리우스는 1.9mm, 겨우 보이는 6등성은 0.12mm로 뚫습니다. 자리는 별 목록의 적경과 적위를 그대로 옮겼습니다.</p>
+          <dl class="facts">
+            <div><dt>구멍</dt><dd>1,016개, 여섯 가지 지름</dd></div>
+            <div><dt>빛</dt><dd>3W, 2,700K. 촛불 두 개 밝기</dd></div>
+            <div><dt>소리</dt><dd>돌 때 18dB. 냉장고보다 조용합니다</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="beat">
+        <div>
+          <h2>나란한 별 셋부터<br>찾으세요</h2>
+          <p>오리온의 허리띠입니다. 우리말로는 삼태성이라고 불렀습니다. 세 별을 왼쪽 아래로 이으면 밤하늘에서 가장 밝은 시리우스에 닿습니다.</p>
+          <p>별자리 선은 별빛과 따로 켭니다. 손잡이를 한 칸 돌리면 선이 나타나고, 한 칸 더 돌리면 별만 남습니다.</p>
+        </div>
+      </section>
+
+      <section class="beat night">
+        <div>
+          <p class="clock" id="clock" aria-hidden="true">22:00</p>
+          <div class="night-text">
+            <h2>자는 동안 하늘이 돕니다</h2>
+            <p>축은 서울의 위도에 맞춰 37.5도 기울어 있습니다. 하루에 한 바퀴를 도는 진짜 속도와, 밤 열 시부터 새벽 다섯 시까지를 10분에 보여 주는 속도가 있습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat">
+        <div>
+          <h2>열면<br>네 덩어리입니다</h2>
+          <p>접착제를 쓰지 않았습니다. 사발은 돌려서 열고, 나머지는 나사 여섯 개로 풀립니다. 깨진 사발은 반쪽만 다시 살 수 있습니다.</p>
+          <dl class="facts">
+            <div><dt>사발</dt><dd>여주 백자, 지름 21cm, 두께 3.2mm</dd></div>
+            <div><dt>등</dt><dd>소켓에 꽂는 LED, 만 시간</dd></div>
+            <div><dt>축</dt><dd>황동. 기름칠은 5년에 한 번</dd></div>
+            <div><dt>받침</dt><dd>호두나무, 전지 한 번 충전에 11시간</dd></div>
+          </dl>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <section class="gy-section" id="room">
+      <div class="gy-container room">
+        <div class="room-set">
+          <h2>천장이 높을수록 하늘이 넓어집니다</h2>
+          <p class="gy-muted">방의 천장 높이에 맞춰 보세요. 아파트는 보통 2.3m, 오래된 주택은 2.6m쯤입니다.</p>
+          <div class="gy-field">
+            <label class="gy-field-label" for="ceil">천장 높이</label>
+            <gy-slider unit="m"><input type="range" id="ceil" min="2.1" max="4" step="0.1" value="2.3"></gy-slider>
+          </div>
+          <p id="room-say">낮은 탁자에 놓으면 천장에 지름 <b>6.6m</b>의 하늘이 생깁니다. 방 네 벽의 윗부분까지 별이 내려옵니다.</p>
+        </div>
+        <svg class="room-draw" id="room-draw" viewBox="0 0 760 400" role="img" aria-label="방 단면. 탁자 위의 투영기에서 나온 빛이 천장으로 퍼진다">
+          <path id="cone" fill="var(--gy-accent)" opacity="0.16"/>
+          <path id="ceilline" stroke="var(--gy-text)" stroke-width="2" fill="none"/>
+          <path d="M40 380H720" stroke="var(--gy-text)" stroke-width="2"/>
+          <path id="span" stroke="var(--gy-accent)" stroke-width="6"/>
+          <path d="M325 340H435M340 340V380M420 340V380" stroke="var(--gy-line-2)" stroke-width="3"/>
+          <circle cx="380" cy="326" r="12" fill="var(--gy-text)"/>
+          <path d="M560 380v-62q0-14 14-14h16q14 0 14 14v62M582 296a15 15 0 1 0-.1 0" fill="none" stroke="var(--gy-line-2)" stroke-width="3"/>
+          <text id="room-w" class="big" text-anchor="middle" x="380"></text>
+          <text x="600" y="360" dx="16">앉은키 1.2m</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="kiln" id="kiln">
+      <img src="../../dist/media/still.webp" alt="창가 나무 탁자에 놓인 도자기 병과 감 한 알, 벽에 드리운 창살 그림자" width="1600" height="1000" loading="lazy">
+      <div>
+        <h2>구멍은 굽기 전에 뚫습니다</h2>
+        <p>구운 백자에 드릴을 대면 가장자리가 깨져 별이 별 모양을 잃습니다. 그래서 반쯤 마른 사발에 침으로 구멍을 내고, 굽는 동안 줄어드는 12%를 미리 셈해 넣습니다.</p>
+        <p>여주의 가마 한 곳에서 한 달에 백 개 남짓 나옵니다. 구멍이 하나라도 막히면 별이 하나 없는 하늘이 되므로, 모두 불을 켜서 세어 본 뒤에 상자에 넣습니다.</p>
+        <p class="gy-small">물레 정하윤, 천문 자문 오태경</p>
+      </div>
+    </section>
+
+    <section class="gy-section" id="order">
+      <div class="gy-container order">
+        <div class="gy-stack" style="--gy-gap:var(--gy-sp-8)">
+          <h2>상자에 드는 것과 규격</h2>
+          <dl class="gy-desc-list" style="--gy-term:9rem">
+            <div><dt>크기와 무게</dt><dd>지름 21cm, 받침까지 높이 24cm, 1.9kg</dd></div>
+            <div><dt>비추는 별</dt><dd>1,016개. 1월 서울에서 맨눈으로 보이는 5.2등급까지, 어두운 별은 일부만</dd></div>
+            <div><dt>초점이 맞는 거리</dt><dd>1.4m에서 4m. 가장자리 별은 조금 길쭉해집니다</dd></div>
+            <div><dt>전원</dt><dd>USB-C 충전. 충전하면서 켜 둘 수 있습니다</dd></div>
+            <div><dt>꺼짐 시계</dt><dd>30분, 1시간, 아침 6시 가운데 하나</dd></div>
+            <div><dt>함께 드는 것</dt><dd>받침, 충전선, 겨울 별자리 접지 한 장. 앱과 계정은 없습니다</dd></div>
+            <div><dt>보증</dt><dd>전기 부품 2년. 사발 반쪽 48,000원</dd></div>
+          </dl>
+        </div>
+        <form id="reserve" action="#order">
+          <fieldset>
+            <legend>유약을 골라 주세요</legend>
+            <div class="gy-stack" style="--gy-gap:var(--gy-sp-3)">
+              <label class="gy-choice-card"><input type="radio" name="glaze" value="백자" data-price="268000" checked><strong>백자</strong><small>사발이 달처럼 은은하게 함께 빛납니다.</small><span data-meta>268,000원</span></label>
+              <label class="gy-choice-card"><input type="radio" name="glaze" value="흑유" data-price="294000"><strong>흑유</strong><small>빛이 새지 않아 별이 더 또렷합니다. 두 번 굽습니다.</small><span data-meta>294,000원</span></label>
+            </div>
+          </fieldset>
+          <dl class="gy-desc-list" data-variant="receipt">
+            <div><dt>보내는 날</dt><dd>2027년 1월 22일부터</dd></div>
+            <div><dt>오늘 내는 예약금</dt><dd>30,000원</dd></div>
+            <div data-total><dt>모두 합쳐</dt><dd id="total">268,000원</dd></div>
+          </dl>
+          <button class="gy-btn" data-variant="primary" data-size="lg" id="pay">백자 한 대 예약하기</button>
+          <p class="gy-small gy-muted">보내기 전날까지 예약금을 전부 돌려드립니다. 남은 금액은 상자를 보낼 때 받습니다.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="gy-faq" id="ask">
+      <div class="gy-faq-head"><h2>예약하기 전에 많이 묻습니다</h2><p>여기에 없으면 <a href="mailto:hello@example.com">편지</a>로 물어보세요. 이틀&nbsp;안에 답합니다.</p></div>
+      <div class="gy-faq-list">
+        <details name="q" open><summary>커튼을 쳐도 별이 보이나요?</summary><p>글자를 읽기 어려울 만큼 어두우면 잘 보입니다. 가로등이 바로 비치는 창이라면 두꺼운 커튼이 필요합니다.</p></details>
+        <details name="q"><summary>여름 하늘도 비출 수 있나요?</summary><p>윗사발만 바꾸면 됩니다. 여름 사발은 2027년 6월에 따로 팔 예정이고, 지금 받침에 그대로 맞습니다.</p></details>
+        <details name="q"><summary>아이 방에 두어도 괜찮을까요?</summary><p>등이 손에 닿지 않고 표면은 30도를 넘지 않습니다. 다만 도자기라서 떨어뜨리면 깨집니다. 만 6세 아래라면 손이 닿지 않는 곳에 두세요.</p></details>
+        <details name="q"><summary>부산이나 제주에서는 하늘이 달라지나요?</summary><p>축의 기울기를 33도에서 38도 사이로 맞출 수 있습니다. 받침 옆 눈금에 도시 이름이 적혀 있습니다.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gy-footer" data-layout="wordmark">
+    <div class="gy-footer-in">
+      <div class="gy-footer-lead"><p>세운상가 3층에서 등을 만들고, 여주에서 사발을 굽습니다.</p></div>
+      <nav class="gy-footer-nav" aria-label="바닥글"><ul><li><a href="#order">규격과 값</a></li><li><a href="#ask">질문</a></li><li><a href="mailto:hello@example.com">편지 쓰기</a></li></ul></nav>
+      <div class="gy-footer-legal"><p>밤그릇공방, 대표 오태경, 사업자등록번호 000-00-00000</p><ul><li><a href="#terms">이용약관</a></li><li><a href="#privacy"><b>개인정보처리방침</b></a></li></ul></div>
+    </div>
+    <p class="gy-footer-word" style="--n:3" aria-hidden="true">밤그릇</p>
+  </footer>
+  <gy-toast></gy-toast>
+
+  <script>
+  /* 별 목록: 적경(시), 적위(도), 등급. 줄마다 별자리 하나, 뒤의 숫자는 이을 별의 순번 */
+  const SKY = {
+    ori: ['5.919,7.41,.45 5.242,-8.2,.18 5.419,6.35,1.64 5.533,-.3,2.25 5.604,-1.2,1.69 5.679,-1.94,1.74 5.796,-9.67,2.07 5.585,9.93,3.5', '0-5 5-4 4-3 3-2 0-7 7-2 3-1 5-6 0-2 1-6'],
+    tau: ['4.599,16.51,.87 5.438,28.61,1.65 5.627,21.14,3 4.33,15.63,3.6 4.477,19.18,3.5 4.382,17.54,3.7 4.011,12.49,3.4 3.791,24.11,2.8', '0-2 0-3 3-5 5-4 4-1 3-6 5-7'],
+    aur: ['5.278,46,.08 5.992,44.95,1.9 5.995,37.21,2.65 4.95,33.17,2.69 5.438,28.61,1.65 5.033,43.82,3', '0-1 1-2 2-4 4-3 3-5 5-0'],
+    gem: ['7.577,31.89,1.58 7.755,28.03,1.16 6.629,16.4,1.93 6.383,22.51,2.87 6.732,25.13,3 7.335,21.98,3.5 7.068,20.57,3.8 7.186,30.25,4.2 6.755,12.9,3.35', '0-7 7-4 4-3 1-5 5-6 6-2 0-1 5-8'],
+    cma: ['6.752,-16.72,-1.46 6.378,-17.96,1.98 6.977,-28.97,1.5 7.14,-26.39,1.83 7.402,-29.3,2.45 7.05,-23.83,3', '0-1 0-5 5-3 3-2 3-4'],
+    cmi: ['7.655,5.22,.34 7.453,8.29,2.9', '0-1'],
+    etc: ['2.53,89.26,2 11.062,61.75,1.8 11.031,56.38,2.4 11.897,53.69,2.4 12.257,57.03,3.3 12.9,55.96,1.8 13.399,54.93,2.2 13.792,49.31,1.9 .153,59.15,2.3 .675,56.54,2.2 .945,60.72,2.2 1.43,60.24,2.7 1.907,63.67,3.4 10.139,11.97,1.4 11.818,14.57,2.1 10.333,19.84,2 11.235,20.52,2.6 11.237,15.43,3.3 10.122,16.76,3.5 10.278,23.42,3.4 3.405,49.86,1.8 3.136,40.96,2.1 5.545,-17.82,2.6', '1-2 2-3 3-4 4-1 4-5 5-6 6-7 8-9 9-10 10-11 11-12 13-18 18-15 15-16 16-14 14-17 17-13 15-19'],
+  };
+  /* 장면마다: 카메라 위치, 바라보는 곳, 시야각, 가로 밀기, 등, 빛줄기, 하늘, 별자리 선, 열림 */
+  const SHOT = [
+    { p: [0, 0.35, 6.1], t: [0, 0.25, 0], f: 34, x: 0.2, y: 0.05, lamp: 0.55, beam: 0.12, sky: 0.25, line: 0, open: 0 },
+    { p: [1.5, 0.5, 4.1], t: [0, 0.3, 0], f: 36, x: 0.2, y: 0.1, lamp: 1, beam: 1, sky: 0.45, line: 0, open: 0 },
+    { p: [0.3, 0.75, 3.1], t: [-2.5, 6.6, -5.2], f: 54, x: -0.16, y: -0.02, lamp: 1, beam: 0.25, sky: 1, line: 1, open: 0 },
+    { p: [0, 0.5, 3], t: [0.6, 5.6, -5.6], f: 72, x: -0.07, y: 0.04, lamp: 1, beam: 0.1, sky: 1, line: 0.35, open: 0 },
+    { p: [-0.8, 1.5, 9], t: [0, 0.42, 0], f: 34, x: -0.2, y: 0.03, lamp: 0.9, beam: 0, sky: 0.3, line: 0, open: 1 },
+  ];
+  const nightScene = (T, G) => T.scene(({ root, scene, camera, ctx, renderer, col }) => {
+    const { Group, Mesh, Points, LineSegments, BufferGeometry, BufferAttribute, ShaderMaterial, MeshPhysicalMaterial, MeshStandardMaterial, LatheGeometry, SphereGeometry, CylinderGeometry, CircleGeometry, Vector2, Vector3, SpotLight, PointLight } = T;
+    const R = 40, rnd = G.rand(11), dir = (ra, dec) => { const a = ra * Math.PI / 12, d = dec * Math.PI / 180; return [-Math.cos(d) * Math.sin(a), Math.sin(d), -Math.cos(d) * Math.cos(a)]; };
+    /* 별과 선 */
+    const stars = [], segs = [], heart = {};
+    for (const key in SKY) {
+      const list = SKY[key][0].split(' ').map((s) => { const [ra, dec, m] = s.split(',').map(Number); return { v: dir(ra, dec), m }; });
+      stars.push(...list); heart[key] = list[0].v;
+      SKY[key][1].split(' ').forEach((s, i, all) => { const [a, b] = s.split('-').map((n) => list[n].v); segs.push([a, b, i / all.length, key === 'etc' ? 0.25 : 1]); });
+    }
+    for (let guard = 0; stars.length < 1016 && guard < 9e4; guard++) { const v = dir(rnd() * 24, Math.asin(rnd() * 2 - 1) * 57.3), b = Math.abs(v[0] * 0.868 * 0.224 + v[1] * 0.456 + v[2] * 0.863); if (rnd() < 0.3 + 0.7 * Math.exp(-b * 4)) stars.push({ v, m: 2.9 + 2.7 * Math.sqrt(rnd()) }); }
+    const attr = (arr, n) => new BufferAttribute(new Float32Array(arr), n);
+    const u = { t: { value: 0 }, px: { value: 1 }, lamp: { value: 0 }, sky: { value: 0 }, line: { value: 0 }, beam: { value: 0 }, trail: { value: 0 }, dark: { value: 1 }, ink: { value: null }, warm: { value: null } };
+    const glow = (vertexShader, fragmentShader) => new ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, vertexShader: 'uniform float t,px,lamp,sky,line,beam,trail;attribute float m;varying float a,w;' + vertexShader, fragmentShader: 'uniform vec3 ink,warm;uniform float dark,line,beam;varying float a,w;' + fragmentShader + '\n#include <colorspace_fragment>\n}' });
+    const dot = 'void main(){vec2 q=gl_PointCoord*2.-1.;float r=length(q),k=smoothstep(1.,.75,r);if(r>1.)discard;float core=smoothstep(.42,.3,r),halo=pow(1.-r,2.6)*.55*dark;gl_FragColor=vec4(mix(ink,warm,w*mix(.9,.45,dark)),mix(core,max(core,halo),step(.0,1.))*a*k);';
+    const pos = stars.flatMap((s) => s.v), mag = stars.map((s) => s.m), sizeOf = 'float b=clamp((6.2-m)/7.6,0.,1.);';
+    const skyDots = new Points(new BufferGeometry().setAttribute('position', attr(pos.map((x) => x * R), 3)).setAttribute('m', attr(mag, 1)), glow(`void main(){${sizeOf}w=step(.62,fract(m*37.));float tw=.86+.14*sin(t*(1.+fract(m*91.)*2.)+m*50.);a=sky*mix(.55,1.,b)*tw;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=px*(3.4+b*b*32.);}`, dot));
+    const lines = new LineSegments(new BufferGeometry().setAttribute('position', attr(segs.flatMap(([p, q]) => { const mid = (k) => p.map((x, i) => (x + (q[i] - x) * k) * R); return [...mid(0.07), ...mid(0.93)]; }), 3)).setAttribute('m', attr(segs.flatMap((s) => [s[2], s[2] + 0.12]), 1)).setAttribute('g', attr(segs.flatMap((s) => [s[3], s[3]]), 1)), glow('attribute float g;void main(){w=1.;a=smoothstep(m,m+.25,line*1.3)*g*.85;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', 'void main(){gl_FragColor=vec4(warm,a);'));
+    /* 밝은 별이 지나온 길. 하늘의 축을 따라 뒤로 돌린 호 */
+    const arc = []; stars.forEach((s) => { if (s.m < 4.4) for (let i = 0; i < 22; i++) for (const k of [i, i + 1]) arc.push([...s.v.map((x) => x * R), k / 22, G.clamp((5 - s.m) / 4, 0.2, 1)]); });
+    const trails = new LineSegments(new BufferGeometry().setAttribute('position', attr(arc.flatMap((q) => q.slice(0, 3)), 3)).setAttribute('m', attr(arc.map((q) => q[3]), 1)).setAttribute('g', attr(arc.map((q) => q[4]), 1)), glow('attribute float g;void main(){float q=m*trail;vec3 p=position;p.xz=mat2(cos(q),-sin(q),sin(q),cos(q))*p.xz;w=.5;a=(1.-m)*(.3+.7*g)*.85*sky*step(.001,trail);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}', 'void main(){gl_FragColor=vec4(mix(ink,warm,.35),a);'));
+    /* 구멍에서 나가는 빛줄기 */
+    const big = stars.filter((s) => s.m < 3.6), beams = new LineSegments(new BufferGeometry().setAttribute('position', attr(big.flatMap((s) => [...s.v.map((x) => x * 1.02), ...s.v.map((x) => x * 6)]), 3)).setAttribute('m', attr(big.flatMap((s) => [G.clamp((4 - s.m) / 3.4, 0.25, 1), 0]), 1)), glow('void main(){w=1.;vec4 v=modelViewMatrix*vec4(position,1.);a=m*beam*smoothstep(.75,.2,dot(normalize(normalMatrix*position),vec3(0.,0.,1.)));gl_Position=projectionMatrix*v;}', 'void main(){gl_FragColor=vec4(warm,a*.75);'));
+    lines.frustumCulled = trails.frustumCulled = skyDots.frustumCulled = false;
+
+    /* 사발 두 개, 등, 축, 받침 */
+    const clay = new MeshPhysicalMaterial({ roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.32, side: T.DoubleSide }), inner = new MeshStandardMaterial({ roughness: 0.9, side: T.DoubleSide }), brass = new MeshStandardMaterial({ metalness: 1, roughness: 0.3 }), wood = new MeshStandardMaterial({ roughness: 0.55 }), table = new MeshStandardMaterial({ roughness: 0.82 }), bulb = new MeshStandardMaterial({ roughness: 0.6 });
+    const bowl = (sign) => {
+      const g = new Group(), prof = []; for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI / 2; prof.push(new Vector2(Math.sin(a), Math.cos(a) * sign)); }
+      const shell = new Mesh(new LatheGeometry(sign > 0 ? prof : [...prof].reverse(), 96), clay), lining = new Mesh(new LatheGeometry(prof.map((q) => q.clone().multiplyScalar(0.965)), 72), inner); shell.castShadow = true;
+      const mine = stars.filter((s) => s.v[1] * sign > 0.012), holes = new Points(new BufferGeometry().setAttribute('position', attr(mine.flatMap((s) => s.v.map((x) => x * 1.004)), 3)).setAttribute('m', attr(mine.map((s) => s.m), 1)), glow(`void main(){${sizeOf}w=1.;vec4 v=modelViewMatrix*vec4(position,1.);float face=dot(normalize(normalMatrix*position),normalize(-v.xyz));a=smoothstep(.02,.3,face)*mix(.35,1.,lamp)*mix(.6,1.,b);gl_Position=projectionMatrix*v;gl_PointSize=px*(3.2+b*b*34.)*4.6/-v.z*(.5+.5*lamp);}`, 'void main(){float r=length(gl_PointCoord*2.-1.);if(r>1.)discard;float core=smoothstep(.36,.26,r);gl_FragColor=vec4(mix(warm,vec3(1.,.93,.8),core*dark),max(core,pow(1.-r,2.4)*.5*dark)*a);'));
+      g.add(shell, lining, holes); return g;
+    };
+    const up = bowl(1), low = bowl(-1), ball = new Group(), tilt = new Group(), heaven = new Group(), heavenTilt = new Group();
+    const lampBall = new Mesh(new SphereGeometry(0.17, 32, 24), bulb), stem = new Mesh(new CylinderGeometry(0.035, 0.035, 1.9, 24), brass), collar = new Mesh(new CylinderGeometry(0.17, 0.2, 0.12, 40), brass); collar.position.y = -0.2;
+    const inside = new Group(); inside.add(lampBall, stem, collar); ball.add(up, low, inside, beams); tilt.add(ball); heaven.add(skyDots, lines, trails); heavenTilt.add(heaven);
+    const LAT = (90 - 37.5) * Math.PI / 180; heavenTilt.rotation.x = LAT; root.add(tilt); scene.add(heavenTilt);
+    const base = new Mesh(new LatheGeometry([[0, -1.3], [0.98, -1.3], [1.0, -1.27], [0.97, -1.08], [0.84, -0.84], [0.76, -0.8], [0.72, -0.86], [0.6, -0.98], [0, -1.02]].map((q) => new Vector2(...q)), 96), wood), ring = new Mesh(new LatheGeometry([[0.755, -0.795], [0.8, -0.775], [0.835, -0.8], [0.8, -0.83], [0.755, -0.795]].map((q) => new Vector2(...q)), 96), brass), ground = new Mesh(new CircleGeometry(39, 96), table);
+    base.castShadow = base.receiveShadow = ground.receiveShadow = true; ground.rotation.x = -Math.PI / 2; ground.position.y = -1.3; root.add(base, ring, ground);
+    renderer.shadowMap.enabled = true;
+    const key = new SpotLight('#fff', 60, 0, 0.42, 1, 1.6); key.position.set(-5.4, 4.4, 0.4); key.castShadow = true; key.shadow.mapSize.setScalar(1024); key.shadow.radius = 8; key.shadow.bias = -0.0006; root.add(key, key.target);
+    const heat = new PointLight('#fff', 0, 0, 1.6); ball.add(heat);
+
+    const paint = () => { const dark = ctx.dark, bone = col('fx-4'), amber = col('accent'); u.dark.value = dark ? 1 : 0; u.ink.value = dark ? bone : col('text'); u.warm.value = dark ? amber : col('accent-text'); clay.color.copy(bone).multiplyScalar(dark ? 0.62 : 0.95); inner.color.copy(bone); brass.color.copy(amber); wood.color.copy(amber).multiplyScalar(dark ? 0.16 : 0.34); table.color.copy(col('fx-bg')); bulb.color.copy(bone); bulb.emissive = heat.color = amber; key.color.copy(bone); key.intensity = dark ? 62 : 120; scene.environmentIntensity = dark ? 0.16 : 0.75; };
+    paint();
+
+    /* 스크롤 위치 → 장면 번호(소수). 각 구역의 가운데가 화면 가운데에 올 때 그 장면 */
+    const beats = [...document.querySelectorAll('.beat')], clock = document.getElementById('clock'), tags = [...document.querySelectorAll('.tag')]; let want = 0, now = -1;
+    const stop = G.onScroll(() => { const c = innerHeight / 2, y = beats.map((b) => { const r = b.getBoundingClientRect(); return r.top + r.height / 2 - c; }); let i = y.findIndex((v) => v > 0); if (i < 0) i = y.length; want = i === 0 ? 0 : i >= y.length ? y.length - 1 : i - 1 + -y[i - 1] / (y[i] - y[i - 1]); ctx.redraw(); });
+    const at = new Vector3(), P = { top: [0.98, up, [0, 0.4, 0]], lamp: [0.17, inside, [0, 0, 0]], low: [0.98, low, [0, -0.35, 0]], base: [0.95, base, [0, -1.1, 0]] };
+    let W = 1, H = 1;
+    return {
+      update: paint,
+      resize(w, h) { W = w; H = h; u.px.value = ctx.canvas.width / w; },
+      destroy: stop,
+      frame(t, dt) {
+        now = now < 0 || G.reduced ? want : now + (want - now) * (1 - Math.exp(-dt * 7));
+        const i = Math.min(3, Math.floor(now)), e = G.clamp((now - i - 0.18) / 0.64), k = e * e * (3 - 2 * e), a = SHOT[i], b = SHOT[i + 1], m = (n) => G.lerp(a[n], b[n], k), v = (n) => a[n].map((q, j) => G.lerp(q, b[n][j], k));
+        const tall = W / H < 0.9, hour = 22 + 7 * G.clamp((now - 2.45) / 1.05), lst = (7.07 + (hour - 24) * 1.0027) * Math.PI / 12, open = m('open'), night = G.clamp((now - 2.4) / 0.5) * G.clamp((3.75 - now) / 0.3);
+        u.t.value = G.reduced ? 0 : t; u.lamp.value = m('lamp'); u.beam.value = m('beam'); u.sky.value = m('sky'); u.line.value = m('line'); u.trail.value = night * (hour - 22) * 0.2;
+        heaven.rotation.y = ball.rotation.y = -lst; if (!G.reduced) ball.rotation.y -= t * 0.02 * (1 - m('sky'));
+        tilt.rotation.x = LAT * (1 - open * 0.78); up.position.y = open * 0.92; low.position.y = inside.position.y = -open * 0.1; root.children[0].position.y = open * 0.42; heat.intensity = m('lamp') * (0.6 + open * 5); bulb.emissiveIntensity = 0.4 + m('lamp') * 2.4;
+        const p = v('p'), near = G.clamp((56 - m('f')) / 20), far = tall ? G.lerp(1, 1.75, near) : 1; camera.position.set(...p).multiplyScalar(far); camera.fov = m('f') * (tall && m('f') > 50 ? 1.12 : 1); camera.lookAt(at.set(...v('t')));
+        camera.rotation.y += (ctx.pointer.x - 0.5) * -0.05; camera.rotation.x += (ctx.pointer.y - 0.5) * -0.03;
+        camera.setViewOffset(W, H, tall ? open * 0.1 * W : -m('x') * W, (tall ? G.lerp(-0.08, 0.2, near) : m('y')) * H, W, H);
+        clock.textContent = `${String(Math.floor(hour) % 24).padStart(2, '0')}:${String(Math.floor(hour * 6 % 6) * 10).padStart(2, '0')}`;
+        scene.updateMatrixWorld(); camera.updateMatrixWorld();
+        for (const el of tags) { const s = el.dataset.star, q = P[el.dataset.part]; let o; if (s) { at.set(...heart[s]).multiplyScalar(R).applyMatrix4(heaven.matrixWorld); o = G.clamp(m('line') * 2 - 1) * G.clamp((2.9 - now) / 0.3); } else { at.set(...q[2]).applyMatrix4(q[1].matrixWorld); o = G.clamp(open * 3 - 2); } at.applyMatrix4(camera.matrixWorldInverse); if (q) at.x += q[0] * 1.02; const seen = at.z < 0; at.applyMatrix4(camera.projectionMatrix); el.style.opacity = seen ? o : 0; if (o > 0) el.style.transform = `translate(${((at.x + 1) / 2 * W).toFixed(1)}px,${((1 - at.y) / 2 * H).toFixed(1)}px)${s ? ' translate(calc(-100% - 14px), -50%)' : ' translateY(-50%)'}`; }
+      },
+    };
+  }, { env: true });
+
+  document.addEventListener('gy:ready', async () => {
+    const G = Gyeol;
+    /* 투영기 장면. 'knot'을 부르면 three.js가 함께 오고, inline과 init --scan도 three.js를 담는다 */
+    await G.use('fx', 'knot');
+    G.fx('night-bowl', { params: {}, setup: (ctx) => nightScene(G.lib.three, G)(ctx) });
+    document.getElementById('sky').prepend(G.h('gy-fx', { name: 'night-bowl', transparent: true }));
+  });
+  document.addEventListener('gy:ready', () => {
+    const G = Gyeol, $ = (id) => document.getElementById(id), won = (n) => Number(n).toLocaleString('ko-KR') + '원';
+    G.onScroll(() => document.body.classList.toggle('past', scrollY > innerHeight * 0.45));
+    /* 천장 높이 → 하늘 지름. 탁자 0.4m, 빛이 퍼지는 각도 120도 */
+    const draw = () => { const h = +$('ceil').value, d = 2 * (h - 0.4) * Math.tan(60 * Math.PI / 180), s = 40 / 0.4, y = 380 - h * 84, half = Math.min(330, d * 84 / 2), wall = y + (d * 84 / 2 - half) / Math.tan(60 * Math.PI / 180);
+      $('ceilline').setAttribute('d', `M50 380V${y}H710V380`); $('span').setAttribute('d', wall > y + 1 ? `M50 ${wall}V${y}H710V${wall}` : `M${380 - half} ${y}H${380 + half}`); $('cone').setAttribute('d', `M380 326L${380 - half} ${wall}V${y}H${380 + half}V${wall}Z`); $('room-w').setAttribute('y', y + 66); $('room-w').textContent = d.toFixed(1) + 'm';
+      $('room-say').innerHTML = `낮은 탁자에 놓으면 천장 높이에서 지름 <b>${d.toFixed(1)}m</b>의 하늘이 생깁니다. ${h < 2.6 ? '방이 이보다 좁으면 별이 벽을 타고 내려옵니다.' : h < 3.2 ? '거실 한가운데가 가장 잘 어울립니다.' : '별이 옅어지니 불을 모두 끄고 보세요.'}`; };
+    $('ceil').addEventListener('input', draw); draw();
+    $('reserve').addEventListener('change', (e) => { $('total').textContent = won(e.target.dataset.price); $('pay').textContent = `${e.target.value} 한 대 예약하기`; });
+    $('reserve').addEventListener('submit', async (e) => { e.preventDefault(); await G.use('element', 'toast'); G.toast(`${new FormData(e.target).get('glaze')} 한 대를 담았습니다. 예약금 결제로 넘어갑니다`, { type: 'success' }); });
+  });
+  </script>
+</body>
+</html>

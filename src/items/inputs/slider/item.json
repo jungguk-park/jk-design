@@ -1,0 +1,20 @@
+{
+  "kind": "element",
+  "title": "슬라이더",
+  "summary": "정확한 숫자보다 많고 적음이 중요한 값을 끌어서 정한다. 값 말풍선과 눈금이 붙는다.",
+  "use": ["음량, 시간, 온도처럼 범위 안에서 감으로 맞추는 값"],
+  "avoid": ["정확한 숫자가 중요하면 gy-number-input", "최소와 최대를 함께 고르면 gy-range"],
+  "tags": ["form", "range", "slider", "ticks", "bubble"],
+  "attrs": {
+    "unit": "값 뒤에 붙는 단위",
+    "grouping": "off면 천 단위 쉼표를 넣지 않는다. 연도나 번호에 쓴다(1994년)",
+    "data-bubble": "hover(기본) | always. always는 말풍선 자리를 위에 확보한다",
+    "ticks": "고르게 나눈 눈금 수. 이름 있는 눈금은 input의 list로 datalist를 잇는다",
+    "output": "값을 함께 표시할 요소의 선택자"
+  },
+  "classes": { "--gy-slider-track": "채워지지 않은 쪽 막대 색. 기본은 글자색을 옅게 깐 반투명이라 색 있는 바탕에도 맞는다. 채운 쪽은 --gy-primary" },
+  "events": { "gy-input": "끄는 동안. detail.value", "gy-change": "놓았을 때. detail.value" },
+  "methods": { "value": "값을 읽거나 바꾼다", "format": "값을 글로 바꾸는 함수. gyeol.js 다음의 defer 스크립트에서 바로 준다: slider.format = (v) => v + '번째'. 나중에 주었으면 slider.value = slider.value로 다시 그린다" },
+  "a11y": "네이티브 range라 방향키, Page Up/Down, Home/End가 동작하고 단위까지 읽힌다. 스크립트가 꺼져 있으면 브라우저 기본 모양으로 보인다.",
+  "touch": "손잡이가 26px, 누르는 높이가 44px로 커진다. 세로 스크롤을 막지 않는다."
+}

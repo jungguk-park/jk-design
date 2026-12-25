@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko" data-theme="noir" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>모래가 걷는 쪽, 윤서하</title>
+  <meta name="description" content="태안 신두리 사구를 열네 달 동안 같은 자리에서 찍은 사진 연작.">
+  <script>/* 고른 밝기를 다음 페이지까지 이어 간다 */ { const m = sessionStorage.getItem('mode'); if (m) document.documentElement.dataset.mode = m; addEventListener('gy-change', (e) => { if (e.detail.mode) sessionStorage.setItem('mode', e.detail.mode); }); }</script>
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/marketing.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    :root { --gy-container: 100rem; }
+    @view-transition { navigation: auto; }
+    ::view-transition-group(cover) { animation-duration: 700ms; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+    .cover { position: relative; isolation: isolate; height: min(88svh, 62cqi); min-height: 26rem; display: grid; align-content: space-between; overflow: clip; }
+    .cover > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; view-transition-name: cover; }
+    .cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, oklch(0 0 0 / 0.8), oklch(0 0 0 / 0.45) 28%, transparent 55% 72%, oklch(0 0 0 / 0.62)); }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--gy-sp-5); padding: var(--gy-sp-4) var(--gy-gutter); font-size: var(--gy-fs-sm); } .bar a { display: inline-flex; align-items: center; gap: 0.5em; min-height: 2.75rem; text-decoration: none; } .bar a:hover { text-decoration: underline; }
+    .cover h1 { padding: 0 var(--gy-gutter) clamp(1.5rem, 4cqi, 3rem); font-size: var(--gy-fs-6xl); line-height: 1; letter-spacing: -0.06em; }
+
+    .tell { display: grid; gap: var(--gy-sp-10); padding: var(--gy-sp-12) var(--gy-gutter) var(--gy-section); } .tell-text { display: grid; gap: var(--gy-sp-5); max-width: 40rem; } .tell-text p:first-child { font-size: var(--gy-fs-2xl); line-height: 1.45; letter-spacing: -0.02em; font-weight: 500; }
+    @container (min-width: 60rem) { .tell { grid-template-columns: 4fr 8fr; gap: 5rem; } }
+
+    .deep { padding: 0 var(--gy-gutter) var(--gy-section); display: grid; gap: var(--gy-sp-3); } .deep gy-media { aspect-ratio: 16 / 9; } .deep figcaption { font-size: var(--gy-fs-sm); color: var(--gy-text-2); max-width: 40em; }
+
+    /* 밀착 인화: 필름 한 통을 그대로 뽑은 종이. 컷을 누르면 옆에 크게 뜬다 */
+    .proof { background: var(--gy-surface-2); padding: var(--gy-section) var(--gy-gutter); display: grid; gap: var(--gy-sp-8); }
+    .proof-head { display: grid; gap: var(--gy-sp-3); } .proof-head p { color: var(--gy-text-2); max-width: 34em; }
+    .sheet { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: 0.9rem 0.6rem; background: oklch(0.12 0.004 60); color: oklch(0.85 0.09 70); border-radius: var(--gy-r-xs); }
+    .sheet button { position: relative; display: block; width: 100%; padding: 0.75rem 3px 1.2rem; border: 0; background: none; color: inherit; text-align: left; }
+    /* 필름 구멍 */
+    .sheet button::before { content: ""; position: absolute; inset: 0.22rem 0 auto; height: 0.34rem; background: repeating-linear-gradient(90deg, transparent 0 0.3rem, oklch(0.93 0.01 85) 0.3rem 0.72rem, transparent 0.72rem 1.02rem); opacity: 0.85; }
+    .sheet small { position: absolute; left: 0.4rem; bottom: 0.18rem; font: 500 0.6875rem/1 var(--gy-font-mono); }
+    .crop { display: block; overflow: clip; aspect-ratio: 3 / 2; } .crop img { width: 100%; height: 100%; object-fit: cover; scale: var(--z); transform-origin: var(--x) var(--y); }
+    .sheet svg { position: absolute; inset: 0.3rem -0.3rem 0.7rem; width: calc(100% + 0.6rem); height: calc(100% - 1rem); overflow: visible; fill: none; stroke: var(--gy-fx-3); stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+    .sheet [aria-pressed="true"] .crop { outline: 3px solid oklch(0.94 0.035 85); outline-offset: -3px; } .sheet button:focus-visible { outline: 2px solid oklch(0.94 0.035 85); outline-offset: -1px; }
+    .loupe { margin: 0; } .loupe .crop img { transition: scale var(--gy-dur-4) var(--gy-ease), transform-origin var(--gy-dur-4) var(--gy-ease); } .loupe figcaption { margin-top: var(--gy-sp-3); font-size: var(--gy-fs-sm); color: var(--gy-text-2); min-height: 3.2em; }
+    @container (min-width: 60rem) { .proof { grid-template-columns: 5fr 7fr; column-gap: 3rem; } .proof-head { grid-column: 1 / -1; } .loupe { position: sticky; top: 2rem; align-self: start; } .sheet { align-self: start; } }
+    .sheet:empty { display: none; }
+  </style>
+  <noscript><style>.proof { display: none; }</style></noscript>
+</head>
+<body data-gy-page-transition="fade">
+  <header class="cover" data-mode="dark">
+    <img id="cover" src="../../dist/media/dune.webp" alt="두 사람이 걸어가는 모래 언덕의 능선" width="1600" height="1000" fetchpriority="high">
+    <div class="bar"><a href="index.html"><gy-icon name="arrow-left"></gy-icon>윤서하의 작업 모두 보기</a></div>
+    <h1 id="title">모래가 걷는 쪽</h1>
+  </header>
+
+  <main>
+    <section class="tell">
+      <dl class="gy-desc-list" style="--gy-term:5rem;align-self:start" id="facts">
+        <div><dt>무엇</dt><dd>사진 28장</dd></div><div><dt>어디</dt><dd>충남 태안 신두리</dd></div><div><dt>언제</dt><dd>2024년 3월부터 2025년 5월</dd></div><div><dt>무엇으로</dt><dd>중형 필름, 80mm 렌즈 하나</dd></div>
+      </dl>
+      <div class="tell-text" id="story">
+        <p>사구는 해마다 몇 걸음씩 걷습니다. 겨울바람이 바다 쪽 모래를 떠서 안쪽에 내려놓습니다.</p>
+        <p>삼각대 자리를 돌로 표시해 두고 열네 달 동안 같은 곳에서 찍었습니다. 여덟 달째에 표시한 돌이 모래에 덮였고, 그때부터는 언덕이 아니라 제 자리가 움직인 셈이 되었습니다.</p>
+        <p>사진 속 두 사람은 사구를 지키는 해설사 부부입니다. 매일 같은 시각에 능선을 걸으며 밤사이 생긴 발자국을 셉니다.</p>
+      </div>
+    </section>
+
+    <figure class="deep" id="deep">
+      <gy-media fx="depth-parallax" depth="../../dist/media/dune-depth.webp"><img src="../../dist/media/dune.webp" alt="바람결이 새겨진 모래 언덕과 먼 산줄기" width="1600" height="1000" loading="lazy"></gy-media>
+      <figcaption>전시장에서는 이 사진 앞에 서서 좌우로 걸으면 앞 언덕과 먼 산이 따로 움직였습니다. 여기서는 사진 위를 문질러 보세요.</figcaption>
+    </figure>
+
+    <section class="proof" id="proof">
+      <div class="proof-head"><h2>한 통에서 고른 석 장</h2><p>필름 한 통을 그대로 종이에 뽑은 밀착 인화입니다. 주황 동그라미가 전시에 건 컷입니다. 컷을 누르면 크게 볼 수 있습니다.</p></div>
+      <ol class="sheet" id="sheet"></ol>
+      <figure class="loupe"><span class="crop" id="loupe"><img src="../../dist/media/dune.webp" alt="고른 컷을 크게 본 모습" width="1600" height="1000" loading="lazy"></span><figcaption id="note" aria-live="polite">같은 자리에서 렌즈 방향만 조금씩 바꿔 열두 번 눌렀습니다.</figcaption></figure>
+    </section>
+
+    <section class="gy-cta-band">
+      <p>다음 작업</p>
+      <a class="gy-cta-band-link" id="after" href="work.html?p=sea"><span>첫 배</span><gy-icon name="arrow-right"></gy-icon></a>
+    </section>
+  </main>
+
+  <footer class="gy-footer" data-layout="compact">
+    <div class="gy-footer-in">
+      <div class="gy-footer-lead"><h2>윤서하</h2></div>
+      <nav class="gy-footer-nav" aria-label="바닥글"><ul><li><a href="index.html">작업 모두 보기</a></li><li><a href="index.html#hire">의뢰 안내</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li></ul></nav>
+      <div class="gy-footer-legal"><p>사진과 영상의 저작권은 윤서하에게 있습니다</p></div>
+    </div>
+  </footer>
+
+  <script>
+  /* 주소의 ?p= 값에 맞는 작업으로 바꾼다. 작업이 몇 안 되면 이 부분을 지우고 work.html을 작업마다 복사해도 된다 */
+  const WORK = {
+    dune: null,
+    sea: ['첫 배', '해가 낮게 뜬 남쪽 바다와 작은 섬', ['영상 14분', '경남 통영 비진도', '2026년 1월', '카메라 한 대, 붐 마이크'], ['새벽 다섯 시 십 분, 섬에서 나오는 첫 배에는 늘 네 사람이 탑니다.', '학교에 가는 아이 하나, 병원에 가는 부부, 그리고 우편 가방을 든 사람입니다. 열하루 동안 같은 배를 타고 같은 자리에 앉았습니다.', '이 항로는 2026년 봄에 하루 세 번에서 두 번으로 줄었습니다. 영상에 나오는 시각표는 이제 쓰이지 않습니다.'], '선실 창에 카메라를 붙이고 해가 뜰 때까지 돌린 뒤, 멈춤 화면으로 뽑은 컷입니다.'],
+    city: ['아직 켜진 창', '창마다 불이 켜진 밤의 아파트 단지', ['사진 34장', '서울 노원구 상계동', '2025년 11월부터 2026년 4월', '삼각대, 30초 노출'], ['재건축을 앞둔 단지에서 밤마다 불 켜진 창을 세었습니다.', '11월 첫날에는 612개였고, 4월 마지막 날에는 9개였습니다. 찍은 날마다 뒷면에 숫자를 적었습니다.', '마지막 아홉 집 가운데 네 집이 문을 열어 주었습니다. 그 집들의 부엌 사진은 사진집에만 실었습니다.'], '맞은편 옥상에서 같은 밤에 찍은 열두 컷입니다. 숫자가 바뀌는 창을 찾아보세요.'],
+    still: ['그릇이 마르는 동안', '창가 탁자 위의 청자 병과 감', ['영상 6분 12초', '경기 여주', '2025년 10월', '고정 카메라, 자연광'], ['물레에서 내린 그릇은 이틀을 말려야 가마에 들어갑니다.', '그 이틀 가운데 하루를 창가에서 기다렸습니다. 아무 일도 일어나지 않는 것처럼 보이지만 그림자는 탁자를 한 번 건너갑니다.', '감은 도공이 점심에 먹으려고 둔 것입니다. 네 시쯤 화면에서 사라집니다.'], '하루를 열두 번으로 나눠 멈춘 화면입니다. 빛이 왼쪽에서 오른쪽으로 갑니다.'],
+    ridge: ['능선의 네 시', '안개가 고인 산 능선', ['사진 19장', '전남 구례 노고단', '2024년 5월부터 8월', '중형 필름, 150mm'], ['산안개는 해가 뜨기 한 시간 전에 가장 두껍습니다.', '성삼재에서 밤 두 시에 걷기 시작해 네 시에 도착하는 일을 스물세 번 했습니다. 열네 번은 아무것도 보이지 않았습니다.', '보이지 않은 날의 사진도 다섯 장 걸었습니다. 흰 종이처럼 보이지만 가까이 가면 나무가 있습니다.'], '안개가 걷히던 20분 동안 찍은 한 통입니다.'],
+    paper: ['부채 접는 집', '벽에 겹쳐 건 색색의 종이 부채', ['사진 22장', '전북 전주 인후동', '2024년 2월', '35mm, 창문 빛'], ['3대째 부채를 접어 온 집이 2024년 3월에 문을 닫았습니다.', '마지막 달에 일주일을 머물며 손을 찍었습니다. 부채 한 자루에 접는 자국이 서른여덟 번 들어갑니다.', '남은 종이는 이웃 초등학교에 갔습니다. 벽에 걸린 부채는 아이들이 접은 것입니다.'], '벽 하나를 두고 아침부터 저녁까지 찍은 컷입니다.'],
+    forest: ['편백 숲의 소리', '아침 빛이 드는 편백 숲', ['영상 9분', '전남 장성 축령산', '2023년 6월', '마이크 여섯 개, 카메라 한 대'], ['이 영상은 눈을 감고 들어도 됩니다.', '나무 여섯 그루에 마이크를 묶고 새벽부터 아침까지 녹음했습니다. 화면은 한 자리에서 움직이지 않습니다.', '7분쯤 들리는 낮은 소리는 산 아래 첫 버스입니다. 지우지 않았습니다.'], '녹음하는 사이에 찍은 사진입니다. 해가 들어온 시간은 11분이었습니다.'],
+  };
+  /* 밀착 인화 열두 컷: 가로, 세로, 확대. 동그라미 친 컷은 2, 6, 11번째 */
+  const CUTS = [[50, 50, 1], [62, 40, 1.4], [22, 62, 1.9], [78, 55, 1.7], [38, 28, 2.3], [44, 42, 2.8], [88, 78, 2.2], [14, 30, 2], [62, 92, 2.6], [30, 50, 1.25], [70, 46, 3], [50, 72, 1.6]], PICK = [1, 5, 10];
+  {
+    const $ = (id) => document.getElementById(id), keys = Object.keys(WORK), p = new URLSearchParams(location.search).get('p'), key = keys.includes(p) ? p : 'dune', next = keys[(keys.indexOf(key) + 1) % keys.length], w = WORK[key];
+    if (w) {
+      const src = `../../dist/media/${key}.webp`; document.title = `${w[0]}, 윤서하`; $('title').textContent = w[0]; $('cover').src = src; $('cover').alt = w[1];
+      document.querySelectorAll('#facts dd').forEach((d, i) => { d.textContent = w[2][i]; }); document.querySelectorAll('#story p').forEach((q, i) => { q.textContent = w[3][i]; });
+      $('deep').remove(); document.querySelector('#loupe img').src = src; $('note').textContent = w[4];
+    }
+    $('after').href = `work.html?p=${next}`; $('after').firstElementChild.textContent = WORK[next] ? WORK[next][0] : '모래가 걷는 쪽';
+    const src = $('cover').getAttribute('src'), ring = '<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M62 4C30-2 3 10 3 31s28 28 52 26 43-13 41-31S66 3 40 7"/></svg>';
+    $('sheet').innerHTML = CUTS.map(([x, y, z], i) => `<li><button type="button" aria-pressed="${i === PICK[1]}" aria-label="${i + 1}번 컷 크게 보기${PICK.includes(i) ? ', 전시에 건 컷' : ''}" style="--x:${x}%;--y:${y}%;--z:${z}"><span class="crop"><img src="${src}" alt="" width="1600" height="1000" loading="lazy"></span><small>${i + 1}${i % 2 ? '' : 'A'}</small>${PICK.includes(i) ? ring : ''}</button></li>`).join('');
+    const look = (b) => { $('sheet').querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', q === b)); $('loupe').style.cssText = b.style.cssText; }, all = $('sheet').querySelectorAll('button');
+    look(all[PICK[1]]); all.forEach((b) => b.addEventListener('click', () => look(b)));
+  }
+  </script>
+</body>
+</html>

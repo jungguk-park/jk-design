@@ -1,0 +1,34 @@
+<!-- @example 약관 동의 | wide -->
+<form style="max-width: 390px; margin-inline: auto; padding: 0.5rem 1.25rem" onsubmit="return false">
+  <gy-agreement submit="join-next">
+    <fieldset>
+      <legend>가입하려면 동의가 필요해요</legend>
+      <label class="gy-agreement-all"><input type="checkbox"><span>모두 동의하기<span>선택 항목도 함께 동의해요</span></span></label>
+      <ul>
+        <li><label><input type="checkbox" name="terms" required><small data-required>필수</small><span>서비스 이용약관</span></label><a class="gy-agreement-view" href="#terms" aria-label="서비스 이용약관 전문 보기"></a></li>
+        <li><label><input type="checkbox" name="privacy" required><small data-required>필수</small><span>개인정보 수집과 이용</span></label><a class="gy-agreement-view" href="#privacy" aria-label="개인정보 수집과 이용 전문 보기"></a></li>
+        <li><label><input type="checkbox" name="age" required><small data-required>필수</small><span>만 14세 이상입니다</span></label></li>
+        <li><label><input type="checkbox" name="marketing"><small>선택</small><span>제철 과일 소식 받기</span></label><a class="gy-agreement-view" href="#marketing" aria-label="제철 과일 소식 받기 전문 보기"></a>
+          <ul aria-label="소식 받을 방법">
+            <li><label><input type="checkbox" name="mk-sms">문자</label></li>
+            <li><label><input type="checkbox" name="mk-email">이메일</label></li>
+            <li><label><input type="checkbox" name="mk-push">앱 알림</label></li>
+          </ul>
+        </li>
+      </ul>
+    </fieldset>
+  </gy-agreement>
+  <button id="join-next" class="gy-btn gy-full" data-variant="primary" data-size="lg" style="margin-top: 1rem">동의하고 가입하기</button>
+</form>
+<!-- @example 전체 동의 없이 | wide -->
+<div style="max-width: 390px; margin-inline: auto; padding: 0 1.25rem">
+  <gy-agreement>
+    <fieldset>
+      <legend>주문 전에 확인해 주세요</legend>
+      <ul style="padding: 0">
+        <li><label><input type="checkbox" name="third" required><small data-required>필수</small><span>농가에 배송 정보를 전달하는 데 동의해요</span></label><a class="gy-agreement-view" href="#third" aria-label="배송 정보 제공 전문 보기"></a></li>
+        <li><label><input type="checkbox" name="ripe" required><small data-required>필수</small><span>과일은 받은 뒤 이틀 안에만 교환할 수 있어요</span></label></li>
+      </ul>
+    </fieldset>
+  </gy-agreement>
+</div>

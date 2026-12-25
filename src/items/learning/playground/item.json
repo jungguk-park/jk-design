@@ -1,0 +1,23 @@
+{
+  "kind": "element",
+  "title": "값 바꿔 보기",
+  "summary": "슬라이더를 움직이면 글, 숫자, 그래프가 바로 따라 바뀐다. 계산식은 JS 함수로 넘긴다.",
+  "use": ["요금, 이자, 물리 법칙처럼 값에 따라 달라지는 것을 설명할 때", "보고서에서 가정을 바꿔 볼 수 있게 할 때"],
+  "avoid": ["조절할 값이 다섯 개를 넘는 경우", "정확한 값을 입력받는 폼"],
+  "tags": ["interactive", "simulation", "slider", "formula", "explorable", "binding"],
+  "classes": {
+    "gy-playground-controls": "입력 묶음. 안에 label > input[name]",
+    "gy-playground-view": "결과 영역",
+    "gy-playground-value": "크게 보여 줄 결과 숫자",
+    "input[data-unit]": "이름 옆에 보이는 값의 단위",
+    "data-bind": "식 이름 또는 input 이름. 결과가 글로 들어간다",
+    "data-format": "comma | 0 | 0.0 | 0.00 | percent",
+    "data-bind-attr": "글 대신 이 속성에 넣는다. --로 시작하면 CSS 변수",
+    "data-domain": "path[data-bind]에 쓰는 xmin xmax ymin ymax. 식이 돌려준 [[x,y],...]를 viewBox에 맞춰 그린다",
+    "gy-chart[data-bind]": "식이 돌려준 배열을 차트 데이터로 넘긴다"
+  },
+  "attrs": { "formulas(속성 아닌 JS 프로퍼티)": "{ 이름: (v) => 값 }. v.입력이름과 v.다른식이름을 모두 읽을 수 있다" },
+  "events": { "gy-change": "값이 바뀜. detail: { values }" },
+  "methods": { "reset()": "처음 값으로" },
+  "a11y": "네이티브 range를 쓴다. 단위를 포함한 값이 aria-valuetext로 읽힌다. 결과를 output에 넣으면 바뀔 때 읽힌다."
+}

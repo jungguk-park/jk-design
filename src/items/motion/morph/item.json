@@ -1,0 +1,56 @@
+{
+  "kind": "behavior",
+  "title": "모양 변화",
+  "summary": "SVG의 첫 경로가 다음 경로들로 매끄럽게 변한다.",
+  "use": [
+    "상태가 바뀌는 큰 아이콘",
+    "도형이 뜻을 가질 때(씨앗, 새싹, 열매)"
+  ],
+  "avoid": [
+    "획이 아주 많은 그림"
+  ],
+  "tags": [
+    "svg",
+    "shape",
+    "icon",
+    "path",
+    "transition"
+  ],
+  "params": {
+    "on": {
+      "type": "enum",
+      "options": [
+        "view",
+        "hover",
+        "click",
+        "scroll"
+      ],
+      "default": "view",
+      "desc": "view: 보이면 한 바퀴 돌고 첫 모양에서 멈춘다. click은 감싼 버튼에 반응한다"
+    },
+    "duration": {
+      "type": "number",
+      "default": 700,
+      "min": 150,
+      "max": 3000,
+      "step": 50,
+      "desc": "한 번 변하는 시간(ms)"
+    },
+    "hold": {
+      "type": "number",
+      "default": 700,
+      "min": 0,
+      "max": 4000,
+      "step": 100,
+      "desc": "view에서 모양마다 머무는 시간(ms)"
+    }
+  },
+  "attrs": {
+    "구조": "svg 바로 아래 path를 순서대로 둔다. 첫 path만 보인다. 조각이 여럿이면 각 조각을 대문자 M으로 시작한다"
+  },
+  "events": {
+    "gy-morph": "모양이 바뀔 때. detail.index"
+  },
+  "reduced": "변하는 과정 없이 바로 바뀐다. view는 첫 모양에 머문다.",
+  "a11y": "뜻이 있는 그림이면 svg에 role=img와 aria-label을 둔다. 버튼 안에서는 aria-hidden으로 두고 버튼에 이름과 aria-pressed를 준다."
+}

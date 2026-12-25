@@ -1,0 +1,56 @@
+<!-- @example 기본 본문 -->
+<article class="gy-prose" data-lead>
+  <h1>첫 가마를 때기 전에 알아 둘 것</h1>
+  <p>초벌은 흙을 단단하게 만드는 일이고, 재벌은 유약을 녹이는 일입니다. 두 번의 불은 목적이 다르므로 온도를 올리는 속도도 달라야 합니다.</p>
+  <p>공방에서 쓰는 전기 가마는 용량 80리터, 최고 온도 1,280도입니다. 아래 순서는 <strong>백자토로 만든 두께 7mm 이하의 그릇</strong>을 기준으로 적었습니다. 두꺼운 작품은 <a href="#dry">건조 시간</a>을 먼저 확인하세요.</p>
+  <h2 id="dry">충분히 말랐는지 확인하기</h2>
+  <p>겉이 하얗게 변했다고 속까지 마른 것은 아닙니다. 바닥을 볼에 대었을 때 차갑게 느껴지면 아직 수분이 남아 있습니다.</p>
+  <ul>
+    <li>얇은 접시는 실온에서 5일</li>
+    <li>머그와 사발은 7일에서 10일
+      <ul><li>손잡이를 붙인 부분은 비닐로 덮어 천천히 말립니다.</li></ul>
+    </li>
+    <li>장마철에는 제습기를 켜고 이틀을 더합니다.</li>
+  </ul>
+  <blockquote><p>급하게 말린 그릇은 가마 안에서 값을 치릅니다.</p><footer>박정연, 가마 담당</footer></blockquote>
+  <h2>초벌 온도표</h2>
+  <p>600도까지는 시간당 100도를 넘기지 않습니다. 이 구간에서 흙 속 결정수가 빠져나가기 때문입니다.<sup><a href="#fn1" id="r1">1</a></sup></p>
+  <table tabindex="0" aria-label="초벌 온도표">
+    <thead><tr><th>구간</th><th>목표 온도</th><th>걸리는 시간</th><th>배기구</th></tr></thead>
+    <tbody>
+      <tr><th>건조</th><td>120도</td><td>2시간</td><td>완전히 열기</td></tr>
+      <tr><th>결정수 제거</th><td>600도</td><td>5시간</td><td>반쯤 열기</td></tr>
+      <tr><th>소결</th><td>800도</td><td>1시간 30분</td><td>닫기</td></tr>
+    </tbody>
+  </table>
+  <h3>제어기에 입력하기</h3>
+  <p>제어기에서 <kbd>PRG</kbd>를 3초 누른 뒤 <code>SEG 1</code>부터 차례로 넣습니다.</p>
+  <pre tabindex="0"><code>SEG 1   RATE  60   TEMP  120   HOLD  20
+SEG 2   RATE 100   TEMP  600   HOLD   0
+SEG 3   RATE 130   TEMP  800   HOLD  15</code></pre>
+  <hr>
+  <p>가마 문은 <mark>100도 아래로 식은 뒤에</mark> 엽니다. 보통 다음 날 오전입니다.</p>
+  <section class="footnotes" aria-label="각주">
+    <ol><li id="fn1">카올리나이트의 결정수는 약 450도에서 600도 사이에 빠져나갑니다. <a href="#r1" aria-label="본문으로 돌아가기">돌아가기</a></li></ol>
+  </section>
+</article>
+<!-- @example 명조와 큰 글자 -->
+<article class="gy-prose" data-font="serif" data-size="lg">
+  <h2>도서관이 문을 닫은 뒤</h2>
+  <p>저녁 아홉 시, 마지막 이용자가 우산을 챙겨 나가면 서가의 불이 안쪽부터 꺼진다. 반납함에 쌓인 책은 대개 서른 권 남짓이다.</p>
+  <p>사서는 책등을 손바닥으로 한 번 쓸고 나서 제자리를 찾아 준다. 젖은 책은 따로 모아 펼쳐 둔다.</p>
+</article>
+<!-- @example 할 일, 용어, 접기 -->
+<div class="gy-prose" data-size="sm">
+  <h3>배차 인수인계</h3>
+  <ul>
+    <li><input type="checkbox" checked disabled aria-label="완료"> 새벽 3시 양재 상차 확인</li>
+    <li><input type="checkbox" disabled aria-label="남음"> 5톤 냉동차 온도 기록지 회수</li>
+  </ul>
+  <dl>
+    <dt>공차 회송</dt><dd>짐을 내린 뒤 빈 차로 돌아오는 운행</dd>
+    <dt>혼적</dt><dd>화주가 다른 짐을 한 차에 함께 싣는 일</dd>
+  </dl>
+  <details><summary>기사님이 연락되지 않을 때</summary><p>10분 간격으로 두 번 전화하고, 그다음에는 차량 관제 화면에서 위치를 확인합니다.</p></details>
+  <details><summary>하차지가 바뀌었을 때</summary><p>운임을 다시 계산한 뒤 화주에게 문자로 확인을 받습니다.</p></details>
+</div>

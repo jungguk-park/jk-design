@@ -1,0 +1,20 @@
+<!-- @example 수량 -->
+<div class="gy-field" style="max-width:12rem">
+  <label class="gy-field-label" for="nb-box">감귤 상자</label>
+  <gy-number-input unit="상자">
+    <input type="number" id="nb-box" name="boxes" min="1" max="30" value="2" required>
+  </gy-number-input>
+</div>
+<!-- @example 금액과 한글 단위 -->
+<div class="gy-field" style="max-width:18rem">
+  <label class="gy-field-label" for="nb-price">운송료</label>
+  <gy-number-input unit="원" korean>
+    <input type="number" id="nb-price" name="fee" min="0" max="900000000" step="1000" value="1285000">
+  </gy-number-input>
+</div>
+<!-- @example 소수, 크기, 사용할 수 없음 -->
+<div class="gy-row">
+  <gy-number-input unit="kg" style="width:10rem"><input type="number" name="kg" min="0" step="0.5" value="4.5" aria-label="무게"></gy-number-input>
+  <gy-number-input data-size="sm" style="width:7.5rem"><input type="number" name="seat" min="0" max="8" value="0" aria-label="좌석"></gy-number-input>
+  <gy-number-input unit="명" style="width:9rem"><input type="number" name="guest" value="3" disabled aria-label="인원"></gy-number-input>
+</div>

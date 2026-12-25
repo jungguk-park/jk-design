@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ko" data-theme="mallow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>볕든날 세탁, 문 앞에서 받아 가는 동네 세탁소</title>
+  <meta name="description" content="저녁에 문 앞에 내놓으면 이틀 뒤 저녁에 걸어서 돌려드리는 망원동 세탁 수거 서비스.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/mobile.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    /* 틀: 휴대폰에서는 화면 전체, 넓으면 가운데 한 단 */
+    .phone { container-type: inline-size; display: flex; flex-direction: column; width: 100%; min-height: 100dvh; background: var(--gy-bg); }
+    .view { flex: 1; padding-bottom: 2rem; }
+    .view > .gy-list-section { margin-top: 1rem; }
+    .side { display: none; }
+    ul.plain { list-style: none; padding: 0; }
+    @media (min-width: 60rem) {
+      body { background: var(--gy-surface-3); }
+      .desk { display: grid; grid-template-columns: 1fr 26rem 1fr; }
+      .phone { grid-column: 2; box-shadow: 0 0 0 var(--gy-border) var(--gy-line); }
+      .side { display: flex; flex-direction: column; justify-content: space-between; position: sticky; top: 0; height: 100dvh; padding: 2.5rem; }
+      .side p { max-width: 17em; }
+    }
+    @media (min-width: 60rem) { gy-bottom-sheet > dialog { width: 26rem; } }
+    .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: var(--gy-fw-bold); font-size: var(--gy-fs-lg); letter-spacing: -0.02em; }
+    .brand svg { width: 1.75rem; }
+
+    /* 세탁기 창 */
+    .today { padding: 0.75rem 1.25rem 0; }
+    .today h1 { font-size: 1.75rem; line-height: 1.3; min-height: 2.6em; }
+    .today > p { margin-top: 0.375rem; color: var(--gy-text-2); }
+    .drum { position: relative; width: min(100%, 19rem); margin: 1.25rem auto 1.25rem; }
+    .drum-ring { width: 100%; overflow: visible; transform: rotate(-90deg); }
+    .drum-ring circle { fill: none; stroke-width: 9; }
+    .drum-ring .body { fill: var(--gy-surface); stroke: var(--gy-surface-3); }
+    .drum-ring .arc { stroke: var(--gy-primary); stroke-linecap: round; stroke-dasharray: 1.02; stroke-dashoffset: calc(1.02 - 1.02 * var(--p)); transition: stroke-dashoffset 900ms var(--gy-ease); }
+    .glass { position: absolute; inset: 9.5%; border-radius: 50%; overflow: hidden; background: var(--gy-fx-bg); box-shadow: inset 0 0 0 0.5rem var(--gy-surface-3), inset 0 1.25rem 2rem oklch(0 0 0 / 0.12); transition: background-color 600ms; }
+    .holes { position: absolute; inset: 0; background: radial-gradient(circle, var(--gy-line-2) 0 1.5px, transparent 2px) 50% 50% / 1.25rem 1.25rem; opacity: 0.35; animation: spin 9s linear infinite; }
+    .g { position: absolute; left: 50%; top: 50%; width: 34%; margin: -17% 0 0 -17%; transform: translate(var(--x), var(--y)) rotate(var(--r)); transition: transform 700ms var(--gy-spring); }
+    .g svg { width: 100%; }
+    .water { position: absolute; inset: 47% -5% -5%; opacity: 0.6; transition: translate 900ms var(--gy-ease); translate: 0 110%;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q15 0 30 6T60 6T90 6T120 6V12H0Z'/%3E%3C/svg%3E") 0 0 / 7.5rem 0.75rem repeat-x, linear-gradient(oklch(0 0 0) 0 0) 0 0.7rem / 100% 100% no-repeat; animation: swell 2.6s linear infinite; }
+    .water gy-fx { height: 100%; background: linear-gradient(var(--gy-fx-1), var(--gy-fx-2)); }
+    .shine { position: absolute; inset: 0.5rem; border-radius: 50%; background: radial-gradient(120% 90% at 22% 12%, light-dark(oklch(1 0 0 / 0.55), oklch(1 0 0 / 0.14)), transparent 34%); pointer-events: none; }
+    .drum-stop { position: absolute; right: 0; bottom: 0; width: 3rem; height: 3rem; border: var(--gy-border) solid var(--gy-line); border-radius: 50%; background: var(--gy-surface); display: grid; place-items: center; }
+    .g:nth-of-type(1) { --x: -58%; --y: 66%; --r: -28deg; --t: 0s; } .g:nth-of-type(2) { --x: 60%; --y: 62%; --r: 34deg; --t: -0.62s; } .g:nth-of-type(3) { --x: 4%; --y: 76%; --r: 96deg; --t: -1.24s; }
+    .g:nth-of-type(4) { --x: -22%; --y: 42%; --r: 14deg; --t: -1.86s; } .g:nth-of-type(5) { --x: 38%; --y: 36%; --r: -18deg; --t: -2.48s; }
+    [data-stage="wash"] .water { translate: 0 0; }
+    [data-stage="wash"] .g { animation: tumble 3.1s linear var(--t) infinite; }
+    [data-stage="dry"] .glass { background: var(--gy-accent-soft); }
+    [data-stage="dry"] .g { animation: tumble 4.6s linear calc(var(--t) * 1.48) infinite; }
+    /* 배달: 통이 멈추고 옷이 봉에 걸린다 */
+    .rod { position: absolute; left: 0; right: 0; top: 34%; height: 0.375rem; background: var(--gy-line-2); scale: 0 1; transition: scale 600ms var(--gy-ease); }
+    [data-stage="home"] .rod { scale: 1; }
+    [data-stage="home"] .g { width: 38%; margin: -17% 0 0 -19%; transform-origin: 50% 0; }
+    [data-stage="home"] .g:nth-of-type(1) { --x: -62%; --y: 3%; --r: 4deg; } [data-stage="home"] .g:nth-of-type(2) { --x: 74%; --y: 3%; --r: -4deg; }
+    [data-stage="home"] .g:nth-of-type(3) { --x: 6%; --y: 3%; --r: 0deg; } [data-stage="home"] .g:nth-of-type(n + 4) { --y: 260%; }
+    [data-stage="pickup"] .holes, [data-stage="home"] .holes, .drum.is-paused * { animation-play-state: paused !important; }
+    @keyframes spin { to { rotate: 360deg; } }
+    @keyframes swell { to { mask-position: 7.5rem 0, 0 0.7rem; } }
+    @keyframes tumble {
+      0% { transform: translate(-20%, 88%) rotate(0deg); } 18% { transform: translate(52%, 72%) rotate(-50deg); } 36% { transform: translate(90%, 8%) rotate(-120deg); }
+      50% { transform: translate(64%, -58%) rotate(-185deg); animation-timing-function: ease-in; } 62% { transform: translate(8%, -62%) rotate(-230deg); animation-timing-function: ease-in; } 84% { transform: translate(-62%, 52%) rotate(-330deg); } 100% { transform: translate(-20%, 88%) rotate(-360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .holes, .g, .water { animation: none !important; } }
+
+    .gy-list-section > ul.price { --gy-gap: 0.75rem; --gy-card-w: 9.25rem; display: flex; padding: 0.5rem 1.25rem; } /* list-section이 ul 안쪽 여백을 0으로 지운다 */
+    .price svg { width: 5rem; margin: 1rem auto 0; }
+    .price button { width: 100%; padding: 0; text-align: start; }
+    .note { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; margin: 2rem 1.25rem 0; padding: 1.25rem; border-radius: var(--gy-r-card); background: var(--gy-surface); }
+    .note img { width: 4.5rem; height: 4.5rem; border-radius: 50%; }
+    .note p { line-height: 1.6; } .note footer { margin-top: 0.5rem; color: var(--gy-text-2); font-size: var(--gy-fs-sm); }
+
+    /* 빨랫줄 도장 */
+    .pegs { margin: 0 1.25rem; padding: 1.25rem 1.25rem 1.5rem; border-radius: var(--gy-r-card); background: var(--gy-surface); }
+    .pegs ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 1rem; margin-top: 1rem; }
+    .pegs li { position: relative; padding-top: 0.75rem; min-height: 4.5rem; }
+    .pegs li::before { content: ""; position: absolute; inset: 0.375rem 0 auto; border-top: 2px solid var(--gy-line-2); }
+    .pegs li::after { content: ""; position: absolute; left: 50%; top: 0; width: 0.375rem; height: 1rem; margin-left: -0.1875rem; border-radius: 2px; background: var(--gy-accent); }
+    .pegs li:not(:has(svg))::after { background: var(--gy-surface-3); box-shadow: inset 0 0 0 1px var(--gy-line-2); }
+    .pegs svg { width: 3rem; margin-inline: auto; transform-origin: 50% 0; rotate: var(--r, 0deg); }
+    ul.coupons { display: grid; gap: 0.75rem; margin-top: 1rem; padding: 0 1.25rem; }
+    .pad { padding: 0 1.25rem; }
+    .field { display: grid; gap: 0.5rem; } .field > textarea { width: 100%; padding: 0.75rem 1rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); resize: vertical; }
+    .gy-list-row select { border: 0; background: none; color: var(--gy-text-2); min-height: 2.75rem; max-width: 10rem; text-align: end; }
+  </style>
+</head>
+<body>
+<!-- 옷 그림: 창 안, 가격표, 빨랫줄이 함께 쓴다. 색은 --c, --d -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shirt" viewBox="0 0 100 100"><path d="M36 10 14 22 4 48l17 7 6-10v45q23 5 46 0V45l6 10 17-7-10-26-22-12Q50 24 36 10Z" fill="var(--c)"/><path d="M50 21v71M36 10l6 16 8-5 8 5 6-16" fill="none" stroke="var(--d)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 40h11v11H57z" fill="var(--d)" opacity=".5"/></symbol>
+  <symbol id="towel" viewBox="0 0 100 100"><path d="M20 8h60v80H20z" fill="var(--c)"/><path d="M20 68h60M20 76h60" stroke="var(--d)" stroke-width="4"/><path d="M24 88v6m9-6v6m9-6v6m9-6v6m9-6v6m9-6v6m7-6v6" stroke="var(--c)" stroke-width="3"/><path d="M50 8v56" stroke="var(--d)" stroke-width="2" opacity=".35"/></symbol>
+  <symbol id="knit" viewBox="0 0 100 100"><path d="M36 12 16 22 2 64l15 6 10-22v42h46V48l10 22 15-6-14-42-20-10q-14 9-28 0Z" fill="var(--c)"/><path d="M27 82h46M4 58l15 6m77-6-15 6M36 12q14 14 28 0" fill="none" stroke="var(--d)" stroke-width="5"/><path d="m30 44 7 7 7-7 7 7 7-7 7 7 5-6M30 58l7 7 7-7 7 7 7-7 7 7 5-6" fill="none" stroke="var(--d)" stroke-width="3"/></symbol>
+  <symbol id="sock" viewBox="0 0 100 100"><path d="M36 8h30v42q0 9 8 15l8 7q12 12 2 20-10 7-24-3L41 72q-7-7-6-20Z" fill="var(--c)"/><path d="M36 8h30v13H36zM84 92q12-8-2-20-10 2-9 14 4 8 11 6Z" fill="var(--d)"/><path d="M36 30h30M36 38h30" stroke="var(--d)" stroke-width="3"/></symbol>
+  <symbol id="duvet" viewBox="0 0 100 100"><rect x="8" y="58" width="84" height="26" rx="12" fill="var(--c)"/><rect x="8" y="34" width="84" height="26" rx="12" fill="var(--c)"/><path d="M20 60h72M20 36q-12 12 0 24t0 24" fill="none" stroke="var(--d)" stroke-width="3" stroke-linecap="round"/><rect x="18" y="16" width="64" height="20" rx="10" fill="var(--d)"/></symbol>
+  <symbol id="coat" viewBox="0 0 100 100"><path d="M34 8 16 20 6 74l16 4 4-18v32h48V60l4 18 16-4-10-54L66 8Q50 22 34 8Z" fill="var(--c)"/><path d="M50 18v74M26 38h48M26 56h48M26 74h48" stroke="var(--d)" stroke-width="3"/><path d="M34 8q16 16 32 0l2 9q-18 16-36 0Z" fill="var(--d)"/></symbol>
+  <symbol id="shoe" viewBox="0 0 100 100"><path d="M10 32q10 6 22-2l28 22q6 5 20 6 14 2 13 18H8q-4-24 2-44Z" fill="var(--c)"/><path d="M7 70h87q1 12-9 12H16q-9 0-9-12Z" fill="var(--d)"/><path d="m40 36-8 8m17-1-8 8m17-1-8 8" stroke="var(--d)" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="desk">
+  <aside class="side" aria-label="서비스 소개">
+    <p class="brand"><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-primary);--d:var(--gy-on-primary)"><use href="#shirt"/></svg>볕든날 세탁</p>
+    <div class="gy-stack">
+      <p class="gy-title">문 앞에 내놓으면 <br>이틀 뒤 걸어 둡니다</p>
+      <p class="gy-muted">망원동, 합정동, 성산동을 매일 저녁 한 바퀴 돕니다. 세탁은 동네 세탁소 여섯 곳이 나눠 맡아요.</p>
+    </div>
+  </aside>
+
+  <div class="phone">
+    <main class="gy-stack" style="--gy-gap:0;flex:1">
+
+      <!-- 홈 -->
+      <section class="view" id="home" aria-label="홈">
+        <header class="gy-app-bar" data-align="start">
+          <div class="gy-app-bar-start"><button type="button" class="gy-app-bar-btn" command="show-modal" commandfor="sheet-door"><gy-icon name="map-pin" style="margin-inline-end:.375rem"></gy-icon>월드컵로13길 27<gy-icon name="chevron-down" style="width:1rem;height:1rem;margin-inline-start:.25rem"></gy-icon></button></div>
+          <span></span>
+          <div class="gy-app-bar-end"><button type="button" class="gy-app-bar-btn" data-refresh="pull-home" aria-label="세탁 상태 새로고침"><gy-icon name="refresh-cw"></gy-icon></button></div>
+        </header>
+        <gy-pull-refresh id="pull-home">
+          <div class="today">
+            <h1 id="now" aria-live="polite">셔츠 네 장이<br>지금 물속에 있어요</h1>
+            <p id="now-sub">내일 저녁 7시, 문 앞에 걸어 둘게요</p>
+            <div class="drum" id="drum" data-stage="wash" style="--p:.42">
+              <svg class="drum-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="body" cx="100" cy="100" r="94"/><circle class="arc" cx="100" cy="100" r="94" pathLength="1"/></svg>
+              <div class="glass" role="img" aria-label="세탁기 창 안에서 셔츠, 수건, 니트, 양말이 도는 그림">
+                <div class="holes"></div><div class="rod"></div>
+                <span class="g" style="--c:oklch(0.98 0.005 250);--d:var(--gy-fx-2)"><svg viewBox="0 0 100 100"><use href="#shirt"/></svg></span>
+                <span class="g" style="--c:var(--gy-fx-3);--d:var(--gy-fx-4)"><svg viewBox="0 0 100 100"><use href="#knit"/></svg></span>
+                <span class="g" style="--c:var(--gy-fx-2);--d:var(--gy-fx-1)"><svg viewBox="0 0 100 100"><use href="#shirt"/></svg></span>
+                <span class="g" style="--c:var(--gy-fx-4);--d:var(--gy-fx-3)"><svg viewBox="0 0 100 100"><use href="#towel"/></svg></span>
+                <span class="g" style="--c:oklch(0.98 0.005 250);--d:var(--gy-accent)"><svg viewBox="0 0 100 100"><use href="#sock"/></svg></span>
+                <div class="water"><gy-fx name="caustics" colors="var(--gy-fx-2),var(--gy-fx-1),var(--gy-fx-1),var(--gy-fx-2)" background="var(--gy-fx-1)" scale="1.2" depth="0.9" light="0.7" speed="1.2"></gy-fx></div>
+                <div class="shine"></div>
+              </div>
+              <button type="button" class="drum-stop" id="drum-stop" aria-pressed="false" aria-label="세탁기 그림 멈추기"><gy-icon name="pause"></gy-icon></button>
+            </div>
+            <gy-segmented id="stages" aria-label="세탁 과정 미리 보기" data-full>
+              <label><input type="radio" name="stage" value="pickup"><span>수거</span></label>
+              <label><input type="radio" name="stage" value="wash" checked><span>세탁</span></label>
+              <label><input type="radio" name="stage" value="dry"><span>건조</span></label>
+              <label><input type="radio" name="stage" value="home"><span>배달</span></label>
+            </gy-segmented>
+            <button type="button" class="gy-btn gy-full" data-variant="primary" data-size="lg" style="margin-top:1rem" command="show-modal" commandfor="sheet-pickup">새로 수거 신청하기</button>
+          </div>
+        </gy-pull-refresh>
+
+        <section class="gy-list-section" style="margin-top:2rem" aria-labelledby="t-price">
+          <header><div><h2 id="t-price">하나씩 맡겨도 가요</h2><p>2만 원부터 수거와 배달이 무료예요</p></div></header>
+          <ul class="gy-snap-cards price" role="list" tabindex="0" aria-label="품목별 가격">
+            <li><button type="button" class="gy-snap-cards-card" data-add="shirt"><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-1);--d:var(--gy-surface)"><use href="#shirt"/></svg><div><strong>와이셔츠</strong><small>다려서 걸어서</small><b class="gy-num">2,200원</b></div></button></li>
+            <li><button type="button" class="gy-snap-cards-card" data-add="duvet"><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-4);--d:var(--gy-fx-3)"><use href="#duvet"/></svg><div><strong>겨울 이불</strong><small>삶음 건조까지</small><b class="gy-num">18,000원</b></div></button></li>
+            <li><button type="button" class="gy-snap-cards-card" data-add="coat"><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-2);--d:var(--gy-fx-1)"><use href="#coat"/></svg><div><strong>패딩</strong><small>솜을 두드려 살려요</small><b class="gy-num">15,000원</b></div></button></li>
+            <li><button type="button" class="gy-snap-cards-card" data-add="shoe"><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-3);--d:var(--gy-fx-4)"><use href="#shoe"/></svg><div><strong>운동화</strong><small>끈은 따로 빨아요</small><b class="gy-num">9,000원</b></div></button></li>
+          </ul>
+        </section>
+
+        <figure class="note">
+          <img src="../../dist/media/p2.webp" alt="" width="400" height="400" loading="lazy">
+          <div><blockquote style="margin:0"><p>하늘색 셔츠 셋째 단추가 덜렁거려서 같은 색 실로 다시 달았습니다.</p></blockquote><footer>한정수, 망원점에서 31년째 다림질</footer></div>
+        </figure>
+      </section>
+
+      <!-- 주문 -->
+      <section class="view" id="orders" aria-label="주문">
+        <header class="gy-app-bar" data-large><span class="gy-app-bar-title" aria-hidden="true">주문</span><div class="gy-app-bar-end"><button type="button" class="gy-app-bar-btn" data-refresh="pull-orders" aria-label="주문 목록 새로고침"><gy-icon name="refresh-cw"></gy-icon></button></div></header>
+        <div class="gy-app-bar-large"><h2>맡긴 빨래</h2><p>누르면 어디까지 왔는지 보여 드려요</p></div>
+        <div class="gy-chips-row" data-sticky style="--gy-chips-top:3.25rem" role="radiogroup" aria-label="주문 거르기">
+          <label class="gy-chips-row-chip"><input type="radio" name="filter" value="all" checked>전체</label>
+          <label class="gy-chips-row-chip"><input type="radio" name="filter" value="on">진행 중</label>
+          <label class="gy-chips-row-chip"><input type="radio" name="filter" value="done">돌려받음</label>
+        </div>
+        <gy-pull-refresh id="pull-orders">
+          <ul class="plain" id="order-list">
+            <li data-state="on"><button type="button" class="gy-list-row" data-size="airy" data-order="0113"><span class="gy-list-row-lead" data-tone="primary"><gy-icon name="washing-machine"></gy-icon></span><span class="gy-list-row-body"><strong>셔츠 4장 외 2종</strong><small>1월 13일 수요일 저녁 수거</small></span><span class="gy-list-row-end"><strong>세탁 중</strong><small>24,200원</small></span></button></li>
+            <li data-state="done"><button type="button" class="gy-list-row" data-size="airy" data-order="0106"><span class="gy-list-row-lead"><gy-icon name="bed-double"></gy-icon></span><span class="gy-list-row-body"><strong>겨울 이불 1채</strong><small>1월 8일에 돌려받음</small></span><span class="gy-list-row-end"><strong>완료</strong><small>21,000원</small></span></button></li>
+            <li data-state="done"><button type="button" class="gy-list-row" data-size="airy" data-order="1229"><span class="gy-list-row-lead"><gy-icon name="shirt"></gy-icon></span><span class="gy-list-row-body"><strong>패딩 2벌</strong><small>12월 31일에 돌려받음</small></span><span class="gy-list-row-end"><strong>완료</strong><small>25,000원</small></span></button></li>
+            <li data-state="done"><button type="button" class="gy-list-row" data-size="airy" data-order="1216"><span class="gy-list-row-lead"><gy-icon name="footprints"></gy-icon></span><span class="gy-list-row-body"><strong>운동화 1켤레 외 1종</strong><small>12월 18일에 돌려받음</small></span><span class="gy-list-row-end"><strong>완료</strong><small>20,800원</small></span></button></li>
+          </ul>
+        </gy-pull-refresh>
+      </section>
+
+      <!-- 혜택 -->
+      <section class="view" id="benefits" aria-label="혜택">
+        <header class="gy-app-bar" data-large><span class="gy-app-bar-title" aria-hidden="true">혜택</span></header>
+        <div class="gy-app-bar-large"><h2>세 번 더 맡기면<br>셔츠 다섯 장이 무료</h2></div>
+        <div class="pegs">
+          <p class="gy-row gy-between"><strong>빨랫줄 7 / 10</strong><span class="gy-small gy-muted">2만 원 이상 주문마다 하나씩</span></p>
+          <ol aria-label="열 칸 중 일곱 칸이 찼습니다">
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-1);--d:var(--gy-surface);--r:3deg"><use href="#shirt"/></svg></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-3);--d:var(--gy-fx-4);--r:-4deg"><use href="#sock"/></svg></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-4);--d:var(--gy-fx-3)"><use href="#towel"/></svg></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-2);--d:var(--gy-fx-1);--r:5deg"><use href="#coat"/></svg></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-1);--d:var(--gy-fx-2);--r:-2deg"><use href="#sock"/></svg></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-3);--d:var(--gy-fx-4);--r:2deg"><use href="#knit"/></svg></li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--gy-fx-2);--d:var(--gy-surface);--r:-3deg"><use href="#shirt"/></svg></li>
+            <li></li><li></li><li></li>
+          </ol>
+        </div>
+        <section class="gy-list-section" aria-labelledby="t-coupon">
+          <header><h2 id="t-coupon">쿠폰</h2></header>
+          <ul class="plain coupons">
+            <li class="gy-coupon" data-tone="solid"><div class="gy-coupon-paper"><div class="gy-coupon-main"><strong>4,000<small>원</small></strong><b>이불 털고 싶은 1월</b><p>이불을 맡길 때, <em>1월 31일까지</em></p></div><button type="button" class="gy-coupon-stub" aria-label="이불 4,000원 할인 쿠폰 받기"><gy-icon name="download"></gy-icon>받기</button></div></li>
+            <li class="gy-coupon"><div class="gy-coupon-paper"><div class="gy-coupon-main"><strong>30<small>%</small></strong><b>비 오는 날 수거</b><p>비 예보가 있는 저녁에 신청하면</p></div><button type="button" class="gy-coupon-stub" aria-label="비 오는 날 수거 30% 쿠폰 받기"><gy-icon name="download"></gy-icon>받기</button></div></li>
+            <li class="gy-coupon" data-state="used"><div class="gy-coupon-paper"><div class="gy-coupon-main"><strong>5,000<small>원</small></strong><b>패딩 두 벌 할인</b><p>12월 29일에 썼어요</p></div><span class="gy-coupon-stub"><gy-icon name="check"></gy-icon>사용함</span></div></li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 내 정보 -->
+      <section class="view" id="me" aria-label="내 정보">
+        <header class="gy-app-bar" data-large><span class="gy-app-bar-title" aria-hidden="true">내 정보</span></header>
+        <div class="gy-app-bar-large"><h2>서유진 님</h2><p>망원점이 돌본 지 1년 4개월째예요</p></div>
+        <section class="gy-list-section" data-variant="card" data-lines style="--gy-line-inset:1.25rem" aria-labelledby="t-door">
+          <header><h3 id="t-door">문 앞 정보</h3></header>
+          <ul>
+            <li><button type="button" class="gy-list-row" data-chevron command="show-modal" commandfor="sheet-door"><span class="gy-list-row-body"><strong>월드컵로13길 27, 302호</strong><small id="door-note">1층 비밀번호는 앱으로만 전달, 문고리에 걸어 주세요</small></span></button></li>
+            <li><div class="gy-list-row"><span class="gy-list-row-body"><strong>결제 카드</strong><small>돌려받은 다음 날 결제돼요</small></span><span class="gy-list-row-end">끝자리 1184</span></div></li>
+          </ul>
+        </section>
+        <section class="gy-list-section" data-variant="card" data-lines style="--gy-line-inset:1.25rem" aria-labelledby="t-taste">
+          <header><h3 id="t-taste">세탁 취향</h3></header>
+          <ul>
+            <li><label class="gy-list-row" data-size="dense"><span class="gy-list-row-body"><strong>세제 향</strong></span><select name="scent"><option>향 없음</option><option selected>햇볕 냄새 (면)</option><option>편백</option></select></label></li>
+            <li><label class="gy-list-row" data-size="dense"><span class="gy-list-row-body"><strong>셔츠 마무리</strong></span><select name="finish"><option selected>옷걸이에 걸기</option><option>접어서 넣기</option></select></label></li>
+            <li class="pad"><label class="gy-switch" data-row><input type="checkbox" role="switch" name="soft"><span>섬유유연제 넣기<small>수건은 물을 잘 먹게 늘 빼고 빨아요</small></span></label></li>
+          </ul>
+        </section>
+        <section class="gy-list-section" data-variant="card" data-lines style="--gy-line-inset:1.25rem" aria-labelledby="t-app">
+          <header><h3 id="t-app">앱</h3></header>
+          <ul>
+            <li class="pad"><label class="gy-switch" data-row><input type="checkbox" role="switch" name="push" checked><span>돌려드리기 30분 전 알림</span></label></li>
+            <li class="pad"><label class="gy-switch" data-row><input type="checkbox" role="switch" id="dark"><span>어두운 화면</span></label></li>
+            <li><a class="gy-list-row" data-size="dense" data-chevron href="tel:02-000-0013"><span class="gy-list-row-body"><strong>망원점에 전화하기</strong></span><span class="gy-list-row-end">9시~20시</span></a></li>
+          </ul>
+          <footer>예시 화면이라 신청과 결제가 실제로 이루어지지 않습니다.</footer>
+        </section>
+      </section>
+    </main>
+
+    <gy-tab-bar id="tabs">
+      <nav aria-label="주요 화면">
+        <a href="#home" aria-current="page"><gy-icon name="house"></gy-icon><span>홈</span></a>
+        <a href="#orders"><gy-icon name="washing-machine"></gy-icon><span>주문</span><b class="gy-tab-bar-badge"><span id="on-count">1</span><span class="gy-sr">건 진행 중</span></b></a>
+        <a href="#benefits"><gy-icon name="ticket"></gy-icon><span>혜택</span></a>
+        <a href="#me"><gy-icon name="user"></gy-icon><span>내 정보</span></a>
+      </nav>
+    </gy-tab-bar>
+
+    <gy-bottom-sheet>
+      <dialog id="sheet-pickup" aria-labelledby="sheet-pickup-t">
+        <header><h2 id="sheet-pickup-t">언제 가지러 갈까요?</h2><p>현관 앞에 내놓으시면 벨은 누르지 않아요.</p></header>
+        <div class="gy-bottom-sheet-body"><form method="dialog" id="form-pickup" class="gy-stack" style="--gy-gap:1.25rem">
+          <gy-wheel-picker>
+            <label style="--gy-wheel-w:1.4">날짜<select name="day"><option>오늘, 목요일</option><option>내일, 금요일</option><option>16일 토요일</option><option>18일 월요일</option></select></label>
+            <label>시간<select name="time"><option>저녁 7시</option><option selected>저녁 8시</option><option>밤 9시</option><option>밤 10시</option></select></label>
+          </gy-wheel-picker>
+          <fieldset style="border:0;padding:0;margin:0"><legend class="gy-small gy-muted" style="padding:0;margin-bottom:.5rem">무엇을 맡기시나요? 개수는 와서 셀게요</legend>
+            <div class="gy-chips-row" data-wrap style="padding-inline:0">
+              <label class="gy-chips-row-chip"><input type="checkbox" name="item" value="셔츠" id="add-shirt" checked>셔츠</label>
+              <label class="gy-chips-row-chip"><input type="checkbox" name="item" value="생활 빨래">생활 빨래</label>
+              <label class="gy-chips-row-chip"><input type="checkbox" name="item" value="이불" id="add-duvet">이불</label>
+              <label class="gy-chips-row-chip"><input type="checkbox" name="item" value="패딩" id="add-coat">패딩</label>
+              <label class="gy-chips-row-chip"><input type="checkbox" name="item" value="운동화" id="add-shoe">운동화</label>
+            </div>
+          </fieldset>
+        </form></div>
+        <footer><button class="gy-btn" data-variant="primary" form="form-pickup" value="ok">이 시간에 가지러 와 주세요</button></footer>
+      </dialog>
+    </gy-bottom-sheet>
+
+    <gy-bottom-sheet>
+      <dialog id="sheet-order" aria-labelledby="sheet-order-t">
+        <header><h2 id="sheet-order-t">주문 상세</h2></header>
+        <div class="gy-bottom-sheet-body" id="order-body"></div>
+        <footer><button type="button" class="gy-btn" command="close" commandfor="sheet-order">닫기</button></footer>
+      </dialog>
+    </gy-bottom-sheet>
+
+    <gy-bottom-sheet>
+      <dialog id="sheet-door" aria-labelledby="sheet-door-t">
+        <header><h2 id="sheet-door-t">월드컵로13길 27, 302호</h2><p>기사님이 문 앞에서 보는 메모예요.</p></header>
+        <div class="gy-bottom-sheet-body"><form method="dialog" id="form-door" class="field"><label for="door-text">어디에 두면 될까요?</label><textarea id="door-text" name="note" rows="3">1층 비밀번호는 앱으로만 전달, 문고리에 걸어 주세요</textarea></form></div>
+        <footer><button class="gy-btn" data-variant="primary" form="form-door" value="ok">메모 저장하기</button></footer>
+      </dialog>
+    </gy-bottom-sheet>
+    <gy-toast position="top"></gy-toast>
+  </div>
+
+  <aside class="side" aria-label="오늘 도는 길">
+    <span></span>
+    <div>
+      <p class="gy-small gy-muted">오늘 저녁 도는 길</p>
+      <dl class="gy-desc-list" data-variant="plain" style="--gy-term:3.5rem;margin-top:.75rem"><div><dt>7시</dt><dd>망원시장 뒤 골목</dd></div><div><dt>8시</dt><dd>합정역에서 양화진까지</dd></div><div><dt>9시</dt><dd>성산동 언덕길</dd></div></dl>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), views = ['home', 'orders', 'benefits', 'me'], tabs = $('#tabs'), pos = {};
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 탭: 주소의 #이름이 곧 화면이라 뒤로 가기가 그대로 된다 */
+  let at;
+  const show = (name) => {
+    if (!views.includes(name)) name = 'home';
+    if (at === name) return;
+    if (at) pos[at] = scrollY;
+    at = name;
+    views.forEach((v) => ($('#' + v).hidden = v !== name));
+    scrollTo({ top: pos[name] || 0, behavior: 'instant' });
+    const i = views.indexOf(name), links = tabs.querySelectorAll('a');
+    if (tabs.select) tabs.select(i); else links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  };
+  tabs.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && !e.metaKey && !e.ctrlKey) e.preventDefault(); });
+  tabs.addEventListener('gy-change', (e) => {
+    const name = e.detail.value.slice(1);
+    if (e.detail.again) scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+    else if (name !== at) { history.pushState(null, '', '#' + name); show(name); }
+  });
+  addEventListener('popstate', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  /* 세탁기 창 */
+  const drum = $('#drum'), stop = $('#drum-stop');
+  const stages = {
+    pickup: [0.12, '어제 저녁에<br>문 앞에서 받아 왔어요', '셔츠 4장, 니트 1벌, 생활 빨래 한 봉지'],
+    wash: [0.42, '셔츠 네 장이<br>지금 물속에 있어요', '내일 저녁 7시, 문 앞에 걸어 둘게요'],
+    dry: [0.72, '오늘 밤 10시부터<br>말리기 시작해요', '니트는 눕혀서 따로 말려요'],
+    home: [1, '내일 저녁 7시<br>문 앞에 걸어 둘게요', '돌려드리기 30분 전에 알려 드려요'],
+  };
+  $('#stages').addEventListener('change', (e) => { const [p, title, sub] = stages[e.target.value]; drum.dataset.stage = e.target.value; drum.style.setProperty('--p', p); $('#now').innerHTML = title; $('#now-sub').textContent = sub; });
+  if (calm) stop.hidden = true;
+  stop.addEventListener('click', () => {
+    const off = drum.classList.toggle('is-paused'); stop.setAttribute('aria-pressed', off);
+    stop.firstElementChild.setAttribute('name', off ? 'play' : 'pause'); drum.querySelector('gy-fx').toggleAttribute('paused', off);
+  });
+
+  /* 주문 상세: 진행 중이면 과정, 끝났으면 영수증 */
+  const receipt = (when, rows, lines, sum) => `<article class="gy-receipt" aria-label="영수증"><div class="gy-receipt-paper"><header><h3>볕든날 세탁 망원점</h3><p>${when}</p></header><table><thead><tr><th scope="col">품목</th><th scope="col">수량</th><th scope="col">금액</th></tr></thead><tbody>${rows.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table><dl>${lines.map(([a, b]) => `<dt>${a}</dt><dd${b[0] === '-' ? ' data-minus' : ''}>${b}</dd>`).join('')}</dl><p class="gy-receipt-total">낸 금액 <strong>${sum}원</strong></p></div></article>`;
+  const track = (list) => `<ol class="gy-timeline">${list.map(([t, a, b, s]) => `<li${s ? ` data-state="${s}"${s === 'current' ? ' aria-current="step"' : ''}` : ''}><time>${t}</time><div><strong>${a}</strong>${b ? `<p>${b}</p>` : ''}</div></li>`).join('')}</ol>`;
+  const orders = {
+    '0113': ['셔츠 4장 외 2종', track([['어제 저녁 7시 12분', '문 앞에서 받았어요', '셔츠 4장, 니트 1벌, 생활 빨래 한 봉지'], ['오늘 오후 1시 40분', '세탁하는 중', '망원점 한정수 님이 맡고 있어요', 'current'], ['오늘 밤 10시', '말리고 다리기', '', 'upcoming'], ['내일 저녁 7시', '문 앞에 걸어 두기', '사진을 찍어 보내 드려요', 'upcoming']])],
+    '0106': ['겨울 이불 1채', receipt('2027년 1월 8일 금요일', [['겨울 이불', 1, '18,000']], [['수거와 배달', '3,000원']], '21,000')],
+    '1229': ['패딩 2벌', receipt('2026년 12월 31일 목요일', [['패딩', 2, '30,000']], [['패딩 두 벌 할인', '-5,000원'], ['수거와 배달', '0원']], '25,000')],
+    '1216': ['운동화 1켤레 외 1종', receipt('2026년 12월 18일 금요일', [['운동화', 1, '9,000'], ['와이셔츠', 4, '8,800']], [['수거와 배달', '3,000원']], '20,800')],
+  };
+  const list = $('#order-list');
+  list.addEventListener('click', (e) => { const b = e.target.closest('[data-order]'); if (!b) return; const [t, body] = orders[b.dataset.order]; $('#sheet-order-t').textContent = t; $('#order-body').innerHTML = body; $('#sheet-order').showModal(); });
+  const sift = () => { const f = document.querySelector('[name=filter]:checked').value; for (const li of list.children) li.hidden = f !== 'all' && li.dataset.state !== f; };
+  document.querySelectorAll('[name=filter]').forEach((r) => r.addEventListener('change', sift));
+  const count = () => ($('#on-count').textContent = list.querySelectorAll('[data-state=on]').length);
+
+  /* 수거 신청 */
+  document.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('#form-pickup [name=item]').forEach((x) => (x.checked = x.id === 'add-' + b.dataset.add)); $('#sheet-pickup').showModal(); }));
+  $('#form-pickup').addEventListener('submit', (e) => {
+    if (e.submitter?.value !== 'ok') return;
+    const d = new FormData(e.target), items = d.getAll('item'), when = `${d.get('day')} ${d.get('time')}`, id = 'n' + Date.now(), name = items.join(', ') || '빨래 한 봉지';
+    orders[id] = [name, track([['방금', '수거를 신청했어요'], [when, '문 앞에서 받기', '벨은 누르지 않아요', 'upcoming'], ['이틀 뒤 저녁', '문 앞에 걸어 두기', '', 'upcoming']])];
+    const li = document.createElement('li'); li.dataset.state = 'on';
+    li.innerHTML = `<button type="button" class="gy-list-row" data-size="airy" data-order="${id}"><span class="gy-list-row-lead" data-tone="accent"><gy-icon name="calendar-clock"></gy-icon></span><span class="gy-list-row-body"><strong>${name}</strong><small>${when}에 가지러 가요</small></span><span class="gy-list-row-end"><strong>수거 전</strong></span></button>`;
+    list.prepend(li); sift(); count();
+    Gyeol.toast(`${when}에 가지러 갈게요`, { type: 'success', action: { label: '신청 취소', onClick() { li.remove(); count(); } } });
+  });
+  $('#form-door').addEventListener('submit', (e) => { $('#door-note').textContent = $('#door-text').value.trim() || '남긴 메모가 없어요'; Gyeol.toast('다음 방문부터 이 메모를 봅니다', { type: 'success' }); });
+
+  /* 새로고침, 쿠폰, 어두운 화면 */
+  document.querySelectorAll('gy-pull-refresh').forEach((p) => p.addEventListener('gy-refresh', (e) => e.detail.waitUntil(new Promise((ok) => setTimeout(ok, 1100)))));
+  document.querySelectorAll('button.gy-coupon-stub').forEach((b) => b.addEventListener('click', () => {
+    const s = document.createElement('span'), c = b.closest('.gy-coupon'); s.className = 'gy-coupon-stub'; s.innerHTML = '<gy-icon name="check"></gy-icon>받음'; b.replaceWith(s);
+    Gyeol.toast(`${c.querySelector('b').textContent} 쿠폰을 받았어요. 결제할 때 저절로 빠집니다`, { type: 'success' });
+  }));
+  document.addEventListener('gy:ready', () => ($('#dark').checked = Gyeol.isDark()));
+  $('#dark').addEventListener('change', (e) => Gyeol.theme({ mode: e.target.checked ? 'dark' : 'light' }));
+})();
+</script>
+</body>
+</html>

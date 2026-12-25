@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "하단 고정 버튼",
+  "summary": "화면 아래에 붙는 큰 실행 버튼. 뒤의 내용이 부드럽게 사라지고 홈 표시줄 여백을 확보한다.",
+  "use": ["신청, 결제, 다음처럼 화면의 핵심 동작이 하나일 때", "두 버튼이면 gy-bottom-cta-row로 묶고 주 동작을 넓게"],
+  "avoid": ["하단 탭 바와 같은 화면에 겹쳐 쓰지 않는다", "버튼 3개 이상"],
+  "tags": ["cta", "sticky", "fixed", "safe-area", "checkout"],
+  "classes": {
+    "gy-bottom-cta": "스크롤 영역의 마지막 자식. sticky라서 마지막 내용을 가리지 않는다",
+    "data-fixed": "position: fixed로 바꾼다. 본문 아래에 여백을 직접 줘야 한다",
+    "data-line": "흐려지는 배경 대신 윗선",
+    "gy-bottom-cta-row": "버튼 두 개 줄. --gy-cta-cols로 비율 조절(기본 1fr 2fr)",
+    "gy-bottom-cta-sum": "합계 줄. 금액은 strong",
+    "gy-bottom-cta-note": "버튼 위 짧은 안내",
+    "gy-bottom-cta-link": "버튼 아래 보조 동작"
+  },
+  "a11y": "포커스된 입력이 가려지지 않게 스크롤 영역에 scroll-padding-bottom: 7rem을 준다. 키보드와 함께 올리려면 viewport 메타에 interactive-widget=resizes-content를 넣는다(안드로이드). iOS에서는 step-flow나 bottom-sheet를 쓴다."
+}

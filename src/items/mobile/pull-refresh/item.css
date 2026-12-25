@@ -1,0 +1,12 @@
+gy-pull-refresh { display: block; position: relative; }
+.gy-pull-refresh-hint { position: absolute; z-index: 1; bottom: 100%; left: 0; right: 0; height: 4rem; display: flex; align-items: center; justify-content: center; gap: 0.625rem; color: var(--gy-text-2); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); visibility: hidden; }
+gy-pull-refresh[data-state] > .gy-pull-refresh-hint { visibility: visible; }
+.gy-pull-refresh-hint > svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: var(--gy-primary-text); stroke-width: 2.5; stroke-linecap: round; rotate: -90deg; }
+.gy-pull-refresh-hint .track { stroke: var(--gy-surface-3); }
+.gy-pull-refresh-hint .arc { stroke-dasharray: 1; stroke-dashoffset: calc(1 - 0.86 * var(--_t, 0)); }
+gy-pull-refresh[data-state="loading"] > .gy-pull-refresh-hint > svg { animation: gy-pull-refresh-spin 900ms linear infinite; }
+gy-pull-refresh[data-state="loading"] .arc { stroke-dashoffset: 0.65; transition: stroke-dashoffset var(--gy-dur-3); }
+gy-pull-refresh[data-state="done"] .arc { stroke-dashoffset: 0; transition: stroke-dashoffset var(--gy-dur-2); }
+@keyframes gy-pull-refresh-spin { to { rotate: 270deg; } }
+.gy-pull-refresh-btn { position: absolute; z-index: 2; top: 0.5rem; left: 50%; translate: -50%; min-height: 2.75rem; padding: 0 1rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-full); background: var(--gy-overlay); color: var(--gy-text); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); box-shadow: var(--gy-shadow-2); }
+.gy-pull-refresh-btn:not(:focus-visible) { opacity: 0; pointer-events: none; }

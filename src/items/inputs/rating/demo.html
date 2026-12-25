@@ -1,0 +1,14 @@
+<!-- @example 별점 매기기 -->
+<div class="gy-field">
+  <label class="gy-field-label" for="rt-class">물레 체험은 어땠나요?</label>
+  <gy-rating words="많이 아쉬워요, 아쉬워요, 괜찮아요, 좋아요, 또 오고 싶어요">
+    <input type="range" id="rt-class" name="score" min="0" max="5" step="1" value="4">
+  </gy-rating>
+</div>
+<!-- @example 반 개씩, 아직 비어 있음 -->
+<gy-rating data-size="lg"><input type="range" name="half" min="0" max="5" step="0.5" value="0" aria-label="책 별점"></gy-rating>
+<!-- @example 보여주기만 -->
+<div class="gy-stack" style="--gy-gap:.5rem;align-items:flex-start">
+  <gy-rating readonly value="4.3"><b>4.3</b> <small>후기 128개</small></gy-rating>
+  <gy-rating readonly value="3.7" data-size="sm">3.7 <small>후기 21개</small></gy-rating>
+</div>

@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "목록 줄",
+  "summary": "앞 그림, 본문, 끝 값으로 이루어진 모바일 목록의 기본 한 줄. 촘촘한 설정 목록부터 넉넉한 상품 목록까지 같은 구조로 쓴다.",
+  "use": ["설정, 거래 내역, 상품처럼 세로로 훑는 목록", "줄 전체가 하나의 링크나 버튼일 때 a, button에 바로 붙인다"],
+  "avoid": ["열이 3개 이상인 비교 자료는 표를 쓴다", "줄 안에 또 버튼이 있으면 바깥은 div로 둔다"],
+  "tags": ["list", "item", "row", "settings", "mobile"],
+  "classes": {
+    "gy-list-row": "a, button, label, div에 붙인다",
+    "data-size": "dense(44px, 설정) | 기본(60px) | airy(80px) | value(값을 크게)",
+    "data-chevron": "다른 화면으로 이동함을 알리는 화살표",
+    "gy-list-row-lead": "앞 그림. img나 gy-icon. data-round, data-tone=primary|accent|none",
+    "gy-list-row-body": "strong이 제목, small이 설명. 순서를 바꾸면 설명이 위로 간다",
+    "gy-list-row-end": "끝 값. strong과 small"
+  },
+  "a11y": "제목 옆 그림은 alt를 비운다. button과 a 안에는 span만 쓴다."
+}

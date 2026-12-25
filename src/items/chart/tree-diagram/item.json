@@ -1,0 +1,14 @@
+{
+  "kind": "chart",
+  "title": "트리·조직도",
+  "summary": "상하 관계를 가지 또는 카드로 그린다. 누르면 접고 펼친다. 좁은 곳에서는 들여쓴 목록이 된다.",
+  "use": [ "조직도, 분류 체계, 의사결정 갈래" ],
+  "avoid": [ "양을 비교할 때는 treemap", "서로 얽힌 관계는 network" ],
+  "tags": [ "tree", "org chart", "hierarchy", "collapsible" ],
+  "params": {
+    "layout": { "type": "enum", "default": "tree", "options": [ "tree", "org" ], "desc": "옆으로 뻗는 가지 또는 위아래 카드" },
+    "depth": { "type": "number", "default": 0, "min": 0, "max": 9, "step": 1, "desc": "처음에 펼칠 단계. 0이면 모두" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "height": "쓰지 않는다. 내용에 맞춰 자동으로 정해진다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "name": "이름 열(기본 첫 열, 서로 달라야 한다)", "parent": "상위 이름 열(기본 둘째 열)", "detail": "보조 설명 열(기본 셋째 글자 열)" },
+  "a11y": "방향키로 옮기고 Enter로 접고 펼친다. 접힌 개수를 읽어 준다."
+}

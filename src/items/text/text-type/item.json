@@ -1,0 +1,50 @@
+{
+  "kind": "element",
+  "title": "타자",
+  "summary": "한글 입력기처럼 자음과 모음이 조합되며 글이 쳐진다. \"각\"이 \"가구\"로 넘어가는 순간까지 그대로다.",
+  "use": [
+    "검색창 예시, 대화 장면, 글쓰기 도구 소개"
+  ],
+  "avoid": [
+    "첫 화면 제목의 기본값으로 쓰지 않는다",
+    "읽어야 할 긴 글"
+  ],
+  "tags": [
+    "typing",
+    "hangul",
+    "ime",
+    "caret",
+    "jamo"
+  ],
+  "params": {
+    "speed": {
+      "type": "number",
+      "default": 75,
+      "min": 20,
+      "max": 300,
+      "step": 5,
+      "desc": "키 하나의 간격(ms)"
+    },
+    "hold": {
+      "type": "number",
+      "default": 1500,
+      "min": 200,
+      "max": 8000,
+      "step": 100,
+      "desc": "다 친 뒤 머무는 시간(ms)"
+    },
+    "loop": {
+      "type": "bool",
+      "default": false,
+      "desc": "여러 문장을 계속 되풀이한다"
+    }
+  },
+  "attrs": {
+    "구조": "글 하나 또는 문장마다 span. 여러 개면 지우고 다음을 친다"
+  },
+  "events": {
+    "gy-typed": "마지막 문장을 다 쳤을 때"
+  },
+  "reduced": "첫 문장이 완성된 채로 보인다.",
+  "a11y": "문장 전체가 한 번 읽힌다. loop는 포인터를 올리거나 터치하면 멈춘다. 키보드 사용자를 위해 Gyeol.theme({ motion: \"off\" }) 버튼을 함께 둔다."
+}

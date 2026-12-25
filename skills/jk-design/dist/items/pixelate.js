@@ -1,0 +1,12 @@
+(()=>{var E=Object.create;var p=Object.defineProperty;var T=Object.getOwnPropertyDescriptor;var w=Object.getOwnPropertyNames;var R=Object.getPrototypeOf,F=Object.prototype.hasOwnProperty;var m=(r,e)=>()=>{try{return e||r((e={exports:{}}).exports,e),e.exports}catch(o){throw e=0,o}};var L=(r,e,o,a)=>{if(e&&typeof e=="object"||typeof e=="function")for(let t of w(e))!F.call(r,t)&&t!==o&&p(r,t,{get:()=>e[t],enumerable:!(a=T(e,t))||a.enumerable});return r};var s=(r,e,o)=>(o=r!=null?E(R(r)):{},L(e||!r||!r.__esModule?p(o,"default",{value:r,enumerable:!0}):o,r));var v=m((O,d)=>{d.exports=window.Gyeol});var x=m((U,l)=>{l.exports=window.Gyeol.lib.gl});var k=s(v());var b=s(v(),1);var M=s(v(),1),i=s(x(),1);var h=(r,e,o)=>a=>{let t=(0,i.filter)(r,e,o)(a),u=a.sources[0],y=t.destroy;if(u.localName!=="video"||a.reduced)return t;let c,f="requestVideoFrameCallback"in u,n=()=>{u.paused||a.redraw(),c=f?u.requestVideoFrameCallback(n):setTimeout(n,40)};return n(),t.destroy=()=>{f?u.cancelVideoFrameCallback(c):clearTimeout(c),y()},t};var _={block:{type:"number",default:120,min:32,max:240,step:8,desc:"가장 큰 조각(px)"},from:{type:"enum",default:"left",options:["left","top","center","random"],desc:"시작 방향"},gap:{type:"number",default:.5,min:0,max:1,step:.05,desc:"조각 사이 틈"}};b.default.media("pixelate",{params:_,reveal:!0,still:!0,setup:h(_,`float order(vec2 uv){ vec2 a=vec2(u_res.x/u_res.y,1.); return u_from<.5?uv.x:u_from<1.5?1.-uv.y:u_from<2.5?length((uv-.5)*a)/length(a*.5):hash21(floor(uv*a*5.)); }
+vec4 effect(vec2 uv){
+  if(u_progress>=1.) return src(uv);
+  vec2 px=uv*u_res/u_dpr; float P=u_progress*1.75; vec2 id,c; float t=0.,s=u_block,L=0.;
+  /* walk down the quadtree until this cell has not had time to split again */
+  for(int i=0;i<6;i++){ s=u_block/exp2(float(i)); id=floor(px/s); c=(id+.5)*s*u_dpr/u_res; t=clamp(P-order(clamp(c,0.,1.))*.55-hash21(id+float(i)*17.)*.2,0.,1.); L=float(i); if(t<(L+1.)/6.) break; }
+  if(t<=0.) return vec4(0.); if(t>=.999) return src(uv);
+  vec2 e=s*u_dpr/u_res*.25; vec3 a=(src(c).rgb*2.+src(c+e).rgb+src(c-e).rgb+src(c+vec2(e.x,-e.y)).rgb+src(c+vec2(-e.x,e.y)).rgb)/6.;
+  float k=clamp(t*6.-L,0.,1.); vec2 f=abs(px-(id+.5)*s)/s; float in_=max(f.x,f.y), g=u_gap*mix(.09,.0,k)*(1.-L/6.);
+  float grow=L<.5?smoothstep(0.,.45,k)*.5:.5; float al=smoothstep(grow-g+.6/s,grow-g-.6/s,in_);
+  a*=1.+.30*(1.-smoothstep(0.,.35,k)); return vec4(a,L<.5?al:mix(1.,al,.55));
+}`)});k.default.css("pixelate","gy-media[fx=pixelate].is-live>:is(img,video){opacity:0}");})();

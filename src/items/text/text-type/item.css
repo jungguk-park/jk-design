@@ -1,0 +1,12 @@
+gy-text-type { display: inline-block; max-width: 100%; }
+gy-text-type:not([ready]) > * + * { display: none; }
+.gy-text-type-stage { display: inline-grid; }
+.gy-text-type-stage > * { grid-area: 1 / 1; }
+.gy-text-type-room { visibility: hidden; }
+.gy-text-type-line > u { text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; text-decoration-color: color-mix(in oklab, currentColor 55%, transparent); }
+.gy-text-type-caret { display: inline-block; width: max(2px, 0.055em); height: 1.05em; margin-inline: 0.05em calc(-0.05em - max(2px, 0.055em)); vertical-align: -0.16em; background: var(--gy-accent); animation: gy-caret 1.05s steps(1) infinite; }
+gy-text-type[data-still] .gy-text-type-caret { display: none; }
+@media print { .gy-text-type-caret { display: none; } }
+gy-text-type[data-busy] .gy-text-type-caret { animation: none; }
+gy-text-type[data-done] .gy-text-type-caret { animation-iteration-count: 4; animation-fill-mode: forwards; }
+@keyframes gy-caret { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }

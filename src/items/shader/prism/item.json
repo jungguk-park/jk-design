@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "프리즘",
+  "summary": "비스듬히 세운 유리 막대들이 뒤의 빛을 꺾는다. 빛이 꺾이는 가장자리에서만 색이 갈라진다.",
+  "use": ["조명, 광학, 음악, 브랜드 첫 화면", "한 가지 인상적인 장면이 필요할 때"],
+  "avoid": ["작은 구역에는 쓰지 않는다. 막대가 다섯 개는 보여야 한다"],
+  "tags": ["background", "glass", "dispersion", "refraction", "light"],
+  "params": {
+    "speed": {"type": "number", "default": 0.7, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "rods": {"type": "number", "default": 5, "min": 2, "max": 14, "step": 0.5, "desc": "유리 막대의 촘촘함"},
+    "bend": {"type": "number", "default": 0.6, "min": 0.1, "max": 1.5, "step": 0.05, "desc": "빛이 꺾이는 정도"},
+    "split": {"type": "number", "default": 0.9, "min": 0, "max": 1.5, "step": 0.05, "desc": "색이 갈라지는 폭"},
+    "angle": {"type": "number", "default": 24, "min": -90, "max": 90, "step": 1, "desc": "막대가 기운 각도(도)"},
+    "light": {"type": "number", "default": 0.8, "min": 0.2, "max": 1.5, "step": 0.05, "desc": "뒤에서 오는 빛의 세기"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

@@ -1,0 +1,23 @@
+<!-- @example 하단 탭 | wide -->
+<div class="gy-device-frame" data-device="plain" style="--gy-device-h: 320px"><div class="gy-device-frame-screen">
+  <div style="padding: 1.5rem 1.25rem"><h3>오늘 들어온 과일</h3><p class="gy-muted" style="margin-top: 0.5rem">제주 한라봉 42상자, 성주 참외 18상자가 새벽에 도착했어요.</p></div>
+  <gy-tab-bar>
+    <nav aria-label="주요 화면">
+      <a href="#home" aria-current="page"><gy-icon name="house"></gy-icon><span>홈</span></a>
+      <a href="#season"><gy-icon name="citrus"></gy-icon><span>제철</span></a>
+      <a href="#orders"><gy-icon name="package"></gy-icon><span>주문</span><b class="gy-tab-bar-badge">2<span class="gy-sr">건 배송 중</span></b></a>
+      <a href="#news"><gy-icon name="bell"></gy-icon><span>소식</span><b class="gy-tab-bar-badge" data-dot><span class="gy-sr">새 소식 있음</span></b></a>
+      <a href="#me"><gy-icon name="user"></gy-icon><span>내 정보</span></a>
+    </nav>
+  </gy-tab-bar>
+</div></div>
+<!-- @example 버튼 3개 | wide -->
+<div style="max-width: 390px; margin-inline: auto">
+  <gy-tab-bar>
+    <nav aria-label="배차 화면">
+      <button type="button" data-value="map"><gy-icon name="map"></gy-icon><span>지도</span></button>
+      <button type="button" data-value="route" aria-current="page"><gy-icon name="truck"></gy-icon><span>배차</span></button>
+      <button type="button" data-value="history"><gy-icon name="clock"></gy-icon><span>기록</span></button>
+    </nav>
+  </gy-tab-bar>
+</div>

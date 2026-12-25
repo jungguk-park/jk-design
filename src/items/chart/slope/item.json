@@ -1,0 +1,15 @@
+{
+  "kind": "chart",
+  "title": "기울기·덤벨 차트",
+  "summary": "두 시점(또는 두 조건)의 변화를 항목별로 비교한다.",
+  "use": [ "전후 비교, 두 집단 차이", "순서가 뒤바뀐 항목 강조" ],
+  "avoid": [ "시점이 셋 이상이면 line이나 bump", "0부터의 크기 비교는 bar(세로축은 자료 범위에 맞춘다)" ],
+  "tags": [ "slopegraph", "dumbbell", "before after", "change" ],
+  "params": {
+    "mode": { "type": "enum", "default": "slope", "options": [ "slope", "dumbbell" ], "desc": "기울기 선 또는 가로 아령" },
+    "highlight": { "type": "string", "default": "", "desc": "강조할 항목" },
+    "sort": { "type": "bool", "default": false, "desc": "덤벨을 변화가 큰 순으로" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "항목 열", "y": "\"이전,이후\" 두 열" },
+  "a11y": "방향키로 항목을 옮기며 전후 값과 변화를 읽는다."
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "선택 상자",
+  "summary": "네이티브 select를 그대로 쓰면서 모양을 맞춘다. 지원 브라우저에서는 펼친 목록까지 테마를 따른다.",
+  "use": ["정해진 5~15개 항목 중 하나 고르기", "모바일에서 OS 선택기를 그대로 쓰고 싶을 때"],
+  "avoid": ["항목이 많아 찾아야 하면 gy-combobox", "2~4개면 radio나 segmented가 한눈에 보인다"],
+  "tags": ["form", "dropdown", "native", "base-select"],
+  "classes": {
+    "gy-select": "select에 직접 붙인다",
+    "data-size": "sm | md(기본) | lg",
+    "data-inline": "테두리 없이 글줄이나 도구 막대에 놓는다"
+  },
+  "a11y": "네이티브 select라 키보드와 스크린리더가 그대로 동작한다. option 안의 small은 base-select를 지원하지 않는 브라우저에서 일반 글자로 보인다."
+}

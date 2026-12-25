@@ -1,0 +1,47 @@
+<!-- @example 물이 하류에 닿는 시간 -->
+<gy-playground id="lag">
+  <div class="gy-playground-controls">
+    <label>강의 길이 <input type="range" name="length" min="5" max="80" value="40" data-unit="km"></label>
+    <label>유속 <input type="range" name="speed" min="0.5" max="4" step="0.1" value="1.6" data-format="0.0" data-unit="m/s"></label>
+    <button type="reset">처음 값으로</button>
+  </div>
+  <div class="gy-playground-view">
+    <p>비가 그친 뒤 하류 수위가 가장 높아질 때까지</p>
+    <output class="gy-playground-value"><span data-bind="hours" data-format="0.0">6.9</span><small>시간</small></output>
+    <svg viewBox="0 0 480 170" role="img" aria-label="시간에 따른 하류 수위. 도달 시간에 가장 높다">
+      <path d="M0 170H480" stroke="var(--gy-line-2)"/>
+      <path data-bind="curve" data-domain="0 24 0 1.1" fill="none" stroke="var(--gy-c1)" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+    <div class="gy-row gy-between gy-caption" style="margin-top:-.6rem" aria-hidden="true"><span>0시간</span><span>12시간</span><span>24시간</span></div>
+    <p>저녁 8시에 비가 그치면 <strong data-bind="clock">다음 날 새벽 3시</strong>쯤 가장 위험합니다.</p>
+  </div>
+</gy-playground>
+<script>
+  document.getElementById('lag').formulas = {
+    hours: (v) => v.length / (3.6 * v.speed),
+    curve: (v) => Array.from({ length: 97 }, (_, i) => { const t = i / 4, w = 1.2 + v.hours * 0.28; return [t, Math.exp(-(((t - v.hours) / w) ** 2))]; }),
+    clock: (v) => { const h = Math.round(20 + v.hours), k = h % 24; return (h >= 48 ? '이틀 뒤 ' : h >= 24 ? '다음 날 ' : '그날 ') + (k < 6 ? '새벽 ' : k < 12 ? '오전 ' : k < 18 ? '오후 ' : '저녁 ') + (k % 12 || 12) + '시'; },
+  };
+</script>
+<!-- @example 차트와 연결 -->
+<gy-playground id="loan">
+  <div class="gy-playground-controls">
+    <label>빌리는 금액 <input type="range" name="amount" min="500" max="5000" step="100" value="2000" data-format="comma" data-unit="만 원"></label>
+    <label>연이자 <input type="range" name="rate" min="1" max="10" step="0.1" value="4.5" data-format="0.0" data-unit="%"></label>
+    <label>갚는 기간 <input type="range" name="years" min="1" max="10" value="5" data-unit="년"></label>
+  </div>
+  <div class="gy-playground-view">
+    <output class="gy-playground-value"><small>매달 </small><span data-bind="monthly" data-format="0.0">37.3</span><small>만 원</small></output>
+    <p>이자는 모두 합쳐 <strong><span data-bind="interest" data-format="comma">237</span>만 원</strong>입니다.</p>
+    <gy-chart type="bar" stack label="해마다 갚는 원금과 이자" unit="만 원" data-bind="plan" data='[{"해":"1년","원금":0,"이자":0}]'></gy-chart>
+  </div>
+</gy-playground>
+<script>
+  document.getElementById('loan').formulas = {
+    r: (v) => v.rate / 1200,
+    n: (v) => v.years * 12,
+    monthly: (v) => v.amount * v.r / (1 - (1 + v.r) ** -v.n),
+    interest: (v) => v.monthly * v.n - v.amount,
+    plan: (v) => { let left = v.amount; return Array.from({ length: v.years }, (_, y) => { let a = 0, b = 0; for (let m = 0; m < 12; m++) { const i = left * v.r; b += i; a += v.monthly - i; left -= v.monthly - i; } return { 해: `${y + 1}년`, 원금: Math.round(a), 이자: Math.round(b) }; }); },
+  };
+</script>

@@ -1,0 +1,12 @@
+{
+  "kind": "element",
+  "title": "태그 입력",
+  "summary": "낱말을 적고 Enter나 쉼표를 누르면 하나씩 묶여 쌓인다.",
+  "use": ["작품 태그, 검색 키워드, 받는 사람 여럿"],
+  "avoid": ["정해진 목록에서만 고르면 checkbox나 gy-combobox", "문장을 받는 칸"],
+  "tags": ["form", "chips", "tokens", "keywords", "multi"],
+  "attrs": { "data-size": "sm | md(기본) | lg. 옆에 놓는 gy-input, gy-btn과 같은 값을 준다", "max": "넣을 수 있는 개수. 주면 아래에 개수가 보인다", "input value": "처음 값. 쉼표로 나눈다" },
+  "events": { "gy-change": "태그가 바뀜. detail.value(배열)" },
+  "methods": { "value": "배열로 읽거나 바꾼다" },
+  "a11y": "빈 칸에서 왼쪽 방향키나 Backspace로 태그로 옮기고, Backspace나 Delete로 지운다. 추가와 삭제를 읽어 준다. 폼에는 쉼표로 이은 글 하나가 담긴다. 한글 조합 중 Enter는 무시한다."
+}

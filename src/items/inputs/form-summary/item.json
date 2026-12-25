@@ -1,0 +1,19 @@
+{
+  "kind": "element",
+  "title": "오류 요약",
+  "summary": "폼을 보낼 때 잘못된 칸을 한곳에 모으고, 누르면 그 칸으로 데려간다.",
+  "use": ["입력칸이 네 개를 넘는 폼", "화면 밖에 오류가 생길 수 있는 긴 신청서"],
+  "avoid": ["로그인처럼 두세 칸짜리 폼은 칸 아래 오류로 충분하다", "서버 검사를 대신하지 않는다", "단계별로 묻는 step-flow 안에는 넣지 않는다(오류를 스스로 보인다)"],
+  "tags": ["form", "validation", "error", "accessibility"],
+  "attrs": {
+    "title": "제목(기본 'n곳을 고쳐 주세요')",
+    "fixed": "모두 고쳤을 때의 말",
+    "for": "폼 밖에 둘 때 폼의 id",
+    "form novalidate": "폼에 novalidate가 적혀 있으면 보내기를 막지 않는다. 이미 자기 검사가 있는 폼에 넣어도 안전하며, 요약은 check()를 부를 때만 나온다. 없으면 보낼 때 스스로 검사하고 잘못된 칸이 있으면 submit을 멈춘다",
+    "input data-msg": "그 칸의 오류 문구를 직접 정한다",
+    "input data-name": "문구에 쓸 칸 이름을 직접 정한다"
+  },
+  "methods": { "check()": "지금 검사해 요약을 보이고 모두 맞으면 true를 돌려준다. novalidate 폼에서 자기 submit 처리 안에 쓴다: if (!summary.check()) return" },
+  "events": { "gy-invalid": "보내기를 막음. detail.fields" },
+  "a11y": "보내면 요약으로 초점이 옮겨지고 제목이 읽힌다. 각 칸에는 aria-invalid와 aria-describedby가 붙고 고치는 즉시 사라진다. JS가 없으면 브라우저 기본 검사가 동작한다."
+}

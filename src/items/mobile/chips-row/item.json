@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "필터 칩 줄",
+  "summary": "옆으로 미는 필터 칩. 더 있는 쪽 끝만 흐려져 이어짐을 알린다.",
+  "use": ["목록 위에서 바로 거르는 조건 3~10개", "하나만 고르면 radio, 여럿이면 checkbox"],
+  "avoid": ["조건이 많고 복잡하면 바텀시트에 모은다", "화면 이동 메뉴로 쓰지 않는다"],
+  "tags": ["filter", "chip", "scroll", "radio", "checkbox"],
+  "classes": {
+    "gy-chips-row": "role=radiogroup이나 group과 aria-label을 준다",
+    "data-sticky": "스크롤할 때 위에 붙는다. 상단 바가 있으면 --gy-chips-top: 3.25rem",
+    "data-wrap": "밀지 않고 여러 줄로 보인다",
+    "gy-chips-row-chip": "label(안에 input), button(aria-pressed), a(aria-current)",
+    "gy-chips-row-count": "적용된 조건 수"
+  },
+  "a11y": "radio는 화살표 키로, checkbox와 button은 Tab과 Space로 고른다. 여러 개 고르기에서는 체크 표시가 함께 나온다."
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "media",
+  "title": "유화",
+  "summary": "형태의 흐름을 따라 붓질로 뭉개고, 물감 두께와 캔버스 결에 빛을 준다.",
+  "use": ["풍경, 여행, 문화 콘텐츠의 큰 이미지", "해상도가 낮은 사진을 살릴 때"],
+  "avoid": ["얼굴이나 제품을 정확히 보여야 할 때"],
+  "tags": ["painterly", "kuwahara", "oil", "brush", "hover"],
+  "touch": "그림으로 보인다. active 속성을 주면 원본이 나온다.",
+  "reduced": "그림 상태로 정지한다.",
+  "params": {
+    "brush": { "type": "number", "default": 9, "min": 3, "max": 18, "step": 1, "desc": "붓 크기(px)" },
+    "relief": { "type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "물감 두께" },
+    "canvas": { "type": "number", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "desc": "캔버스 결" },
+    "vivid": { "type": "number", "default": 1.15, "min": 0.6, "max": 1.8, "step": 0.05, "desc": "채도" }
+  }
+}

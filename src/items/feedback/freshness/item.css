@@ -1,0 +1,8 @@
+gy-freshness { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 1.75rem; color: var(--gy-text-2); font-size: var(--gy-fs-sm); line-height: 1.4; font-variant-numeric: tabular-nums; }
+gy-freshness > i { flex: none; display: grid; width: 1rem; height: 1rem; border-radius: 50%; }
+gy-freshness > i:empty { width: 0.5rem; height: 0.5rem; margin-inline: 0.25rem; background: var(--gy-success); }
+gy-freshness[state="stale"] { color: var(--gy-warning-text); }
+gy-freshness[state="offline"] { color: var(--gy-danger-text); font-weight: var(--gy-fw-medium); }
+gy-freshness > button { flex: none; min-height: 1.75rem; padding: 0 0.625rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-sm); background: var(--gy-surface); color: var(--gy-text); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); }
+gy-freshness > button:hover { background: var(--gy-surface-2); }
+@media (pointer: coarse) { gy-freshness > button { min-height: 2.75rem; } }

@@ -1,0 +1,17 @@
+{
+  "kind": "media",
+  "title": "가벼운 신호 오류",
+  "summary": "가끔 몇 줄이 밀리고 색이 살짝 갈라진다. 번쩍이지 않아 눈이 편하다.",
+  "use": ["음악, 게임, 전자 제품 소개에서 짧은 긴장감을 줄 때"],
+  "avoid": ["본문 옆에서 계속 움직이게 두지 않는다"],
+  "tags": ["glitch", "digital", "chroma", "hover", "video"],
+  "touch": "auto는 그대로 동작하고, hover는 사진으로 보인다.",
+  "reduced": "원본으로 정지한다.",
+  "a11y": "밝기 깜박임이 없다. 멈추려면 paused 속성을 준다.",
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "빈도" },
+    "amount": { "type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "밀리는 정도" },
+    "blocks": { "type": "number", "default": 14, "min": 4, "max": 40, "step": 1, "desc": "줄 수" },
+    "trigger": { "type": "enum", "default": "auto", "options": ["auto", "hover"], "desc": "항상 또는 포인터가 있을 때" }
+  }
+}

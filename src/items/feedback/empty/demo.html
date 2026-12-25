@@ -1,0 +1,22 @@
+<!-- @example 첫 화면 -->
+<div class="gy-empty">
+  <div class="gy-empty-art" aria-hidden="true"><gy-icon name="calendar"></gy-icon></div>
+  <h3>아직 열어 둔 수업이 없습니다</h3>
+  <p>수업을 하나 만들면 예약 페이지가 바로 생기고, 주소를 복사해 알릴 수 있습니다.</p>
+  <div class="gy-empty-actions"><button type="button" class="gy-btn" data-variant="primary">첫 수업 만들기</button><button type="button" class="gy-btn">지난 학기에서 가져오기</button></div>
+</div>
+<!-- @example 불러오기 실패와 권한 없음 -->
+<div class="gy-grid" style="--gy-min:18rem">
+  <div class="gy-empty" data-state="error" role="alert">
+    <div class="gy-empty-art" aria-hidden="true"><gy-icon name="wifi-off"></gy-icon></div>
+    <h3>배차 목록을 불러오지 못했습니다</h3>
+    <p>인터넷 연결을 확인해 주세요. 입력하던 내용은 이 기기에 남아 있습니다.</p>
+    <div class="gy-empty-actions"><button type="button" class="gy-btn">다시 불러오기</button></div>
+  </div>
+  <div class="gy-empty" data-state="denied">
+    <div class="gy-empty-art" aria-hidden="true"><gy-icon name="lock"></gy-icon></div>
+    <h3>정산 자료는 관리자만 볼 수 있습니다</h3>
+    <p>필요하면 관리자 박민재 님에게 권한을 요청하세요.</p>
+    <div class="gy-empty-actions"><button type="button" class="gy-btn">권한 요청 보내기</button></div>
+  </div>
+</div>

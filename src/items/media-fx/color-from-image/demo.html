@@ -1,0 +1,40 @@
+<!-- @example 전시마다 다른 색 -->
+<div class="gy-grid" style="--gy-min:17rem">
+  <article data-gy-scope style="border-radius:var(--gy-r-card);overflow:clip;background:var(--gy-primary-soft)">
+    <img data-gy-color-from-image src="{{media}}/bloom.webp" alt="주홍색 꽃 한 송이" style="aspect-ratio:4/3;width:100%;object-fit:cover">
+    <div class="gy-stack" style="padding:var(--gy-pad-card);--gy-gap:var(--gy-sp-2);align-items:start">
+      <h3 class="gy-text-primary">한 송이의 구조</h3><p class="gy-small">4월 2일부터 5월 11일까지</p>
+      <button type="button" class="gy-btn" data-variant="primary" style="margin-top:var(--gy-sp-3)">관람 시간 고르기</button>
+    </div>
+  </article>
+  <article data-gy-scope style="border-radius:var(--gy-r-card);overflow:clip;background:var(--gy-primary-soft)">
+    <img data-gy-color-from-image src="{{media}}/ridge.webp" alt="안개 낀 산줄기와 소나무 숲" style="aspect-ratio:4/3;width:100%;object-fit:cover">
+    <div class="gy-stack" style="padding:var(--gy-pad-card);--gy-gap:var(--gy-sp-2);align-items:start">
+      <h3 class="gy-text-primary">먹으로 본 백두대간</h3><p class="gy-small">5월 20일부터 7월 6일까지</p>
+      <button type="button" class="gy-btn" data-variant="primary" style="margin-top:var(--gy-sp-3)">관람 시간 고르기</button>
+    </div>
+  </article>
+  <article data-gy-scope style="border-radius:var(--gy-r-card);overflow:clip;background:var(--gy-primary-soft)">
+    <img data-gy-color-from-image src="{{media}}/city.webp" alt="불 켜진 아파트의 밤" style="aspect-ratio:4/3;width:100%;object-fit:cover">
+    <div class="gy-stack" style="padding:var(--gy-pad-card);--gy-gap:var(--gy-sp-2);align-items:start">
+      <h3 class="gy-text-primary">아파트의 저녁</h3><p class="gy-small">7월 15일부터 8월 31일까지</p>
+      <button type="button" class="gy-btn" data-variant="primary" style="margin-top:var(--gy-sp-3)">관람 시간 고르기</button>
+    </div>
+  </article>
+</div>
+<!-- @example 사진을 바꾸면 배경 효과도 | wide -->
+<section class="gy-stage" data-gy-scope style="padding-block:3rem">
+  <gy-fx name="contour" data-back></gy-fx>
+  <div class="gy-container gy-split">
+    <img data-gy-color-from-image src="{{media}}/still.webp" alt="고른 전시의 대표 그림" style="border-radius:var(--gy-r-card)">
+    <div class="gy-stack" style="align-items:start">
+      <h2 class="gy-title">그림을 고르면<br>방의 빛이 바뀝니다</h2>
+      <div class="gy-row">
+        <button type="button" class="gy-btn" onclick="this.closest('section').querySelector('img').src='{{media}}/still.webp'">청자</button>
+        <button type="button" class="gy-btn" onclick="this.closest('section').querySelector('img').src='{{media}}/forest.webp'">숲</button>
+        <button type="button" class="gy-btn" onclick="this.closest('section').querySelector('img').src='{{media}}/paper.webp'">색종이</button>
+        <button type="button" class="gy-btn" onclick="this.closest('section').querySelector('img').src='{{media}}/sea.webp'">바다</button>
+      </div>
+    </div>
+  </div>
+</section>

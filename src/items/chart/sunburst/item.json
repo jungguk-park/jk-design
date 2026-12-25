@@ -1,0 +1,13 @@
+{
+  "kind": "chart",
+  "title": "선버스트",
+  "summary": "계층 구성비를 고리로 겹쳐 보여 준다. 조각을 누르면 그 안이 한 바퀴로 펼쳐진다.",
+  "use": [ "2~4단계 계층", "단계별 비중을 함께 볼 때" ],
+  "avoid": [ "단계가 하나면 donut", "이름이 중요한 많은 항목은 treemap" ],
+  "tags": [ "sunburst", "hierarchy", "zoom", "radial" ],
+  "params": {
+    "rings": { "type": "number", "default": 2, "min": 1, "max": 4, "step": 1, "desc": "한 번에 보이는 단계 수" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "height": "쓰지 않는다. 내용에 맞춰 자동으로 정해진다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "name": "이름 열(기본 첫 열). 이름은 서로 달라야 한다", "parent": "상위 이름 열(기본 둘째 열). 비우면 맨 위", "value": "값 열(기본 첫 숫자 열)", "root": "맨 위 이름(기본 \"전체\")" },
+  "a11y": "Enter로 확대, 가운데 원이나 경로 버튼으로 돌아간다. 하위 항목은 목록 글자로도 있다."
+}

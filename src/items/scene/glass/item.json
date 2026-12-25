@@ -1,0 +1,19 @@
+{
+  "kind": "fx",
+  "title": "수정",
+  "summary": "빛이 안에서 여러 번 꺾이고 색으로 갈라지는 수정. 광선을 실제로 추적하므로 뒤의 색면이 면마다 다르게 휘어 보인다.",
+  "use": ["한 가지 강한 이미지가 필요한 첫 화면", "제품이나 멤버십의 상징물"],
+  "avoid": ["글자 바로 뒤에 두지 않는다. 무늬가 복잡해 읽기 어렵다", "업무 화면"],
+  "tags": ["3d", "three", "glass", "crystal", "refraction", "dispersion", "hero", "object"],
+  "params": {
+    "speed": { "type": "number", "default": 0.5, "min": 0, "max": 3, "step": 0.1, "desc": "도는 속도" },
+    "shape": { "type": "enum", "default": "shard", "options": ["shard", "gem", "cube", "prism"], "desc": "모양" },
+    "count": { "type": "number", "default": 4, "min": 0, "max": 8, "step": 1, "desc": "주위에 떠 있는 작은 조각 수" },
+    "ior": { "type": "number", "default": 1.5, "min": 1.1, "max": 2.4, "step": 0.05, "desc": "굴절률. 2.4면 다이아몬드" },
+    "dispersion": { "type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "색이 갈라지는 정도" },
+    "tint": { "type": "number", "default": 0.25, "min": 0, "max": 1, "step": 0.05, "desc": "유리에 도는 색" },
+    "x": { "type": "number", "default": 0, "min": -1, "max": 1, "step": 0.05, "desc": "가로 위치. 좁은 화면에서는 가운데로 온다" }
+  },
+  "touch": "좌우로 끌면 돈다.",
+  "reduced": "한 장면에 멈춘다."
+}

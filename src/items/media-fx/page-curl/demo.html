@@ -1,0 +1,25 @@
+<!-- @example 도록 넘겨 보기 -->
+<figure>
+  <gy-media fx="page-curl" duration="1700" style="aspect-ratio:4/3;max-width:44rem;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/still.webp" alt="창가의 청자와 감">
+    <img src="{{media}}/bloom.webp" alt="주홍색 꽃 한 송이">
+    <img src="{{media}}/paper.webp" alt="색종이로 접은 꽃무늬 장식">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+<!-- @example 세로 그림책 -->
+<figure>
+  <gy-media fx="page-curl" angle="38" radius="0.1" duration="1500" style="aspect-ratio:3/4;max-width:20rem;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/p4.webp" alt="비녀를 꽂은 여성의 초상">
+    <img src="{{media}}/p1.webp" alt="단발머리 여성의 초상">
+    <img src="{{media}}/p2.webp" alt="안경을 쓴 노인의 초상">
+    <img src="{{media}}/p3.webp" alt="곱슬머리 청년의 초상">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>

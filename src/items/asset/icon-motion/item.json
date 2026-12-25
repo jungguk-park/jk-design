@@ -1,0 +1,36 @@
+{
+  "kind": "element",
+  "title": "움직이는 아이콘",
+  "summary": "메뉴와 닫기, 재생과 멈춤, 낮과 밤처럼 두 상태를 오가는 선 아이콘 28개. 버튼의 aria 상태를 그대로 따라간다.",
+  "use": [
+    "누르면 상태가 바뀌는 버튼 (관심, 펼치기, 재생, 잠금)",
+    "한 번 반응하고 끝나는 동작 (보내기, 새로 고침)"
+  ],
+  "avoid": [
+    "loop는 화면에 한두 개만",
+    "상태가 없는 단순 아이콘은 gy-icon"
+  ],
+  "tags": [
+    "icon",
+    "animated",
+    "toggle",
+    "morph",
+    "svg"
+  ],
+  "attrs": {
+    "name": "menu | plus | play | chevron | arrow | check | heart | star | bookmark | thumb | bell | download | upload | theme | loading | search | lock | eye | volume | copy | trash | refresh | send | mail | expand | filter | clock | mic",
+    "active": "두 번째 상태. 버튼 안에서는 aria-pressed, aria-expanded, 체크박스, details를 따라 자동으로 붙는다",
+    "trigger": "state(버튼 안 기본) | hover | loop | none",
+    "aria-label": "아이콘 혼자 쓸 때 이름"
+  },
+  "classes": {
+    "--gy-icon-stroke": "선 굵기 (기본 1.75)",
+    "--gy-icon-bg": "아이콘이 놓인 면의 색. check와 filter의 뚫린 부분에 쓰인다 (기본 --gy-surface)"
+  },
+  "methods": {
+    "play()": "동작을 한 번 보여 준다",
+    "toggle(bool)": "상태를 직접 바꾼다"
+  },
+  "a11y": "상태는 버튼의 aria-pressed나 aria-expanded로 알린다. 아이콘은 aria-hidden이 자동으로 붙는다.",
+  "reduced": "중간 움직임 없이 상태만 바뀐다."
+}

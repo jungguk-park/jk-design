@@ -1,0 +1,17 @@
+{
+  "kind": "chart",
+  "title": "그림 막대",
+  "summary": "아이콘 개수로 양을 보여 준다. total을 주면 \"10명 중 7명\"처럼 그린다.",
+  "use": [ "일반 독자를 위한 보고서와 안내", "작은 수의 비교" ],
+  "avoid": [ "값 차이가 수십 배일 때", "정밀한 비교는 bar" ],
+  "tags": [ "pictogram", "icon array", "isotype", "infographic" ],
+  "params": {
+    "icon": { "type": "string", "default": "user", "desc": "lucide 아이콘 이름" },
+    "per": { "type": "number", "default": 1, "min": 0.0001, "desc": "그림 하나의 값" },
+    "total": { "type": "number", "default": 0, "desc": "전체 개수. 나머지는 옅게 그린다" },
+    "solid": { "type": "bool", "default": true, "desc": "아이콘 안을 채운다" },
+    "highlight": { "type": "string", "default": "", "desc": "강조할 항목" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "height": "쓰지 않는다. 내용에 맞춰 자동으로 정해진다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "항목 열", "y": "값 열" },
+  "a11y": "값이 글자로 함께 있다. 방향키로 행을 옮긴다."
+}

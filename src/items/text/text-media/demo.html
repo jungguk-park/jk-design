@@ -1,0 +1,10 @@
+<!-- @example 사진이 비치는 제목 -->
+<h2 class="gy-text-media" data-pan style="--gy-img:url({{media}}/bloom.webp);width:fit-content;font:800 clamp(4rem,23cqi,17rem)/1.08 var(--gy-font-display);letter-spacing:-.05em">꽃 핀 집</h2>
+<!-- @example 영상이 비치는 글자 -->
+<div>
+<div class="gy-text-media" data-video>
+  <video src="{{media}}/loop.mp4" poster="{{media}}/still.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+  <h2 style="font:800 clamp(4rem,21cqi,16rem)/1.15 var(--gy-font-display);letter-spacing:-.05em">오후 네 시</h2>
+</div>
+<button type="button" class="gy-btn" data-size="sm" aria-pressed="false" onclick="const v=this.closest('div').querySelector('video');v.paused?v.play():v.pause();this.ariaPressed=v.paused">영상 멈추기</button>
+</div>

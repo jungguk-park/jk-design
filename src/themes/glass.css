@@ -1,0 +1,41 @@
+/* glass: translucent panels over colour. Pair with a gy-fx background; blur comes from --gy-blur. */
+@layer gy.themes {
+  [data-theme="glass"] {
+    --gy-primary: light-dark(oklch(0.5 0.16 256), oklch(0.82 0.1 230));
+    --gy-accent: light-dark(oklch(0.58 0.2 352), oklch(0.78 0.14 350));
+    --gy-bg: light-dark(oklch(0.945 0.018 240), oklch(0.19 0.035 262));
+    --gy-surface: light-dark(oklch(1 0 0 / 0.72), oklch(0.3 0.045 260 / 0.62));
+    --gy-surface-2: light-dark(oklch(0.96 0.014 240 / 0.76), oklch(0.35 0.048 260 / 0.62));
+    --gy-surface-3: light-dark(oklch(0.92 0.022 240 / 0.82), oklch(0.42 0.05 260 / 0.66));
+    --gy-overlay: light-dark(oklch(0.99 0.004 240 / 0.88), oklch(0.27 0.045 260 / 0.9));
+    --gy-text: light-dark(oklch(0.22 0.04 262), oklch(0.97 0.01 240));
+    --gy-text-2: light-dark(oklch(0.37 0.035 262), oklch(0.87 0.02 240));
+    --gy-text-3: light-dark(oklch(0.44 0.03 262), oklch(0.81 0.022 240));
+    --gy-line: light-dark(oklch(0.4 0.05 262 / 0.16), oklch(1 0 0 / 0.16));
+    --gy-line-2: light-dark(oklch(0.4 0.05 262 / 0.66), oklch(1 0 0 / 0.5));
+    /* blue-led data order, validated in both modes */
+    --gy-c1: light-dark(#4b67cf, #6d86e6);
+    --gy-c3: light-dark(#0b8f78, #1f9f88);
+    --gy-fx-bg: light-dark(oklch(0.92 0.03 240), oklch(0.2 0.05 264));
+    --gy-fx-1: light-dark(oklch(0.78 0.12 220), oklch(0.62 0.15 235));
+    --gy-fx-2: light-dark(oklch(0.62 0.16 268), oklch(0.42 0.17 272));
+    --gy-fx-3: light-dark(oklch(0.78 0.13 350), oklch(0.62 0.19 350));
+    --gy-fx-4: light-dark(oklch(0.92 0.07 170), oklch(0.8 0.12 175));
+    --gy-blur: 18px;
+    --gy-radius: 1.45;
+    --gy-font-display: var(--gy-font-body);
+    --gy-fw-display: 660;
+    --gy-shadow-1: inset 0 1px 0 oklch(1 0 0 / 0.35);
+    --gy-shadow-2: inset 0 1px 0 oklch(1 0 0 / 0.3), 0 12px 32px -10px oklch(0.2 0.08 262 / 0.28);
+    --gy-shadow-3: inset 0 1px 0 oklch(1 0 0 / 0.3), 0 32px 64px -20px oklch(0.2 0.08 262 / 0.42);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    [data-theme="glass"] {
+      --gy-surface: light-dark(oklch(0.99 0.004 240), oklch(0.25 0.04 260));
+      --gy-surface-2: light-dark(oklch(0.96 0.014 240), oklch(0.3 0.044 260));
+      --gy-surface-3: light-dark(oklch(0.92 0.022 240), oklch(0.36 0.046 260));
+      --gy-overlay: light-dark(oklch(1 0 0), oklch(0.24 0.04 260));
+      --gy-blur: 0px;
+    }
+  }
+}

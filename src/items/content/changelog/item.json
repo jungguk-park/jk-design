@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "변경 기록",
+  "summary": "판마다 무엇이 바뀌었는지 날짜와 함께 정리한다.",
+  "use": ["서비스 업데이트 안내", "문서나 규정의 개정 이력"],
+  "avoid": ["하루에 여러 번 쌓이는 활동 기록은 timeline을 쓴다", "내부 커밋 메시지를 그대로 옮기지 않는다"],
+  "tags": ["release-notes", "versions", "updates", "history"],
+  "classes": {
+    "gy-changelog": "필수 기본 클래스. 자식 article 하나가 한 판",
+    "gy-changelog-when": "왼쪽 칸(header). 판 번호 strong과 time",
+    "gy-changelog-kind": "항목 앞 종류 표시. data-tone: add | edit | fix | del"
+  },
+  "a11y": "종류는 글로 읽힌다. 날짜는 time 요소의 datetime에 표준 형식으로도 적는다."
+}

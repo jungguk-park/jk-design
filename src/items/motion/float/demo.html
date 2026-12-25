@@ -1,0 +1,8 @@
+<!-- @example 첫 화면의 장식 사진 -->
+<div class="gy-stage" style="min-height:30rem;display:grid;place-items:center;border-radius:var(--gy-r-xl);background:var(--gy-surface-2);padding:2rem">
+  <img data-gy-float="amount: 16; rotate: 3" src="{{media}}/bloom.webp" alt="" width="1600" height="1000" style="position:absolute;left:4%;top:7%;width:max(20%,5rem);aspect-ratio:4/5;object-fit:cover;border-radius:var(--gy-r-card);z-index:-1">
+  <img data-gy-float="amount: 10; rotate: 2; duration: 14" src="{{media}}/still.webp" alt="" width="1600" height="1000" style="position:absolute;right:7%;top:14%;width:max(18%,5rem);aspect-ratio:1;object-fit:cover;border-radius:var(--gy-r-card);z-index:-1">
+  <img data-gy-float="amount: 20; rotate: 4; duration: 9" src="{{media}}/forest.webp" alt="" width="1600" height="1000" style="position:absolute;right:12%;bottom:5%;width:max(20%,6rem);aspect-ratio:5/4;object-fit:cover;border-radius:var(--gy-r-card);z-index:-1">
+  <h2 style="font-size:var(--gy-fs-5xl)">마당 있는 집에서<br>보낸 일 년</h2>
+  <button type="button" class="gy-btn" data-size="sm" aria-pressed="false" onclick="this.ariaPressed = this.ariaPressed !== 'true'; Gyeol.theme({ motion: this.ariaPressed === 'true' ? 'off' : '' })" style="position:absolute;left:1.25rem;bottom:1.25rem">움직임 멈추기</button>
+</div>

@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "물방울 젤리",
+  "summary": "서로 붙고 떨어지는 말랑한 덩어리. 속으로 빛이 스며 반대쪽이 환해진다.",
+  "use": ["앱 소개, 음료, 화장품", "부드럽고 친근한 인상"],
+  "avoid": ["텍스트가 덩어리와 겹치면 x로 옮긴다"],
+  "tags": ["background", "blob", "gel", "3d", "playful"],
+  "params": {
+    "speed": {"type": "number", "default": 0.8, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "count": {"type": "number", "default": 7, "min": 2, "max": 10, "step": 1, "desc": "덩어리 수"},
+    "size": {"type": "number", "default": 1, "min": 0.4, "max": 2, "step": 0.05, "desc": "덩어리 크기"},
+    "spread": {"type": "number", "default": 0.75, "min": 0.2, "max": 1.2, "step": 0.05, "desc": "퍼지는 범위"},
+    "x": {"type": "number", "default": 0.4, "min": -1, "max": 1, "step": 0.05, "desc": "무리의 가로 자리 (세로로 긴 화면에서는 늘 위쪽 가운데)"},
+    "gloss": {"type": "number", "default": 0.7, "min": 0, "max": 1.5, "step": 0.05, "desc": "표면 광택"},
+    "follow": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "포인터에 붙는 덩어리의 크기"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

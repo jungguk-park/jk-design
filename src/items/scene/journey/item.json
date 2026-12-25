@@ -1,0 +1,32 @@
+{
+  "kind": "element",
+  "title": "스크롤 여행",
+  "summary": "화면에 붙어 있는 장면 하나와 그 위를 지나가는 글 여러 장. 스크롤이 장면의 값을 옮겨 다가가고, 돌아보고, 멀어진다. 아무 gy-fx나 쓸 수 있고, 글마다 쉬는 구간이 있어 읽는 동안 장면이 멈춘다.",
+  "use": ["우주, 과학관, 제품 속으로 들어가는 이야기처럼 한 장면을 따라가며 읽는 페이지", "직접 만든 3D 장면의 카메라를 스크롤에 연결할 때", "단계마다 같은 대상을 다르게 보여 줄 때"],
+  "avoid": ["표나 도표를 단계별로 바꿔 보일 때는 scrolly", "읽을 것이 많은 글. 한 장에 두세 문장이면 충분하다", "여덟 장이 넘는 긴 여행"],
+  "tags": ["scroll", "journey", "story", "sticky", "scrollytelling", "camera", "3d", "timeline", "narrative"],
+  "classes": {
+    "gy-journey-stage": "붙어 있는 장면. gy-fx(또는 gy-media)를 자식으로 넣는다. 나침반이나 숫자판 같은 HTML을 함께 두어도 된다",
+    "gy-journey-beat": "글 한 장. section으로 쓰고 id를 주면 그대로 링크가 된다"
+  },
+  "attrs": {
+    "beat의 data-fx": "그 장에서 장면이 가질 값. \"zoom: 2.4; x: 0.4; light: -70\". 숫자는 다음 장까지 부드럽게 이어지고, 이름이나 참거짓은 가운데에서 바뀐다. 적지 않은 값은 앞 장의 것을 이어받는다",
+    "beat의 data-side": "end, center. 넓은 화면에서 글의 자리. 좁은 화면에서는 늘 아래쪽",
+    "gy-fx의 data-journey": "장면에 효과가 여럿일 때 움직일 것을 고른다. 없으면 마지막 것",
+    "beat의 data-on": "지금 보고 있는 장에 자동으로 붙는다. 안쪽의 a[href=\"#장id\"]에는 aria-current가 붙는다",
+    "--gy-journey-beat": "글 한 장이 차지하는 스크롤 길이(기본 130svh, 최소 100svh). 길수록 천천히 움직인다",
+    "--gy-journey-top": "위에 붙은 머리글이 있으면 그 높이",
+    "--gy-journey-text": "글의 폭(기본 27rem)",
+    "--journey": "읽기 전용. 전체 진행 0~1. 진행 막대나 배경색에 calc()로 쓴다"
+  },
+  "events": {
+    "gy-journey": "값이 바뀔 때마다. detail.value는 소수 장 번호(1.5는 둘째 장과 셋째 장 사이), detail.index는 지금 장, detail.progress는 0~1"
+  },
+  "methods": {
+    "value, index": "지금 값을 읽는다",
+    "직접 만든 효과": "params에 beat를 두면 소수 장 번호가, progress를 두면 0~1이 저절로 들어온다. references/custom-fx.md에 예제가 있다"
+  },
+  "a11y": "글은 보통의 section이라 순서대로 읽히고 주소의 #id, 찾기, 초점 이동이 모두 제자리로 간다. 장면은 장식으로 숨겨지므로 장면에만 있는 정보는 글로도 적는다.",
+  "touch": "보통의 스크롤이다. 스크롤을 가로채지 않는다. 좁은 화면에서는 글이 아래쪽에, 장면이 위쪽에 온다.",
+  "reduced": "장면이 이어서 움직이지 않고 장마다 제 모습으로 바뀐다. WebGL이 없으면 붙어 있던 장면이 사라지고 이어진 글이 된다(장면 안에 [data-fallback]을 두면 맨 위에 보인다)."
+}

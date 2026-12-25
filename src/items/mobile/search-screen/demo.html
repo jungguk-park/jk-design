@@ -1,0 +1,43 @@
+<!-- @example 검색 화면 | wide -->
+<div class="gy-device-frame" data-device="plain" style="--gy-device-h: 560px"><div class="gy-device-frame-screen">
+  <section class="gy-search-screen" aria-label="도서 검색">
+    <form role="search" action="#search">
+      <button type="button" class="gy-search-screen-back" aria-label="검색 닫기"><gy-icon name="chevron-left"></gy-icon></button>
+      <div class="gy-search-screen-field"><gy-icon name="search"></gy-icon><input type="search" name="q" aria-label="책 이름이나 지은이" placeholder="책 이름, 지은이" autocomplete="off" enterkeyhint="search"></div>
+    </form>
+    <section class="gy-search-screen-part" data-when="empty">
+      <header><h2>최근 찾은 말</h2><button type="button" class="gy-search-screen-text">모두 지우기</button></header>
+      <ul class="gy-search-screen-recent">
+        <li><a href="#q1"><gy-icon name="clock"></gy-icon><span>겨울 텃밭</span></a><button type="button" aria-label="겨울 텃밭 지우기"><gy-icon name="x"></gy-icon></button></li>
+        <li><a href="#q2"><gy-icon name="clock"></gy-icon><span>백자 만들기</span></a><button type="button" aria-label="백자 만들기 지우기"><gy-icon name="x"></gy-icon></button></li>
+        <li><a href="#q3"><gy-icon name="clock"></gy-icon><span>섬 여행 지도</span></a><button type="button" aria-label="섬 여행 지도 지우기"><gy-icon name="x"></gy-icon></button></li>
+      </ul>
+    </section>
+    <section class="gy-search-screen-part" data-when="empty">
+      <header><h2>이번 주 많이 빌린 책</h2><span>12월 24일 기준</span></header>
+      <ol class="gy-search-screen-rank">
+        <li><a href="#r1"><span>등대지기의 부엌</span></a></li><li><a href="#r2"><span>흙과 불</span></a></li><li><a href="#r3"><span>느린 우체통</span></a></li>
+        <li><a href="#r4"><span>파도 읽는 법</span></a></li><li><a href="#r5"><span>우리 동네 새</span></a></li><li><a href="#r6"><span>첫눈 오는 날의 빵집</span></a></li>
+      </ol>
+    </section>
+    <section class="gy-search-screen-part" data-when="typed" aria-label="찾은 책">
+      <ul>
+        <li><a class="gy-list-row" href="#b1"><span class="gy-list-row-body"><strong><mark>겨울</mark> 텃밭 달력</strong><small>문세라, 2층 생활 서가</small></span><span class="gy-list-row-end">빌릴 수 있음</span></a></li>
+        <li><a class="gy-list-row" href="#b2"><span class="gy-list-row-body"><strong><mark>겨울</mark>을 나는 새들</strong><small>한도윤, 1층 어린이 서가</small></span><span class="gy-list-row-end">1월 3일 반납</span></a></li>
+      </ul>
+    </section>
+  </section>
+</div></div>
+<!-- @example 전체 화면으로 열기 -->
+<button type="button" class="gy-btn" command="show-modal" commandfor="search-full"><gy-icon name="search"></gy-icon>수업 찾기</button>
+<dialog class="gy-search-screen" id="search-full" aria-label="수업 검색">
+  <form role="search" action="#search">
+    <button type="button" class="gy-search-screen-back" command="close" commandfor="search-full" aria-label="검색 닫기"><gy-icon name="chevron-left"></gy-icon></button>
+    <div class="gy-search-screen-field"><gy-icon name="search"></gy-icon><input type="search" name="q" aria-label="수업 이름" placeholder="수업 이름, 강사" autocomplete="off" enterkeyhint="search" autofocus></div>
+  </form>
+  <section class="gy-search-screen-part" data-when="empty">
+    <header><h2>자주 찾는 수업</h2></header>
+    <div class="gy-chips-row" data-wrap role="group" aria-label="자주 찾는 수업"><a class="gy-chips-row-chip" href="#w">물레 기초</a><a class="gy-chips-row-chip" href="#g">유약 입히기</a><a class="gy-chips-row-chip" href="#k">어린이 흙놀이</a></div>
+  </section>
+  <section class="gy-search-screen-part" data-when="typed"><p class="gy-muted" style="padding: 0 1.25rem">검색을 누르면 수업을 찾아 드려요.</p></section>
+</dialog>

@@ -1,0 +1,21 @@
+{
+  "kind": "css",
+  "title": "대화상자",
+  "summary": "네이티브 dialog에 입히는 모달. 열고 닫는 움직임, 크기 네 가지, 되돌릴 수 없는 일을 확인하는 alert 변형이 있다.",
+  "use": ["지금 결정해야 다음으로 넘어갈 수 있을 때", "짧은 폼을 화면 이동 없이 받을 때", "삭제처럼 되돌릴 수 없는 일을 확인할 때는 data-variant=\"alert\""],
+  "avoid": ["단순 완료 알림은 toast", "긴 상세 정보는 drawer나 별도 화면", "모달 위에 모달을 겹치지 않는다"],
+  "tags": ["modal", "dialog", "alert", "confirm", "native", "overlay"],
+  "classes": {
+    "gy-dialog": "dialog 요소에 붙이는 필수 클래스",
+    "gy-dialog-head": "제목 줄. h2와 닫기 버튼을 담는다",
+    "gy-dialog-body": "본문. 길면 이 부분만 스크롤된다",
+    "gy-dialog-foot": "버튼 줄. 취소를 앞에, 실행을 뒤에 둔다",
+    "gy-dialog-icon": "alert 변형의 상태 아이콘 자리",
+    "data-size": "sm | md(기본) | lg | full",
+    "data-variant": "alert",
+    "data-tone": "danger(alert 기본) | warning | info"
+  },
+  "a11y": "버튼에 commandfor와 command=\"show-modal\"을 쓰면 JS 없이 열린다. dialog에 aria-labelledby로 제목을 잇고, alert 변형에는 role=\"alertdialog\"와 aria-describedby를 더한다. 가장 안전한 버튼이나 첫 입력칸에 autofocus를 준다. closedby=\"any\"는 바깥을 눌러 닫기이며 지원하지 않는 브라우저에서는 Esc와 닫기 버튼으로 닫는다.",
+  "touch": "좁은 화면에서는 아래쪽 버튼이 같은 너비로 넓어진다.",
+  "reduced": "움직임 없이 바로 나타난다."
+}

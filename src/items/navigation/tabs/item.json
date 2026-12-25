@@ -1,0 +1,17 @@
+{
+  "kind": "element",
+  "title": "탭",
+  "summary": "같은 자리의 내용을 바꿔 보여 준다. 표시선이 고른 탭으로 미끄러지고, JS가 없으면 각 내용으로 가는 목차가 된다.",
+  "use": ["한 대상의 정보를 두세 갈래로 나눌 때", "variant=\"pill\"은 보기 방식을 바꾸는 짧은 전환에", "vertical은 설정처럼 갈래가 많을 때"],
+  "avoid": ["서로 비교해야 하는 내용은 나란히 보여 준다", "순서가 있는 절차는 steps", "주소가 다른 페이지 이동은 glide-nav"],
+  "tags": ["tabs", "tablist", "segmented", "indicator", "vertical"],
+  "attrs": {
+    "variant": "underline(기본) | pill",
+    "vertical": "탭을 왼쪽에 세로로 놓는다. 좁은 자리에서는 가로로 바뀐다"
+  },
+  "events": { "gy-change": "{ id, index } 다른 탭을 골랐을 때" },
+  "methods": { "select(id 또는 순번)": "탭을 고른다" },
+  "a11y": "첫 자식에 #id 링크를 모으고 뒤에 같은 id의 내용을 둔다. 첫 자식에 aria-label을 쓴다. 방향키, Home, End로 이동하고 Tab은 내용으로 간다. 숨은 내용도 브라우저의 페이지 내 찾기로 찾을 수 있다(지원 브라우저).",
+  "touch": "탭이 넘치면 옆으로 밀어 본다.",
+  "reduced": "표시선이 바로 옮겨 간다."
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "그림과 설명",
+  "summary": "이미지나 도표에 설명과 출처를 붙이고, 눌러서 크게 볼 수 있게 한다.",
+  "use": ["글이나 보고서 안의 사진, 도표", "두 장을 나란히 비교해 보여 줄 때"],
+  "avoid": ["여러 장을 넘겨 보는 갤러리는 lightbox를 쓴다", "장식 배경 이미지"],
+  "tags": ["image", "caption", "source", "credit", "zoom", "popover"],
+  "classes": {
+    "gy-figure": "필수 기본 클래스(figure 요소)",
+    "gy-figure-source": "출처. figcaption 안에 둔다",
+    "gy-figure-zoom": "이미지를 감싸는 확대 버튼. popovertarget으로 아래 큰 그림을 연다",
+    "gy-figure-full": "확대된 그림을 담는 popover 상자",
+    "data-frame": "도표용 여백과 테두리",
+    "data-cols=2": "두 장 나란히. 좁아지면 세로로",
+    "data-ratio": "wide(21:9) | video(16:9) | square"
+  },
+  "a11y": "확대 버튼에는 무엇을 크게 보는지 aria-label로 쓴다. 확대 창은 Esc나 바깥을 누르면 닫힌다."
+}

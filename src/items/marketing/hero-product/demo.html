@@ -1,0 +1,53 @@
+<!-- @example 아래로 넓은 화면 | wide -->
+<section class="gy-hero-product">
+  <div class="gy-hero-product-in">
+    <h1 class="gy-hero-product-title">전화 없이 끝내는 오늘 배차</h1>
+    <div class="gy-hero-product-lead">
+      <p>기사와 화물을 한 시간표에 놓고 빈 시간만 고르세요. 배정하면 기사 휴대폰으로 바로 전달됩니다.</p>
+      <div class="gy-row"><a href="#try" class="gy-btn" data-variant="primary" data-size="lg">우리 차량으로 시작하기</a><a href="#price" class="gy-btn" data-variant="ghost" data-size="lg">요금 보기</a></div>
+    </div>
+    <form class="gy-hero-product-ui" aria-label="배차 시간표 체험">
+      <div class="gy-hero-product-bar"><b>3월 7일 토요일</b><span>빈 시간을 눌러 화물을 배정해 보세요</span></div>
+      <div class="gy-hero-product-board">
+        <div class="gy-hero-product-hours" aria-hidden="true"><span>08시</span><span>10시</span><span>12시</span><span>14시</span><span>16시</span></div>
+        <fieldset class="gy-hero-product-lane"><legend>김도현 <small>1톤 냉장</small></legend>
+          <span class="gy-hero-product-job" style="--at:1;--len:3">가락시장 → 분당</span>
+          <label class="gy-hero-product-slot" data-slot="a" style="--at:4;--len:3"><input type="radio" name="slot" checked><span>11시부터 14시</span></label>
+          <span class="gy-hero-product-job" style="--at:7;--len:4">용인 → 수원</span></fieldset>
+        <fieldset class="gy-hero-product-lane"><legend>박서연 <small>2.5톤</small></legend>
+          <label class="gy-hero-product-slot" data-slot="b" style="--at:1;--len:2"><input type="radio" name="slot"><span>8시부터 10시</span></label>
+          <span class="gy-hero-product-job" style="--at:3;--len:5">이천 → 평택 → 천안</span>
+          <label class="gy-hero-product-slot" data-slot="c" style="--at:8;--len:3"><input type="radio" name="slot"><span>15시부터 18시</span></label></fieldset>
+        <fieldset class="gy-hero-product-lane"><legend>이준호 <small>5톤 윙바디</small></legend>
+          <span class="gy-hero-product-job" style="--at:1;--len:6">인천항 → 안성</span>
+          <label class="gy-hero-product-slot" data-slot="d" style="--at:7;--len:4"><input type="radio" name="slot"><span>14시부터 18시</span></label></fieldset>
+      </div>
+      <output class="gy-hero-product-result">
+        <span class="gy-hero-product-pick" data-for="a"><b>딸기 40상자</b> 성남 물류센터까지 38분, 김도현 기사</span>
+        <span class="gy-hero-product-pick" data-for="b"><b>사무용 의자 24개</b> 판교까지 52분, 박서연 기사</span>
+        <span class="gy-hero-product-pick" data-for="c"><b>인쇄용지 6팔레트</b> 파주까지 1시간 20분, 박서연 기사</span>
+        <span class="gy-hero-product-pick" data-for="d"><b>타일 180상자</b> 오산까지 44분, 이준호 기사</span>
+        <button type="reset" class="gy-btn" data-size="sm">처음으로</button>
+      </output>
+    </form>
+  </div>
+</section>
+<!-- @example 옆으로 이어지는 화면 | wide -->
+<section class="gy-hero-product" data-layout="side">
+  <div class="gy-hero-product-in">
+    <h1 class="gy-hero-product-title">책 한 권이 어디 있는지 바로 압니다</h1>
+    <div class="gy-hero-product-lead">
+      <p>동네 작은도서관 열한 곳의 책장을 하나로 찾고, 가까운 곳에서 받아 갑니다.</p>
+      <div class="gy-row"><a href="#join" class="gy-btn" data-variant="primary" data-size="lg">회원증 만들기</a></div>
+    </div>
+    <form class="gy-hero-product-ui" aria-label="도서 찾기 체험">
+      <div class="gy-hero-product-bar"><b>나무를 심은 사람</b><span>받을 곳을 고르세요</span></div>
+      <div class="gy-hero-product-list">
+        <label><input type="radio" name="lib" checked><span><b>정릉 숲속도서관</b><small>걸어서 6분, 지금 대출 가능</small></span></label>
+        <label><input type="radio" name="lib"><span><b>길음 어린이도서관</b><small>걸어서 14분, 지금 대출 가능</small></span></label>
+        <label><input type="radio" name="lib"><span><b>아리랑 정보도서관</b><small>버스 11분, 3월 10일 반납 예정</small></span></label>
+        <label><input type="radio" name="lib"><span><b>삼선 마을문고</b><small>버스 15분, 예약 대기 2명</small></span></label>
+      </div>
+    </form>
+  </div>
+</section>

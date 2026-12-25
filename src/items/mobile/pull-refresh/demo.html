@@ -1,0 +1,20 @@
+<!-- @example 당겨서 새로고침 | wide -->
+<div class="gy-device-frame" data-device="plain" style="--gy-device-h: 480px"><div class="gy-device-frame-screen">
+  <header class="gy-app-bar" data-align="start"><span></span><h1 class="gy-app-bar-title">가마 상태</h1><div class="gy-app-bar-end"><button type="button" class="gy-app-bar-btn" data-refresh="kiln" aria-label="새로고침"><gy-icon name="refresh-cw"></gy-icon></button></div></header>
+  <gy-pull-refresh id="kiln">
+    <ul style="list-style: none; padding: 0.25rem 0 1.5rem">
+      <li><div class="gy-list-row" data-size="airy"><span class="gy-list-row-body"><strong>1번 가마</strong><small>식히는 중, 내일 오전 9시에 열 수 있어요</small></span><span class="gy-list-row-end"><strong>412°</strong></span></div></li>
+      <li><div class="gy-list-row" data-size="airy"><span class="gy-list-row-body"><strong>2번 가마</strong><small>비어 있음, 바로 예약 가능</small></span><span class="gy-list-row-end"><strong>18°</strong></span></div></li>
+      <li><div class="gy-list-row" data-size="airy"><span class="gy-list-row-body"><strong>3번 가마</strong><small>재벌구이 7시간째</small></span><span class="gy-list-row-end"><strong id="kiln-3">1,240°</strong></span></div></li>
+      <li><div class="gy-list-row" data-size="airy"><span class="gy-list-row-body"><strong>건조실</strong><small>습도 46%, 접시 12점</small></span><span class="gy-list-row-end"><strong>27°</strong></span></div></li>
+    </ul>
+  </gy-pull-refresh>
+</div></div>
+<script>
+document.getElementById('kiln').addEventListener('gy-refresh', (e) => {
+  e.detail.waitUntil(new Promise((done) => setTimeout(() => {
+    document.getElementById('kiln-3').textContent = (1240 + Math.floor(Math.random() * 20)).toLocaleString('ko-KR') + '°';
+    done();
+  }, 1200)));
+});
+</script>

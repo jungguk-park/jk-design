@@ -1,0 +1,18 @@
+{
+  "kind": "media",
+  "title": "디더링",
+  "summary": "사진을 적은 색의 픽셀 무늬로 바꾼다. 옛 컴퓨터 화면과 리소 인쇄의 질감이 난다.",
+  "use": ["용량이 작은 사진도 의도된 질감으로 보이게 할 때", "픽셀 무드의 목록, 표지"],
+  "avoid": ["글자가 들어 있는 화면 캡처"],
+  "tags": ["dither", "pixel", "retro", "print", "video"],
+  "touch": "디더링 상태로 보인다.",
+  "reduced": "디더링 상태로 정지한다.",
+  "params": {
+    "pixel": { "type": "number", "default": 3, "min": 1, "max": 12, "step": 1, "desc": "픽셀 크기(px)" },
+    "pattern": { "type": "enum", "default": "bayer", "options": ["bayer", "noise", "line"], "desc": "무늬" },
+    "palette": { "type": "enum", "default": "duo", "options": ["duo", "theme", "source"], "desc": "두 색, 테마 네 색, 사진 색" },
+    "ink": { "type": "color", "default": "fx-2", "desc": "어두운 색(라이트)" },
+    "paper": { "type": "color", "default": "fx-bg", "desc": "종이 색" },
+    "contrast": { "type": "number", "default": 1.2, "min": 0.6, "max": 2.4, "step": 0.05, "desc": "명암 대비" }
+  }
+}

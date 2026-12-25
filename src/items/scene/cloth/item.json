@@ -1,0 +1,19 @@
+{
+  "kind": "fx",
+  "title": "바람에 날리는 천",
+  "summary": "바람과 중력을 계산해 움직이는 천. 기본 무늬는 조각보이고, 사진이나 로고를 넣으면 깃발이나 걸개가 된다.",
+  "use": ["브랜드 깃발, 행사 걸개, 직물 상품 소개", "사진 한 장을 살아 있게 보여 줄 때"],
+  "avoid": ["글자가 많은 그림은 주름 때문에 읽기 어렵다"],
+  "tags": ["3d", "three", "cloth", "fabric", "flag", "physics", "image", "korean", "jogakbo"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 2, "step": 0.1, "desc": "바람이 변하는 속도" },
+    "hang": { "type": "enum", "default": "line", "options": ["line", "pole"], "desc": "line은 위쪽 봉에 널기, pole은 왼쪽 깃대에 달기" },
+    "wind": { "type": "number", "default": 1, "min": 0, "max": 2.5, "step": 0.1, "desc": "바람 세기" },
+    "src": { "type": "string", "default": "", "desc": "천에 넣을 그림 주소. 비우면 조각보 무늬" },
+    "ratio": { "type": "number", "default": 1.5, "min": 0.5, "max": 3, "step": 0.05, "desc": "천의 가로/세로 비율" },
+    "sheer": { "type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "빛이 비치는 정도(모시처럼)" },
+    "seed": { "type": "number", "default": 3, "min": 1, "max": 99, "step": 1, "desc": "조각보 배치" }
+  },
+  "touch": "손가락이 지나간 자리로 바람이 분다.",
+  "reduced": "바람에 살짝 부푼 상태로 멈춘다."
+}

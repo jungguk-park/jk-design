@@ -1,0 +1,19 @@
+gy-before-after { --_x: 50%; position: relative; display: grid; gap: 0.5rem; border-radius: var(--gy-r-card); }
+gy-before-after > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+gy-before-after[ready] { gap: 0; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+gy-before-after[ready][vertical] { touch-action: pan-x; cursor: ns-resize; }
+gy-before-after[ready] > * { grid-area: 1 / 1; min-width: 0; }
+gy-before-after[ready] > :nth-child(1) { clip-path: inset(0 calc(100% - var(--_x)) 0 0); z-index: 1; }
+gy-before-after[ready][vertical] > :nth-child(1) { clip-path: inset(0 0 calc(100% - var(--_x)) 0); }
+.gy-before-after-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.gy-before-after-bar { position: absolute; z-index: 2; inset: 0 auto 0 var(--_x); width: 2px; margin-inline-start: -1px; background: oklch(1 0 0); box-shadow: 0 0 0 1px oklch(0 0 0 / 0.14); pointer-events: none; }
+[vertical] > .gy-before-after-bar { inset: var(--_x) 0 auto 0; width: auto; height: 2px; margin: -1px 0 0; }
+.gy-before-after-bar::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 2.75rem; height: 2.75rem; translate: -50% -50%; border-radius: 50%; background: oklch(1 0 0); box-shadow: 0 0 0 1px oklch(0 0 0 / 0.1), 0 4px 14px oklch(0 0 0 / 0.28); transition: scale var(--gy-dur-2) var(--gy-spring); }
+.gy-before-after-bar > svg { position: absolute; max-width: none; inset: 50% auto auto 50%; width: 1.5rem; height: 1.5rem; translate: -50% -50%; color: oklch(0.2 0 0); }
+[vertical] > .gy-before-after-bar > svg { rotate: 90deg; }
+gy-before-after[data-drag] > .gy-before-after-bar::before { scale: 0.88; }
+.gy-before-after-range:focus-visible ~ .gy-before-after-bar::before { outline: 3px solid var(--gy-focus); outline-offset: 3px; }
+.gy-before-after-tag { position: relative; z-index: 2; place-self: start; margin: 0.85rem; padding: 0.3em 0.75em; border-radius: var(--gy-r-sm); background: oklch(0.15 0 0 / 0.66); color: oklch(1 0 0); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); pointer-events: none; transition: opacity var(--gy-dur-2); }
+.gy-before-after-tag[data-side="after"] { place-self: start end; }
+[vertical] > .gy-before-after-tag[data-side="after"] { place-self: end start; }
+.gy-before-after-tag[data-off] { opacity: 0; }

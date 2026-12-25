@@ -1,0 +1,2 @@
+.gy-stack-cards:not(.is-flat) > * { position: sticky; top: calc(var(--_top) + var(--_i) * var(--_gap)); transform-origin: 50% 0; will-change: scale; }
+.gy-stack-cards:not(.is-flat) > *::after { content: ""; position: absolute; inset: calc(-1 * var(--gy-border)); border-radius: inherit; background: var(--gy-bg); opacity: var(--_dim, 0); pointer-events: none; }

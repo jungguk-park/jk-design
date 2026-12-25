@@ -1,0 +1,21 @@
+<!-- @example 예약 목록 정렬과 보기 전환 -->
+<style>
+  .holds { list-style: none; margin: var(--gy-sp-5) 0 0; padding: 0; display: grid; gap: var(--gy-sp-3); max-width: 60rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+  .holds li { display: flex; flex-direction: column; justify-content: space-between; gap: var(--gy-sp-3); min-height: 9.5rem; padding: var(--gy-sp-5); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); }
+  .holds li[data-kind="읽는 중"] { background: var(--gy-primary); color: var(--gy-on-primary); border-color: transparent; }
+  .holds[data-view="list"] { grid-template-columns: 1fr; gap: var(--gy-sp-2); } .holds[data-view="list"] li { flex-direction: row; min-height: 0; align-items: center; }
+</style>
+<div class="gy-row">
+  <button type="button" class="gy-btn" onclick="const u=document.getElementById('holds');u.append(...[...u.children].sort((a,b)=>a.dataset.day-b.dataset.day))">반납일 순</button>
+  <button type="button" class="gy-btn" onclick="const u=document.getElementById('holds');u.append(...[...u.children].sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name,'ko')))">제목 순</button>
+  <button type="button" class="gy-btn" aria-pressed="false" onclick="this.ariaPressed=this.ariaPressed!=='true';for(const li of document.getElementById('holds').children)li.hidden=this.ariaPressed==='true'&&li.dataset.kind!=='읽는 중'">읽는 중만</button>
+  <button type="button" class="gy-btn" aria-pressed="false" onclick="this.ariaPressed=this.ariaPressed!=='true';document.getElementById('holds').dataset.view=this.ariaPressed==='true'?'list':''">줄로 보기</button>
+</div>
+<ul id="holds" class="holds" data-gy-flip>
+  <li data-day="12" data-kind="읽는 중" data-name="칼의 노래"><strong>칼의 노래</strong><span>12일까지</span></li>
+  <li data-day="3" data-kind="예약" data-name="아몬드"><strong>아몬드</strong><span>3일 받으러 가기</span></li>
+  <li data-day="21" data-kind="예약" data-name="토지 4"><strong>토지 4</strong><span>앞에 2명</span></li>
+  <li data-day="7" data-kind="읽는 중" data-name="동백꽃"><strong>동백꽃</strong><span>7일까지</span></li>
+  <li data-day="18" data-kind="예약" data-name="무진기행"><strong>무진기행</strong><span>앞에 1명</span></li>
+  <li data-day="9" data-kind="읽는 중" data-name="소나기"><strong>소나기</strong><span>9일까지</span></li>
+</ul>

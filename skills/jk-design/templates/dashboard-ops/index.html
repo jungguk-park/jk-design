@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko" data-theme="studio" data-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>6월 3일 새벽 배송 관제 | 새벽길</title>
+  <meta name="description" content="여섯 거점, 96대의 새벽 배송 진행 상황과 7시를 넘길 차량을 한 화면에서 봅니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    /* data colours follow the violet of the studio theme */
+    .ops, .gy-drawer { --gy-c1: var(--gy-primary); --gy-seq-0: var(--gy-primary-soft); --gy-seq-1: color-mix(in oklab, var(--gy-primary) 72%, var(--gy-text)); }
+    .ops { display: grid; gap: var(--gy-sp-4); }
+    .ops .gy-page-header { border: 0; padding-bottom: 0; }
+    .ops section[id] { scroll-margin-top: 5rem; }
+    .pair { display: grid; gap: var(--gy-sp-4); }
+    .pair > * { min-width: 0; }
+    @container (min-width: 68rem) { .pair { grid-template-columns: 3fr 2fr; } .pair[data-flip] { grid-template-columns: 2fr 3fr; } }
+    .gy-card-title { font-size: var(--gy-fs-lg); }
+    .gy-card-body > .gy-small { margin-bottom: var(--gy-sp-3); }
+    @media (scripting: none) { #night, .gy-filter-bar, .stat-go, #pause, #mode, #live, #more, #t-cars + label { display: none; } gy-chart th { text-align: start; } gy-chart table { width: 100%; font-size: var(--gy-fs-sm); text-align: start; } }
+    .skip:not(:focus) { position: absolute; clip-path: inset(50%); }
+    .live { display: inline-flex; align-items: center; gap: var(--gy-sp-2); font-size: var(--gy-fs-sm); color: var(--gy-text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .live::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--gy-success); }
+    .live[data-off]::before { border-radius: 1px; background: var(--gy-text-3); }
+
+    /* the night: one row of ten-minute columns from 23:00 to 07:30 */
+    .night { --h: 17rem; position: relative; border-radius: var(--gy-r-lg); overflow: clip; border: var(--gy-border) solid var(--gy-line); }
+    .night:has(input:focus-visible) { outline: 2px solid var(--gy-focus); outline-offset: 3px; }
+    .night-sky { display: flex; height: var(--h); }
+    .night-sky > i { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+    .night-sky > i[data-mode] { --sky: color-mix(in oklab, var(--gy-bg), var(--gy-scrim) 35%); background: var(--sky); }
+    .night-sky > i:not([data-mode]) { background: var(--gy-surface); }
+    .night-sky > i[data-dawn="1"] { background: color-mix(in oklab, var(--gy-warning) 16%, var(--gy-bg)); }
+    .night-sky > i[data-dawn="2"] { background: color-mix(in oklab, var(--gy-warning) 42%, var(--gy-bg)); }
+    .night-sky > i[data-dawn="3"] { background: color-mix(in oklab, var(--gy-warning) 30%, var(--gy-surface)); }
+    .night-sky > i[data-dawn="4"] { background: color-mix(in oklab, var(--gy-warning) 11%, var(--gy-surface)); }
+    .night-sky b { display: block; margin-inline: 9%; height: calc(var(--v) * var(--s, 1) * 1%); background: var(--gy-primary); border-radius: 2px 2px 0 0; transition: height var(--gy-dur-3) var(--gy-ease); }
+    .night-sky [data-next] b { background: color-mix(in oklab, var(--gy-primary) 38%, transparent); }
+    .night-sky [data-late] b { background: var(--gy-danger); }
+    .night-clock { position: absolute; inset: var(--gy-sp-5) auto auto var(--gy-sp-5); background: none; pointer-events: none; }
+    .night-clock strong { display: block; font-size: clamp(3rem, 1.5rem + 5cqi, 5.5rem); font-weight: var(--gy-fw-display); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .night-clock span { display: block; margin-top: var(--gy-sp-2); font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    .night-mark { position: absolute; top: 0; height: var(--h); left: var(--x); border-inline-start: 1px dashed var(--gy-text-3); pointer-events: none; }
+    .night-mark span { position: absolute; top: var(--gy-sp-3); inset-inline-end: var(--gy-sp-2); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); white-space: nowrap; color: var(--gy-text-2); }
+    .night-head { position: absolute; top: 0; height: var(--h); left: var(--x); width: 2px; translate: -1px; background: var(--gy-primary); pointer-events: none; }
+    .night-head::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1rem; height: 2.25rem; translate: -50% -50%; border: 2px solid var(--gy-surface); border-radius: var(--gy-r-full); background: var(--gy-primary); }
+    .night input { position: absolute; inset: 0 0 auto; width: 100%; height: var(--h); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+    .night-hours { display: flex; background: var(--gy-surface); border-top: var(--gy-border) solid var(--gy-line); font-size: var(--gy-fs-xs); color: var(--gy-text-3); font-variant-numeric: tabular-nums; }
+    .night-hours > span { flex: 60 1 0; min-width: 0; padding: var(--gy-sp-1) var(--gy-sp-1); border-inline-start: 1px solid var(--gy-line); white-space: nowrap; }
+    .night-hours > span:first-child { border: 0; }
+    .night-hours > span:last-child { flex-grow: 30; }
+    .night-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gy-sp-2) var(--gy-sp-5); min-height: 2.25rem; margin-top: var(--gy-sp-2); font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    .key { display: inline-flex; align-items: center; gap: .45rem; }
+    .key::before { content: ""; width: .7rem; height: .7rem; border-radius: 2px; background: var(--k); }
+    .night-mark[data-sun] span { inset-inline: var(--gy-sp-2) auto; }
+    @container (max-width: 40rem) { .night { --h: 14rem; --s: .8; } .night-mark[data-sun] span { display: none; } }
+
+    .prog { display: grid; grid-template-columns: 5rem auto; align-items: center; gap: var(--gy-sp-2); justify-content: start; font-variant-numeric: tabular-nums; }
+    .prog i { height: .4rem; border-radius: 1rem; background: linear-gradient(var(--gy-primary) 0 0) 0 / calc(var(--v) * 1%) no-repeat var(--gy-surface-3); }
+    .plate { padding: 0; border: 0; background: none; font-weight: var(--gy-fw-bold); text-decoration: underline; text-decoration-color: var(--gy-line-2); text-underline-offset: .25em; white-space: nowrap; min-height: 1.75rem; }
+    .plate:hover { color: var(--gy-primary-text); }
+    .late { color: var(--gy-danger-text); font-weight: var(--gy-fw-bold); }
+    .stat-go { padding: 0; border: 0; background: none; color: var(--gy-primary-text); font-size: var(--gy-fs-xs); text-decoration: underline; text-underline-offset: .2em; min-height: 1.5rem; }
+    @media (pointer: coarse) { .plate, .stat-go { min-height: 2.75rem; } }
+  </style>
+</head>
+<body>
+<a class="gy-btn skip" href="#main">본문 바로가기</a>
+<div class="gy-app-shell">
+  <nav class="gy-app-shell-side" id="side" popover aria-label="주 메뉴">
+    <a class="gy-app-shell-brand" href="#main"><gy-icon name="truck"></gy-icon><span>새벽길</span></a>
+    <a class="gy-app-shell-link" href="#night" aria-current="page"><gy-icon name="moon"></gy-icon><span>오늘 밤</span></a>
+    <a class="gy-app-shell-link" href="#region"><gy-icon name="map-pin"></gy-icon><span>지역</span></a>
+    <a class="gy-app-shell-link" href="#hub"><gy-icon name="warehouse"></gy-icon><span>거점</span></a>
+    <a class="gy-app-shell-link" href="#cars"><gy-icon name="route"></gy-icon><span>차량</span><em id="nav-cars">96</em></a>
+    <h2>근무</h2>
+    <p class="gy-small gy-muted" style="padding-inline:var(--gy-sp-3)">관제 한지우<br>밤 10시부터 아침 8시</p>
+  </nav>
+  <header class="gy-app-shell-head">
+    <button type="button" class="gy-app-shell-toggle" popovertarget="side" aria-label="메뉴 열기"><gy-icon name="menu"></gy-icon></button>
+    <strong>관제</strong>
+    <span class="live" id="live">받는 중</span>
+    <button type="button" class="gy-btn" data-size="sm" id="pause">잠시 멈춤</button>
+    <button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon id="mode" aria-label="밝기 바꾸기"><gy-icon name="sun-moon"></gy-icon></button>
+  </header>
+
+  <main class="gy-app-shell-main ops" id="main">
+    <header class="gy-page-header">
+      <div class="gy-page-header-title"><h1>6월 3일 수요일 새벽 배송</h1></div>
+      <p class="gy-page-header-meta" id="lead">새벽 4시 12분 현재 96대 가운데 12대가 7시를 넘길 것 같습니다.</p>
+    </header>
+
+    <form class="gy-filter-bar" id="filter" role="search" aria-label="차량 고르기">
+      <label class="gy-filter-bar-search"><span class="gy-sr">차량 번호나 기사 이름</span><gy-icon name="search"></gy-icon><input type="search" name="q" placeholder="차량 번호나 기사 이름" autocomplete="off"></label>
+      <label class="gy-filter-bar-field"><span>거점</span><select name="hub"><option value="">전체</option></select></label>
+      <label class="gy-filter-bar-field"><span>지역</span><select name="region"><option value="">전체</option></select></label>
+      <label class="gy-filter-bar-field"><span>짐칸</span><select name="temp"><option value="">전체</option><option>냉장</option><option>냉동</option><option>상온</option></select></label>
+      <label class="gy-filter-bar-field"><span>상태</span><select name="state"><option value="">전체</option><option value="late">7시 넘길 차</option><option value="warm">온도 벗어남</option><option value="road">배송 중</option><option value="done">배송 끝</option></select></label>
+      <div class="gy-filter-bar-result"><span role="status" id="count"><strong>96대</strong> 모두 보는 중</span><span id="chips" class="gy-row" style="--gy-gap:var(--gy-sp-2)"></span><button type="reset" id="clear" hidden>조건 모두 지우기</button></div>
+    </form>
+
+    <section id="night" aria-labelledby="night-t">
+      <h2 class="gy-sr" id="night-t">밤 11시부터 아침 7시 반까지 10분마다 끝나는 배송</h2>
+      <div class="night">
+        <div class="night-sky" id="sky" aria-hidden="true"></div>
+        <div class="night-mark" data-sun style="--x:72.75%" aria-hidden="true"><span>해 뜸 5:11</span></div>
+        <div class="night-mark" style="--x:94.12%" aria-hidden="true"><span>약속 7:00</span></div>
+        <div class="night-clock" data-mode="dark" aria-hidden="true"><strong id="clock">04:12</strong><span id="clock-note">3,000곳 넘게 도는 밤</span></div>
+        <div class="night-head" id="head" aria-hidden="true"></div>
+        <input type="range" id="scrub" min="0" max="510" step="1" value="312" aria-label="되감아 볼 시각" aria-valuetext="새벽 4시 12분">
+        <div class="night-hours" aria-hidden="true"><span>23시</span><span>0시</span><span>1시</span><span>2시</span><span>3시</span><span>4시</span><span>5시</span><span>6시</span><span>7시</span></div>
+      </div>
+      <div class="night-foot">
+        <span class="key" style="--k:var(--gy-primary)">끝낸 배송</span>
+        <span class="key" style="--k:color-mix(in oklab,var(--gy-primary) 38%,var(--gy-surface))">남은 배송 예상</span>
+        <span class="key" style="--k:var(--gy-danger)">7시를 넘길 배송</span>
+        <button type="button" class="gy-btn" data-size="sm" data-variant="soft" id="tonow" hidden>지금으로 돌아오기</button>
+        <span class="gy-subtle" id="hint">띠를 끌면 지난 시각으로 되감습니다.</span>
+        <button type="button" class="gy-btn" data-size="sm" id="copy" style="margin-inline-start:auto"><gy-icon name="copy"></gy-icon>인수인계 글 복사</button>
+      </div>
+    </section>
+
+    <div class="gy-stats" role="group" aria-label="지금 상황" style="--gy-min:12.5rem">
+      <div class="gy-stat"><span class="gy-stat-label">끝낸 배송</span><span class="gy-stat-value"><span id="s-done">2,030</span><small id="s-total"> / 3,314곳</small></span><span class="gy-stat-foot"><span class="gy-stat-delta" id="s-gap" data-trend="down" data-tone="bad">102곳 뒤처짐</span><span class="gy-stat-note">이 시각 계획과 견준 차이</span></span></div>
+      <div class="gy-stat"><span class="gy-stat-label">7시를 넘길 차</span><span class="gy-stat-value"><span id="s-late">12</span><small>대</small></span><span class="gy-stat-foot"><span class="gy-stat-note" id="s-late-n">배송지 22곳</span><button type="button" class="stat-go" data-go="late">이 차들만 보기</button></span></div>
+      <div class="gy-stat"><span class="gy-stat-label">짐칸 온도가 벗어난 차</span><span class="gy-stat-value"><span id="s-warm">8</span><small>대</small></span><span class="gy-stat-foot"><span class="gy-stat-note">냉장 0~5℃, 냉동 -18℃ 아래</span><button type="button" class="stat-go" data-go="warm">이 차들만 보기</button></span></div>
+    </div>
+
+    <div class="pair">
+      <section class="gy-card" aria-labelledby="t-line">
+        <div class="gy-card-body"><h2 class="gy-card-title" id="t-line">계획보다 3.1%p 뒤처졌습니다</h2><p class="gy-small gy-muted">전체 배송지 가운데 끝낸 비율</p>
+          <gy-chart type="line" id="c-line" unit="%" highlight="실제" base="zero" height="300" label="계획과 실제 진행"><table><tr><th>시각</th><th>계획</th><th>실제</th></tr><tr><td>00:00</td><td>0</td><td>0</td></tr><tr><td>00:30</td><td>1.9</td><td>2.1</td></tr><tr><td>01:00</td><td>7.2</td><td>7.3</td></tr><tr><td>01:30</td><td>15.7</td><td>15.9</td></tr><tr><td>02:00</td><td>24.7</td><td>24.6</td></tr><tr><td>02:30</td><td>33.7</td><td>32.6</td></tr><tr><td>03:00</td><td>42.8</td><td>41.1</td></tr><tr><td>03:30</td><td>51.9</td><td>49.4</td></tr><tr><td>04:00</td><td>60.9</td><td>57.9</td></tr><tr><td>04:30</td><td>69.9</td><td></td></tr><tr><td>05:00</td><td>78.9</td><td></td></tr><tr><td>05:30</td><td>87.9</td><td></td></tr><tr><td>06:00</td><td>95.2</td><td></td></tr><tr><td>06:30</td><td>99.2</td><td></td></tr><tr><td>07:00</td><td>100</td><td></td></tr><tr><td>07:30</td><td>100</td><td></td></tr></table></gy-chart></div>
+      </section>
+      <section class="gy-card" id="region" aria-labelledby="t-map">
+        <div class="gy-card-body"><h2 class="gy-card-title" id="t-map">세종이 가장 불안합니다</h2><p class="gy-small gy-muted">지금 속도라면 7시를 넘길 배송지 비율. 제주는 배송하지 않습니다.</p>
+          <gy-chart type="korea-tiles" id="c-map" unit="%" label="지역별 7시 넘길 비율"><table><tr><th>시도</th><th>7시 넘길 비율</th></tr><tr><td>서울</td><td>1.2</td></tr><tr><td>인천</td><td>0</td></tr><tr><td>경기</td><td>0</td></tr><tr><td>강원</td><td>1.4</td></tr><tr><td>대전</td><td>0.8</td></tr><tr><td>세종</td><td>2.9</td></tr><tr><td>충남</td><td>1.9</td></tr><tr><td>충북</td><td>0</td></tr><tr><td>광주</td><td>0</td></tr><tr><td>전남</td><td>0</td></tr><tr><td>전북</td><td>0</td></tr><tr><td>대구</td><td>0</td></tr><tr><td>경북</td><td>2.3</td></tr><tr><td>울산</td><td>0</td></tr><tr><td>부산</td><td>0</td></tr><tr><td>경남</td><td>1.5</td></tr></table></gy-chart></div>
+      </section>
+    </div>
+
+    <div class="pair" data-flip id="hub">
+      <section class="gy-card" aria-labelledby="t-bar">
+        <div class="gy-card-body"><h2 class="gy-card-title" id="t-bar">늦을 곳은 김포 거점에 많습니다</h2><p class="gy-small gy-muted">제때 닿을 곳과 7시를 넘길 곳</p>
+          <gy-chart type="bar" orient="h" stack id="c-bar" unit="곳" format="comma" colors="var(--gy-c1),var(--gy-danger)" label="거점별 남은 배송지"><table><tr><th>거점</th><th>제때 닿을 곳</th><th>7시 넘길 곳</th></tr><tr><td>김포</td><td>357</td><td>8</td></tr><tr><td>이천</td><td>312</td><td>3</td></tr><tr><td>옥천</td><td>198</td><td>7</td></tr><tr><td>장성</td><td>139</td><td>0</td></tr><tr><td>칠곡</td><td>119</td><td>2</td></tr><tr><td>양산</td><td>137</td><td>2</td></tr></table></gy-chart></div>
+      </section>
+      <section class="gy-card" aria-labelledby="t-heat">
+        <div class="gy-card-body"><h2 class="gy-card-title" id="t-heat">옥천 거점은 4시대에 가장 밀렸습니다</h2><p class="gy-small gy-muted">끝낸 배송이 계획보다 늦은 평균 시간</p>
+          <gy-chart type="heatmap" id="c-heat" measure="밀린 시간" unit="분" height="290" label="거점과 시간대별 밀린 시간"><table><tr><th>거점</th><th>0시</th><th>1시</th><th>2시</th><th>3시</th><th>4시</th></tr><tr><td>김포</td><td>0.5</td><td>0.5</td><td>3.2</td><td>10.9</td><td>11.2</td></tr><tr><td>이천</td><td>0.4</td><td>0.4</td><td>1.2</td><td>2.7</td><td>6.8</td></tr><tr><td>옥천</td><td>0.4</td><td>0.5</td><td>3.5</td><td>18.3</td><td>26.1</td></tr><tr><td>장성</td><td>0.5</td><td>0.6</td><td>2.1</td><td>10</td><td>15.1</td></tr><tr><td>칠곡</td><td>0.4</td><td>0.4</td><td>0.6</td><td>0.5</td><td>0.5</td></tr><tr><td>양산</td><td>0.3</td><td>0.6</td><td>3</td><td>3.7</td><td>3.1</td></tr></table></gy-chart></div>
+      </section>
+    </div>
+
+    <section id="cars" aria-labelledby="t-cars">
+      <div class="gy-row gy-between" style="margin-bottom:var(--gy-sp-3)">
+        <h2 id="t-cars" style="font-size:var(--gy-fs-xl)">차량 <span class="gy-subtle gy-num" id="cars-n">96대</span></h2>
+        <label class="gy-row gy-small" style="--gy-gap:var(--gy-sp-1)"><span class="gy-muted">순서</span><select class="gy-select" data-size="sm" id="order" style="width:auto"><option value="end">늦게 끝날 차부터</option><option value="left">많이 남은 차부터</option><option value="plate">차량 번호순</option></select></label>
+      </div>
+      <div class="gy-table-wrap" data-stack>
+        <table class="gy-table" data-density="compact">
+          <caption class="gy-sr">차량별 진행 상황</caption>
+          <thead><tr><th scope="col">차량</th><th scope="col">기사</th><th scope="col">거점에서 지역</th><th scope="col">짐칸</th><th scope="col">끝낸 곳</th><th scope="col" data-num>끝날 시각</th><th scope="col">상태</th></tr></thead>
+          <tbody id="rows"><tr><th scope="row"><button type="button" class="plate gy-num" data-id="60">93사 7635</button></th><td data-label="기사">정재호</td><td data-label="거점에서 지역">옥천에서 세종</td><td data-label="짐칸"><span>냉장 <span class="gy-subtle gy-num">2℃</span></span></td><td data-label="끝낸 곳"><span class="prog"><i style="--v:46.666666666666664"></i>14 / 30</span></td><td data-label="끝날 시각" data-num=""><span class="late">07:30</span></td><td data-label="상태"><span class="gy-badge" data-tone="danger" data-dot="">3곳 늦음</span></td></tr><tr><th scope="row"><button type="button" class="plate gy-num" data-id="11">83아 2452</button></th><td data-label="기사">박지은</td><td data-label="거점에서 지역">김포에서 서울</td><td data-label="짐칸"><span>냉동 <span class="gy-subtle gy-num">-20.7℃</span></span></td><td data-label="끝낸 곳"><span class="prog"><i style="--v:48.57142857142857"></i>17 / 35</span></td><td data-label="끝날 시각" data-num=""><span class="late">07:22</span></td><td data-label="상태"><span class="gy-badge" data-tone="danger" data-dot="">3곳 늦음</span></td></tr><tr><th scope="row"><button type="button" class="plate gy-num" data-id="53">91바 4459</button></th><td data-label="기사">강상철</td><td data-label="거점에서 지역">옥천에서 충남</td><td data-label="짐칸"><span>냉동 <span class="gy-subtle gy-num">-20.7℃</span></span></td><td data-label="끝낸 곳"><span class="prog"><i style="--v:41.17647058823529"></i>14 / 34</span></td><td data-label="끝날 시각" data-num=""><span class="late">07:19</span></td><td data-label="상태"><span class="gy-badge" data-tone="danger" data-dot="">2곳 늦음</span></td></tr><tr><th scope="row"><button type="button" class="plate gy-num" data-id="33">85자 7673</button></th><td data-label="기사">박현우</td><td data-label="거점에서 지역">이천에서 강원</td><td data-label="짐칸"><span>냉동 <span class="gy-subtle gy-num">-20.1℃</span></span></td><td data-label="끝낸 곳"><span class="prog"><i style="--v:46.34146341463415"></i>19 / 41</span></td><td data-label="끝날 시각" data-num=""><span class="late">07:16</span></td><td data-label="상태"><span class="gy-badge" data-tone="danger" data-dot="">3곳 늦음</span></td></tr><tr><th scope="row"><button type="button" class="plate gy-num" data-id="76">85사 5164</button></th><td data-label="기사">이현우</td><td data-label="거점에서 지역">칠곡에서 경북</td><td data-label="짐칸"><span>냉동 <span class="gy-subtle gy-num">-19.8℃</span></span></td><td data-label="끝낸 곳"><span class="prog"><i style="--v:48.38709677419355"></i>15 / 31</span></td><td data-label="끝날 시각" data-num=""><span class="late">07:13</span></td><td data-label="상태"><span class="gy-badge" data-tone="danger" data-dot="">2곳 늦음</span></td></tr><tr><th scope="row"><button type="button" class="plate gy-num" data-id="7">91바 6006</button></th><td data-label="기사">윤미란</td><td data-label="거점에서 지역">김포에서 서울</td><td data-label="짐칸"><span>냉장 <span class="gy-subtle gy-num">3.2℃</span></span></td><td data-label="끝낸 곳"><span class="prog"><i style="--v:42.857142857142854"></i>18 / 42</span></td><td data-label="끝날 시각" data-num=""><span class="late">07:13</span></td><td data-label="상태"><span class="gy-badge" data-tone="danger" data-dot="">3곳 늦음</span></td></tr></tbody>
+        </table>
+      </div>
+      <div class="gy-row" style="justify-content:center;margin-top:var(--gy-sp-3)"><button type="button" class="gy-btn" id="more">차량 더 보기</button></div>
+    </section>
+  </main>
+
+  <nav class="gy-app-shell-tabs" aria-label="빠른 이동">
+    <a href="#night" aria-current="page"><gy-icon name="moon"></gy-icon>오늘 밤</a>
+    <a href="#region"><gy-icon name="map-pin"></gy-icon>지역</a>
+    <a href="#hub"><gy-icon name="warehouse"></gy-icon>거점</a>
+    <a href="#cars"><gy-icon name="route"></gy-icon>차량</a>
+  </nav>
+</div>
+
+<dialog class="gy-drawer" id="car" aria-labelledby="car-t" closedby="any">
+  <header class="gy-drawer-head">
+    <h2 id="car-t">차량</h2>
+    <button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="닫기" commandfor="car" command="close"><gy-icon name="x"></gy-icon></button>
+  </header>
+  <div class="gy-drawer-body gy-stack" style="--gy-gap:var(--gy-sp-5)">
+    <div id="car-state"></div>
+    <dl class="gy-desc-list" id="car-info" style="--gy-term:6.5rem"></dl>
+    <div><h3 style="font-size:var(--gy-fs-md)" id="car-temp-t">짐칸 온도</h3>
+      <gy-chart type="line" id="car-temp" unit="℃" base="data" height="170" label="짐칸 온도" style="margin-top:var(--gy-sp-4)"></gy-chart></div>
+    <div><h3 style="font-size:var(--gy-fs-md);margin-bottom:var(--gy-sp-3)">오늘 밤 기록</h3><ol class="gy-timeline" id="car-log"></ol></div>
+  </div>
+  <footer class="gy-drawer-foot">
+    <button type="button" class="gy-btn" id="car-msg">기사에게 알리기</button>
+    <button type="button" class="gy-btn" data-variant="primary" id="car-help">지원 차량 보내기</button>
+  </footer>
+</dialog>
+<gy-toast position="top"></gy-toast>
+
+<script>
+/* ---------- sample night. Replace ROUTES with your own feed; everything below only reads it. ---------- */
+const PROMISE = 480, END = 510; // minutes after 23:00
+let seed = 37; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)];
+const HUBS = { 김포: ['서울', '인천', '경기', '서울'], 이천: ['경기', '서울', '강원', '경기'], 옥천: ['대전', '세종', '충남', '충북'], 장성: ['광주', '전남', '전북'], 칠곡: ['대구', '경북', '울산'], 양산: ['부산', '경남', '울산'] };
+const SIZE = { 김포: 27, 이천: 24, 옥천: 14, 장성: 10, 칠곡: 10, 양산: 11 };
+const TOWN = { 서울: ['마포구 합정동', '성북구 정릉동', '송파구 방이동', '강서구 화곡동'], 인천: ['부평구 산곡동', '연수구 송도동'], 경기: ['고양시 행신동', '용인시 죽전동', '성남시 정자동', '하남시 미사동'], 강원: ['원주시 단계동', '춘천시 퇴계동'], 대전: ['유성구 봉명동', '서구 둔산동'], 세종: ['도담동', '새롬동'], 충남: ['천안시 불당동', '아산시 배방읍'], 충북: ['청주시 율량동', '충주시 연수동'], 광주: ['북구 용봉동', '남구 봉선동'], 전남: ['순천시 조례동', '목포시 옥암동'], 전북: ['전주시 효자동', '익산시 영등동'], 대구: ['수성구 범어동', '달서구 상인동'], 경북: ['구미시 옥계동', '포항시 양덕동'], 울산: ['남구 무거동', '북구 매곡동'], 부산: ['해운대구 좌동', '사하구 하단동'], 경남: ['창원시 상남동', '김해시 내외동'] };
+const WHY = { 김포: '공동현관 비밀번호가 바뀌어 기다림', 이천: '3번 문 상차가 늦게 끝남', 옥천: '경부고속도로 안개로 천천히 이동', 장성: '승강기 점검으로 계단 이동', 칠곡: '냉동기를 껐다 켜느라 멈춤', 양산: '남해고속도로 공사로 한 차로만 열림' };
+const ROUTES = [];
+for (const hub in HUBS) for (let i = 0; i < SIZE[hub]; i++) {
+  const n = 26 + Math.floor(rnd() * 17), start = 58 + Math.floor(rnd() * 70), end = 392 + Math.floor(rnd() * 72), bad = rnd() < (hub === '옥천' ? .6 : .17), hold = bad ? 26 + Math.floor(rnd() * 30) : 0;
+  const plan = Array.from({ length: n }, (_, k) => start + (end - start) * (k + 1) / n);
+  ROUTES.push({ id: ROUTES.length, hub, region: HUBS[hub][i % HUBS[hub].length], temp: pick(['냉장', '냉장', '냉장', '냉동', '상온']),
+    plate: `${pick(['81', '83', '85', '90', '91', '93'])}${pick(['바', '사', '아', '자'])} ${1000 + Math.floor(rnd() * 8999)}`,
+    name: pick([...'김이박최정강조윤장임한오서신권']) + pick(['재호', '도현', '은비', '하늘', '말순', '민재', '성훈', '지은', '영수', '태경', '미란', '현우', '상철', '보람']),
+    n, start, end, plan, slack: plan.map(() => (rnd() - .55) * 5), at: 150 + Math.floor(rnd() * 150), hold, help: 0, warmAt: rnd() < .045 ? 200 + Math.floor(rnd() * 100) : 999 });
+}
+ROUTES.forEach((r) => { if (r.temp === '상온') r.warmAt = 999; });
+/* when stop k ends, as known at time t: a hold only counts once it has happened */
+const when = (r, k, t) => {
+  const w = r.plan[k] + r.slack[k] + (r.hold && r.at <= t && r.plan[k] >= r.at ? r.hold : 0);
+  return r.help && r.help <= t && w > r.help ? Math.max(r.help, w - 45) : w; // a helper only speeds up what is still left
+};
+const look = (r, t) => {
+  let done = 0, late = 0, plan = 0; for (let k = 0; k < r.n; k++) { const w = when(r, k, t); if (w <= t) done++; if (w > PROMISE) late++; if (r.plan[k] <= t) plan++; }
+  const end = when(r, r.n - 1, t), warm = t >= r.warmAt && t < r.warmAt + 110 && done < r.n;
+  return { r, done, late, plan, end, warm, state: done === r.n ? 'done' : t < r.start - 30 ? 'wait' : t < r.start ? 'load' : 'road' };
+};
+const degree = (r, t) => { const b = r.temp === '냉장' ? 2.6 : r.temp === '냉동' ? -20.4 : 17; const d = t - r.warmAt; return +(b + Math.sin(t / 23 + r.id) * .6 + (d > -10 && d < 120 ? Math.min(1, (d + 10) / 30) * 4.6 : 0)).toFixed(1); };
+
+const $ = (id) => document.getElementById(id), nf = (n) => Math.round(n).toLocaleString('ko-KR');
+const hhmm = (m) => { m = Math.round(m) + 1380; return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const say = (m) => { m = Math.round(m) + 1380; const h = Math.floor(m / 60) % 24; return `${h === 23 ? '밤' : h < 6 ? '새벽' : '아침'} ${h === 23 ? 11 : h || 12}시${m % 60 ? ` ${m % 60}분` : ''}`; };
+const put = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
+const text = (id, s) => { if ($(id).textContent !== s) $(id).textContent = s; };
+const josa = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? a : b);
+
+/* ---------- state ---------- */
+const FEW = innerWidth < 640 ? 6 : 12;
+let now = 312, t = now, playing = true, shown = FEW, openId = null;
+const form = $('filter'), f = () => Object.fromEntries(new FormData(form));
+const LABEL = { late: '7시 넘길 차', warm: '온도 벗어남', road: '배송 중', done: '배송 끝' };
+const TONE = { wait: ['neutral', '출발 전'], load: ['info', '상차 중'], road: ['primary', '배송 중'], done: ['success', '배송 끝'] };
+const badge = (v) => v.late && v.state !== 'done' ? `<span class="gy-badge" data-tone="danger" data-dot>${v.late}곳 늦음</span>` : v.warm ? '<span class="gy-badge" data-tone="warning" data-dot>온도 벗어남</span>' : `<span class="gy-badge" data-tone="${TONE[v.state][0]}" data-dot>${TONE[v.state][1]}</span>`;
+Object.keys(HUBS).forEach((h) => form.hub.add(new Option(h, h)));
+Object.keys(TOWN).forEach((r) => form.region.add(new Option(r, r)));
+if (innerWidth > 1100) $('c-line').setAttribute('height', 410);
+document.querySelectorAll('gy-chart > table').forEach((x) => x.remove());
+
+$('sky').innerHTML = Array.from({ length: 51 }, (_, i) => { const m = i * 10, d = m >= 370 ? (m < 390 ? 4 : 0) : m >= 360 ? 3 : m >= 350 ? 2 : m >= 330 ? 1 : 0; return `<i ${m < 360 ? 'data-mode="dark"' : ''} ${d ? `data-dawn="${d}"` : ''}><b></b></i>`; }).join('');
+const cols = [...$('sky').children], rows = new Map();
+
+/* a chart being read by hand is left alone until the reader moves on */
+const draw = (id, data, label) => { const c = $(id); if (c.matches(':hover, :focus-within') && c._drawn) return; c._drawn = 1; c.setAttribute('data', JSON.stringify(data)); c.setAttribute('label', label); };
+const has = (r, q) => !q || (r.plate + r.name).replace(/\s/g, '').includes(q.replace(/\s/g, ''));
+
+function paint(force) {
+  const q = f(), base = ROUTES.filter((r) => (!q.hub || r.hub === q.hub) && (!q.region || r.region === q.region) && (!q.temp || r.temp === q.temp) && has(r, q.q)).map((r) => look(r, t));
+  const view = base.filter((v) => !q.state || (q.state === 'late' ? v.late > 0 : q.state === 'warm' ? v.warm : v.state === q.state));
+  const sum = (k) => view.reduce((a, v) => a + v[k], 0), total = view.reduce((a, v) => a + v.r.n, 0), done = sum('done'), late = view.filter((v) => v.late), gap = done - sum('plan');
+
+  /* the night */
+  const bin = new Array(51).fill(0); view.forEach((v) => { for (let k = 0; k < v.r.n; k++) bin[Math.min(50, Math.max(0, Math.floor(when(v.r, k, t) / 10)))]++; });
+  const top = Math.max(...bin, 1); bin.forEach((n, i) => { const c = cols[i]; c.style.setProperty('--v', n / top * 62); c.toggleAttribute('data-next', i * 10 >= t); c.toggleAttribute('data-late', i >= 48); });
+  $('head').style.setProperty('--x', t / END * 100 + '%'); text('clock', hhmm(t)); text('clock-note', t < now ? '되감아 보는 중' : view.length ? `${nf(total - done)}곳 남음` : '차량 없음');
+  $('scrub').value = t; $('scrub').setAttribute('aria-valuetext', say(t)); $('tonow').hidden = t >= now; $('hint').hidden = t < now;
+
+  /* sentence and figures */
+  text('lead', !view.length ? '조건에 맞는 차량이 없습니다.' : `${say(t)} 현재 ${nf(view.length)}대 가운데 ${late.length ? `${late.length}대가 7시를 넘길 것 같습니다.` : '7시를 넘길 차는 없습니다.'}`);
+  text('s-done', nf(done)); text('s-total', ` / ${nf(total)}곳`); text('s-late', String(late.length)); text('s-late-n', late.length ? `배송지 ${nf(sum('late'))}곳` : '모두 제때 닿습니다'); text('s-warm', String(view.filter((v) => v.warm).length));
+  $('s-gap').dataset.trend = gap < 0 ? 'down' : gap > 0 ? 'up' : 'flat'; $('s-gap').dataset.tone = gap < 0 ? 'bad' : 'good'; put($('s-gap'), gap ? `${nf(Math.abs(gap))}곳 ${gap < 0 ? '뒤처짐' : '앞섬'}` : '계획대로');
+  put($('count'), view.length === ROUTES.length ? `<strong>${ROUTES.length}대</strong> 모두 보는 중` : `<strong>${view.length}대</strong> 보는 중`);
+  text('nav-cars', String(view.length)); text('cars-n', view.length + '대');
+
+  /* charts: every five sample minutes, or at once after a filter or a rewind */
+  if (force || t % 5 === 0) {
+    const series = []; for (let m = 60; m <= END; m += 30) { let p = 0, d = 0; view.forEach(({ r }) => { for (let k = 0; k < r.n; k++) { if (r.plan[k] <= m) p++; if (m <= t && when(r, k, t) <= m) d++; } }); series.push({ 시각: hhmm(m), 계획: +(p / (total || 1) * 100).toFixed(1), 실제: m <= t ? +(d / (total || 1) * 100).toFixed(1) : null }); }
+    const pt = total ? gap / total * 100 : 0, s1 = !total ? '보여 줄 차량이 없습니다' : Math.abs(pt) < .5 ? '계획대로 가고 있습니다' : `계획보다 ${Math.abs(pt).toFixed(1)}%p ${pt < 0 ? '뒤처졌습니다' : '앞서 있습니다'}`;
+    text('t-line', s1); draw('c-line', total ? series : [], s1);
+    const by = (key) => { const o = {}; view.forEach((v) => { const g = (o[v.r[key]] ||= { n: 0, late: 0, left: 0 }); g.n += v.r.n; g.late += v.late; g.left += v.r.n - v.done; }); return o; };
+    const reg = by('region'), rate = Object.entries(reg).map(([k, g]) => ({ 시도: k, '7시 넘길 비율': +(g.late / g.n * 100).toFixed(1) })), low = [...rate].sort((a, b) => b['7시 넘길 비율'] - a['7시 넘길 비율'])[0], s2 = !low ? '보여 줄 지역이 없습니다' : !low['7시 넘길 비율'] ? '모든 지역이 7시 전에 닿습니다' : `${josa(low.시도, '이', '가')} 가장 불안합니다`;
+    text('t-map', s2); draw('c-map', rate, s2);
+    const hub = by('hub'), left = Object.entries(hub).map(([k, g]) => ({ 거점: k, '제때 닿을 곳': g.left - Math.min(g.left, g.late), '7시 넘길 곳': Math.min(g.left, g.late) })), worst = [...left].sort((a, b) => b['7시 넘길 곳'] - a['7시 넘길 곳'])[0], s3 = !worst ? '보여 줄 거점이 없습니다' : worst['7시 넘길 곳'] ? `늦을 곳은 ${worst.거점} 거점에 많습니다` : '남은 곳은 모두 제때 닿습니다';
+    text('t-bar', s3); draw('c-bar', left, s3);
+    let peak = { v: 0 }; const heat = Object.keys(hub).map((h) => { const o = { 거점: h }; for (let hr = 1; hr <= 7; hr++) { let a = 0, c = 0; view.forEach(({ r }) => { if (r.hub === h) for (let k = 0; k < r.n; k++) { const w = when(r, k, t); if (w <= t && w >= hr * 60 && w < hr * 60 + 60) { a += Math.max(0, w - r.plan[k]); c++; } } }); const v = c ? +(a / c).toFixed(1) : null; o[`${hr - 1}시`] = v; if (v > peak.v) peak = { v, h, hr: hr - 1 }; } return o; });
+    const s4 = peak.v >= 3 ? `${peak.h} 거점은 ${peak.hr}시대에 가장 밀렸습니다` : '크게 밀린 시간대가 없습니다';
+    text('t-heat', s4); draw('c-heat', heat.map((o) => Object.fromEntries(Object.entries(o).filter(([k]) => k === '거점' || heat.some((x) => x[k] != null)))), s4);
+  }
+
+  /* table: rows are kept, so focus survives an update */
+  const key = $('order').value, sorted = [...view].sort((a, b) => key === 'plate' ? a.r.plate.localeCompare(b.r.plate) : key === 'left' ? (b.r.n - b.done) - (a.r.n - a.done) : b.end - a.end), body = $('rows');
+  const list = sorted.slice(0, shown).map((v) => {
+    let tr = rows.get(v.r.id); const r = v.r;
+    if (!tr) { tr = document.createElement('tr'); tr.innerHTML = `<th scope="row"><button type="button" class="plate gy-num" data-id="${r.id}">${r.plate}</button></th><td data-label="기사">${r.name}</td><td data-label="거점에서 지역">${r.hub}에서 ${r.region}</td><td data-label="짐칸"></td><td data-label="끝낸 곳"></td><td data-label="끝날 시각" data-num></td><td data-label="상태"></td>`; rows.set(r.id, tr); }
+    put(tr.cells[3], `<span>${r.temp} <span class="${v.warm ? 'late' : 'gy-subtle'} gy-num">${degree(r, t)}℃</span></span>`); put(tr.cells[4], `<span class="prog"><i style="--v:${v.done / r.n * 100}"></i>${v.done} / ${r.n}</span>`);
+    put(tr.cells[5], `<span class="${v.end > PROMISE ? 'late' : ''}">${hhmm(v.end)}</span>`); put(tr.cells[6], badge(v)); return tr;
+  });
+  if (!list.length) { const tr = document.createElement('tr'); tr.innerHTML = '<td colspan="7" style="text-align:center;padding-block:var(--gy-sp-10)">조건에 맞는 차량이 없습니다. 위에서 조건을 하나 지워 보세요.</td>'; list.push(tr); }
+  if (force || (!body.contains(document.activeElement) && list.some((x, i) => body.children[i] !== x))) body.replaceChildren(...list);
+  $('more').hidden = sorted.length <= shown; text('more', `나머지 ${Math.max(0, sorted.length - shown)}대 더 보기`);
+  if (openId != null) paintCar();
+}
+
+/* ---------- detail ---------- */
+function paintCar() {
+  const v = look(ROUTES[openId], t), r = v.r, held = r.hold && r.at <= t;
+  text('car-t', r.plate);
+  put($('car-state'), v.late && v.state !== 'done' ? `<div class="gy-alert" data-tone="danger"><gy-icon name="clock"></gy-icon><div><strong>마지막 배송이 ${hhmm(v.end)}에 끝납니다</strong><p>약속한 7시를 넘길 곳이 ${v.late}곳입니다.</p></div></div>` : badge(v));
+  put($('car-info'), [['기사', r.name], ['가는 길', `${r.hub} 거점에서 ${r.region}`], ['끝낸 곳', `${v.done} / ${r.n}곳`], ['다음 배송지', v.state === 'done' ? '없음' : TOWN[r.region][v.done % TOWN[r.region].length]], ['끝날 시각', hhmm(v.end)]].map(([a, b]) => `<div><dt>${a}</dt><dd class="gy-num">${b}</dd></div>`).join(''));
+  const log = [[r.start - 30, `${r.hub} 거점에서 상차`], [r.start, '출발'], [when(r, 0, t), `첫 배송, ${TOWN[r.region][0]}`]]; if (held) log.push([r.at, WHY[r.hub], 'danger']); if (r.warmAt <= t) log.push([r.warmAt, '짐칸 온도가 기준을 벗어남', 'warning']); if (r.help && r.help <= t) log.push([r.help, '지원 차량이 남은 곳을 나눠 맡음', 'success']); if (v.state === 'done') log.push([v.end, '마지막 배송 끝', 'success']);
+  put($('car-log'), log.filter((x) => x[0] <= t).sort((a, b) => b[0] - a[0]).map(([m, s, tone]) => `<li ${tone ? `data-tone="${tone}"` : ''}><time>${hhmm(m)}</time><div><strong>${s}</strong></div></li>`).join('') || '<li data-state="upcoming"><div>아직 상차 전입니다</div></li>');
+  $('car-help').disabled = !!r.help || !v.late || v.state === 'done' || t < now; text('car-help', r.help ? '지원 차량 가는 중' : v.late ? '지원 차량 보내기' : '지원이 필요 없음');
+  const tm = []; for (let m = Math.max(0, t - 180); m <= t; m += 15) tm.push({ 시각: hhmm(m), 온도: degree(r, m) });
+  if (t % 5 === 0 || !$('car-temp').hasAttribute('data') || $('car-temp').dataset.id !== String(openId)) { $('car-temp').dataset.id = openId; const s = `${r.temp}칸 온도, 지금 ${degree(r, t)}℃`; text('car-temp-t', s); r.temp === '상온' ? $('car-temp').removeAttribute('limit') : $('car-temp').setAttribute('limit', r.temp === '냉장' ? '상한: 5' : '상한: -18'); draw('car-temp', tm, s); }
+}
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; openId = +b.dataset.id; paintCar(); $('car').showModal(); });
+$('car').addEventListener('close', () => { openId = null; });
+$('car-help').addEventListener('click', () => { const r = ROUTES[openId]; r.help = now; paint(true); Gyeol.toast(`${r.plate}에 지원 차량을 보냈습니다`, { type: 'success', action: { label: '되돌리기', onClick() { r.help = 0; paint(true); } } }); });
+$('car-msg').addEventListener('click', () => Gyeol.toast(`${ROUTES[openId].name} 기사에게 도착 예상 시각을 보냈습니다`));
+
+/* ---------- controls ---------- */
+function filterChanged() {
+  shown = FEW; const q = f(); form.querySelectorAll('select').forEach((s) => s.parentElement.toggleAttribute('data-active', !!s.value));
+  $('chips').replaceChildren(...Object.entries(q).filter(([, v]) => v).map(([k, v]) => { const c = document.createElement('span'); c.className = 'gy-chip'; c.dataset.size = 'sm'; c.append(LABEL[v] || v); const x = document.createElement('button'); x.type = 'button'; x.className = 'gy-chip-x'; x.setAttribute('aria-label', `${LABEL[v] || v} 조건 지우기`); x.onclick = () => { form[k].value = ''; filterChanged(); form[k].focus(); }; c.append(x); return c; }));
+  $('clear').hidden = !$('chips').children.length; paint(true);
+}
+form.addEventListener('input', filterChanged); form.addEventListener('submit', (e) => e.preventDefault()); form.addEventListener('reset', () => setTimeout(filterChanged));
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { form.state.value = b.dataset.go; filterChanged(); $('cars').scrollIntoView({ behavior: window.Gyeol?.reduced ? 'auto' : 'smooth' }); }));
+$('scrub').addEventListener('input', (e) => { t = Math.min(now, +e.target.value); paint(true); });
+$('tonow').addEventListener('click', () => { t = now; paint(true); $('scrub').focus(); });
+$('order').addEventListener('change', () => paint(true));
+$('more').addEventListener('click', () => { shown += 20; paint(true); });
+$('pause').addEventListener('click', () => { playing = !playing; text('pause', playing ? '잠시 멈춤' : '이어 받기'); text('live', playing ? '받는 중' : '멈춤'); $('live').toggleAttribute('data-off', !playing); });
+$('mode').addEventListener('click', () => Gyeol.theme({ mode: Gyeol.isDark() ? 'light' : 'dark', animate: true }));
+$('copy').addEventListener('click', async () => { const s = `[새벽길] ${$('lead').textContent} 끝낸 배송 ${$('s-done').textContent}${$('s-total').textContent}, 온도 벗어난 차 ${$('s-warm').textContent}대.`; try { await navigator.clipboard.writeText(s); Gyeol.toast('인수인계 글을 복사했습니다', { type: 'success' }); } catch { Gyeol.toast('복사하지 못했습니다. 브라우저의 복사 권한을 확인해 주세요', { type: 'warning' }); } });
+document.querySelectorAll('.gy-app-shell-link, .gy-app-shell-tabs a').forEach((a) => a.addEventListener('click', () => { document.querySelectorAll('.gy-app-shell-link, .gy-app-shell-tabs a').forEach((x) => x.getAttribute('href') === a.getAttribute('href') ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); if ($('side').matches(':popover-open')) $('side').hidePopover(); }));
+/* sample clock: one minute every two seconds, until the shift ends */
+setInterval(() => { if (!playing || now >= END || document.hidden) return; const live = t === now; now++; if (live) { t = now; paint(); } }, 2000);
+paint(true);
+</script>
+</body>
+</html>

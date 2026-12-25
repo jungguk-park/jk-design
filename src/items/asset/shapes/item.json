@@ -1,0 +1,25 @@
+{
+  "kind": "css",
+  "title": "기하 도형",
+  "summary": "원, 사분원, 홍예, 별, 화살, 방패 등 24가지 정확한 도형으로 색면과 사진을 자른다.",
+  "use": [
+    "격자로 이어 붙여 포스터나 표지를 만들 때",
+    "사진 한 장을 육각, 창, 말풍선으로 자를 때"
+  ],
+  "avoid": [
+    "의미 없이 흩뿌리는 장식",
+    "버튼 모양을 바꾸는 용도(눌리는 영역이 줄어든다)"
+  ],
+  "tags": [
+    "shape",
+    "clip-path",
+    "geometric",
+    "mask",
+    "poster"
+  ],
+  "classes": {
+    "gy-shapes": "필수. 기본 비율 1:1",
+    "data-variant": "won | banwon | sabun | gori | semo | mareum | ogak | yukgak | palgak | byeol | banjjak | haetsal | sipja | hwasal | galmae | sadari | pyeong | honghye | ip | hateu | bangpae | malpung | neteol | chang"
+  },
+  "a11y": "여러 도형으로 만든 그림은 바깥에 role=img와 aria-label을 한 번만 붙인다."
+}

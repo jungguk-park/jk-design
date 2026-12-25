@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "잡지형 히어로",
+  "summary": "큰 제목과 좁은 글줄, 크기가 다른 사진 두 장을 어긋나게 놓은 잡지 표지 같은 첫 화면.",
+  "use": ["기획 기사, 연재, 브랜드 이야기의 표지", "사진과 글의 비중이 비슷한 콘텐츠"],
+  "avoid": ["가입이나 결제가 목적인 화면", "제목이 네 줄을 넘는 경우"],
+  "tags": ["hero", "editorial", "magazine", "asymmetric", "article"],
+  "classes": {
+    "gy-hero-editorial": "바깥 section",
+    "gy-hero-editorial-in": "안쪽 12칸 격자(필수)",
+    "gy-hero-editorial-head": "맨 위 가는 줄. 호수, 날짜, 코너 이름",
+    "gy-hero-editorial-title": "h1. cutout에서는 안에 span을 한 겹 둔다",
+    "gy-hero-editorial-lead": "좁은 글줄과 버튼",
+    "gy-hero-editorial-main / -side": "큰 사진과 작은 사진 figure",
+    "data-layout": "cover(기본) | cutout(세로 사진 위에 오려 붙인 제목)"
+  },
+  "a11y": "사진 설명은 figcaption에, 사진 자체의 묘사는 alt에 쓴다."
+}

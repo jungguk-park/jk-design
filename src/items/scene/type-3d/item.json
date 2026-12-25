@@ -1,0 +1,22 @@
+{
+  "kind": "fx",
+  "title": "입체 글자",
+  "summary": "화면에 쓰이는 글꼴의 윤곽선을 그대로 따서 만든 두께 있는 한글. 글자마다 따로 서고 포인터를 따라 기운다.",
+  "use": ["행사 이름, 계절 구호처럼 두세 어절의 큰 제목", "로고가 없는 브랜드의 이름 표시"],
+  "avoid": ["여덟 글자가 넘는 문장", "같은 글을 HTML 제목이나 aria-label로 적지 않고 이것만 쓰지 않는다"],
+  "tags": ["3d", "three", "text", "typography", "extrude", "korean", "hero", "title"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "움직임 속도" },
+    "text": { "type": "string", "default": "한글", "desc": "글자. |로 줄을 나눈다" },
+    "depth": { "type": "number", "default": 0.34, "min": 0.05, "max": 1.2, "step": 0.02, "desc": "두께(글자 크기 기준)" },
+    "bevel": { "type": "number", "default": 0.022, "min": 0, "max": 0.05, "step": 0.002, "desc": "모서리 둥글기" },
+    "finish": { "type": "enum", "default": "lacquer", "options": ["lacquer", "metal", "matte"], "desc": "재질" },
+    "tint": { "type": "color", "default": "fx-3", "desc": "글자 색. 토큰 이름이나 CSS 색" },
+    "font": { "type": "enum", "default": "display", "options": ["display", "serif"], "desc": "고딕 계열 제목 글꼴 또는 명조" },
+    "weight": { "type": "number", "default": 800, "min": 300, "max": 900, "step": 50, "desc": "글자 굵기" }
+  },
+  "a11y": "role=\"img\" aria-label=\"글자 내용\"을 주거나 같은 제목을 HTML로 둔다.",
+  "touch": "좌우로 끌면 돈다.",
+  "attrs": { "WebGL이 없을 때": "text의 글자가 큰 제목으로 보인다. 다른 것을 보이려면 자식에 data-fallback을 준다. 높이는 내용만큼 줄어든다(min-height로 지킬 수 있다)" },
+  "reduced": "제자리에 선 모습으로 보인다."
+}

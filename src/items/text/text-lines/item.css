@@ -1,0 +1,4 @@
+/* clip-path, not overflow: the baseline stays where it was */
+.gy-text-lines-mask { clip-path: inset(-0.12em -0.12em -0.16em); }
+.gy-text-lines-in { display: inline-block; transform-origin: 0 100%; will-change: transform; }
+.is-held .gy-text-lines-in { transform: translateY(125%); }

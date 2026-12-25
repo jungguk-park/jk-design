@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "빙렬",
+  "summary": "청자 유약에 생기는 얼음 금. 큰 금이 먼저 가고 그 안에서 잔금이 갈라진다. jk-design의 대표 무늬.",
+  "use": ["도자, 공예, 차, 미술관 화면", "질감은 있지만 조용해야 하는 바탕"],
+  "avoid": ["금을 진하게 두고 작은 글자를 올리지 않는다"],
+  "tags": ["background", "celadon", "crackle", "ceramic", "signature", "korean"],
+  "params": {
+    "speed": {"type": "number", "default": 0.6, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "scale": {"type": "number", "default": 1.5, "min": 0.5, "max": 5, "step": 0.1, "desc": "금 간 조각의 크기 (클수록 잘게)"},
+    "crack": {"type": "number", "default": 0.65, "min": 0, "max": 1.2, "step": 0.05, "desc": "금의 진하기"},
+    "fine": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "잔금의 양"},
+    "gloss": {"type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "유약의 광택"},
+    "pool": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "유약이 고인 농담"},
+    "quiet": {"type": "number", "default": 0.65, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

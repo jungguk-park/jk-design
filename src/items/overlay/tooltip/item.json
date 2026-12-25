@@ -1,0 +1,16 @@
+{
+  "kind": "behavior",
+  "title": "툴팁",
+  "summary": "마우스를 올리거나 키보드로 초점을 옮기면 뜨는 한 줄 설명. 하나를 본 뒤 옆 버튼은 기다리지 않고 바로 보여 준다.",
+  "use": ["아이콘 버튼의 이름을 눈으로 확인하게 할 때", "단축키를 함께 알려 줄 때"],
+  "avoid": ["꼭 읽어야 하는 정보는 화면에 그대로 쓴다", "버튼이나 링크가 들어가는 내용은 popover"],
+  "tags": ["tooltip", "hint", "label", "hover", "focus"],
+  "params": {
+    "text": { "type": "string", "default": "", "desc": "보여 줄 문구. 단독 값으로 쓰면 이 값이다" },
+    "side": { "type": "enum", "default": "top", "options": ["top", "bottom", "left", "right"], "desc": "뜨는 방향. 자리가 없으면 반대쪽" },
+    "key": { "type": "string", "default": "", "desc": "함께 보여 줄 단축키" }
+  },
+  "a11y": "보이는 동안 aria-describedby로 이어진다. 아이콘 버튼에는 aria-label을 따로 쓴다. Esc로 닫히고, 포인터를 툴팁 위로 옮겨도 사라지지 않는다.",
+  "touch": "길게 누르면 잠시 보인다. 터치에서 필요한 정보는 툴팁에만 두지 않는다.",
+  "reduced": "움직임 없이 바로 나타난다."
+}

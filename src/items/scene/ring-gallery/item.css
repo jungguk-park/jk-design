@@ -1,0 +1,3 @@
+gy-fx[name="ring-gallery"].is-live > :not(canvas) { position: absolute; left: 0; top: 0; display: block; color: var(--gy-text); text-decoration: none; border-radius: var(--gy-r-md); outline-offset: 4px; }
+gy-fx[name="ring-gallery"].is-live img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; -webkit-user-drag: none; user-select: none; }
+gy-fx[name="ring-gallery"].is-live > :not(canvas) > :not(img) { position: absolute; left: 0; right: 0; top: calc(100% + 0.65rem); text-align: center; font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); line-height: 1.4; word-break: keep-all; pointer-events: none; opacity: clamp(0, (var(--front, 0) - 0.72) * 4, 1); }

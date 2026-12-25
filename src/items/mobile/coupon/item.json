@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "쿠폰",
+  "summary": "절취선과 양쪽 홈이 있는 표 모양 쿠폰. 테두리가 홈을 따라 그려지고 쓴 쿠폰은 회색으로 가라앉는다.",
+  "use": ["쿠폰함, 행사 화면의 할인 혜택", "매장에서 보여 줄 교환권은 data-layout=tall"],
+  "avoid": ["할인과 무관한 일반 카드 장식으로 쓰지 않는다", "사용 조건을 숨기지 않는다"],
+  "tags": ["ticket", "voucher", "discount", "promotion", "perforation"],
+  "classes": {
+    "gy-coupon": "바깥. data-tone=solid(강조, 한 화면에 하나), data-state=used|expired, data-layout=tall",
+    "gy-coupon-paper": "필수. 모양을 오려낸 면",
+    "gy-coupon-main": "strong(혜택), b(이름), p(조건). 기한은 em",
+    "gy-coupon-stub": "뜯는 쪽. button, a, 상태를 적는 span"
+  },
+  "a11y": "버튼 이름에 어떤 쿠폰인지 적는다. 쓴 쿠폰은 색뿐 아니라 사용함이라는 글과 취소선으로 구분한다."
+}

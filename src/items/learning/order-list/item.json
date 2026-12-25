@@ -1,0 +1,15 @@
+{
+  "kind": "element",
+  "title": "순서 맞추기",
+  "summary": "항목을 끌거나 방향키로 옮겨 순서를 맞춘다. 채점 없이 순서만 바꾸는 목록으로도 쓴다.",
+  "use": ["절차나 시간 순서를 익힐 때", "우선순위처럼 사용자가 순서를 정하는 설정(mode=sort)"],
+  "avoid": ["항목이 여덟 개를 넘는 문제", "순서가 하나로 정해지지 않는 내용"],
+  "tags": ["reorder", "sortable", "drag", "sequence", "priority"],
+  "attrs": { "mode": "quiz(기본, 섞은 뒤 채점) | sort(섞지 않고 순서만 바꿈)", "label": "목록 이름" },
+  "classes": { "ol > li": "맞는 순서대로 쓴다" },
+  "events": { "gy-change": "순서가 바뀜. detail: { order }(원래 순번 배열)", "gy-complete": "확인을 누름. detail: { score, total }" },
+  "methods": { "reset()": "다시 섞는다" },
+  "a11y": "손잡이 버튼에서 위아래 방향키로 옮기고, 옮긴 자리를 읽어 준다. Home과 End는 맨 위와 맨 아래.",
+  "touch": "손잡이를 잡고 끈다. 나머지 영역은 화면을 그대로 움직인다.",
+  "reduced": "자리를 바꿀 때 미끄러지는 움직임이 없다."
+}

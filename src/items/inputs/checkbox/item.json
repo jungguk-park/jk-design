@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "체크박스",
+  "summary": "여러 개를 고르거나 동의를 받는 네이티브 체크박스. 일부만 고른 상태도 표시한다.",
+  "use": ["여러 개 선택", "약관 동의", "표의 행 선택"],
+  "avoid": ["바로 켜지고 꺼지는 설정은 switch", "하나만 고르면 radio"],
+  "tags": ["form", "check", "indeterminate", "consent"],
+  "classes": {
+    "gy-checkbox": "label에 붙인다. 안에 input과 span을 둔다. span 안의 small은 보조 설명",
+    "gy-checkbox-group": "상위 체크박스 아래 들여쓴 묶음"
+  },
+  "a11y": "여러 개면 fieldset과 legend로 묶는다. indeterminate는 HTML 속성이 없어 JS로 input.indeterminate = true를 준다.",
+  "touch": "줄 높이가 44px로 커진다."
+}

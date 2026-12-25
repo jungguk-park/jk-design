@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "옆 주석",
+  "summary": "본문 옆 여백에 붙는 짧은 주석. 좁은 화면에서는 문단 안으로 들어온다.",
+  "use": ["흐름을 끊지 않고 덧붙일 설명, 출처", "보고서와 긴 해설 글"],
+  "avoid": ["세 문장을 넘는 설명은 본문이나 footnote로 옮긴다", "여백이 없는 카드 안"],
+  "tags": ["margin", "note", "tufte", "annotation", "aside"],
+  "classes": {
+    "gy-sidenotes": "본문을 감싸 오른쪽 주석 여백을 만든다. gy-prose와 함께 쓴다",
+    "data-continue": "gy-sidenotes에 쓴다. 같은 부모 안의 앞 묶음에서 번호를 이어 간다. 본문 중간에 넓은 그림이 끼어 둘로 나눌 때",
+    "gy-sidenote-ref": "본문 속 번호(빈 sup). 번호는 자동",
+    "gy-sidenote": "주석 내용(span). 번호 바로 뒤, 같은 문단 안에 둔다",
+    "data-plain": "번호 없는 주석"
+  },
+  "a11y": "주석이 문장 바로 뒤에 읽히므로 별도 이동이 필요 없다."
+}

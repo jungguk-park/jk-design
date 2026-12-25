@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "표",
+  "summary": "읽기 좋은 기본 표. 고정 머리글, 줄무늬, 숫자 정렬, 좁은 화면에서 행을 카드처럼 쌓는 방식을 갖췄다.",
+  "use": ["행과 열로 비교해야 하는 자료", "보고서와 상세 화면의 정적인 표"],
+  "avoid": ["정렬, 검색, 선택이 필요하면 data-table을 쓴다", "이름과 값 두 칸뿐이면 desc-list가 낫다"],
+  "tags": ["grid", "rows", "columns", "sticky", "responsive", "zebra"],
+  "classes": {
+    "gy-table-wrap": "가로 스크롤과 고정 머리글을 맡는 바깥 상자. 높이 제한은 --gy-table-h. 인쇄하면 스크롤이 풀리고 열 수(8개, 13개 이상)에 따라 글자와 여백이 줄어 모든 열이 A4 세로에 남는다. 열이 16개를 넘으면 나누는 편이 읽기 좋다",
+    "gy-table": "table에 붙이는 필수 클래스",
+    "data-stack": "gy-table-wrap에 붙이면 좁을 때 행마다 쌓인다. td에 data-label 필요",
+    "data-zebra": "줄무늬",
+    "data-density": "compact | roomy (표에 직접 붙인다)",
+    "data-num": "th와 td를 오른쪽 정렬하고 숫자 폭을 맞춘다",
+    "aria-selected=true": "tr 강조"
+  },
+  "a11y": "caption으로 표 이름을 준다. 스크롤되는 상자에는 tabindex=0, role=region, aria-label을 함께 준다. 쌓는 방식에서도 표 의미가 유지되도록 th scope를 쓴다."
+}

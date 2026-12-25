@@ -1,0 +1,5 @@
+:where(.gy-throw-area) { position: relative; }
+.gy-throw { cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none; will-change: translate; }
+.gy-throw[data-axis="x"] { touch-action: pan-y; } .gy-throw[data-axis="y"] { touch-action: pan-x; }
+.gy-throw.is-held { cursor: grabbing; scale: 1.04; }
+.gy-throw { transition: scale var(--gy-dur-2) var(--gy-ease); }

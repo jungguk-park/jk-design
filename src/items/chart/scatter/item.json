@@ -1,0 +1,15 @@
+{
+  "kind": "chart",
+  "title": "산점도",
+  "summary": "두 수치의 관계를 점으로 본다. 크기, 묶음, 추세선, 사분면 이름을 더할 수 있다.",
+  "use": [ "상관관계와 예외 찾기", "사분면으로 우선순위 나누기" ],
+  "avoid": [ "점이 1,000개를 넘으면 hexbin", "묶음은 3개까지가 구분하기 좋다" ],
+  "tags": [ "scatter", "bubble", "correlation", "quadrant", "regression" ],
+  "params": {
+    "trend": { "type": "bool", "default": false, "desc": "추세선과 설명력" },
+    "quadrants": { "type": "string", "default": "", "desc": "사분면 이름 4개: \"왼쪽위,오른쪽위,왼쪽아래,오른쪽아래\"" },
+    "labels": { "type": "string", "default": "auto", "desc": "auto(겹치지 않는 만큼) | none | 이름을 쉼표로" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "name": "점 이름 열", "x": "가로 수치 열", "y": "세로 수치 열", "size": "크기 열(면적)", "group": "색 묶음 열", "mid": "사분면 기준 \"x,y\"(기본 중앙값)" },
+  "a11y": "방향키로 점을 옮겨 다닌다. 점마다 24px 이상의 눌림 영역이 있다."
+}

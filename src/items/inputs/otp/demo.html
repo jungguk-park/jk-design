@@ -1,0 +1,14 @@
+<!-- @example 문자로 받은 번호 -->
+<div class="gy-field">
+  <label class="gy-field-label" for="otp-sms">문자로 받은 인증번호 6자리</label>
+  <gy-otp group="3">
+    <input id="otp-sms" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+  </gy-otp>
+  <p class="gy-field-help">010-****-2291로 보냈습니다. 3분 안에 입력해 주세요.</p>
+</div>
+<!-- @example 틀렸을 때 -->
+<div class="gy-field">
+  <label class="gy-field-label" for="otp-door">공방 출입 번호</label>
+  <gy-otp><input id="otp-door" name="door" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="2071" aria-invalid="true" aria-describedby="otp-door-e" aria-errormessage="otp-door-e"></gy-otp>
+  <p class="gy-field-error" id="otp-door-e">번호가 맞지 않습니다. 예약 확인 문자를 다시 봐 주세요.</p>
+</div>

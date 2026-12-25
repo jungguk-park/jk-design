@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "아코디언",
+  "summary": "네이티브 details를 접고 펴는 목록. 높이가 부드럽게 늘어나고, name을 같게 주면 하나만 열린다.",
+  "use": ["자주 묻는 질문처럼 제목만 훑고 골라 읽는 글", "긴 폼의 선택 항목을 접어 둘 때"],
+  "avoid": ["대부분이 다 읽어야 하는 내용을 접지 않는다", "항목이 두세 줄뿐이면 그냥 펼쳐 둔다"],
+  "tags": ["accordion", "details", "faq", "disclosure", "collapse"],
+  "classes": {
+    "gy-accordion": "details들을 감싸는 필수 클래스",
+    "details[name]": "같은 이름끼리는 하나만 열린다",
+    "data-variant": "line(기본) | card"
+  },
+  "a11y": "브라우저가 상태를 알려 주며 페이지 내 찾기로도 열린다. 제목 수준이 필요하면 summary 안에 h3을 쓴다.",
+  "reduced": "높이 변화 없이 바로 열린다."
+}

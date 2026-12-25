@@ -1,0 +1,16 @@
+<!-- @example 규정 문구 -->
+<div class="gy-diff-view">
+  <section><h3 class="gy-diff-view-title">고치기 전 <small>2025년 3월</small></h3>
+    <p>대출 기간은 <del>10일</del>이며 예약자가 없으면 한 번 연장할 수 있다.</p>
+    <p>연체 도서가 있으면 <del>연체 일수의 두 배</del> 동안 대출을 멈춘다.</p></section>
+  <section><h3 class="gy-diff-view-title">고친 뒤 <small>2027년 1월 시행</small></h3>
+    <p>대출 기간은 <ins>14일</ins>이며 예약자가 없으면 한 번<ins>, 7일을</ins> 연장할 수 있다.</p>
+    <p>연체 도서가 있으면 <ins>연체 일수와 같은 기간</ins> 동안 대출을 멈춘다.</p></section>
+</div>
+<!-- @example 코드 -->
+<div class="gy-diff-view">
+  <section><h3 class="gy-diff-view-title">return-load.js <small>이전</small></h3>
+<pre class="gy-diff-view-code" tabindex="0"><span>function candidates(trips) {</span><span data-line="del">  return trips.filter((t) =&gt; !t.load);</span><span data-line="gap"></span><span data-line="gap"></span><span>}</span></pre></section>
+  <section><h3 class="gy-diff-view-title">return-load.js <small>이후</small></h3>
+<pre class="gy-diff-view-code" tabindex="0"><span>function candidates(trips, until) {</span><span data-line="add">  return trips</span><span data-line="add">    .filter((t) =&gt; !t.load &amp;&amp; t.end &lt; until)</span><span data-line="add">    .sort((a, b) =&gt; a.end - b.end);</span><span>}</span></pre></section>
+</div>

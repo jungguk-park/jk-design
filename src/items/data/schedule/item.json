@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "주간 시간표",
+  "summary": "요일을 열, 시간을 세로축으로 놓은 시간표. 좁은 화면에서는 요일별 목록으로 바뀐다.",
+  "use": ["수업, 근무, 시설 이용 시간표", "일주일 안의 반복 일정"],
+  "avoid": ["날짜별 일정이 많으면 calendar", "드래그로 일정을 옮기는 기능은 없다"],
+  "tags": ["timetable", "week", "calendar", "shift", "class"],
+  "classes": {
+    "gy-schedule": "필수. style에 --start, --end(시)를 준다. 한 시간 높이는 --hour (기본 3.5rem)",
+    "gy-schedule-hours": "왼쪽 시각 눈금 ol (aria-hidden)",
+    "gy-schedule-day": "요일 하나. h3와 ol을 담는다. data-today로 오늘 표시",
+    "li --from --to": "시작과 끝. 9.5는 9시 30분",
+    "li --lane --lanes": "겹치는 일정 나누기. 예: --lanes:2;--lane:1 (0부터)",
+    "li data-color": "1~8"
+  },
+  "a11y": "요일 제목과 시간 순서의 목록으로 읽힌다. 시각은 각 일정 안에 글자로 적는다."
+}

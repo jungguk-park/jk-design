@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "진행 고리",
+  "summary": "비율 하나를 둥근 고리로 보여 준다. 값을 바꾸면 고리가 부드럽게 따라 움직인다.",
+  "use": ["출석률, 저장 공간처럼 전체 중 얼마인지 한눈에 볼 때", "목록 줄 끝의 작은 진도 표시(data-size=\"sm\")"],
+  "avoid": ["여러 비율을 비교할 때는 막대 차트", "시간이 흐르는 작업은 progress"],
+  "tags": ["ring", "circular", "progress", "percent", "gauge"],
+  "classes": {
+    "gy-ring": "필수 클래스. style=\"--v: 72\"로 0~100 값을 준다",
+    "data-size": "sm | md(기본) | lg",
+    "data-tone": "primary(기본) | success | warning | danger",
+    "small": "가운데 숫자 아래 설명"
+  },
+  "a11y": "role=\"progressbar\"와 aria-valuenow, aria-label을 함께 쓴다. 값을 바꿀 때 --v와 aria-valuenow를 같이 바꾼다.",
+  "reduced": "값이 바로 바뀐다."
+}

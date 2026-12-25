@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "전면 미디어 히어로",
+  "summary": "사진, 영상, gy-fx를 화면 가득 깔고 글자가 놓이는 쪽만 어둡게 눌러 읽히게 하는 첫 화면.",
+  "use": ["공연, 여행, 전시처럼 분위기가 먼저인 페이지", "gy-fx 배경 효과를 가장 크게 보여 줄 때"],
+  "avoid": ["글자가 이미 들어 있는 이미지", "업무 화면의 상단"],
+  "tags": ["hero", "fullbleed", "video", "shader", "scrim", "cinematic"],
+  "classes": {
+    "gy-hero-media": "바깥 section. 안쪽은 항상 어두운 색 체계로 바뀐다",
+    "gy-hero-media-bg": "배경 틀. img, video, gy-fx를 넣는다. video 앞에 img를 두면 움직임 줄이기에서 그 이미지가 보인다",
+    "gy-hero-media-in": "글 영역",
+    "gy-hero-media-aside": "반대편 보조 정보(선택)",
+    "gy-hero-media-toggle": "영상 멈춤 버튼. 5초 넘는 영상에는 반드시 둔다",
+    "--gy-hero-h": "높이. 기본은 4rem 머리글을 뺀 화면 높이. 머리글이 사진 위에 떠 있으면 100svh",
+    "data-layout": "base(기본, 아래 왼쪽) | rise(위 왼쪽) | frame(여백을 두른 화면)"
+  },
+  "a11y": "배경은 장식이므로 alt를 비우거나 aria-hidden을 쓴다. 자동 재생 영상은 muted, playsinline, 멈춤 버튼이 필요하다.",
+  "reduced": "영상과 멈춤 버튼을 숨기고 함께 넣은 img를 보인다."
+}

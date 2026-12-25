@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "저장 상태",
+  "summary": "자동 저장이 지금 어떤지 조용히 알린다. 저장하는 중, 몇 분 전 저장됨, 실패와 다시 시도를 한자리에서 바꿔 보여 준다.",
+  "use": ["저장 버튼이 없는 편집기, 설정, 긴 신청서"],
+  "avoid": ["저장 버튼을 누른 결과는 toast", "여러 칸이 따로 저장되면 칸마다 두지 말고 화면에 하나만"],
+  "tags": ["autosave", "status", "saving", "sync", "retry"],
+  "attrs": {
+    "state": "idle(기본, 안의 글을 그대로 보여 준다) | saving | saved | failed",
+    "saved-at": "마지막 저장 시각(ISO 또는 ms). 없으면 saved로 바뀐 때"
+  },
+  "events": { "gy-retry": "다시 시도를 눌렀을 때" },
+  "methods": { "track(promise)": "끝날 때까지 저장하는 중, 성공하면 저장됨, 실패하면 실패로 바꾼다. 너무 빨리 끝나도 0.4초는 보여 준다" },
+  "a11y": "저장됨과 실패만 role=status로 읽어 준다. 흐르는 시간은 읽지 않는다.",
+  "reduced": "도는 아이콘이 멈춘다."
+}

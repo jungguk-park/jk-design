@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "제품 화면 히어로",
+  "summary": "스크린숏 대신 실제로 눌러 볼 수 있는 화면 조각을 첫 화면의 그림으로 쓴다.",
+  "use": ["업무 앱, 예약 서비스, 대시보드 소개", "기능 하나를 바로 만져 보게 하고 싶을 때"],
+  "avoid": ["장식용 가짜 차트를 넣지 않는다", "화면 조각에 버튼이 열 개 넘게 들어가는 경우"],
+  "tags": ["hero", "product", "ui", "saas", "interactive", "demo"],
+  "classes": {
+    "gy-hero-product": "바깥 section",
+    "gy-hero-product-in": "안쪽 격자(필수)",
+    "gy-hero-product-title / -lead": "h1과 설명, 버튼 묶음",
+    "gy-hero-product-ui": "화면 조각 틀. 안에 어떤 컴포넌트든 넣는다",
+    "gy-hero-product-bar": "틀 위쪽 제목 줄",
+    "gy-hero-product-board / -lane / -slot": "시간표 조각. slot은 radio를 담은 label이고 style=\"--at:시작칸; --len:길이\"로 놓는다",
+    "gy-hero-product-pick": "고른 칸의 설명. data-for에 slot의 data-slot 값을 쓴다 (a~d)",
+    "data-layout": "below(기본, 아래로 넓게) | side(오른쪽으로 잘려 나감)"
+  },
+  "a11y": "화면 조각의 조작 요소는 진짜 input과 button을 쓴다. 고른 결과는 output으로 알린다."
+}

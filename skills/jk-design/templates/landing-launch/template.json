@@ -1,0 +1,7 @@
+{
+  "title": "몰입형 공개 페이지",
+  "summary": "하드웨어나 전시를 처음 알리는 페이지. 연출 하나: 백자 별자리 투영기의 구멍이 실제 별 좌표에 뚫려 있고, 스크롤하면 불이 켜지고, 별자리가 이어지고, 1월 서울의 밤이 10시부터 5시까지 돌아간 뒤, 투영기가 열려 속을 보인다. 제품과 수치는 예시 내용.",
+  "theme": "noir",
+  "tags": ["launch", "product", "3d", "scroll", "immersive", "dark", "hardware", "preorder"],
+  "uses": ["site-header", "theme-wipe", "button", "slider", "choice-card", "desc-list", "faq", "footer", "toast"]
+}

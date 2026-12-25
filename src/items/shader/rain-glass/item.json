@@ -1,0 +1,16 @@
+{
+  "kind": "fx",
+  "title": "빗방울 유리",
+  "summary": "빗방울이 맺히고 흘러내리는 창. 방울마다 창밖의 불빛이 뒤집혀 맺힌다.",
+  "use": ["음악, 카페, 밤 분위기의 첫 화면", "날씨 안내"],
+  "avoid": ["표나 긴 글 뒤에는 쓰지 않는다"],
+  "tags": ["background", "rain", "glass", "bokeh", "mood"],
+  "params": {
+    "speed": {"type": "number", "default": 0.9, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "rain": {"type": "number", "default": 0.55, "min": 0, "max": 1, "step": 0.05, "desc": "비의 양"},
+    "size": {"type": "number", "default": 1, "min": 0.5, "max": 2, "step": 0.05, "desc": "방울의 크기"},
+    "fog": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "유리에 낀 김"},
+    "lights": {"type": "number", "default": 0.7, "min": 0, "max": 1.5, "step": 0.05, "desc": "창밖 불빛의 세기"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

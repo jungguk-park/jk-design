@@ -1,0 +1,51 @@
+{
+  "kind": "behavior",
+  "title": "사진 자취",
+  "summary": "포인터가 지나간 자리에 사진이 차례로 놓였다가 사라진다.",
+  "use": [
+    "전시, 여행, 작업실 소개의 첫 화면"
+  ],
+  "avoid": [
+    "클릭해야 할 것이 많은 영역",
+    "사진에만 있는 필수 정보"
+  ],
+  "tags": [
+    "pointer",
+    "image",
+    "gallery",
+    "hero",
+    "trail"
+  ],
+  "params": {
+    "gap": {
+      "type": "number",
+      "default": 110,
+      "min": 40,
+      "max": 300,
+      "step": 5,
+      "desc": "사진 한 장을 놓는 이동 거리(px)"
+    },
+    "size": {
+      "type": "number",
+      "default": 200,
+      "min": 80,
+      "max": 420,
+      "step": 10,
+      "desc": "사진 너비(px)"
+    },
+    "life": {
+      "type": "number",
+      "default": 1100,
+      "min": 400,
+      "max": 3000,
+      "step": 50,
+      "desc": "사진이 머무는 시간(ms)"
+    }
+  },
+  "attrs": {
+    "data-trail": "사진들을 담은 자식 요소에 붙인다"
+  },
+  "touch": "사진이 옆으로 넘기는 줄로 보인다.",
+  "reduced": "사진이 줄로 보인다.",
+  "a11y": "사진의 alt는 그대로 읽힌다. 줄로 보일 때는 초점을 받아 방향키로 넘긴다."
+}

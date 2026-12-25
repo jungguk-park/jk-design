@@ -1,0 +1,29 @@
+{
+  "kind": "behavior",
+  "title": "말랑",
+  "summary": "누르면 납작해지고 떼면 탄력 있게 되돌아온다.",
+  "use": [
+    "모바일 앱의 큰 버튼, 이모티콘, 카드"
+  ],
+  "avoid": [
+    "표 안의 작은 버튼"
+  ],
+  "tags": [
+    "press",
+    "spring",
+    "button",
+    "touch",
+    "squash"
+  ],
+  "params": {
+    "strength": {
+      "type": "number",
+      "default": 0.07,
+      "min": 0.02,
+      "max": 0.25,
+      "step": 0.01,
+      "desc": "눌리는 정도"
+    }
+  },
+  "reduced": "변형하지 않는다."
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "행사 시간표",
+  "summary": "시간을 왼쪽에 세우고 같은 시간에 열리는 자리는 나란히 놓는 시간표. 지금 열리는 줄을 표시한다.",
+  "use": ["강연, 축제, 워크숍의 하루 일정", "며칠에 걸친 행사의 날짜별 요약"],
+  "avoid": ["끌어서 옮기는 업무 달력"],
+  "tags": ["schedule", "event", "agenda", "conference", "timetable"],
+  "classes": {
+    "gy-event-schedule": "바깥 section",
+    "gy-event-schedule-list": "ol. agenda는 li에 time과 gy-event-schedule-slots, days는 li에 time, h3, ul",
+    "gy-event-schedule-slots": "같은 시간의 article 1~3개",
+    "gy-event-schedule-meta": "장소와 사람",
+    "aria-current=true": "지금 진행 중인 li",
+    "data-full": "마감된 article",
+    "data-break": "쉬는 시간 li",
+    "data-layout": "agenda(기본) | days(날짜별 단)"
+  },
+  "a11y": "시간은 time datetime으로 적는다. 마감과 지금 표시는 글자로도 나온다."
+}

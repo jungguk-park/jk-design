@@ -1,0 +1,30 @@
+<!-- @example 좁으면 쌓이는 표 -->
+<div class="gy-table-wrap" data-stack>
+  <table class="gy-table">
+    <caption>이번 주 제철 과일 출하</caption>
+    <thead><tr><th scope="col">품목</th><th scope="col">농가</th><th scope="col">상태</th><th scope="col" data-num>수량</th><th scope="col" data-num>상자당</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">성주 참외 5kg</th><td data-label="농가">이도현 농가</td><td data-label="상태">선별 중</td><td data-label="수량" data-num>320상자</td><td data-label="상자당" data-num>28,900원</td></tr>
+      <tr><th scope="row">영천 거봉 2kg</th><td data-label="농가">박말순 농가</td><td data-label="상태">출하 완료</td><td data-label="수량" data-num>1,150상자</td><td data-label="상자당" data-num>19,500원</td></tr>
+      <tr><th scope="row">제주 하귤 3kg</th><td data-label="농가">고씨네 과수원</td><td data-label="상태">예약 접수</td><td data-label="수량" data-num>84상자</td><td data-label="상자당" data-num>22,000원</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">합계</th><td></td><td></td><td data-label="수량" data-num>1,554상자</td><td></td></tr></tfoot>
+  </table>
+</div>
+<!-- @example 고정 머리글, 줄무늬, 조밀하게 -->
+<div class="gy-table-wrap" style="--gy-table-h:15rem" tabindex="0" role="region" aria-label="시간대별 냉장 창고 온도">
+  <table class="gy-table" data-zebra data-density="compact">
+    <thead><tr><th scope="col">측정 시각</th><th scope="col" data-num>1번 창고</th><th scope="col" data-num>2번 창고</th><th scope="col" data-num>3번 창고</th><th scope="col">담당</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">06:00</th><td data-num>2.1℃</td><td data-num>1.9℃</td><td data-num>-18.4℃</td><td>정하늘</td></tr>
+      <tr><th scope="row">07:00</th><td data-num>2.3℃</td><td data-num>2.0℃</td><td data-num>-18.2℃</td><td>정하늘</td></tr>
+      <tr aria-selected="true"><th scope="row">08:00</th><td data-num>4.8℃</td><td data-num>2.2℃</td><td data-num>-18.1℃</td><td>정하늘</td></tr>
+      <tr><th scope="row">09:00</th><td data-num>3.6℃</td><td data-num>2.1℃</td><td data-num>-18.3℃</td><td>윤재호</td></tr>
+      <tr><th scope="row">10:00</th><td data-num>2.7℃</td><td data-num>2.1℃</td><td data-num>-18.3℃</td><td>윤재호</td></tr>
+      <tr><th scope="row">11:00</th><td data-num>2.4℃</td><td data-num>2.3℃</td><td data-num>-18.0℃</td><td>윤재호</td></tr>
+      <tr><th scope="row">12:00</th><td data-num>2.5℃</td><td data-num>2.2℃</td><td data-num>-17.9℃</td><td>윤재호</td></tr>
+      <tr><th scope="row">13:00</th><td data-num>2.2℃</td><td data-num>2.0℃</td><td data-num>-18.2℃</td><td>최은비</td></tr>
+      <tr><th scope="row">14:00</th><td data-num>2.2℃</td><td data-num>2.1℃</td><td data-num>-18.4℃</td><td>최은비</td></tr>
+    </tbody>
+  </table>
+</div>

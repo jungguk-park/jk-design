@@ -1,0 +1,35 @@
+<!-- @example 가마 온도가 오르는 고정 장면 | wide -->
+<style>
+  @property --kiln-t { syntax: "<integer>"; inherits: true; initial-value: 0; }
+  .kiln { --p: 0; height: 320vh; }
+  .kiln-stage { --kiln-t: calc(20 + var(--p) * 1230); --heat: color-mix(in oklab, var(--gy-text-2), var(--gy-fx-3) calc(var(--p) * 100%)); position: sticky; top: 0; height: 100dvh; display: grid; align-content: center; gap: var(--gy-sp-6); padding-inline: var(--gy-gutter); overflow: clip; }
+  .kiln-temp { font: var(--gy-fw-display) clamp(4.5rem, 21cqi, 17rem)/0.9 var(--gy-font-display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--heat); counter-reset: t var(--kiln-t); }
+  .kiln-temp::before { content: counter(t); }
+  .kiln-temp small { font-size: 0.32em; letter-spacing: 0; vertical-align: 1.35em; margin-left: 0.1em; }
+  .kiln svg { width: 100%; height: clamp(8rem, 30vh, 17rem); overflow: visible; }
+  .kiln svg path { fill: none; vector-effect: non-scaling-stroke; }
+  .kiln .area { fill: var(--heat); opacity: 0.16; clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0); }
+  .kiln .base { stroke: var(--gy-line-2); stroke-width: 1; stroke-dasharray: 2 6; }
+  .kiln .live { stroke: var(--heat); stroke-width: 4; clip-path: inset(-10px calc(100% - var(--p) * 100%) -10px 0); }
+  .kiln ol { list-style: none; margin: 0; padding: 0; display: grid; font-size: var(--gy-fs-xl); max-width: 30em; }
+  .kiln[data-step] li { grid-area: 1/1; opacity: 0; transition: opacity var(--gy-dur-3); }
+  .kiln[data-step="0"] li:nth-child(1), .kiln[data-step="1"] li:nth-child(2), .kiln[data-step="2"] li:nth-child(3) { opacity: 1; }
+  /* no script, or on paper: the finished chart and every step */
+  @media (scripting: none) { .kiln { --p: 1; height: auto; } }
+  @media print { .kiln { --p: 1; height: auto; } .kiln-stage { position: static; height: auto; padding-block: 2rem; } }
+</style>
+<section class="kiln" data-gy-pin-progress="range: pin; steps: 3">
+  <div class="kiln-stage">
+    <div class="kiln-temp" role="img" aria-label="가마 온도, 20도에서 1250도까지"><small aria-hidden="true">℃</small></div>
+    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+      <path class="area" d="M0 198C120 190 180 150 300 142S430 138 470 128C600 95 700 30 850 12L1000 8V200H0Z"/>
+      <path class="base" d="M0 198C120 190 180 150 300 142S430 138 470 128C600 95 700 30 850 12L1000 8"/>
+      <path class="live" d="M0 198C120 190 180 150 300 142S430 138 470 128C600 95 700 30 850 12L1000 8"/>
+    </svg>
+    <ol>
+      <li>처음 네 시간은 작은 불로 흙 속의 물기를 천천히 날립니다.</li>
+      <li>573도에서 석영이 팽창합니다. 이때 서두르면 그릇에 금이 갑니다.</li>
+      <li>1,250도에서 유약이 녹아 유리가 되면 불을 끄고 이틀을 기다립니다.</li>
+    </ol>
+  </div>
+</section>

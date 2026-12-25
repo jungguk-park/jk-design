@@ -1,0 +1,54 @@
+{
+  "kind": "behavior",
+  "title": "던지기",
+  "summary": "끌어서 놓으면 관성으로 미끄러지고 벽에 부딪혀 튕긴다.",
+  "use": [
+    "책상 위 사진, 스티커처럼 만져보는 장면"
+  ],
+  "avoid": [
+    "순서 정하기나 업로드 같은 실제 작업"
+  ],
+  "tags": [
+    "drag",
+    "inertia",
+    "physics",
+    "touch",
+    "playful"
+  ],
+  "params": {
+    "axis": {
+      "type": "enum",
+      "options": [
+        "both",
+        "x",
+        "y"
+      ],
+      "default": "both",
+      "desc": "움직이는 방향"
+    },
+    "bounce": {
+      "type": "number",
+      "default": 0.45,
+      "min": 0,
+      "max": 0.95,
+      "step": 0.05,
+      "desc": "벽에서 튕기는 정도"
+    },
+    "friction": {
+      "type": "number",
+      "default": 3,
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "desc": "미끄럼이 멎는 빠르기"
+    }
+  },
+  "events": {
+    "gy-drop": "멈춘 뒤. detail.x, detail.y"
+  },
+  "attrs": {
+    "구조": "부모 요소의 안쪽이 움직일 수 있는 범위다"
+  },
+  "a11y": "초점을 받은 뒤 방향키로 옮긴다(Shift는 크게).",
+  "reduced": "놓은 자리에 바로 멈춘다."
+}

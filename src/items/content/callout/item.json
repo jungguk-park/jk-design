@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "알림 상자",
+  "summary": "본문 흐름 안에서 참고, 요령, 주의, 위험을 구분해 보여 준다.",
+  "use": ["본문을 읽다가 놓치면 곤란한 정보", "긴 보충 설명은 details로 접어 둘 때"],
+  "avoid": ["한 화면에 세 개 이상 쌓지 않는다", "조작 결과를 알리는 메시지는 토스트나 알림을 쓴다"],
+  "tags": ["note", "tip", "warning", "admonition", "aside"],
+  "classes": {
+    "gy-callout": "필수 기본 클래스. 첫 자식은 gy-icon, 이어서 제목과 내용",
+    "gy-callout-title": "제목",
+    "data-tone": "note(기본) | info | tip | warn | danger",
+    "data-variant=line": "면을 채우지 않고 테두리만",
+    "details.gy-callout": "접히는 형태. summary에 gy-callout-title"
+  },
+  "a11y": "role=note를 쓰고, 종류는 색이 아니라 아이콘과 제목 글로 알 수 있게 쓴다."
+}

@@ -1,0 +1,5 @@
+.gy-roll-c { clip-path: inset(-0.06em -0.1em -0.1em); }
+.gy-roll-c > span { display: inline-block; position: relative; transition: transform var(--gy-dur-3) var(--gy-ease) var(--_d); }
+.gy-roll-c > span::after { content: attr(data-c); position: absolute; left: 0; top: 118%; color: var(--_roll, inherit); }
+@media (hover: hover) { .gy-split-hover:hover .gy-roll-c > span { transform: translateY(-118%); } }
+.gy-split-hover:focus-visible .gy-roll-c > span { transform: translateY(-118%); }

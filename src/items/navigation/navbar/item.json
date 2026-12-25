@@ -1,0 +1,20 @@
+{
+  "kind": "element",
+  "title": "상단 바",
+  "summary": "로고, 메뉴, 버튼을 담는 사이트 머리. 화면 위에 붙어 있고, 좁은 자리에서는 메뉴 버튼으로 접힌다.",
+  "use": ["소개 페이지와 일반 사이트의 맨 위", "hide-on-scroll은 글을 길게 읽는 화면에"],
+  "avoid": ["업무 앱의 많은 메뉴는 sidebar", "메뉴 하나에 하위 링크가 많으면 mega-menu"],
+  "tags": ["navbar", "header", "sticky", "mobile", "hamburger", "menu"],
+  "attrs": {
+    "hide-on-scroll": "내려갈 때 숨고 올릴 때 다시 나온다",
+    "static": "위에 붙지 않고 제자리에 둔다"
+  },
+  "classes": {
+    "첫 번째 a": "로고나 이름",
+    "nav": "메뉴 링크. 현재 페이지에 aria-current=\"page\"",
+    "data-actions": "오른쪽 버튼 묶음. 좁아도 남는다"
+  },
+  "a11y": "nav에 aria-label을 쓴다. 메뉴 버튼은 aria-expanded로 상태를 알리고 Esc로 닫히며 포커스가 돌아온다. 숨어 있어도 키보드 초점이 들어오면 다시 나온다.",
+  "touch": "메뉴 링크 높이가 48px이다.",
+  "reduced": "숨고 나타나는 움직임이 없다."
+}

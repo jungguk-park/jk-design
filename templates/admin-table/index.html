@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko" data-theme="gyeol">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>회원과 대출 | 하늬도서관 사서실</title>
+  <meta name="description" content="오늘 돌아올 책과 회원의 대출 상태를 확인하고 처리합니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    .skip:not(:focus) { position: absolute; clip-path: inset(50%); }
+    .desk { display: grid; gap: var(--gy-sp-10); }
+    .desk > * { min-width: 0; }
+    .desk .gy-page-header { border: 0; padding-bottom: 0; }
+    .desk section[id] { scroll-margin-top: 5rem; }
+    h2.head { font-size: var(--gy-fs-xl); }
+    @media (scripting: none) { .needs-js { display: none !important; } }
+
+    /* the return shelf */
+    .shelf { overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; border-bottom: .625rem solid var(--gy-surface-3); }
+    .shelf ol { display: flex; align-items: flex-end; gap: 2px; width: max-content; min-width: 100%; height: 19rem; margin: 0; padding: 0; list-style: none; }
+    .shelf li { flex: none; }
+    /* a wide desk shows every book; more than that and the shelf scrolls */
+    @container (min-width: 68rem) { .shelf ol { width: auto; } .shelf li:not(.day) { flex: 0 1 auto; min-width: 2.2rem; } .shelf .book { max-width: 100%; } }
+    .shelf .day { align-self: stretch; display: grid; align-content: end; width: 5.5rem; padding: 0 0 var(--gy-sp-3) var(--gy-sp-3); font-size: var(--gy-fs-sm); line-height: 1.4; color: var(--gy-text-2); }
+    .shelf .day:first-child { padding-inline-start: 0; }
+    .shelf .day strong { display: block; font-size: var(--gy-fs-3xl); line-height: 1.1; color: var(--gy-text); font-variant-numeric: tabular-nums; }
+    .book { --b: var(--gy-primary); position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--gy-sp-2); width: var(--w); height: var(--h); padding: 1.1rem 0 .7rem; border: 0; border-radius: 3px 3px 0 0; background: var(--b); color: lch(from var(--b) calc((52 - l) * infinity) 0 0); writing-mode: vertical-rl; font-family: var(--gy-font-serif); font-size: var(--gy-fs-sm); font-weight: 600; line-height: 1; letter-spacing: -.14em; word-spacing: .1em; transition: translate var(--gy-dur-2) var(--gy-ease); }
+    .book::before { content: ""; position: absolute; inset: .45rem 0 auto; height: 5px; border: solid; border-width: 1px 0; opacity: .55; }
+    .book span { overflow: hidden; max-height: 100%; white-space: nowrap; text-overflow: ellipsis; padding-top: var(--gy-sp-1); }
+    .book small { flex: none; letter-spacing: 0; font: var(--gy-fw-medium) var(--gy-fs-2xs)/1 var(--gy-font-body); writing-mode: horizontal-tb; }
+    .book:is(:hover, :focus-visible) { translate: 0 -.9rem; }
+    .book[data-c="1"] { --b: color-mix(in oklab, var(--gy-primary) 30%, var(--gy-surface-3)); }
+    .book[data-c="2"] { --b: var(--gy-text-2); }
+    .book[data-c="3"] { --b: color-mix(in oklab, var(--gy-c4) 34%, var(--gy-surface-2)); }
+    .book[data-c="4"] { --b: color-mix(in oklab, var(--gy-primary) 66%, var(--gy-text)); }
+    .book[data-late] { --b: var(--gy-accent); translate: 0 -1.35rem; box-shadow: 0 1.35rem 0 color-mix(in oklab, var(--gy-text) 14%, var(--gy-bg)); }
+    .book[data-late]:is(:hover, :focus-visible) { translate: 0 -1.9rem; }
+    .shelf li[data-gone] .book { opacity: 0; translate: 0 -4rem; transition: translate var(--gy-dur-3) var(--gy-ease), opacity var(--gy-dur-3); }
+
+    /* loan card in the drawer */
+    .who { border: 0; padding: 0; background: none; font-weight: var(--gy-fw-bold); text-decoration: underline; text-decoration-color: var(--gy-line-2); text-underline-offset: .25em; min-height: 2rem; }
+    .who:hover { color: var(--gy-primary-text); }
+    .loan { margin: 0; padding: 0; list-style: none; border-block: 2px solid var(--gy-text); }
+    .loan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gy-sp-1) var(--gy-sp-4); align-items: center; padding: var(--gy-sp-4) 0; }
+    .loan li + li { border-top: 1px solid var(--gy-line); }
+    .loan strong { font-family: var(--gy-font-serif); font-size: var(--gy-fs-lg); line-height: 1.4; }
+    .loan small { grid-column: 1; color: var(--gy-text-2); font-size: var(--gy-fs-sm); }
+    .loan .gy-row { grid-column: 1 / -1; margin-top: var(--gy-sp-2); --gy-gap: var(--gy-sp-2); }
+    .due { grid-area: 1 / 2 / span 2; padding: .35rem .5rem; border: 1.5px solid; border-radius: var(--gy-r-xs); color: var(--gy-primary-text); font: 600 var(--gy-fs-sm)/1.2 var(--gy-font-mono); rotate: -4deg; }
+    .due[data-late] { color: var(--gy-accent-text); }
+    @media (pointer: coarse) { .who { min-height: 2.75rem; } }
+  </style>
+</head>
+<body>
+<a class="gy-btn skip" href="#main">본문 바로가기</a>
+<div class="gy-app-shell">
+  <nav class="gy-app-shell-side" id="side" popover aria-label="주 메뉴">
+    <a class="gy-app-shell-brand" href="index.html"><gy-icon name="library"></gy-icon><span>하늬도서관 사서실</span></a>
+    <a class="gy-app-shell-link" href="index.html" aria-current="page"><gy-icon name="users"></gy-icon><span>회원과 대출</span></a>
+    <a class="gy-app-shell-link" href="settings.html"><gy-icon name="settings"></gy-icon><span>대출 규칙</span></a>
+    <h2>이 화면에서</h2>
+    <a class="gy-app-shell-link" href="#shelf"><gy-icon name="book-open"></gy-icon><span>돌아올 책</span><em id="nav-books"></em></a>
+    <a class="gy-app-shell-link" href="#members"><gy-icon name="list"></gy-icon><span>회원 목록</span><em id="nav-members"></em></a>
+  </nav>
+  <header class="gy-app-shell-head">
+    <button type="button" class="gy-app-shell-toggle" popovertarget="side" aria-label="메뉴 열기"><gy-icon name="menu"></gy-icon></button>
+    <strong>회원과 대출</strong>
+    <button type="button" class="gy-btn needs-js" data-variant="ghost" data-size="sm" data-icon id="mode" aria-label="밝기 바꾸기"><gy-icon name="sun-moon"></gy-icon></button>
+  </header>
+
+  <main class="gy-app-shell-main desk" id="main">
+    <section id="shelf" aria-labelledby="shelf-t">
+      <header class="gy-page-header" style="margin-bottom:var(--gy-sp-3)">
+        <div class="gy-page-header-title"><h1 id="shelf-t">오늘 돌아올 책 9권</h1></div>
+        <p class="gy-page-header-meta" id="shelf-m">6월 10일 수요일. 책등을 누르면 빌린 사람의 대출 카드가 열립니다.</p>
+      </header>
+      <div class="shelf" tabindex="0" role="region" aria-label="반납 서가"><ol id="books"><li class="day"><strong>4</strong>기한 지남</li><li data-key="1"><button type="button" class="book gy-serif" data-id="4" data-late="" style="--w:2.6799999999999997rem;--h:14.95rem" aria-label="하늘과 바람과 별과 시, 홍말순 회원, 6일 지남"><span>하늘과 바람과 별과 시</span><small>윤25</small></button></li><li data-key="2"><button type="button" class="book gy-serif" data-id="15" data-late="" style="--w:2.96rem;--h:13.25rem" aria-label="진달래꽃, 강현정 회원, 3일 지남"><span>진달래꽃</span><small>김55</small></button></li><li data-key="3"><button type="button" class="book gy-serif" data-id="26" data-late="" style="--w:3.24rem;--h:15.8rem" aria-label="님의 침묵, 홍동현 회원, 2일 지남"><span>님의 침묵</span><small>한66</small></button></li><li data-key="4"><button type="button" class="book gy-serif" data-id="37" data-late="" style="--w:2.4rem;--h:14.1rem" aria-label="날개, 류은비 회원, 1일 지남"><span>날개</span><small>이51</small></button></li><li class="day"><strong>9</strong>오늘까지</li><li data-key="5"><button type="button" class="book gy-serif" data-id="48" data-c="0" style="--w:2.6799999999999997rem;--h:12.4rem" aria-label="메밀꽃 필 무렵, 서동현 회원, 오늘까지"><span>메밀꽃 필 무렵</span><small>이96</small></button></li><li data-key="6"><button type="button" class="book gy-serif" data-id="1" data-c="2" style="--w:2.96rem;--h:14.95rem" aria-label="동백꽃, 강지우 회원, 오늘까지"><span>동백꽃</span><small>김67</small></button></li><li data-key="7"><button type="button" class="book gy-serif" data-id="12" data-c="4" style="--w:3.24rem;--h:13.25rem" aria-label="운수 좋은 날, 송현정 회원, 오늘까지"><span>운수 좋은 날</span><small>현78</small></button></li><li data-key="8"><button type="button" class="book gy-serif" data-id="23" data-c="1" style="--w:2.4rem;--h:15.8rem" aria-label="무정, 신하준 회원, 오늘까지"><span>무정</span><small>이15</small></button></li><li data-key="9"><button type="button" class="book gy-serif" data-id="34" data-c="3" style="--w:2.6799999999999997rem;--h:14.1rem" aria-label="상록수, 임태민 회원, 오늘까지"><span>상록수</span><small>심96</small></button></li><li data-key="10"><button type="button" class="book gy-serif" data-id="45" data-c="0" style="--w:2.96rem;--h:12.4rem" aria-label="탁류, 이순자 회원, 오늘까지"><span>탁류</span><small>채31</small></button></li><li data-key="11"><button type="button" class="book gy-serif" data-id="56" data-c="2" style="--w:3.24rem;--h:14.95rem" aria-label="태평천하, 최재희 회원, 오늘까지"><span>태평천하</span><small>채31</small></button></li><li data-key="12"><button type="button" class="book gy-serif" data-id="9" data-c="4" style="--w:2.4rem;--h:13.25rem" aria-label="구운몽, 윤지우 회원, 오늘까지"><span>구운몽</span><small>김32</small></button></li><li data-key="13"><button type="button" class="book gy-serif" data-id="20" data-c="1" style="--w:2.6799999999999997rem;--h:15.8rem" aria-label="홍길동전, 안순자 회원, 오늘까지"><span>홍길동전</span><small>허16</small></button></li><li class="day"><strong>8</strong>내일까지</li><li data-key="14"><button type="button" class="book gy-serif" data-id="31" data-c="3" style="--w:2.96rem;--h:14.1rem" aria-label="춘향전, 박하준 회원, 내일까지"><span>춘향전</span><small>춘92</small></button></li><li data-key="15"><button type="button" class="book gy-serif" data-id="42" data-c="0" style="--w:3.24rem;--h:12.4rem" aria-label="심청전, 장은비 회원, 내일까지"><span>심청전</span><small>심83</small></button></li><li data-key="16"><button type="button" class="book gy-serif" data-id="53" data-c="2" style="--w:2.4rem;--h:14.95rem" aria-label="박씨부인전, 오하준 회원, 내일까지"><span>박씨부인전</span><small>박58</small></button></li><li data-key="17"><button type="button" class="book gy-serif" data-id="6" data-c="4" style="--w:2.6799999999999997rem;--h:13.25rem" aria-label="열하일기, 홍재희 회원, 내일까지"><span>열하일기</span><small>박78</small></button></li><li data-key="18"><button type="button" class="book gy-serif" data-id="17" data-c="1" style="--w:2.96rem;--h:15.8rem" aria-label="난중일기, 최태민 회원, 내일까지"><span>난중일기</span><small>이56</small></button></li><li data-key="19"><button type="button" class="book gy-serif" data-id="28" data-c="3" style="--w:3.24rem;--h:14.1rem" aria-label="목민심서, 한서연 회원, 내일까지"><span>목민심서</span><small>정63</small></button></li><li data-key="20"><button type="button" class="book gy-serif" data-id="39" data-c="0" style="--w:2.4rem;--h:12.4rem" aria-label="자산어보, 강수아 회원, 내일까지"><span>자산어보</span><small>정63</small></button></li><li data-key="21"><button type="button" class="book gy-serif" data-id="50" data-c="2" style="--w:2.6799999999999997rem;--h:14.95rem" aria-label="동의보감, 신영호 회원, 내일까지"><span>동의보감</span><small>허76</small></button></li></ol></div>
+    </section>
+
+    <section id="members" aria-labelledby="members-t">
+      <div class="gy-row gy-between" style="margin-bottom:var(--gy-sp-4)">
+        <h2 class="head" id="members-t">회원</h2>
+        <button type="button" class="gy-btn needs-js" data-variant="primary" id="add"><gy-icon name="user-plus"></gy-icon>회원 등록</button>
+      </div>
+      <div data-view="ready">
+        <gy-data-table id="table" label="회원 목록" page-size="10" selectable sticky-first columns export>
+          <div data-bulk>
+            <button type="button" class="gy-btn" data-size="sm" id="b-remind">반납 알림 보내기</button>
+            <button type="button" class="gy-btn" data-size="sm" id="b-extend">사흘 늘려 주기</button>
+            <button type="button" class="gy-btn" data-size="sm" id="b-stop">대출 멈추기</button>
+          </div>
+          <table>
+            <thead><tr><th>이름</th><th>회원 번호</th><th data-filter>구분</th><th data-filter>주로 가는 곳</th><th data-type="number">빌린 책</th><th data-type="date">가장 빠른 반납일</th><th data-filter>상태</th><th data-type="date">가입한 날</th></tr></thead>
+            <tbody><tr><td data-value="홍말순"><button type="button" class="who" data-id="4">홍말순</button></td><td>2019-1352</td><td>청소년</td><td>언덕마을 작은도서관</td><td data-value="4" data-num="">4권</td><td data-value="2026-06-04"><span class="gy-text-accent">6월 4일, 6일 지남</span></td><td data-value="연체"><span class="gy-badge" data-tone="danger" data-dot="">연체</span></td><td>2019-02-05</td></tr><tr><td data-value="강현정"><button type="button" class="who" data-id="15">강현정</button></td><td>2020-1759</td><td>일반</td><td>중앙도서관</td><td data-value="4" data-num="">4권</td><td data-value="2026-06-07"><span class="gy-text-accent">6월 7일, 3일 지남</span></td><td data-value="연체"><span class="gy-badge" data-tone="danger" data-dot="">연체</span></td><td>2020-01-18</td></tr><tr><td data-value="홍동현"><button type="button" class="who" data-id="26">홍동현</button></td><td>2022-2166</td><td>일반</td><td>강변 어린이도서관</td><td data-value="4" data-num="">4권</td><td data-value="2026-06-08"><span class="gy-text-accent">6월 8일, 2일 지남</span></td><td data-value="연체"><span class="gy-badge" data-tone="danger" data-dot="">연체</span></td><td>2022-05-04</td></tr><tr><td data-value="류은비"><button type="button" class="who" data-id="37">류은비</button></td><td>2023-2573</td><td>어린이</td><td>중앙도서관</td><td data-value="1" data-num="">1권</td><td data-value="2026-06-09"><span class="gy-text-accent">6월 9일, 1일 지남</span></td><td data-value="연체"><span class="gy-badge" data-tone="danger" data-dot="">연체</span></td><td>2023-02-13</td></tr><tr><td data-value="강지우"><button type="button" class="who" data-id="1">강지우</button></td><td>2019-1241</td><td>일반</td><td>강변 어린이도서관</td><td data-value="4" data-num="">4권</td><td data-value="2026-06-10"><span class="">6월 10일, 오늘</span></td><td data-value="대출 중"><span class="gy-badge" data-tone="success" data-dot="">대출 중</span></td><td>2019-02-03</td></tr><tr><td data-value="윤지우"><button type="button" class="who" data-id="9">윤지우</button></td><td>2020-1537</td><td>어린이</td><td>중앙도서관</td><td data-value="1" data-num="">1권</td><td data-value="2026-06-10"><span class="">6월 10일, 오늘</span></td><td data-value="대출 중"><span class="gy-badge" data-tone="success" data-dot="">대출 중</span></td><td>2020-05-22</td></tr><tr><td data-value="송현정"><button type="button" class="who" data-id="12">송현정</button></td><td>2020-1648</td><td>일반</td><td>언덕마을 작은도서관</td><td data-value="3" data-num="">3권</td><td data-value="2026-06-10"><span class="">6월 10일, 오늘</span></td><td data-value="대출 중"><span class="gy-badge" data-tone="success" data-dot="">대출 중</span></td><td>2020-02-22</td></tr><tr><td data-value="안순자"><button type="button" class="who" data-id="20">안순자</button></td><td>2021-1944</td><td>일반</td><td>중앙도서관</td><td data-value="3" data-num="">3권</td><td data-value="2026-06-10"><span class="">6월 10일, 오늘</span></td><td data-value="대출 중"><span class="gy-badge" data-tone="success" data-dot="">대출 중</span></td><td>2021-05-22</td></tr></tbody>
+          </table>
+        </gy-data-table>
+      </div>
+      <div data-view="loading" aria-busy="true" hidden>
+        <p class="gy-sr" role="status">회원 목록을 불러오는 중</p>
+        <div aria-hidden="true" class="gy-stack" id="bones"></div>
+      </div>
+      <div data-view="empty" hidden>
+        <div class="gy-empty"><div class="gy-empty-art" aria-hidden="true"><gy-icon name="users"></gy-icon></div>
+          <h3>아직 등록한 회원이 없습니다</h3><p>첫 회원을 등록하면 회원 번호가 만들어지고, 바로 책을 빌려 줄 수 있습니다.</p>
+          <div class="gy-empty-actions"><button type="button" class="gy-btn" data-variant="primary" data-add>첫 회원 등록</button></div></div>
+      </div>
+      <div data-view="error" role="alert" hidden>
+        <div class="gy-empty" data-state="error"><div class="gy-empty-art" aria-hidden="true"><gy-icon name="wifi-off"></gy-icon></div>
+          <h3>회원 목록을 불러오지 못했습니다</h3><p>도서관 전산망과 연결이 끊겼습니다. 방금 처리한 내용은 이 컴퓨터에 남아 있습니다.</p>
+          <div class="gy-empty-actions"><button type="button" class="gy-btn" id="retry">다시 불러오기</button></div></div>
+      </div>
+      <div class="gy-row gy-small needs-js" style="margin-top:var(--gy-sp-8);padding-top:var(--gy-sp-4);border-top:1px solid var(--gy-line)">
+        <span class="gy-muted" id="view-l">화면 상태 미리 보기</span>
+        <gy-segmented aria-labelledby="view-l" data-size="sm" id="view">
+          <label><input type="radio" name="view" value="ready" checked><span>목록</span></label>
+          <label><input type="radio" name="view" value="loading"><span>불러오는 중</span></label>
+          <label><input type="radio" name="view" value="empty"><span>비어 있음</span></label>
+          <label><input type="radio" name="view" value="error"><span>오류</span></label>
+        </gy-segmented>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="gy-drawer" id="card" aria-labelledby="card-t" closedby="any">
+  <header class="gy-drawer-head">
+    <h2 id="card-t">회원</h2>
+    <button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="닫기" commandfor="card" command="close"><gy-icon name="x"></gy-icon></button>
+  </header>
+  <div class="gy-drawer-body gy-stack" style="--gy-gap:var(--gy-sp-6)">
+    <div id="card-info"></div>
+    <div><h3 style="margin-bottom:var(--gy-sp-3)" id="card-n" tabindex="-1">대출 카드</h3><ol class="loan" id="card-loans"></ol></div>
+  </div>
+  <footer class="gy-drawer-foot">
+    <button type="button" class="gy-btn" id="card-del">회원 지우기</button>
+    <button type="button" class="gy-btn" data-variant="primary" id="card-edit">정보 고치기</button>
+  </footer>
+</dialog>
+
+<dialog class="gy-dialog" id="edit" aria-labelledby="edit-t">
+  <header class="gy-dialog-head">
+    <h2 id="edit-t">회원 등록</h2>
+    <button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="닫기" commandfor="edit" command="close"><gy-icon name="x"></gy-icon></button>
+  </header>
+  <form class="gy-dialog-body gy-stack" id="edit-f" style="--gy-gap:var(--gy-sp-5)">
+    <gy-form-summary></gy-form-summary>
+    <div class="gy-field"><label class="gy-field-label" for="f-name">이름</label><input class="gy-input" id="f-name" name="name" autocomplete="off" required autofocus><p class="gy-field-error"></p></div>
+    <div class="gy-field"><label class="gy-field-label" for="f-phone">휴대전화</label><input class="gy-input gy-num" id="f-phone" name="phone" inputmode="numeric" autocomplete="off" placeholder="010-0000-0000" pattern="01[0-9]-[0-9]{4}-[0-9]{4}" title="010-1234-5678처럼 열한 자리를 적어 주세요" required aria-describedby="f-phone-h"><p class="gy-field-help" id="f-phone-h">반납일 알림이 이 번호로 갑니다.</p><p class="gy-field-error"></p></div>
+    <div class="gy-field"><label class="gy-field-label" for="f-mail">이메일 <small>선택</small></label><input class="gy-input" id="f-mail" name="mail" type="email" autocomplete="off"><p class="gy-field-error"></p></div>
+    <fieldset class="gy-field" data-required><legend class="gy-field-label">구분</legend>
+      <div class="gy-radio-group" data-orient="horizontal"><label class="gy-radio"><input type="radio" name="kind" value="일반" required><span>일반</span></label><label class="gy-radio"><input type="radio" name="kind" value="청소년" required><span>청소년</span></label><label class="gy-radio"><input type="radio" name="kind" value="어린이" required><span>어린이</span></label></div><p class="gy-field-error"></p></fieldset>
+    <div class="gy-field"><label class="gy-field-label" for="f-branch">주로 가는 곳</label><select class="gy-select" id="f-branch" name="branch" required><option value="">도서관을 고르세요</option><option>중앙도서관</option><option>강변 어린이도서관</option><option>언덕마을 작은도서관</option></select><p class="gy-field-error"></p></div>
+  </form>
+  <footer class="gy-dialog-foot">
+    <button type="button" class="gy-btn" commandfor="edit" command="close">취소</button>
+    <button type="submit" class="gy-btn" data-variant="primary" form="edit-f" id="edit-go">회원 등록</button>
+  </footer>
+</dialog>
+
+<dialog class="gy-dialog" id="del" data-variant="alert" role="alertdialog" aria-labelledby="del-t" aria-describedby="del-d">
+  <div class="gy-dialog-body">
+    <span class="gy-dialog-icon"><gy-icon name="triangle-alert"></gy-icon></span>
+    <h2 id="del-t">회원을 지울까요?</h2><p id="del-d"></p>
+  </div>
+  <form class="gy-dialog-foot" method="dialog"><button class="gy-btn" value="keep" autofocus>그대로 두기</button><button class="gy-btn" data-variant="danger" value="del" id="del-go">회원 지우기</button></form>
+</dialog>
+<gy-toast position="top"></gy-toast>
+
+<script>
+/* ---------- sample data. Replace MEMBERS with your own list; `loans` is [{title, author, call, due}] ---------- */
+const DAY = 864e5, TODAY = Date.UTC(2026, 5, 10), iso = (d) => new Date(d).toISOString().slice(0, 10), days = (l) => Math.round((l.due - TODAY) / DAY);
+const md = (d) => { const x = new Date(d); return `${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일`; };
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = (a) => a[Math.floor(rnd() * a.length)];
+const BOOKS = `하늘과 바람과 별과 시|윤동주|811.6 윤25;진달래꽃|김소월|811.6 김55;님의 침묵|한용운|811.6 한66;날개|이상|813.6 이51;메밀꽃 필 무렵|이효석|813.6 이96;동백꽃|김유정|813.6 김67;운수 좋은 날|현진건|813.6 현78;무정|이광수|813.6 이15;상록수|심훈|813.6 심96;탁류|채만식|813.6 채31;태평천하|채만식|813.6 채31;구운몽|김만중|813.5 김32;홍길동전|허균|813.5 허16;춘향전|지은이 모름|813.5 춘92;심청전|지은이 모름|813.5 심83;박씨부인전|지은이 모름|813.5 박58;열하일기|박지원|816.5 박78;난중일기|이순신|816.5 이56;목민심서|정약용|350.1 정63;자산어보|정약전|490.9 정63;동의보감|허준|519.1 허76;삼국유사|일연|911.03 일64;삼국사기|김부식|911.03 김47;징비록|유성룡|911.05 유54;북학의|박제가|911.05 박73;사씨남정기|김만중|813.5 김32;금오신화|김시습|813.5 김58;벙어리 삼룡이|나도향|813.6 나25;만세전|염상섭|813.6 염52;백범일지|김구|990.8 김17`.split(';').map((s) => { const [title, author, call] = s.split('|'); return { title, author, call }; });
+const BRANCH = ['중앙도서관', '중앙도서관', '강변 어린이도서관', '언덕마을 작은도서관'], KIND = ['일반', '일반', '일반', '청소년', '어린이'];
+const DUE = [-6, -3, -2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1];
+let MEMBERS = Array.from({ length: 58 }, (_, i) => ({ id: i, no: `${2019 + Math.floor(i / 8)}-${String(1204 + i * 37).slice(-4)}`, name: pick([...'김이박최정강조윤장임한오서신권황안송류홍']) + pick(['서연', '도윤', '하준', '지우', '은비', '말순', '영호', '수아', '현정', '태민', '미경', '준서', '보라', '정숙', '재희', '동현', '나래', '순자']), phone: `010-${2000 + Math.floor(rnd() * 7999)}-${1000 + Math.floor(rnd() * 8999)}`, mail: '', kind: pick(KIND), branch: pick(BRANCH), stopped: rnd() < .05, joined: Date.UTC(2019 + Math.floor(i / 8), Math.floor(rnd() * 5), 1 + Math.floor(rnd() * 28)), loans: [] }));
+let nth = 0; const lend = (m, d) => { while (m.loans.some((l) => l.title === BOOKS[nth % BOOKS.length].title)) nth++; m.loans.push({ ...BOOKS[nth++ % BOOKS.length], due: TODAY + d * DAY, extended: 0, key: nth }); };
+DUE.forEach((d, i) => lend(MEMBERS[(i * 11 + 4) % 58], d));
+MEMBERS.forEach((m) => { if (!m.stopped && rnd() < .7) for (let k = Math.ceil(rnd() * 3); k > 0; k--) lend(m, 2 + Math.floor(rnd() * 12)); });
+
+const $ = (id) => document.getElementById(id), table = $('table'), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const byId = (id) => MEMBERS.find((m) => m.id === id), next = (m) => m.loans.length ? Math.min(...m.loans.map((l) => l.due)) : 0;
+const state = (m) => m.stopped ? ['대출 멈춤', 'neutral'] : next(m) && next(m) < TODAY ? ['연체', 'danger'] : m.loans.length ? ['대출 중', 'success'] : ['빌린 책 없음', 'info'];
+const cells = (m) => { const [s, tone] = state(m), n = next(m); return [
+  { value: m.name, html: `<button type="button" class="who" data-id="${m.id}">${esc(m.name)}</button>` }, m.no, m.kind, m.branch, { value: m.loans.length, html: `${m.loans.length}권` },
+  { value: n ? iso(n) : '', html: n ? `<span class="${n < TODAY ? 'gy-text-accent' : ''}">${md(n)}${n < TODAY ? `, ${(TODAY - n) / DAY}일 지남` : n === TODAY ? ', 오늘' : ''}</span>` : '<span class="gy-subtle">없음</span>' },
+  { value: s, html: `<span class="gy-badge" data-tone="${tone}" data-dot>${s}</span>` }, iso(m.joined)]; };
+
+/* ---------- drawing ---------- */
+const load = () => customElements.whenDefined('gy-data-table').then(() => { table.load([...MEMBERS].sort((a, b) => (next(a) || Infinity) - (next(b) || Infinity)).map((m) => ({ id: m.id, cells: cells(m) })), { keep: true }); count(); });
+/* a changed member keeps its place, so the reader stays on the same page of the table */
+const touch = (m) => table.updateRow(m.id, cells(m));
+const count = () => { $('nav-members').textContent = MEMBERS.length; };
+function shelf() {
+  const all = MEMBERS.flatMap((m) => m.loans.map((l) => ({ l, m, d: days(l) }))).filter((x) => x.d <= 1).sort((a, b) => a.d - b.d || a.l.key - b.l.key), part = (f) => all.filter(f), late = part((x) => x.d < 0), now = part((x) => !x.d), soon = part((x) => x.d === 1);
+  const book = ({ l, m, d }) => `<li data-key="${l.key}"><button type="button" class="book gy-serif" data-id="${m.id}" ${d < 0 ? 'data-late' : `data-c="${l.key * 7 % 5}"`} style="--w:${2.4 + l.key * 5 % 4 * .28}rem;--h:${12.4 + l.key * 3 % 5 * .85}rem" aria-label="${l.title}, ${m.name} 회원, ${d < 0 ? -d + '일 지남' : d ? '내일까지' : '오늘까지'}"><span>${l.title}</span><small>${l.call.split(' ')[1]}</small></button></li>`;
+  const day = (n, s) => `<li class="day"><strong>${n}</strong>${s}</li>`;
+  $('books').innerHTML = (late.length ? day(late.length, '기한 지남') + late.map(book).join('') : '') + day(now.length, '오늘까지') + now.map(book).join('') + day(soon.length, '내일까지') + soon.map(book).join('');
+  $('shelf-t').textContent = now.length ? `오늘 돌아올 책 ${now.length}권` : '오늘 돌아올 책이 모두 돌아왔습니다'; $('nav-books').textContent = now.length + late.length;
+  $('shelf-m').textContent = `6월 10일 수요일. ${late.length ? `기한이 지난 ${late.length}권은 앞으로 빼\u00a0두었습니다. ` : ''}책등을 누르면 빌린 사람의 대출 카드가 열립니다.`;
+}
+let open = null;
+function card() {
+  const m = open, [s, tone] = state(m); $('card-t').textContent = m.name;
+  $('card-info').innerHTML = `<dl class="gy-desc-list" style="--gy-term:6rem">${[['상태', `<span class="gy-badge" data-tone="${tone}" data-dot>${s}</span>`], ['회원 번호', m.no], ['휴대전화', m.phone], ['구분', m.kind], ['주로 가는 곳', m.branch]].map(([a, b]) => `<div><dt>${a}</dt><dd class="gy-num">${b}</dd></div>`).join('')}</dl>`;
+  $('card-n').textContent = m.loans.length ? `대출 카드, ${m.loans.length}권` : '대출 카드';
+  $('card-loans').innerHTML = [...m.loans].sort((a, b) => a.due - b.due).map((l) => `<li><strong class="gy-serif">${l.title}</strong><small>${l.author}, ${l.call}</small><span class="due" ${l.due < TODAY ? 'data-late' : ''}><span class="gy-sr">반납일 </span>${iso(l.due).slice(5).replace('-', '.')}</span><div class="gy-row"><button type="button" class="gy-btn" data-size="sm" data-variant="soft" data-back="${l.key}">반납 받기</button><button type="button" class="gy-btn" data-size="sm" data-more="${l.key}" ${l.extended ? 'disabled' : ''}>${l.extended ? '이미 늘렸습니다' : '사흘 늘리기'}</button></div></li>`).join('') || '<li><small>지금 빌린 책이 없습니다. 다섯 권까지 빌릴 수 있습니다.</small></li>';
+}
+const refresh = (...ms) => { ms.forEach(touch); shelf(); if (open) card(); };
+
+/* ---------- member card ---------- */
+const openCard = (m) => { open = m; card(); $('card').showModal(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('.who, .book'); if (!b) return; openCard(byId(+b.dataset.id)); });
+$('card').addEventListener('close', () => { open = null; });
+$('card-loans').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const m = open, l = m.loans.find((x) => x.key === +(b.dataset.back || b.dataset.more));
+  if (b.dataset.back) {
+    m.loans = m.loans.filter((x) => x !== l); document.querySelector(`#books [data-key="${l.key}"]`)?.setAttribute('data-gone', ''); touch(m); card(); setTimeout(shelf, 420);
+    Gyeol.toast(`『${l.title}』 반납을 적었습니다`, { type: 'success', action: { label: '되돌리기', onClick() { m.loans.push(l); refresh(m); } } });
+  } else { l.due += 3 * DAY; l.extended = 1; refresh(m); Gyeol.toast(`반납일을 ${md(l.due)}로 늘렸습니다`, { type: 'success', action: { label: '되돌리기', onClick() { l.due -= 3 * DAY; l.extended = 0; refresh(m); } } }); }
+  $('card-n').focus();
+});
+$('card-edit').addEventListener('click', () => { const m = open; $('card').close(); openForm(m); });
+$('card-del').addEventListener('click', () => {
+  const m = open; $('card').close(); const n = m.loans.length;
+  if (n) { Gyeol.toast(`${m.name} 회원은 아직 ${n}권을 돌려주지 않아 지울 수 없습니다`, { type: 'warning' }); return; }
+  $('del-t').textContent = `${m.name} 회원을 지울까요?`; $('del-d').textContent = `회원 번호 ${m.no}의 정보와 지난 대출 기록이 목록에서 사라집니다. 지운 직후에는 되돌릴 수 있습니다.`; $('del').dataset.id = m.id; $('del').returnValue = ''; $('del').showModal();
+});
+$('del').addEventListener('close', () => { if ($('del').returnValue !== 'del') return; const m = byId(+$('del').dataset.id), at = MEMBERS.indexOf(m); MEMBERS.splice(at, 1); table.removeRows([table.row(m.id)]); count(); Gyeol.toast(`${m.name} 회원을 지웠습니다`, { type: 'success', action: { label: '되돌리기', onClick() { MEMBERS.splice(at, 0, m); load(); } } }); });
+
+/* ---------- create and edit ---------- */
+const form = $('edit-f'); let editing = null;
+function openForm(m) { editing = m; form.reset(); $('edit-t').textContent = m ? `${m.name} 회원 정보` : '회원 등록'; $('edit-go').textContent = m ? '바뀐 정보 저장' : '회원 등록'; if (m) for (const k of ['name', 'phone', 'mail', 'kind', 'branch']) form.elements[k].value = m[k]; check(); $('edit').showModal(); }
+const check = () => { const p = form.elements.phone, same = MEMBERS.find((m) => m !== editing && m.phone === p.value); p.setCustomValidity(same ? `이미 ${same.name} 회원이 쓰는 번호입니다` : ''); };
+form.elements.phone.addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11), at = e.target.selectionStart === e.target.value.length; if (at) e.target.value = [d.slice(0, 3), d.slice(3, 7), d.slice(7)].filter(Boolean).join('-'); check(); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); const v = Object.fromEntries(new FormData(form));
+  if (editing) { const old = { ...editing }, m = editing; Object.assign(m, v); refresh(m); Gyeol.toast(`${m.name} 회원 정보를 고쳤습니다`, { type: 'success', action: { label: '되돌리기', onClick() { for (const k in v) m[k] = old[k]; refresh(m); } } }); }
+  else { const m = { id: Math.max(-1, ...MEMBERS.map((x) => x.id)) + 1, no: `2026-${5001 + MEMBERS.length}`, joined: TODAY, loans: [], stopped: false, ...v }; MEMBERS.push(m); show('ready'); load(); Gyeol.toast(`${m.name} 회원을 등록했습니다. 번호는 ${m.no}입니다`, { type: 'success', action: { label: '카드 열기', onClick: () => openCard(m) } }); }
+  $('edit').close();
+});
+$('add').addEventListener('click', () => openForm()); document.querySelector('[data-add]').addEventListener('click', () => openForm());
+
+/* ---------- many at once ---------- */
+const chosen = () => table.selected.map((tr) => byId(+tr.dataset.id));
+$('b-remind').addEventListener('click', () => { const ms = chosen().filter((m) => m.loans.length); table.clearSelection(); Gyeol.toast(ms.length ? `${ms.length}명에게 반납일을 문자로 알렸습니다` : '빌린 책이 있는 회원이 없습니다', { type: ms.length ? 'success' : 'warning' }); });
+$('b-extend').addEventListener('click', () => { const ms = chosen(), ls = ms.flatMap((m) => m.loans.filter((l) => !l.extended)); ls.forEach((l) => { l.due += 3 * DAY; l.extended = 1; }); table.clearSelection(); refresh(...ms); Gyeol.toast(ls.length ? `책 ${ls.length}권의 반납일을 사흘 늘렸습니다` : '더 늘릴 수 있는 책이 없습니다', ls.length ? { type: 'success', action: { label: '되돌리기', onClick() { ls.forEach((l) => { l.due -= 3 * DAY; l.extended = 0; }); refresh(...ms); } } } : { type: 'warning' }); });
+$('b-stop').addEventListener('click', () => { const ms = chosen().filter((m) => !m.stopped); ms.forEach((m) => { m.stopped = true; }); table.clearSelection(); refresh(...ms); Gyeol.toast(ms.length ? `${ms.length}명의 대출을 멈췄습니다` : '이미 모두 멈춘 회원입니다', ms.length ? { type: 'success', action: { label: '되돌리기', onClick() { ms.forEach((m) => { m.stopped = false; }); refresh(...ms); } } } : {}); });
+
+/* ---------- list, loading, empty, error ---------- */
+$('bones').innerHTML = `<div class="gy-row gy-between"><span class="gy-skeleton" data-shape="button" style="width:15rem"></span><span class="gy-skeleton" data-shape="button"></span></div>` + Array.from({ length: 9 }, (_, i) => `<div style="display:grid;grid-template-columns:1.2fr 1fr 2fr 1fr;gap:var(--gy-sp-6);padding-block:var(--gy-sp-2);border-bottom:1px solid var(--gy-line)">${[70, 80, 45 + i * 13 % 40, 60].map((w) => `<span class="gy-skeleton" style="width:${w}%"></span>`).join('')}</div>`).join('');
+const show = (v) => { document.querySelectorAll('[data-view]').forEach((d) => { d.hidden = d.dataset.view !== v; }); const r = document.querySelector(`#view input[value="${v}"]`); if (!r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } };
+$('view').addEventListener('change', (e) => show(e.target.value));
+$('retry').addEventListener('click', () => { show('loading'); setTimeout(() => { show('ready'); $('members-t').tabIndex = -1; $('members-t').focus(); }, 1400); });
+
+$('mode').addEventListener('click', () => Gyeol.theme({ mode: Gyeol.isDark() ? 'light' : 'dark', animate: true }));
+shelf(); load();
+</script>
+</body>
+</html>

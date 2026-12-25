@@ -1,0 +1,15 @@
+{
+  "kind": "chart",
+  "title": "히트맵",
+  "summary": "두 기준이 만나는 칸의 크기를 색 진하기로 보여 준다.",
+  "use": [ "요일×시간대, 지점×월 같은 표 형태의 값", "기준값에서 벗어난 정도(scale=\"div\")" ],
+  "avoid": [ "정확한 값 비교는 bar", "하루 단위 1년은 calendar-heat" ],
+  "tags": [ "heatmap", "matrix", "correlation", "cohort" ],
+  "params": {
+    "scale": { "type": "enum", "default": "seq", "options": [ "seq", "div" ], "desc": "한 방향 크기 또는 기준값 양쪽" },
+    "mid": { "type": "number", "default": 0, "desc": "div의 기준값" },
+    "values": { "type": "bool", "default": true, "desc": "들어갈 자리가 있으면 칸에 값 표시" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "height": "전체 높이(px). 행 높이가 이에 맞춰 늘고 준다(행마다 최소 20px). 생략하면 칸 너비에 맞춘다", "table": "표로 보기 추가", "x": "행 이름 열. 긴 형식에서는 가로 열", "y": "값 열들. 긴 형식에서는 세로 열", "value": "긴 형식(가로, 세로, 값)일 때 값 열 이름", "measure": "툴팁에 쓸 값 이름" },
+  "a11y": "색 단계는 --gy-seq-0(옅음), --gy-seq-1(진함)을 따른다. 방향키로 칸을 옮겨 다니며 행, 열, 값을 읽는다."
+}

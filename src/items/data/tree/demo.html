@@ -1,0 +1,33 @@
+<!-- @example 문서함 -->
+<gy-tree label="문서함" style="max-width:22rem">
+  <ul>
+    <li data-open data-value="site"><gy-icon name="folder"></gy-icon>성북동 주택 수리
+      <ul>
+        <li data-open><gy-icon name="folder"></gy-icon>도면
+          <ul>
+            <li data-selected data-value="plan-1"><gy-icon name="file-text"></gy-icon>1층 배관.pdf</li>
+            <li data-value="plan-2"><gy-icon name="file-text"></gy-icon>2층 배관.pdf</li>
+          </ul>
+        </li>
+        <li data-note="24"><gy-icon name="folder"></gy-icon>현장 사진
+          <ul><li><gy-icon name="image"></gy-icon>철거 전 거실.jpg</li><li><gy-icon name="image"></gy-icon>욕실 방수.jpg</li></ul>
+        </li>
+        <li><gy-icon name="file-text"></gy-icon>견적서 3차.xlsx</li>
+      </ul>
+    </li>
+    <li data-note="6"><gy-icon name="folder"></gy-icon>정릉 상가
+      <ul><li><gy-icon name="file-text"></gy-icon>임대 계약서.pdf</li></ul>
+    </li>
+  </ul>
+</gy-tree>
+<!-- @example 체크로 고르기 -->
+<gy-tree label="알림 받을 지역" checkable style="max-width:22rem">
+  <ul>
+    <li data-open>서울
+      <ul><li data-value="mapo" data-checked>마포구</li><li data-value="seongbuk" data-checked>성북구</li><li data-value="gangseo">강서구</li></ul>
+    </li>
+    <li data-open>경기
+      <ul><li data-value="goyang">고양시</li><li data-value="paju">파주시</li></ul>
+    </li>
+  </ul>
+</gy-tree>

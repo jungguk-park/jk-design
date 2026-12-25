@@ -1,0 +1,19 @@
+{
+  "kind": "element",
+  "title": "쿠키 동의",
+  "summary": "거절이 허용만큼 쉬운 쿠키 안내. 선택을 저장하고 언제든 다시 열어 바꿀 수 있다.",
+  "use": ["통계나 광고 쿠키를 쓰는 사이트"],
+  "avoid": ["꼭 필요한 쿠키만 쓰면 이 안내도 필요 없다", "허용 버튼만 색을 칠해 유도하지 않는다"],
+  "tags": ["cookie", "consent", "privacy", "banner", "gdpr"],
+  "attrs": {
+    "store": "선택을 저장할 localStorage 이름. 기본 gy-consent",
+    "data-layout": "card(기본, 왼쪽 아래) | bar(화면 아래 전체)"
+  },
+  "classes": {
+    "input[type=checkbox][name]": "쿠키 종류. disabled checked면 늘 켜진 필수 항목",
+    "data-action": "all(모두 허용) | none(필수만) | save(고른 대로 저장)"
+  },
+  "events": { "gy-change": "{ choices: { 이름: true/false } } 선택을 저장했을 때. 저장된 선택이 있으면 불러온 직후에도 한 번 (restored: true)" },
+  "methods": { "open()": "안내를 다시 열고 첫 버튼에 초점을 둔다. 바닥글의 '쿠키 설정'에 연결한다", "choices": "저장된 선택 또는 null" },
+  "a11y": "화면을 막지 않는 region이다. 세 버튼의 크기와 색이 같다. 다시 연 경우 닫으면 초점이 원래 버튼으로 돌아간다."
+}

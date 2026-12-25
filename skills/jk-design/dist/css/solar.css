@@ -1,0 +1,1 @@
+@layer gy.components{gy-fx[name=solar]:not(.is-live){display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:var(--gy-sp-2) var(--gy-sp-4);padding:var(--gy-sp-4)}}

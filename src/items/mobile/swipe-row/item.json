@@ -1,0 +1,18 @@
+{
+  "kind": "element",
+  "title": "밀어서 동작",
+  "summary": "목록 줄을 왼쪽으로 밀면 뒤에 숨은 동작이 드러난다. 같은 동작을 여는 버튼이 항상 함께 있다.",
+  "use": ["메시지, 알림처럼 한 건씩 빠르게 처리하는 목록", "읽음, 지우기 같은 동작 1~3개"],
+  "avoid": ["밀기로만 할 수 있는 동작을 만들지 않는다", "가로로 미는 다른 요소 안에 넣지 않는다"],
+  "tags": ["swipe", "list", "actions", "delete", "scroll-snap"],
+  "attrs": { "label": "동작 보기 버튼의 이름에 붙일 대상", "open": "열린 상태(자동)" },
+  "classes": {
+    "첫 번째 자식": "보이는 줄. 안에 gy-list-row를 둔다. 배경은 --gy-row-bg",
+    "gy-swipe-row-actions": "뒤의 동작. 버튼에 data-action, data-tone=primary|danger"
+  },
+  "events": { "gy-action": "{action}. preventDefault하면 줄이 저절로 닫히지 않는다", "gy-toggle": "{open}" },
+  "methods": { "toggle(on)": "열고 닫는다", "dismiss()": "접히며 목록에서 사라진다" },
+  "a11y": "점 세 개 버튼이나 Tab으로 동작에 닿으면 저절로 열리고 Esc로 닫힌다. 지운 뒤에는 되돌리기 알림을 띄운다.",
+  "touch": "네이티브 스크롤이라 관성이 기기와 같다.",
+  "reduced": "미끄러지지 않고 바로 열린다."
+}

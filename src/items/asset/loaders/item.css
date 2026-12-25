@@ -1,0 +1,52 @@
+/* One element each, sized by --gy-loader-size and drawn in --gy-loader-color. Put the message inside as .gy-sr text. */
+@property --gy-loaders-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.gy-loaders { --_s: var(--gy-loader-size, 3rem); --_c: var(--gy-loader-color, var(--gy-primary-text)); --_t: color-mix(in oklab, var(--_c) 20%, transparent); position: relative; display: inline-block; flex: none; width: var(--_s); height: var(--_s); color: var(--_c); vertical-align: middle; }
+.gy-loaders::before, .gy-loaders::after { position: absolute; inset: 0; }
+/* grain lines drifting */
+.gy-loaders[data-variant="gyeol"]::before { content: ""; background: var(--_c); mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M-20 8Q-10 1 0 8T20 8T40 8T60 8M-20 16Q-10 9 0 16T20 16T40 16T60 16M-20 24Q-10 17 0 24T20 24T40 24T60 24M-20 32Q-10 25 0 32T20 32T40 32T60 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") 0 0 / var(--_s) 100% repeat-x; animation: gy-loaders-flow 1.5s linear infinite; }
+@keyframes gy-loaders-flow { to { mask-position: var(--_s) 0; } }
+/* a drop of ink in water */
+.gy-loaders[data-variant="meok"]::before, .gy-loaders[data-variant="meok"]::after { content: ""; border-radius: 50%; border: calc(var(--_s) * 0.09) solid var(--_c); animation: gy-loaders-ripple 2s cubic-bezier(0.25, 0.5, 0.5, 1) infinite; }
+.gy-loaders[data-variant="meok"]::after { animation-delay: -1s; }
+@keyframes gy-loaders-ripple { from { scale: 0; opacity: 1; border-width: calc(var(--_s) * 0.5); } 45% { opacity: 0.85; } to { scale: 1; opacity: 0; border-width: 1px; } }
+/* moon phases */
+.gy-loaders[data-variant="dal"] { border-radius: 50%; overflow: clip; background: var(--_t); }
+.gy-loaders[data-variant="dal"]::before { content: ""; border-radius: 50%; background: var(--_c); animation: gy-loaders-moon 2.6s ease-in-out infinite; }
+@keyframes gy-loaders-moon { from { translate: -101% 0; } 45%, 55% { translate: 0 0; } to { translate: 101% 0; } }
+/* millstone turning in clicks */
+.gy-loaders[data-variant="maetdol"]::before { content: ""; border-radius: 50%; background: repeating-conic-gradient(var(--_c) 0 13deg, #0000 14deg 44deg, var(--_c) 45deg); mask: radial-gradient(closest-side, #000 14%, #0000 15% 34%, #000 35% 99%, #0000); animation: gy-loaders-click 2.4s infinite; }
+.gy-loaders[data-variant="maetdol"]::after { content: ""; border-radius: 50%; border: calc(var(--_s) * 0.06) solid var(--_c); }
+@keyframes gy-loaders-click { 0% { rotate: 0deg; animation-timing-function: var(--gy-spring); } 25% { rotate: 45deg; animation-timing-function: var(--gy-spring); } 50% { rotate: 90deg; animation-timing-function: var(--gy-spring); } 75% { rotate: 135deg; animation-timing-function: var(--gy-spring); } to { rotate: 180deg; } }
+/* a folding fan */
+.gy-loaders[data-variant="buchae"]::before { content: ""; inset: 12% -12% -36%; background: repeating-conic-gradient(from -75deg at 50% 62%, var(--_c) 0 11deg, color-mix(in oklab, var(--_c) 55%, transparent) 0 15deg); mask: conic-gradient(from calc(var(--gy-loaders-a) * -1) at 50% 62%, #000 calc(var(--gy-loaders-a) * 2), #0000 0), radial-gradient(circle at 50% 62%, #000 6%, #0000 6.5% 17%, #000 17.5% 60%, #0000 61%); mask-composite: intersect; animation: gy-loaders-fan 2.2s var(--gy-ease-inout) infinite alternate; }
+@keyframes gy-loaders-fan { from { --gy-loaders-a: 5deg; } 80%, to { --gy-loaders-a: 75deg; } }
+/* drum rhythm: long, short-short, long, rest */
+.gy-loaders[data-variant="jangdan"]::before { content: ""; --_b: linear-gradient(var(--_c) 0 0) no-repeat; background: var(--_b) 0% 50% / 13% 20%, var(--_b) 29% 50% / 13% 20%, var(--_b) 50% 50% / 13% 20%, var(--_b) 71% 50% / 13% 20%, var(--_b) 100% 50% / 13% 20%; animation: gy-loaders-beat 1.8s var(--gy-ease) infinite; }
+@keyframes gy-loaders-beat { 0%, 100% { background-size: 13% 20%, 13% 20%, 13% 20%, 13% 20%, 13% 20%; } 12% { background-size: 13% 100%, 13% 20%, 13% 20%, 13% 20%, 13% 20%; } 30% { background-size: 13% 34%, 13% 62%, 13% 20%, 13% 20%, 13% 20%; } 42% { background-size: 13% 20%, 13% 30%, 13% 62%, 13% 20%, 13% 20%; } 60% { background-size: 13% 20%, 13% 20%, 13% 26%, 13% 100%, 13% 20%; } 78% { background-size: 13% 20%, 13% 20%, 13% 20%, 13% 40%, 13% 52%; } }
+/* patchwork squares changing places */
+.gy-loaders[data-variant="jogak"]::before { content: ""; --_p: calc(var(--_s) * 0.47); background: linear-gradient(var(--gy-fx-3) 0 0) 0 0, linear-gradient(var(--gy-fx-4) 0 0) 100% 0, linear-gradient(var(--gy-fx-1) 0 0) 100% 100%; background-size: 47% 47%; background-repeat: no-repeat; animation: gy-loaders-swap 2.4s var(--gy-ease-inout) infinite; }
+@keyframes gy-loaders-swap { 0% { background-position: 0 0, 100% 0, 100% 100%; } 8.3%, 16.6% { background-position: 0 0, 100% 0, 0 100%; } 25%, 33.3% { background-position: 0 0, 100% 100%, 0 100%; } 41.6%, 50% { background-position: 100% 0, 100% 100%, 0 100%; } 58.3%, 66.6% { background-position: 100% 0, 100% 100%, 0 0; } 75%, 83.3% { background-position: 100% 0, 0 100%, 0 0; } 91.6%, 100% { background-position: 100% 100%, 0 100%, 0 0; } }
+/* stacking stones for a wish */
+.gy-loaders[data-variant="doltap"]::before { content: ""; --_e: radial-gradient(closest-side, var(--_c) 97%, #0000) no-repeat; background: var(--_e) 50% 16% / 34% 20%, var(--_e) 46% 48% / 58% 26%, var(--_e) 50% 100% / 88% 34%; animation: gy-loaders-stack 2.4s var(--gy-ease) infinite; }
+@keyframes gy-loaders-stack { 0% { background-position: 50% -60%, 46% -60%, 50% -60%; } 22% { background-position: 50% -60%, 46% -60%, 50% 100%; } 44% { background-position: 50% -60%, 46% 55%, 50% 100%; } 66%, 88% { background-position: 50% 24%, 46% 55%, 50% 100%; opacity: 1; } 100% { background-position: 50% 24%, 46% 55%, 50% 100%; opacity: 0; } }
+/* water rising in a jar */
+.gy-loaders[data-variant="mul"] { border-radius: 42% 42% 46% 46% / 30% 30% 60% 60%; overflow: clip; box-shadow: inset 0 0 0 calc(var(--_s) * 0.06) var(--_c); }
+.gy-loaders[data-variant="mul"]::before { content: ""; background: var(--_c); mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 80' preserveAspectRatio='none'><path d='M0 6Q10 0 20 6T40 6V80H0Z'/></svg>") 0 100% / var(--_s) 200% repeat-x; animation: gy-loaders-rise 3.2s var(--gy-ease-inout) infinite, gy-loaders-wave 1s linear infinite; }
+@keyframes gy-loaders-rise { from { translate: 0 100%; } 80%, 90% { translate: 0 14%; opacity: 1; } to { translate: 0 14%; opacity: 0; } }
+@keyframes gy-loaders-wave { from { mask-position: 0 0; } to { mask-position: var(--_s) 0; } }
+/* running stitch */
+.gy-loaders[data-variant="baneul"] { width: calc(var(--_s) * 2); overflow: clip; }
+.gy-loaders[data-variant="baneul"]::before { content: ""; background: repeating-linear-gradient(90deg, var(--_c) 0 12%, #0000 0 20%) 0 50% / 100% calc(var(--_s) * 0.09) no-repeat; animation: gy-loaders-sew 1.8s steps(5) infinite; }
+.gy-loaders[data-variant="baneul"]::after { content: ""; background: linear-gradient(90deg, #0000, var(--_c)) 0 50% / 34% calc(var(--_s) * 0.045) no-repeat; animation: gy-loaders-needle 1.8s steps(5) infinite; }
+@keyframes gy-loaders-sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes gy-loaders-needle { from { translate: 0 0; } to { translate: 100% 0; } }
+/* a sheet folded and folded again */
+.gy-loaders[data-variant="jeopgi"]::before { content: ""; background: linear-gradient(135deg, var(--_c) 50%, color-mix(in oklab, var(--_c) 62%, var(--gy-surface)) 0); animation: gy-loaders-fold 2.6s var(--gy-ease-inout) infinite; }
+@keyframes gy-loaders-fold { 0%, 8% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); rotate: 0deg; } 32%, 38% { clip-path: polygon(0 0, 100% 0, 50% 50%, 0 100%); rotate: 0deg; translate: 14% 14%; } 60%, 66% { clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%); rotate: 90deg; translate: -25% 25%; } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); rotate: 180deg; } }
+/* two bodies on one orbit */
+.gy-loaders[data-variant="gwedo"]::before { content: ""; border-radius: 50%; background: radial-gradient(closest-side, var(--_c) 96%, #0000) 50% 0 / 22% 22% no-repeat, radial-gradient(closest-side, var(--gy-fx-3) 96%, #0000) 50% 100% / 16% 16% no-repeat, conic-gradient(from 0deg, #0000 8%, var(--_c)) border-box; mask: radial-gradient(closest-side, #0000 76%, #000 78% 80%, #0000 82%), radial-gradient(circle at 50% 11%, #000 13%, #0000 13.5%), radial-gradient(circle at 50% 92%, #000 10%, #0000 10.5%); animation: gy-loaders-spin 1.5s cubic-bezier(0.45, 0.2, 0.55, 0.8) infinite; }
+@keyframes gy-loaders-spin { to { rotate: 1turn; } }
+@keyframes gy-loaders-calm { 50% { opacity: 0.35; } }
+/* reduced motion: one still, recognisable frame that only breathes */
+@media (prefers-reduced-motion: reduce) { .gy-loaders::before, .gy-loaders::after { animation: gy-loaders-calm 2.4s ease-in-out infinite !important; --gy-loaders-a: 75deg; } .gy-loaders[data-variant="meok"]::after { scale: 0.5; } .gy-loaders[data-variant="dal"]::before { translate: 32% 0; } .gy-loaders[data-variant="mul"]::before { translate: 0 45%; } .gy-loaders[data-variant="jangdan"]::before { background-size: 13% 40%, 13% 70%, 13% 100%, 13% 60%, 13% 30%; } }
+[data-motion="off"] .gy-loaders::before, [data-motion="off"] .gy-loaders::after { animation: gy-loaders-calm 2.4s ease-in-out infinite; --gy-loaders-a: 75deg; }

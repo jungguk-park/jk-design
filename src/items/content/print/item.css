@@ -1,0 +1,23 @@
+.gy-print-only { display: none !important; }
+.gy-print[data-sheet] { width: 100%; max-width: 210mm; min-height: 297mm; padding: clamp(1.25rem, 6cqi, 18mm); border: var(--gy-border) solid var(--gy-line); background: var(--gy-surface); box-shadow: var(--gy-shadow-2); }
+.gy-print[data-sheet] > .gy-print-break { position: relative; margin-block-start: 4.5rem; }
+.gy-print[data-sheet] > .gy-print-break::before { content: "새 쪽"; display: block; position: absolute; inset: -2.6rem 0 auto; border-block-start: var(--gy-border) dashed var(--gy-line-2); padding-block-start: 0.35rem; font: var(--gy-fw-body) var(--gy-fs-xs)/1.4 var(--gy-font-body); letter-spacing: 0; color: var(--gy-text-3); }
+@page gy-doc { size: A4; margin: 18mm 16mm; }
+@media print {
+  :root:has(.gy-print), :root:has(.gy-print) [data-mode] { color-scheme: light !important; }
+  :root:has(.gy-print), :root:has(.gy-print) body { background: none !important; }
+  .gy-print { page: gy-doc; --gy-blur: 0; --gy-shadow-1: none; --gy-shadow-2: none; --gy-shadow-3: none; max-width: none; font-size: 10.5pt; line-height: 1.65; orphans: 3; widows: 3; }
+  .gy-print[data-sheet] { max-width: none; min-height: 0; padding: 0; border: 0; background: none; }
+  .gy-print-hide, .gy-print :is(nav, dialog, gy-toc, gy-read-progress), body:has(.gy-print) :is(nav, dialog, gy-read-progress) { display: none !important; }
+  /* buttons go, except those that are part of the text or the figure */
+  .gy-print button:not(.gy-footnote-ref, .gy-glossary-term, .gy-figure-zoom, .gy-hotspot-dot, .gy-match-pairs-item, .gy-fill-blank-bank > *) { display: none !important; }
+  .gy-print details::details-content { content-visibility: visible; }
+  .gy-print-only { display: revert !important; }
+  .gy-print-break { break-before: page; }
+  .gy-print[data-sheet] > .gy-print-break { margin-block-start: 0; }
+  .gy-print[data-sheet] > .gy-print-break::before { display: none; }
+  .gy-print-keep, .gy-print :is(figure, blockquote, tr, pre, img, svg, gy-chart) { break-inside: avoid; }
+  .gy-print :is(h1, h2, h3, h4) { break-after: avoid; }
+  .gy-print thead { display: table-header-group; }
+  .gy-print a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; overflow-wrap: anywhere; }
+}

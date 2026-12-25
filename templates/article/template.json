@@ -1,0 +1,7 @@
+{
+  "title": "긴 글과 블로그",
+  "summary": "옻으로 그릇을 고치는 사람을 만난 에세이 한 편. 기억에 남는 한 장면은 첫 화면의 청자 사발로, 유약의 잔금이 살아 있고 붉은 옻 선이 깨진 자리를 이어 간다. 그 뒤는 옆 주석과 사진, 인용만 두고 조용히 읽힌다. 잡지와 인물, 이야기는 예시 내용.",
+  "theme": "paper",
+  "tags": ["article", "blog", "essay", "magazine", "글", "에세이", "블로그", "잡지"],
+  "uses": ["voronoi-crack", "path-draw", "read-progress", "prose", "sidenote", "figure", "quote", "timeline", "copy-btn"]
+}

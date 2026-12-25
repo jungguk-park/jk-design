@@ -1,0 +1,25 @@
+<!-- @example 게시글 동작 -->
+<button type="button" class="gy-btn" command="show-modal" commandfor="act-post"><gy-icon name="ellipsis"></gy-icon>글 더보기</button>
+<dialog class="gy-action-sheet" id="act-post" closedby="any" aria-labelledby="act-post-title">
+  <form method="dialog">
+    <div class="gy-action-sheet-group">
+      <div class="gy-action-sheet-head"><h2 id="act-post-title">처음 만든 밥그릇, 굽이 비뚤어요</h2><p>12월 24일에 올린 글</p></div>
+      <button class="gy-action-sheet-item" value="edit"><gy-icon name="pencil"></gy-icon>글 고치기</button>
+      <button class="gy-action-sheet-item" value="share"><gy-icon name="share"></gy-icon>링크 공유하기</button>
+      <button class="gy-action-sheet-item" value="mute"><gy-icon name="bell"></gy-icon>댓글 알림 끄기 <small>지금 켜짐</small></button>
+      <button class="gy-action-sheet-item" value="delete" data-tone="danger"><gy-icon name="trash-2"></gy-icon>글 지우기</button>
+    </div>
+    <div class="gy-action-sheet-group"><button class="gy-action-sheet-item" value="" data-cancel>닫기</button></div>
+  </form>
+</dialog>
+<!-- @example 제목 없이 -->
+<button type="button" class="gy-btn" command="show-modal" commandfor="act-photo">사진 넣기</button>
+<dialog class="gy-action-sheet" id="act-photo" closedby="any" aria-label="사진 넣기">
+  <form method="dialog">
+    <div class="gy-action-sheet-group">
+      <button class="gy-action-sheet-item" value="camera"><gy-icon name="camera"></gy-icon>지금 찍기</button>
+      <button class="gy-action-sheet-item" value="album"><gy-icon name="images"></gy-icon>앨범에서 고르기 <small>최대 5장</small></button>
+    </div>
+    <div class="gy-action-sheet-group"><button class="gy-action-sheet-item" value="" data-cancel>취소</button></div>
+  </form>
+</dialog>

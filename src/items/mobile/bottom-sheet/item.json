@@ -1,0 +1,22 @@
+{
+  "kind": "element",
+  "title": "바텀시트",
+  "summary": "아래에서 올라오는 시트. 네이티브 dialog 위에 높이 단계, 끌어서 닫기, 키보드 회피를 더했다.",
+  "use": ["모바일에서 선택지나 짧은 입력을 받을 때", "지도나 목록 위에 자세한 내용을 반쯤 펼쳐 둘 때는 snaps"],
+  "avoid": ["되돌릴 수 없는 일의 확인은 가운데 대화상자로", "시트 위에 시트를 또 띄우지 않는다", "동작 몇 개만 고르는 경우는 action-sheet"],
+  "tags": ["sheet", "dialog", "modal", "drag", "snap", "keyboard", "mobile"],
+  "attrs": {
+    "snaps": "화면 높이 대비 단계. 예: 0.46, 0.9. 없으면 내용 높이",
+    "start": "처음 열릴 단계 번호 (기본 0)"
+  },
+  "classes": {
+    "dialog > header": "제목(h2)과 설명(p). 끌 수 있는 영역",
+    "gy-bottom-sheet-body": "스크롤되는 본문",
+    "dialog > footer": "아래에 붙는 버튼 줄"
+  },
+  "events": { "gy-open": "열렸을 때", "gy-close": "{value}. 누른 버튼의 value(dialog.returnValue)", "gy-snap": "{index, value}" },
+  "methods": { "show()": "연다", "close(value)": "닫는다", "snapTo(i)": "i번째 높이로 바꾼다" },
+  "a11y": "dialog에 aria-labelledby 필수. 손잡이는 버튼이라 위아래 화살표로 높이를 바꾸고 가장 낮은 단계에서 아래 화살표를 누르면 닫힌다. Esc와 바깥 누르기로도 닫힌다. 여는 버튼은 command=show-modal과 commandfor를 쓴다.",
+  "touch": "손잡이, 제목, 맨 위까지 스크롤된 본문을 아래로 끌면 닫힌다. data-no-drag를 준 자식에서는 끌리지 않는다.",
+  "reduced": "미끄러지지 않고 바로 나타난다."
+}

@@ -1,0 +1,163 @@
+/* Gyeol tokens. Components only read the semantic names below.
+   Every colour is light-dark(light, dark), so each theme carries both modes. */
+/* spacing knobs apply to the element they are set on, not to its descendants */
+@property --gy-gap { syntax: "*"; inherits: false; }
+@layer gy.tokens {
+  :where(:root) {
+    color-scheme: light dark;
+    /* ---- knobs: override these to rebrand ---- */
+    --gy-primary: light-dark(oklch(0.47 0.092 178), oklch(0.8 0.115 172));
+    --gy-accent: light-dark(oklch(0.575 0.195 33), oklch(0.72 0.17 36));
+    --gy-radius: 1;      /* 0 = square, 1 = default, 1.6 = soft */
+    --gy-density: 1;     /* 0.88 = compact, 1 = default, 1.12 = roomy */
+    --gy-motion: 1;      /* 0 disables non-essential motion */
+
+    /* ---- surfaces and ink ---- */
+    --gy-bg: light-dark(oklch(0.972 0.006 165), oklch(0.17 0.014 190));
+    --gy-surface: light-dark(oklch(0.995 0.002 165), oklch(0.208 0.016 190));
+    --gy-surface-2: light-dark(oklch(0.953 0.009 165), oklch(0.245 0.018 190));
+    --gy-surface-3: light-dark(oklch(0.922 0.012 165), oklch(0.29 0.02 190));
+    --gy-overlay: light-dark(oklch(0.998 0.001 165), oklch(0.235 0.018 190));
+    --gy-scrim: light-dark(oklch(0.22 0.02 190 / 0.42), oklch(0.08 0.01 190 / 0.66));
+    --gy-text: light-dark(oklch(0.22 0.022 190), oklch(0.95 0.01 165));
+    --gy-text-2: light-dark(oklch(0.41 0.02 185), oklch(0.79 0.014 170));
+    --gy-text-3: light-dark(oklch(0.505 0.018 180), oklch(0.69 0.016 175));
+    --gy-line: light-dark(oklch(0.892 0.011 170), oklch(0.315 0.019 190));
+    --gy-line-2: light-dark(oklch(0.62 0.018 180), oklch(0.55 0.02 185));
+
+    /* ---- status ---- */
+    --gy-success: light-dark(oklch(0.5 0.115 152), oklch(0.79 0.145 152));
+    --gy-warning: light-dark(oklch(0.53 0.112 70), oklch(0.83 0.14 80));
+    --gy-danger: light-dark(oklch(0.52 0.19 25), oklch(0.735 0.155 22));
+    --gy-info: light-dark(oklch(0.5 0.125 245), oklch(0.78 0.105 238));
+
+    /* ---- data colours: validated for CVD separation in this order. Do not cycle past 8. ---- */
+    --gy-c1: light-dark(#0b8f78, #1f9f88);
+    --gy-c2: light-dark(#d9532c, #e0683f);
+    --gy-c3: light-dark(#4b67cf, #6d86e6);
+    --gy-c4: light-dark(#b98200, #b88a1c);
+    --gy-c5: light-dark(#a5447f, #c4649c);
+    --gy-c6: light-dark(#2f95cc, #3f9fd4);
+    --gy-c7: light-dark(#6f8b1e, #7f9c34);
+    --gy-c8: light-dark(#8a5fd0, #9a78dc);
+    --gy-div-neg: light-dark(#c14a26, #e8774f);
+    --gy-div-mid: light-dark(oklch(0.93 0.003 165), oklch(0.32 0.004 190));
+    --gy-div-pos: light-dark(#0b7a8f, #3fb0c4);
+
+    /* ---- effect palette: shaders, scenes, gradients ---- */
+    --gy-fx-bg: light-dark(oklch(0.95 0.014 165), oklch(0.15 0.018 195));
+    --gy-fx-1: light-dark(oklch(0.74 0.105 175), oklch(0.7 0.125 174));
+    --gy-fx-2: light-dark(oklch(0.52 0.095 215), oklch(0.42 0.095 225));
+    --gy-fx-3: light-dark(oklch(0.73 0.165 38), oklch(0.68 0.19 36));
+    --gy-fx-4: light-dark(oklch(0.87 0.105 88), oklch(0.84 0.13 86));
+
+    /* ---- type ---- */
+    --gy-font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --gy-font-display: var(--gy-font-body);
+    --gy-font-serif: "Hahmlet Variable", "Noto Serif KR", "AppleMyungjo", Batang, Georgia, serif;
+    --gy-font-mono: "Geist Mono Variable", "SFMono-Regular", Consolas, "D2Coding", "Noto Sans Mono CJK KR", monospace;
+    --gy-fw-body: 400;
+    --gy-fw-medium: 550;
+    --gy-fw-bold: 680;
+    --gy-fw-display: 720;
+    --gy-tracking-display: -0.032em;
+    --gy-fs-2xs: 0.6875rem;
+    --gy-fs-xs: 0.75rem;
+    --gy-fs-sm: 0.875rem;
+    --gy-fs-md: 1rem;
+    --gy-fs-lg: 1.125rem;
+    --gy-fs-xl: clamp(1.25rem, 1.18rem + 0.3cqi, 1.4rem);
+    --gy-fs-2xl: clamp(1.45rem, 1.3rem + 0.7cqi, 1.85rem);
+    --gy-fs-3xl: clamp(1.75rem, 1.45rem + 1.4cqi, 2.6rem);
+    --gy-fs-4xl: clamp(2.15rem, 1.6rem + 2.5cqi, 3.6rem);
+    --gy-fs-5xl: clamp(2.6rem, 1.65rem + 4.3cqi, 5.2rem);
+    --gy-fs-6xl: clamp(3rem, 1.3rem + 7.6cqi, 8rem);
+    --gy-lh-tight: 1.12;
+    --gy-lh-snug: 1.35;
+    --gy-lh-body: 1.65;
+
+    /* ---- space (4px grid) ---- */
+    --gy-sp-1: 0.25rem;  --gy-sp-2: 0.5rem;   --gy-sp-3: 0.75rem;  --gy-sp-4: 1rem;
+    --gy-sp-5: 1.25rem;  --gy-sp-6: 1.5rem;   --gy-sp-8: 2rem;     --gy-sp-10: 2.5rem;
+    --gy-sp-12: 3rem;    --gy-sp-16: 4rem;    --gy-sp-20: 5rem;    --gy-sp-24: 6rem;
+    --gy-section: clamp(3.5rem, 2rem + 6cqi, 8rem);
+    --gy-gutter: clamp(1.25rem, 0.8rem + 2cqi, 2.5rem);
+    --gy-container: 75rem;
+    --gy-measure: 40rem;
+
+    /* ---- motion ---- */
+    --gy-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+    --gy-ease-in: cubic-bezier(0.5, 0, 0.85, 0.3);
+    --gy-ease-inout: cubic-bezier(0.7, 0, 0.2, 1);
+    --gy-spring: linear(0, 0.0089, 0.0353 2.2%, 0.1444 4.9%, 0.6354 13.3%, 0.8389 17.7%, 0.9812 22.3%, 1.0294 24.8%, 1.0641 27.6%, 1.0843 30.8%, 1.0892 34.4%, 1.0732 41%, 1.0157 57.5%, 0.9998 67.2%, 0.9935 79.4%, 1);
+    --gy-dur-1: 120ms;
+    --gy-dur-2: 220ms;
+    --gy-dur-3: 420ms;
+    --gy-dur-4: 900ms;
+
+    /* ---- layers for non top-layer UI ---- */
+    --gy-z-sticky: 20;
+    --gy-z-float: 40;
+    --gy-z-toast: 80;
+  }
+
+  /* Derived tokens. Redeclared on every scope so nested themes and brands recompute. */
+  :where(:root, [data-theme], [data-mode], [data-gy-scope]) {
+    /* ink on a fill flips to black or white by the fill's own lightness */
+    --gy-on-primary: lch(from var(--gy-primary) calc((52 - l) * infinity) 0 0);
+    --gy-on-accent: lch(from var(--gy-accent) calc((52 - l) * infinity) 0 0);
+    --gy-on-success: lch(from var(--gy-success) calc((52 - l) * infinity) 0 0);
+    --gy-on-warning: lch(from var(--gy-warning) calc((52 - l) * infinity) 0 0);
+    --gy-on-danger: lch(from var(--gy-danger) calc((52 - l) * infinity) 0 0);
+    --gy-on-info: lch(from var(--gy-info) calc((52 - l) * infinity) 0 0);
+    --gy-primary-hover: color-mix(in oklab, var(--gy-primary) 86%, var(--gy-text));
+    --gy-primary-soft: color-mix(in oklab, var(--gy-primary) 13%, var(--gy-surface));
+    /* brand coloured text that stays readable on bg and on -soft */
+    --gy-primary-text: light-dark(oklch(from var(--gy-primary) min(l, 0.47) c h), oklch(from var(--gy-primary) max(l, 0.79) min(c, 0.15) h));
+    --gy-accent-soft: color-mix(in oklab, var(--gy-accent) 13%, var(--gy-surface));
+    --gy-accent-text: light-dark(oklch(from var(--gy-accent) min(l, 0.49) c h), oklch(from var(--gy-accent) max(l, 0.77) min(c, 0.15) h));
+    --gy-success-soft: color-mix(in oklab, var(--gy-success) 12%, var(--gy-surface));
+    --gy-warning-soft: color-mix(in oklab, var(--gy-warning) 13%, var(--gy-surface));
+    --gy-danger-soft: color-mix(in oklab, var(--gy-danger) 11%, var(--gy-surface));
+    --gy-info-soft: color-mix(in oklab, var(--gy-info) 12%, var(--gy-surface));
+    --gy-success-text: light-dark(oklch(from var(--gy-success) min(l, 0.44) c h), oklch(from var(--gy-success) max(l, 0.79) c h));
+    --gy-warning-text: light-dark(oklch(from var(--gy-warning) min(l, 0.46) c h), oklch(from var(--gy-warning) max(l, 0.8) c h));
+    --gy-danger-text: light-dark(oklch(from var(--gy-danger) min(l, 0.48) c h), oklch(from var(--gy-danger) max(l, 0.77) min(c, 0.14) h));
+    --gy-info-text: light-dark(oklch(from var(--gy-info) min(l, 0.46) c h), oklch(from var(--gy-info) max(l, 0.79) c h));
+    --gy-focus: var(--gy-primary-text);
+    /* one-hue ramp for magnitude, follows the brand */
+    --gy-seq-0: light-dark(oklch(from var(--gy-primary) 0.94 calc(c * 0.28) h), oklch(from var(--gy-primary) 0.29 calc(c * 0.3) h));
+    --gy-seq-1: light-dark(oklch(from var(--gy-primary) 0.4 c h), oklch(from var(--gy-primary) 0.86 c h));
+
+    --gy-r-xs: calc(4px * var(--gy-radius));
+    --gy-r-sm: calc(6px * var(--gy-radius));
+    --gy-r-md: calc(10px * var(--gy-radius));
+    --gy-r-lg: calc(16px * var(--gy-radius));
+    --gy-r-xl: calc(26px * var(--gy-radius));
+    --gy-r-full: calc(999px * min(1, var(--gy-radius)));
+    --gy-r-control: var(--gy-r-md);
+    --gy-r-card: var(--gy-r-lg);
+
+    --gy-border: 1px;
+    --gy-control-sm: calc(2rem * var(--gy-density));
+    --gy-control-md: calc(2.625rem * var(--gy-density));
+    --gy-control-lg: calc(3.25rem * var(--gy-density));
+    --gy-pad-card: calc(1.5rem * var(--gy-density));
+
+    --gy-shadow-1: 0 1px 2px light-dark(oklch(0.25 0.03 190 / 0.07), oklch(0 0 0 / 0.4));
+    --gy-shadow-2: 0 2px 4px light-dark(oklch(0.25 0.03 190 / 0.05), oklch(0 0 0 / 0.3)), 0 10px 24px -8px light-dark(oklch(0.25 0.03 190 / 0.16), oklch(0 0 0 / 0.55));
+    --gy-shadow-3: 0 4px 8px light-dark(oklch(0.25 0.03 190 / 0.05), oklch(0 0 0 / 0.35)), 0 28px 56px -16px light-dark(oklch(0.25 0.03 190 / 0.26), oklch(0 0 0 / 0.7));
+  }
+
+  [data-mode="light"] { color-scheme: light; }
+  [data-mode="dark"] { color-scheme: dark; }
+  [data-density="compact"] { --gy-density: 0.86; }
+  [data-density="roomy"] { --gy-density: 1.14; }
+
+  [data-motion="off"] { --gy-motion: 0; --gy-dur-1: 1ms; --gy-dur-2: 1ms; --gy-dur-3: 1ms; --gy-dur-4: 1ms; }
+  [data-motion="off"] :is(*, ::before, ::after) { animation-iteration-count: 1 !important; animation-duration: 1ms !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root) { --gy-motion: 0; --gy-dur-1: 1ms; --gy-dur-2: 1ms; --gy-dur-3: 1ms; --gy-dur-4: 1ms; }
+  }
+}

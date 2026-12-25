@@ -1,0 +1,17 @@
+<!-- @example 배차 화면 안내 -->
+<div style="max-width:46rem;padding:1.25rem;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-card);background:var(--gy-surface)">
+  <div class="gy-row gy-between">
+    <h3 id="tour-day">3월 14일 배차</h3>
+    <div class="gy-row"><button type="button" class="gy-btn" data-size="sm" id="tour-print">운행표 인쇄</button><button type="button" class="gy-btn" data-size="sm" data-variant="primary" id="tour-add">차량 추가</button></div>
+  </div>
+  <ul id="tour-list" style="list-style:none;padding:0;margin-top:1rem">
+    <li class="gy-row gy-between" style="padding-block:.75rem;border-top:var(--gy-border) solid var(--gy-line)"><span>전주 방면, 5톤</span><span class="gy-muted">오후 3시 출발</span></li>
+    <li class="gy-row gy-between" style="padding-block:.75rem;border-top:var(--gy-border) solid var(--gy-line)"><span>광주 방면, 11톤</span><span class="gy-muted">오후 4시 20분 출발</span></li>
+  </ul>
+</div>
+<button type="button" class="gy-btn" style="margin-top:1rem" commandfor="tour-dispatch" command="--start">화면 안내 보기</button>
+<gy-tour id="tour-dispatch">
+  <div data-target="#tour-add"><h3>여기서 차량을 넣습니다</h3><p>번호판을 입력하면 기사 이름과 적재량이 따라옵니다.</p></div>
+  <div data-target="#tour-list"><h3>출발 시각 순으로 놓입니다</h3><p>줄을 누르면 경로와 연락처가 옆에 열립니다.</p></div>
+  <div data-target="#tour-print"><h3>아침마다 한 장 뽑으세요</h3><p>차량별로 나뉜 운행표가 A4 한 장에 들어갑니다.</p></div>
+</gy-tour>

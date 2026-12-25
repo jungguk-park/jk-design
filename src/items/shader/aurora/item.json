@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "극광",
+  "summary": "세로로 드리운 빛의 커튼이 접히며 흔들린다. 밝은 화면에서는 새벽빛처럼 옅게 깔린다.",
+  "use": ["밤하늘, 겨울 여행, 명상", "어두운 첫 화면에 색을 조금만 넣을 때"],
+  "avoid": ["모든 어두운 첫 화면에 습관처럼 쓰지 않는다"],
+  "tags": ["background", "light", "night", "curtain", "ambient"],
+  "params": {
+    "speed": {"type": "number", "default": 0.7, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "height": {"type": "number", "default": 1.05, "min": 0.2, "max": 1.5, "step": 0.05, "desc": "커튼의 높이"},
+    "fold": {"type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "접히는 정도"},
+    "rays": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "세로 빛살"},
+    "light": {"type": "number", "default": 0.9, "min": 0.1, "max": 1.5, "step": 0.05, "desc": "빛의 세기"},
+    "y": {"type": "number", "default": -0.2, "min": -1, "max": 0.8, "step": 0.05, "desc": "커튼 아랫단의 자리"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

@@ -1,0 +1,5 @@
+gy-text-rotate { display: inline-block; max-width: 100%; }
+gy-text-rotate:not([ready]) > * + * { display: none; }
+.gy-text-rotate-slot { display: inline-grid; justify-items: start; clip-path: inset(-0.04em -0.08em); transition: width var(--gy-dur-3) var(--gy-ease); }
+.gy-text-rotate-slot > * { grid-area: 1 / 1; width: max-content; white-space: nowrap; visibility: hidden; transform-origin: 50% 50%; }
+.gy-text-rotate-slot > .is-on, .gy-text-rotate-slot > .is-off { visibility: visible; }

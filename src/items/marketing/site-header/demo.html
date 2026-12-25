@@ -1,0 +1,42 @@
+<!-- @example 기본 | wide -->
+<header class="gy-site-header">
+  <div class="gy-site-header-in">
+    <a class="gy-site-header-brand" href="#home">물레와 흙</a>
+    <nav class="gy-site-header-nav" id="site-nav" popover aria-label="주 메뉴" onclick="if(event.target.closest('a')&&this.matches(':popover-open'))this.hidePopover()">
+      <ul><li><a href="#classes" aria-current="page">수업</a></li><li><a href="#shop">그릇</a></li><li><a href="#space">공방 소개</a></li><li><a href="#news">소식</a></li></ul>
+    </nav>
+    <div class="gy-site-header-actions">
+      <a href="#reserve" class="gy-btn" data-variant="primary">수업 예약</a>
+      <button type="button" class="gy-site-header-toggle" popovertarget="site-nav" aria-label="메뉴"><gy-icon name="menu"></gy-icon></button>
+    </div>
+  </div>
+</header>
+<!-- @example 가운데 이름 | wide -->
+<header class="gy-site-header" data-layout="center">
+  <div class="gy-site-header-in">
+    <a class="gy-site-header-brand" href="#home">계간 물결</a>
+    <nav class="gy-site-header-nav" id="site-nav-2" popover aria-label="주 메뉴" onclick="if(event.target.closest('a')&&this.matches(':popover-open'))this.hidePopover()">
+      <ul><li><a href="#latest" aria-current="page">이번 호</a></li><li><a href="#past">지난 호</a></li><li><a href="#writers">쓰는 사람들</a></li></ul>
+    </nav>
+    <div class="gy-site-header-actions">
+      <button type="button" class="gy-btn" data-variant="ghost" data-icon aria-label="기사 찾기"><gy-icon name="search"></gy-icon></button>
+      <a href="#subscribe" class="gy-btn">구독 신청</a>
+      <button type="button" class="gy-site-header-toggle" popovertarget="site-nav-2" aria-label="메뉴"><gy-icon name="menu"></gy-icon></button>
+    </div>
+  </div>
+</header>
+<!-- @example 떠 있는 판 | wide -->
+<div style="background:url('{{media}}/ridge.webp') center/cover;min-height:14rem">
+<header class="gy-site-header" data-layout="float">
+  <div class="gy-site-header-in">
+    <a class="gy-site-header-brand" href="#home">능선길</a>
+    <nav class="gy-site-header-nav" id="site-nav-3" popover aria-label="주 메뉴" onclick="if(event.target.closest('a')&&this.matches(':popover-open'))this.hidePopover()">
+      <ul><li><a href="#courses">코스</a></li><li><a href="#dates" aria-current="page">출발 날짜</a></li><li><a href="#gear">준비물</a></li></ul>
+    </nav>
+    <div class="gy-site-header-actions">
+      <a href="#join" class="gy-btn" data-variant="primary">함께 걷기</a>
+      <button type="button" class="gy-site-header-toggle" popovertarget="site-nav-3" aria-label="메뉴"><gy-icon name="menu"></gy-icon></button>
+    </div>
+  </div>
+</header>
+</div>

@@ -1,0 +1,17 @@
+<!-- @example 큰 금액 입력 | wide -->
+<form style="max-width: 390px; margin-inline: auto; padding: 0.5rem 1.25rem" onsubmit="return false">
+  <gy-amount-input max="2000000" max-message="한 번에 200만 원까지 충전할 수 있어요">
+    <label for="charge">적립금을 얼마나 충전할까요?</label>
+    <div class="gy-amount-input-field"><input id="charge" name="charge" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="50,000"><span aria-hidden="true">원</span></div>
+    <p class="gy-amount-input-hint">1만 원부터 충전할 수 있어요</p>
+    <div class="gy-amount-input-quick" role="group" aria-label="빠른 금액"><button type="button" data-add="10000">+1만</button><button type="button" data-add="50000">+5만</button><button type="button" data-add="100000">+10만</button><button type="button" data-set="2000000">최대</button></div>
+  </gy-amount-input>
+</form>
+<!-- @example 비어 있을 때 | wide -->
+<div style="max-width: 390px; margin-inline: auto; padding: 0.5rem 1.25rem">
+  <gy-amount-input min="1000">
+    <label for="gift">이번 모임 회비는 얼마인가요?</label>
+    <div class="gy-amount-input-field"><input id="gift" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">원</span></div>
+    <p class="gy-amount-input-hint">“1만 5천”처럼 붙여 넣어도 돼요</p>
+  </gy-amount-input>
+</div>

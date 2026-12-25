@@ -1,0 +1,8 @@
+<!-- @example 결과 알리기와 되돌리기 -->
+<gy-toast></gy-toast>
+<div class="gy-row">
+  <button type="button" class="gy-btn" onclick="Gyeol.toast('예약을 취소했습니다', { type: 'success', action: { label: '되돌리기', onClick: () => Gyeol.toast('예약을 되살렸습니다') } })">예약 취소</button>
+  <button type="button" class="gy-btn" onclick="Gyeol.toast('주소를 복사했습니다')">주소 복사</button>
+  <button type="button" class="gy-btn" onclick="Gyeol.toast('사진 용량이 커서 줄여서 올렸습니다', { type: 'warning' })">큰 사진 올리기</button>
+  <button type="button" class="gy-btn" onclick="Gyeol.toast('결제가 끊겼습니다. 카드에서 돈은 나가지 않았습니다', { type: 'danger', action: { label: '다시 결제', onClick() {} } })">결제 실패 보기</button>
+</div>

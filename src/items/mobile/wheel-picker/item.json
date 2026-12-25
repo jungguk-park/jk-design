@@ -1,0 +1,14 @@
+{
+  "kind": "element",
+  "title": "휠 선택기",
+  "summary": "돌려서 고르는 휠. 안의 select를 그대로 쓰므로 폼 값과 기본값이 유지되고 JS가 없으면 select로 보인다.",
+  "use": ["시각, 날짜, 키처럼 순서가 있는 값 2~3개를 함께 고를 때", "바텀시트 안"],
+  "avoid": ["선택지가 100개를 넘거나 순서가 없으면 검색 목록", "데스크톱 위주의 폼은 select나 달력"],
+  "tags": ["picker", "wheel", "date", "time", "scroll-snap", "select"],
+  "classes": { "label > select": "휠 하나. label의 첫 글자가 이름이 된다", "--gy-wheel-w": "label에 주는 너비 비율" },
+  "events": { "gy-change": "{name, value}. 멈춘 뒤 한 번. select의 change도 함께 일어난다" },
+  "methods": { "value": "이름별 값(읽기 전용)" },
+  "a11y": "Tab으로 휠을 옮기고 위아래 화살표, PageUp, PageDown, Home, End로 고른다. 숫자나 글자를 치면 맞는 값으로 간다.",
+  "touch": "네이티브 스크롤 관성을 쓴다. 바텀시트 끌기와 충돌하지 않는다.",
+  "reduced": "입체로 기울지 않고 바로 이동한다."
+}

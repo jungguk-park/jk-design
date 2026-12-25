@@ -1,0 +1,28 @@
+{
+  "kind": "css",
+  "title": "반응 그림",
+  "summary": "좋아요, 사랑해요, 확인했어요 등 이모지 글꼴에 기대지 않는 반응 그림 8가지와 누르는 버튼.",
+  "use": [
+    "글, 댓글, 사내 공지 아래의 반응",
+    "만족도 조사의 표정 고르기"
+  ],
+  "avoid": [
+    "문장 속 이모지 대신으로 쓰지 않는다",
+    "한 줄에 여덟 개를 모두 늘어놓기보다 서너 개를 고른다"
+  ],
+  "tags": [
+    "reaction",
+    "like",
+    "emoji",
+    "button",
+    "feedback"
+  ],
+  "classes": {
+    "gy-reactions": "버튼. aria-pressed로 누른 상태를 나타낸다",
+    "gy-reactions-art": "그림. 단독으로도 쓴다",
+    "data-variant": "good | love | laugh | wow | sad | best | thanks | seen (그림에 붙인다)",
+    "--gy-reaction-size": "그림 크기 (기본 1.75rem)"
+  },
+  "a11y": "버튼에 aria-label로 뜻과 수를 함께 적고 aria-pressed를 바꾼다. 그림은 aria-hidden=true.",
+  "reduced": "튀어 오르지 않고 상태만 바뀐다."
+}

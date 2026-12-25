@@ -1,0 +1,9 @@
+<!-- @example 예약 확인 -->
+<form data-gy-shake novalidate onsubmit="event.preventDefault();const i=this.elements.code,ok=/^\d{6}$/.test(i.value);i.setAttribute('aria-invalid','false');requestAnimationFrame(()=>{i.setAttribute('aria-invalid',!ok);this.querySelector('output').textContent=ok?'3월 14일 오후 두 시, 두 명 예약이 확인되었습니다.':'예약 번호는 문자로 받은 숫자 여섯 자리입니다.';if(!ok)i.focus()})" style="display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;max-width:24rem">
+  <label for="shake-code"><strong>예약 번호</strong></label>
+  <div data-shake style="display:flex;gap:.5rem">
+    <input id="shake-code" name="code" inputmode="numeric" autocomplete="off" placeholder="숫자 여섯 자리" aria-describedby="shake-msg" style="flex:1;width:0;min-width:0;min-height:2.75rem;padding:0 .9rem;border:var(--gy-border) solid var(--gy-line-2);border-radius:var(--gy-r-control);background:var(--gy-surface)">
+    <button class="gy-btn" data-variant="primary" style="min-height:2.75rem">예약 찾기</button>
+  </div>
+  <output id="shake-msg" class="gy-small" style="min-height:1.6em;color:var(--gy-text-2)">번호를 비우고 눌러 보세요.</output>
+</form>

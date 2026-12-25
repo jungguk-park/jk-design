@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>자전거는 언덕을 내려가기만 한다 | 가온시 공공자전거 2025년 보고서</title>
+  <meta name="description" content="가온바퀴 대여 기록 1,837,045건으로 본 공공자전거의 1년. 언덕 대여소가 아침마다 비는 까닭과 해결책을 정리했습니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/content.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    /* 차트 색을 종이 테마의 먹색과 빨간 연필로 맞춘다 */
+    body { --gy-c1: var(--gy-primary-text); --gy-c2: var(--gy-accent-text); --gy-seq-0: var(--gy-primary-soft); --gy-seq-1: var(--gy-primary-text); --gy-w: 68rem; }
+    .report :is(h2, h3) { scroll-margin-top: 5rem; }
+    .report h2 { max-width: 15em; }
+    .cover h1 { font-size: var(--gy-fs-5xl); line-height: 1.12; }
+    .cover { padding-block: var(--gy-sp-6) 0; }
+
+    /* 표지: 365일을 막대 365개로 */
+    .year { position: relative; margin-top: var(--gy-sp-12); }
+    .year svg { width: 100%; height: clamp(9rem, 24cqi, 19rem); stroke: var(--gy-primary-text); stroke-width: 2; }
+    .year .wet { stroke: var(--gy-accent-text); }
+    .year ol { display: grid; grid-template-columns: repeat(12, 1fr); margin: 0; padding: var(--gy-sp-2) 0 0; list-style: none; border-top: var(--gy-border) solid var(--gy-line-2); }
+    .year li { padding-inline-start: 0.4rem; font-size: var(--gy-fs-xs); color: var(--gy-text-3); }
+
+    .report gy-toc { top: 0; margin-top: var(--gy-sp-16); }
+    .part { padding-top: var(--gy-section); }
+    .part > .gy-prose { margin-top: var(--gy-sp-5); }
+    .part > .gy-figure, .part > .gy-split { margin-top: var(--gy-sp-12); }
+    .report .gy-figure { gap: var(--gy-sp-4); }
+    .report gy-chart > table:not(.gy-sr) { width: 100%; font-size: var(--gy-fs-sm); text-align: start; }
+    .report .gy-figure > h3 { max-width: 26em; }
+
+    /* 언덕 단면 그림 */
+    .flow { margin-top: var(--gy-section); border-block: var(--gy-border) solid var(--gy-line); background: var(--gy-surface-2); }
+    .flow .gy-scrolly-stage { background: var(--gy-surface-2) !important; }
+    .flow-pic { width: 100%; height: min(100%, 36rem); }
+    .flow-pic svg { width: 100%; height: 100%; overflow: visible; font-variant-numeric: tabular-nums; }
+    .flow-pic .land { fill: var(--gy-surface-3); }
+    .flow-pic .ground { fill: none; stroke: var(--gy-text); stroke-width: 1.5; }
+    .flow-pic circle { fill: var(--gy-primary-text); transition: transform 1s var(--gy-ease); transition-delay: calc(var(--i) * 5ms); }
+    .flow-pic text { fill: var(--gy-text-2); font-size: 12px; text-anchor: middle; }
+    .flow-pic .n { fill: var(--gy-text); font-size: 14px; font-weight: var(--gy-fw-bold); }
+    .flow-pic .low { fill: var(--gy-accent-text); }
+    .flow-pic .clock { font-family: var(--gy-font-display); font-weight: var(--gy-fw-display); font-size: var(--gy-fs-2xl); text-anchor: end; fill: var(--gy-text); }
+    .flow-pic .key { text-anchor: end; }
+    @container (min-width: 52rem) { .flip > :first-child { order: 2; } }
+    @container (max-width: 52rem) {
+      .flow gy-scrolly[ready] > .gy-scrolly-stage { top: 3.5rem; height: 44dvh; }
+    }
+    @media (prefers-reduced-motion: reduce) { .flow-pic circle { transition: none; } }
+
+    .colophon { margin-top: var(--gy-section); padding-block: var(--gy-sp-6) var(--gy-sp-12); border-top: 2px solid var(--gy-text); }
+
+    @media print {
+      .part, .flow { padding-top: 0; margin-top: 11mm; }
+      .report .gy-container { width: 100%; }
+      .flow { border: 0; background: none; break-inside: avoid; }
+      .flow gy-scrolly { display: block !important; }
+      .flow .gy-scrolly-stage { position: static !important; height: 78mm !important; background: none !important; }
+      .flow .gy-scrolly-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; padding: 0 !important; }
+      .flow .gy-scrolly-steps > * { display: block !important; min-height: 0 !important; padding-block: 3mm !important; color: var(--gy-text) !important; break-inside: avoid; }
+      .flow-pic, .flow-pic svg { height: 78mm; }
+      .colophon { margin-top: 6mm; padding-block: 3mm 0; }
+      .report .gy-table { break-inside: avoid; }
+      .flip > :first-child { order: 2; }
+      .report .gy-split { grid-template-columns: var(--gy-cols, 1fr 1fr); gap: 8mm; }
+    }
+  </style>
+</head>
+<body>
+<main class="report gy-print" id="report">
+
+  <div class="gy-container cover">
+    <header class="gy-report-cover">
+      <div class="gy-report-cover-top"><span>가온시 교통정책과</span><span>공공자전거 연간 보고서 2025</span></div>
+      <div>
+        <h1>자전거는 언덕을 내려가기만 한다</h1>
+        <p class="gy-report-cover-lead">가온바퀴는 지난해 1,837,045번 달렸습니다. 그런데 언덕 마을에서 떠난 자전거 열 대 가운데 네 대는 그날 돌아오지 않았습니다. 아침마다 빈 거치대가 생기는 까닭과 고칠 방법을 찾았습니다.</p>
+      </div>
+    </header>
+  </div>
+
+  <figure class="year" aria-labelledby="year-cap">
+    <!-- 막대 하나가 하루. 붉은 막대는 비가 20mm 넘게 온 날 -->
+    <svg viewBox="0 0 1095 160" preserveAspectRatio="none" role="img" aria-label="2025년 하루하루의 대여 횟수. 봄부터 늘어 5월과 9월에 두 번 봉우리를 이루고, 장마와 한겨울에 크게 준다"><path d="M1.5 160V134.0M4.5 160V134.8M7.5 160V140.1M10.5 160V140.3M13.5 160V150.5M16.5 160V119.9M19.5 160V138.7M22.5 160V139.6M25.5 160V138.1M28.5 160V139.3M31.5 160V138.0M34.5 160V128.3M37.5 160V141.9M40.5 160V140.6M43.5 160V134.9M46.5 160V143.2M49.5 160V142.4M52.5 160V140.3M55.5 160V148.1M58.5 160V140.9M61.5 160V142.3M64.5 160V138.6M67.5 160V137.5M70.5 160V133.5M73.5 160V149.1M76.5 160V140.9M79.5 160V130.5M82.5 160V149.8M85.5 160V149.8M88.5 160V151.0M91.5 160V136.9M94.5 160V129.5M97.5 160V138.3M100.5 160V127.4M103.5 160V140.0M106.5 160V128.4M109.5 160V139.2M112.5 160V140.3M115.5 160V126.7M118.5 160V134.6M121.5 160V126.6M124.5 160V131.6M127.5 160V130.6M130.5 160V141.0M133.5 160V145.1M136.5 160V128.6M139.5 160V146.7M142.5 160V142.4M145.5 160V134.5M148.5 160V129.5M151.5 160V130.7M154.5 160V132.2M157.5 160V127.9M160.5 160V131.7M163.5 160V128.6M166.5 160V111.5M169.5 160V128.8M172.5 160V111.5M175.5 160V122.7M178.5 160V136.1M184.5 160V122.8M187.5 160V128.2M190.5 160V107.6M193.5 160V102.8M196.5 160V137.4M199.5 160V99.6M202.5 160V118.4M205.5 160V131.3M208.5 160V99.9M211.5 160V103.6M214.5 160V88.8M217.5 160V113.4M220.5 160V118.3M223.5 160V99.2M226.5 160V115.5M229.5 160V109.6M235.5 160V80.9M238.5 160V88.8M241.5 160V123.4M244.5 160V94.4M247.5 160V61.3M250.5 160V100.2M253.5 160V123.9M256.5 160V102.1M259.5 160V79.7M262.5 160V91.6M265.5 160V98.5M268.5 160V72.9M271.5 160V54.7M274.5 160V69.4M277.5 160V58.2M280.5 160V77.0M283.5 160V43.8M286.5 160V112.1M289.5 160V114.7M292.5 160V47.0M295.5 160V98.6M298.5 160V53.0M304.5 160V109.1M307.5 160V75.0M310.5 160V68.7M313.5 160V36.0M316.5 160V29.8M319.5 160V54.1M322.5 160V27.1M325.5 160V75.5M328.5 160V73.5M331.5 160V37.2M334.5 160V73.4M337.5 160V54.6M340.5 160V50.0M349.5 160V100.6M352.5 160V64.0M358.5 160V92.1M361.5 160V28.9M364.5 160V29.3M367.5 160V30.3M370.5 160V40.9M373.5 160V28.8M376.5 160V19.4M379.5 160V19.4M382.5 160V31.4M385.5 160V11.5M388.5 160V109.3M391.5 160V45.9M394.5 160V24.2M397.5 160V15.7M400.5 160V24.6M403.5 160V23.0M406.5 160V30.2M409.5 160V36.2M412.5 160V60.0M415.5 160V26.3M418.5 160V23.4M421.5 160V16.6M424.5 160V84.0M427.5 160V25.8M430.5 160V21.5M433.5 160V50.8M436.5 160V24.0M439.5 160V95.8M448.5 160V54.0M451.5 160V39.4M457.5 160V33.4M460.5 160V27.0M463.5 160V25.2M466.5 160V34.2M469.5 160V18.6M475.5 160V51.9M478.5 160V24.5M481.5 160V28.7M484.5 160V24.3M487.5 160V24.2M493.5 160V48.1M496.5 160V50.4M499.5 160V29.3M502.5 160V42.3M505.5 160V58.1M508.5 160V54.1M511.5 160V39.5M514.5 160V23.9M520.5 160V22.5M523.5 160V19.6M526.5 160V31.2M529.5 160V101.8M532.5 160V99.4M538.5 160V71.3M541.5 160V20.2M544.5 160V113.9M547.5 160V75.5M550.5 160V28.6M553.5 160V65.5M556.5 160V58.0M559.5 160V84.8M568.5 160V60.6M571.5 160V12.6M574.5 160V100.9M577.5 160V75.7M598.5 160V55.3M604.5 160V69.5M607.5 160V108.1M613.5 160V96.4M616.5 160V85.4M622.5 160V87.3M625.5 160V110.7M628.5 160V47.0M631.5 160V104.4M634.5 160V71.4M637.5 160V56.2M640.5 160V77.9M646.5 160V80.3M652.5 160V33.9M655.5 160V31.9M661.5 160V62.7M664.5 160V93.0M667.5 160V16.5M670.5 160V45.4M673.5 160V95.6M676.5 160V24.8M679.5 160V25.7M682.5 160V52.3M685.5 160V94.6M688.5 160V44.3M694.5 160V34.2M697.5 160V117.7M700.5 160V40.2M703.5 160V95.9M706.5 160V87.4M709.5 160V88.4M712.5 160V22.2M715.5 160V39.9M718.5 160V42.9M721.5 160V33.8M724.5 160V52.1M727.5 160V101.0M730.5 160V65.7M733.5 160V19.5M739.5 160V24.5M748.5 160V95.4M751.5 160V42.1M754.5 160V23.6M757.5 160V10.7M760.5 160V83.6M763.5 160V14.2M766.5 160V33.4M769.5 160V63.7M772.5 160V66.6M775.5 160V20.5M778.5 160V23.6M781.5 160V15.4M787.5 160V24.9M790.5 160V51.8M793.5 160V37.2M796.5 160V13.2M802.5 160V21.5M805.5 160V10.0M808.5 160V43.0M811.5 160V48.2M814.5 160V29.0M817.5 160V23.4M820.5 160V42.0M823.5 160V24.0M826.5 160V16.2M829.5 160V44.2M832.5 160V110.6M835.5 160V92.9M838.5 160V99.4M841.5 160V79.7M844.5 160V47.9M847.5 160V37.6M850.5 160V38.2M853.5 160V63.1M856.5 160V37.8M859.5 160V57.0M862.5 160V41.3M865.5 160V39.6M868.5 160V40.4M871.5 160V14.3M874.5 160V66.4M877.5 160V65.9M883.5 160V57.7M886.5 160V76.6M889.5 160V69.5M892.5 160V109.1M895.5 160V98.9M898.5 160V59.9M904.5 160V49.8M907.5 160V55.6M910.5 160V92.6M913.5 160V110.0M916.5 160V77.7M919.5 160V82.2M922.5 160V67.9M925.5 160V71.4M928.5 160V94.0M931.5 160V92.1M934.5 160V76.1M937.5 160V87.0M940.5 160V79.1M946.5 160V55.1M949.5 160V98.5M952.5 160V77.3M955.5 160V89.4M958.5 160V107.3M961.5 160V64.5M964.5 160V125.5M967.5 160V98.0M970.5 160V132.7M973.5 160V111.4M976.5 160V57.9M979.5 160V117.4M982.5 160V136.3M985.5 160V126.5M991.5 160V113.8M997.5 160V83.5M1000.5 160V130.9M1003.5 160V120.5M1006.5 160V87.1M1009.5 160V142.6M1012.5 160V107.6M1015.5 160V129.2M1018.5 160V133.1M1021.5 160V131.7M1024.5 160V106.8M1027.5 160V130.2M1030.5 160V141.2M1033.5 160V127.7M1036.5 160V144.4M1039.5 160V126.8M1042.5 160V144.4M1045.5 160V143.3M1048.5 160V122.3M1051.5 160V140.0M1054.5 160V147.1M1057.5 160V139.9M1060.5 160V121.8M1063.5 160V133.5M1066.5 160V136.8M1069.5 160V146.9M1072.5 160V126.3M1075.5 160V135.8M1078.5 160V126.4M1081.5 160V121.3M1084.5 160V152.4M1087.5 160V148.0M1090.5 160V131.6M1093.5 160V132.9"/><path class="wet" d="M181.5 160V142.3M232.5 160V144.6M301.5 160V132.3M343.5 160V98.4M346.5 160V124.8M355.5 160V114.0M442.5 160V99.8M445.5 160V133.2M454.5 160V132.9M472.5 160V117.7M490.5 160V100.3M517.5 160V133.4M535.5 160V117.5M562.5 160V125.9M565.5 160V123.3M580.5 160V114.6M583.5 160V129.0M586.5 160V137.5M589.5 160V138.9M592.5 160V134.0M595.5 160V123.5M601.5 160V151.6M610.5 160V116.3M619.5 160V123.5M643.5 160V135.8M649.5 160V124.4M658.5 160V129.0M691.5 160V99.2M736.5 160V137.0M742.5 160V124.3M745.5 160V107.9M784.5 160V129.6M799.5 160V105.7M880.5 160V113.0M901.5 160V120.0M943.5 160V117.7M988.5 160V148.8M994.5 160V136.5"/></svg>
+    <ol aria-hidden="true"><li>1월</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ol>
+  </figure>
+  <div class="gy-container" style="margin-top:var(--gy-sp-4)"><p class="gy-small gy-muted" id="year-cap">막대 하나가 하루입니다. 가장 많이 탄 날은 9월&nbsp;26일 금요일로 10,442번, <span class="gy-text-accent">붉은 막대는 비가 20mm 넘게 온 날</span>입니다.</p></div>
+
+  <div class="gy-container" style="margin-top:var(--gy-sp-16)">
+    <section class="gy-takeaway" aria-labelledby="tk">
+      <h2 class="gy-takeaway-title" id="tk">먼저 읽을 결론</h2>
+      <ul>
+        <li><strong>자전거가 모자란 것이 아니라 한쪽으로 쏠립니다.</strong> 언덕 대여소 세 곳에서 하루 1,271대가 나가고 751대만 돌아옵니다.</li>
+        <li><strong>모자란 520대는 밤마다 트럭이 옮깁니다.</strong> 한 해 4억 800만 원, 한 대에 2,150원꼴입니다.</li>
+        <li><strong>전기자전거 60대가 트럭보다 나았습니다.</strong> 9월에 언덕에 놓은 뒤 돌아오는 비율이 50%대 초반에서 70%&#8288;대 후반으로 올랐습니다.</li>
+        <li>내년에는 전기자전거를 180대로 늘리고, 언덕에 반납하면 300원을 돌려주는 안을 제안합니다.</li>
+      </ul>
+    </section>
+  </div>
+  <gy-toc class="gy-container" for="#report" levels="2" label="보고서 차례" mode="compact"></gy-toc>
+
+  <section class="gy-container part">
+    <h2>출근길에 가장 바쁘고, 주말에는 오후에 깨어난다</h2>
+    <div class="gy-prose"><p>가온바퀴는 운동 기구보다 버스에 가깝습니다. 평일 오전 8시와 오후 6시에 하루 대여의 4분의&nbsp;1이 몰립니다. 토요일은 다릅니다. 아침에는 거의 움직이지 않다가 오후 3시에 가장 붐비고, 그 자전거는 대부분 강가로 갑니다.<gy-footnote>대여 시각을 기준으로 셌다. 5분 안에 같은 대여소로 돌아온 기록 21,408건은 고장이나 취소로 보고 뺐다.</gy-footnote></p></div>
+    <figure class="gy-figure">
+      <h3>평일은 아침 8시와 저녁 6시, 주말은 오후 3시</h3>
+      <gy-chart type="heatmap" values="false" measure="대여" unit="대" label="평일은 오전 8시와 오후 6시, 주말은 오후 3시에 대여가 몰린다" data='[{"요일":"월","6시":67,"7시":285,"8시":659,"9시":377,"10시":173,"11시":180,"12시":243,"13시":216,"14시":187,"15시":227,"16시":274,"17시":463,"18시":701,"19시":494,"20시":329,"21시":259,"22시":158},{"요일":"화","6시":60,"7시":284,"8시":559,"9시":353,"10시":164,"11시":163,"12시":235,"13시":189,"14시":185,"15시":202,"16시":264,"17시":407,"18시":606,"19시":481,"20시":298,"21시":242,"22시":156},{"요일":"수","6시":64,"7시":248,"8시":616,"9시":342,"10시":165,"11시":161,"12시":216,"13시":208,"14시":183,"15시":206,"16시":257,"17시":405,"18시":701,"19시":494,"20시":339,"21시":240,"22시":156},{"요일":"목","6시":71,"7시":286,"8시":649,"9시":356,"10시":173,"11시":172,"12시":237,"13시":205,"14시":208,"15시":223,"16시":304,"17시":451,"18시":698,"19시":516,"20시":326,"21시":245,"22시":168},{"요일":"금","6시":61,"7시":264,"8시":608,"9시":341,"10시":166,"11시":164,"12시":204,"13시":199,"14시":184,"15시":195,"16시":254,"17시":428,"18시":653,"19시":491,"20시":384,"21시":263,"22시":186},{"요일":"토","6시":28,"7시":50,"8시":110,"9시":188,"10시":254,"11시":342,"12시":392,"13시":456,"14시":464,"15시":506,"16시":455,"17시":415,"18시":374,"19시":290,"20시":242,"21시":184,"22시":111},{"요일":"일","6시":20,"7시":46,"8시":87,"9시":133,"10시":207,"11시":268,"12시":315,"13시":349,"14시":399,"15시":431,"16시":406,"17시":325,"18시":295,"19시":225,"20시":177,"21시":144,"22시":92}]'></gy-chart>
+      <figcaption><span>요일과 시간대별 하루 평균 대여 대수. 오전 6시부터 밤 10시까지만 그렸습니다.</span><cite class="gy-figure-source">자료: 가온바퀴 대여 기록</cite></figcaption>
+    </figure>
+
+    <div class="gy-split" style="--gy-cols:minmax(0,1fr) minmax(0,1.9fr)">
+      <div class="gy-prose" data-size="sm">
+        <h3>더위는 비만큼 자전거를 세운다</h3>
+        <p>비 없이 18도에서 24도 사이였던 50일에는 하루 9,168대가 나갔습니다. 28도를 넘으면 5,642대로 줄고, 영하로 내려간 날에는 1,222대에 그쳤습니다.</p>
+        <p>비는 양보다 며칠 이어지는지가 중요했습니다. 7월 14일부터 닷새 동안 장맛비가 내리자 하루 평균 1,909대로 떨어졌고, 비가 그친 다음 날 바로 회복했습니다.</p>
+      </div>
+      <figure class="gy-figure">
+        <gy-chart type="scatter" labels="none" group="비" x="평균 기온(도)" y="하루 평균 대여(대)" colors="var(--gy-line-2),var(--gy-c2)" format="comma" label="평균 기온 20도 안팎에서 대여가 가장 많고 더 더워지면 다시 줄어든다" data='[{"주":"1월 1일 주","평균 기온(도)":0.3,"하루 평균 대여(대)":1607,"비":"그 밖의 주"},{"주":"1월 8일 주","평균 기온(도)":0,"하루 평균 대여(대)":1533,"비":"그 밖의 주"},{"주":"1월 15일 주","평균 기온(도)":-1.2,"하루 평균 대여(대)":1271,"비":"그 밖의 주"},{"주":"1월 22일 주","평균 기온(도)":-0.3,"하루 평균 대여(대)":1392,"비":"그 밖의 주"},{"주":"1월 29일 주","평균 기온(도)":0.7,"하루 평균 대여(대)":1463,"비":"그 밖의 주"},{"주":"2월 5일 주","평균 기온(도)":1.2,"하루 평균 대여(대)":1916,"비":"그 밖의 주"},{"주":"2월 12일 주","평균 기온(도)":-0.2,"하루 평균 대여(대)":1502,"비":"그 밖의 주"},{"주":"2월 19일 주","평균 기온(도)":2.6,"하루 평균 대여(대)":2266,"비":"그 밖의 주"},{"주":"2월 26일 주","평균 기온(도)":3.2,"하루 평균 대여(대)":2265,"비":"그 밖의 주"},{"주":"3월 5일 주","평균 기온(도)":5.3,"하루 평균 대여(대)":3213,"비":"그 밖의 주"},{"주":"3월 12일 주","평균 기온(도)":6,"하루 평균 대여(대)":3696,"비":"그 밖의 주"},{"주":"3월 19일 주","평균 기온(도)":8.7,"하루 평균 대여(대)":4240,"비":"그 밖의 주"},{"주":"3월 26일 주","평균 기온(도)":9.6,"하루 평균 대여(대)":4939,"비":"그 밖의 주"},{"주":"4월 2일 주","평균 기온(도)":12.4,"하루 평균 대여(대)":5945,"비":"그 밖의 주"},{"주":"4월 9일 주","평균 기온(도)":12.1,"하루 평균 대여(대)":5442,"비":"그 밖의 주"},{"주":"4월 16일 주","평균 기온(도)":14.6,"하루 평균 대여(대)":7453,"비":"그 밖의 주"},{"주":"4월 23일 주","평균 기온(도)":15.8,"하루 평균 대여(대)":5106,"비":"비 60mm 이상"},{"주":"4월 30일 주","평균 기온(도)":17.3,"하루 평균 대여(대)":8457,"비":"그 밖의 주"},{"주":"5월 7일 주","평균 기온(도)":18.3,"하루 평균 대여(대)":8579,"비":"그 밖의 주"},{"주":"5월 14일 주","평균 기온(도)":18.7,"하루 평균 대여(대)":8913,"비":"그 밖의 주"},{"주":"5월 21일 주","평균 기온(도)":20.8,"하루 평균 대여(대)":7970,"비":"그 밖의 주"},{"주":"5월 28일 주","평균 기온(도)":20.9,"하루 평균 대여(대)":5971,"비":"비 60mm 이상"},{"주":"6월 4일 주","평균 기온(도)":21.8,"하루 평균 대여(대)":8148,"비":"그 밖의 주"},{"주":"6월 11일 주","평균 기온(도)":23.7,"하루 평균 대여(대)":7966,"비":"그 밖의 주"},{"주":"6월 18일 주","평균 기온(도)":23.4,"하루 평균 대여(대)":7646,"비":"그 밖의 주"},{"주":"6월 25일 주","평균 기온(도)":26.2,"하루 평균 대여(대)":5615,"비":"비 60mm 이상"},{"주":"7월 2일 주","평균 기온(도)":26,"하루 평균 대여(대)":5552,"비":"비 60mm 이상"},{"주":"7월 9일 주","평균 기온(도)":25.4,"하루 평균 대여(대)":4863,"비":"비 60mm 이상"},{"주":"7월 16일 주","평균 기온(도)":27.9,"하루 평균 대여(대)":3373,"비":"비 60mm 이상"},{"주":"7월 23일 주","평균 기온(도)":26.2,"하루 평균 대여(대)":4508,"비":"비 60mm 이상"},{"주":"7월 30일 주","평균 기온(도)":27.5,"하루 평균 대여(대)":4671,"비":"비 60mm 이상"},{"주":"8월 6일 주","평균 기온(도)":26.5,"하루 평균 대여(대)":7036,"비":"그 밖의 주"},{"주":"8월 13일 주","평균 기온(도)":25.4,"하루 평균 대여(대)":6798,"비":"그 밖의 주"},{"주":"8월 20일 주","평균 기온(도)":26.4,"하루 평균 대여(대)":6305,"비":"그 밖의 주"},{"주":"8월 27일 주","평균 기온(도)":23.4,"하루 평균 대여(대)":7610,"비":"그 밖의 주"},{"주":"9월 3일 주","평균 기온(도)":22.9,"하루 평균 대여(대)":5621,"비":"비 60mm 이상"},{"주":"9월 10일 주","평균 기온(도)":21.6,"하루 평균 대여(대)":8227,"비":"그 밖의 주"},{"주":"9월 17일 주","평균 기온(도)":21.1,"하루 평균 대여(대)":8197,"비":"비 60mm 이상"},{"주":"9월 24일 주","평균 기온(도)":19.1,"하루 평균 대여(대)":8346,"비":"그 밖의 주"},{"주":"10월 1일 주","평균 기온(도)":16.2,"하루 평균 대여(대)":6868,"비":"그 밖의 주"},{"주":"10월 8일 주","평균 기온(도)":15.2,"하루 평균 대여(대)":7546,"비":"그 밖의 주"},{"주":"10월 15일 주","평균 기온(도)":13.7,"하루 평균 대여(대)":7351,"비":"그 밖의 주"},{"주":"10월 22일 주","평균 기온(도)":10.5,"하루 평균 대여(대)":5254,"비":"그 밖의 주"},{"주":"10월 29일 주","평균 기온(도)":10.7,"하루 평균 대여(대)":5811,"비":"그 밖의 주"},{"주":"11월 5일 주","평균 기온(도)":10.1,"하루 평균 대여(대)":4999,"비":"그 밖의 주"},{"주":"11월 12일 주","평균 기온(도)":9.5,"하루 평균 대여(대)":4997,"비":"그 밖의 주"},{"주":"11월 19일 주","평균 기온(도)":6.3,"하루 평균 대여(대)":3377,"비":"그 밖의 주"},{"주":"11월 26일 주","평균 기온(도)":5.7,"하루 평균 대여(대)":2972,"비":"비 60mm 이상"},{"주":"12월 3일 주","평균 기온(도)":2.5,"하루 평균 대여(대)":2375,"비":"그 밖의 주"},{"주":"12월 10일 주","평균 기온(도)":0.4,"하루 평균 대여(대)":1690,"비":"그 밖의 주"},{"주":"12월 17일 주","평균 기온(도)":0.1,"하루 평균 대여(대)":1532,"비":"그 밖의 주"},{"주":"12월 24일 주","평균 기온(도)":1,"하루 평균 대여(대)":1772,"비":"그 밖의 주"}]'></gy-chart>
+        <figcaption><span>점 하나가 한 주입니다.</span><cite class="gy-figure-source">자료: 가온바퀴 대여 기록, 가온 기상관측소</cite></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="gy-container part">
+    <div class="gy-split flip" style="--gy-cols:minmax(0,1.7fr) minmax(0,1fr)">
+      <div>
+        <h2>절반은 11분 안에 내린다</h2>
+        <div class="gy-prose" data-size="sm" style="margin-top:var(--gy-sp-5)"><p>기본요금으로 탈 수 있는 시간은 한 시간이지만 열 명 중 아홉 명은 20분을 넘기지 않습니다. 집에서 역까지, 역에서 학교까지 걷기에는 멀고 버스를 기다리기에는 아까운 거리입니다.</p><p>짧게 타기 때문에 오르막 하나가 이용을 가릅니다. 11분 거리에 60미터를 올라야 한다면 대부분 다른 방법을 고릅니다.</p></div>
+      </div>
+      <figure class="gy-figure" style="order:var(--_o,0)">
+        <gy-chart type="histogram" bins="20" unit="분" count="대여" label="절반은 11분 안에 내리고 30분을 넘기는 사람은 거의 없다" data='[14,10,16,9,23,14,31,11,4,8,8,11,5,9,18,22,10,10,9,10,25,12,5,12,8,14,18,8,20,10,31,7,9,6,6,13,16,13,12,6,7,11,8,10,10,15,13,8,8,5,4,13,10,7,7,10,4,8,9,23,5,5,19,15,14,12,12,18,5,7,22,21,10,17,9,10,18,16,23,10,7,14,6,7,13,5,20,20,7,31,13,7,16,8,7,13,5,10,5,9,7,12,17,5,10,16,30,14,12,5,6,10,15,6,9,13,19,9,17,10,10,10,7,15,7,13,8,17,17,16,10,5,21,11,21,9,9,14,9,10,14,20,8,18,19,8,22,7,8,13,18,14,12,10,14,8,17,6,18,10,12,15,3,6,12,10,8,10,14,15,8,21,6,9,16,9,15,9,17,8,8,20,8,19,19,13,13,5,14,4,9,10,14,15,7,16,22,11,8,7,28,26,22,13,17,7,9,6,11,8,9,13,8,18,12,26,14,15,10,18,4,6,19,17,22,14,5,18,10,8,8,23,23,10,20,6,14,17,9,12,9,12,13,5,19,9,23,12,35,7,15,4,8,14,20,7,11,11,7,9,15,6,9,15,12,10,8,14,10,10,14,24,7,9,8,12,3,38,5,6,7,10,7,23,12,20,3,14,6,15,28,18,17,18,15,14,12,9,9,26,6,23,32,10,10,5,16,12,12,6,9,5,11,12,8,20,7,15,12,13,8,3,11,17,10,8,16,5,11,10,15,36,10,14,10,17,13,10,8,20,14,20,10,12,9,17,20,12,13,7,39,8,13,26,15,9,4,18,12,10,9,9,18,8,11,8,9,6,17,12,12,18,14,10,12,7,7,9,7,21,5,11,13,6,14,8,8,35,4,22,20,6,10,7,9,8,6,17,9,8]'></gy-chart>
+        <figcaption><span>무작위로 뽑은 400건의 이용 시간. 가운데 선은 중앙값입니다.</span><cite class="gy-figure-source">자료: 가온바퀴 대여 기록</cite></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="flow" aria-labelledby="flow-h">
+    <div class="gy-container">
+      <div class="part">
+        <h2 id="flow-h">평일 하루, 자전거 1,200대의 움직임</h2>
+        <p class="gy-lead" style="margin-top:var(--gy-sp-5)">해발 86미터 해오름마을에서 강나루까지, 도시를 옆에서 자른 그림입니다. 점 하나가 자전거 열 대입니다.</p>
+      </div>
+      <gy-scrolly style="--gy-step:70dvh">
+        <div class="gy-scrolly-stage">
+          <div class="flow-pic" id="flow">
+            <div class="gy-table-wrap" tabindex="0" role="region" aria-label="시각별 대여소 자전거 수">
+              <table class="gy-table" data-density="compact">
+                <thead><tr><th scope="col">대여소</th><th scope="col" data-num>04시</th><th scope="col" data-num>09시</th><th scope="col" data-num>15시</th><th scope="col" data-num>23시</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">해오름마을</th><td data-num>140</td><td data-num>30</td><td data-num>40</td><td data-num>20</td></tr>
+                  <tr><th scope="row">성터공원</th><td data-num>140</td><td data-num>40</td><td data-num>50</td><td data-num>30</td></tr>
+                  <tr><th scope="row">북문시장</th><td data-num>160</td><td data-num>90</td><td data-num>100</td><td data-num>80</td></tr>
+                  <tr><th scope="row">가온대 정문</th><td data-num>150</td><td data-num>170</td><td data-num>160</td><td data-num>130</td></tr>
+                  <tr><th scope="row">시청</th><td data-num>150</td><td data-num>180</td><td data-num>170</td><td data-num>150</td></tr>
+                  <tr><th scope="row">중앙역</th><td data-num>180</td><td data-num>310</td><td data-num>270</td><td data-num>260</td></tr>
+                  <tr><th scope="row">물빛공원</th><td data-num>140</td><td data-num>200</td><td data-num>220</td><td data-num>280</td></tr>
+                  <tr><th scope="row">강나루</th><td data-num>140</td><td data-num>180</td><td data-num>190</td><td data-num>250</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="gy-scrolly-steps">
+          <section><h3>새벽 4시, 고르게 놓여 있다</h3><p>트럭 네 대가 밤새 일한 덕분에 여덟 구역 모두 거치대가 절반쯤 차 있습니다. 이 균형은 다섯 시간을 버티지 못합니다.</p></section>
+          <section><h3>오전 9시, 언덕이 빈다</h3><p>해오름마을에서 110대가 역 쪽으로 내려갔습니다. 늦게 나온 사람은 빈 거치대를 만나고, 중앙역에서는 세울 자리를 찾아 한 바퀴를 돕니다.</p></section>
+          <section><h3>오후 3시, 조금 올라온다</h3><p>학교를 마친 학생 몇이 시장까지 올라갑니다. 해오름마을까지 되돌아온 자전거는 열 대뿐입니다.</p></section>
+          <section><h3>밤 11시, 강가에 쌓인다</h3><p>저녁에 강바람을 쐬러 간 자전거가 그대로 남습니다. 물빛공원과 강나루에 530대, 전체의 44%가 모여 있습니다.</p></section>
+          <section><h3>자정부터 네 시까지, 트럭이 되돌린다</h3><p>내려올 때는 공짜였지만 올라갈 때는 돈이 듭니다. 밤마다 520대를 싣고 언덕을 오르는 데 112만 원을 씁니다. 그리고 다음 날 같은 일이 되풀이됩니다.</p></section>
+        </div>
+      </gy-scrolly>
+    </div>
+  </section>
+
+  <section class="gy-container part">
+    <h2>언덕 위 세 곳만 나간&nbsp;만큼 돌아오지 않는다</h2>
+    <div class="gy-prose"><p>가온대 정문부터 아래쪽 대여소는 나간 수와 들어온 수가 비슷하거나 들어온 수가 더 많습니다. 해발 50미터를 넘는 세 곳은 정반대입니다. 해오름마을에서는 하루 412대가 나가고 168대만 돌아옵니다.</p></div>
+    <figure class="gy-figure">
+      <h3>해발 50미터를 경계로 방향이 바뀐다</h3>
+      <gy-chart type="slope" mode="dumbbell" unit="대" format="comma" height="360" label="해오름마을, 성터공원, 북문시장은 돌아온 자전거가 나간 자전거보다 훨씬 적다">
+        <table><thead><tr><th scope="col">대여소</th><th scope="col">나간 자전거</th><th scope="col">돌아온 자전거</th></tr></thead><tbody><tr><td>해오름마을</td><td>412</td><td>168</td></tr><tr><td>성터공원</td><td>338</td><td>181</td></tr><tr><td>북문시장</td><td>521</td><td>402</td></tr><tr><td>가온대 정문</td><td>690</td><td>655</td></tr><tr><td>시청</td><td>742</td><td>760</td></tr><tr><td>중앙역</td><td>1105</td><td>1248</td></tr><tr><td>물빛공원</td><td>648</td><td>861</td></tr><tr><td>강나루</td><td>577</td><td>758</td></tr></tbody></table>
+      </gy-chart>
+      <figcaption><span>구역별 하루 평균. 해발 86m 해오름마을부터 7m 강나루까지 높은 곳부터 놓았습니다.</span><cite class="gy-figure-source">자료: 가온바퀴 대여 기록</cite></figcaption>
+    </figure>
+    <div class="gy-split" style="--gy-cols:minmax(0,1.35fr) minmax(0,1fr)">
+      <figure class="gy-figure">
+        <h3>아침에 해오름마을을 찾으면 열 번 중 여섯 번은 헛걸음이다</h3>
+        <gy-chart type="pictogram" icon="bike" total="10" unit="번" solid="false" highlight="해오름마을" label="아침 8시에 해오름마을 대여소는 열 번 가운데 여섯 번 비어 있었다">
+        <table><thead><tr><th scope="col">대여소</th><th scope="col">빈 거치대</th></tr></thead><tbody><tr><td>해오름마을</td><td>6</td></tr><tr><td>성터공원</td><td>5</td></tr><tr><td>북문시장</td><td>3</td></tr><tr><td>시청</td><td>1</td></tr></tbody></table>
+      </gy-chart>
+        <figcaption><span>평일 오전 8시에 자전거가 한 대도 없던 횟수를 열 번 기준으로 바꿨습니다.</span></figcaption>
+      </figure>
+      <figure class="gy-quote">
+        <blockquote><p>여덟 시 십 분에 나가면 없어요. 그래서 우리 동네 애들은 자전거 앱을 지웠어요.</p></blockquote>
+        <figcaption>해오름마을 주민<span class="gy-quote-role">10월 현장 면담, 고등학생 보호자</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="gy-container part">
+    <h2>전기자전거 60대가 언덕을 거슬러 올랐다</h2>
+    <figure class="gy-figure">
+      <gy-chart type="line" unit="%" base="zero" highlight="언덕 세 곳" annotate="9월: 전기자전거 60대 배치" limit="나간 만큼 돌아옴: 100" label="9월에 전기자전거를 놓은 뒤 언덕의 반납 비율이 50%대에서 70%대로 올랐다">
+        <table><thead><tr><th scope="col">월</th><th scope="col">언덕 세 곳</th><th scope="col">평지 다섯 곳</th></tr></thead><tbody><tr><td>1월</td><td>49</td><td>117</td></tr><tr><td>2월</td><td>48</td><td>118</td></tr><tr><td>3월</td><td>50</td><td>117</td></tr><tr><td>4월</td><td>50</td><td>117</td></tr><tr><td>5월</td><td>51</td><td>117</td></tr><tr><td>6월</td><td>52</td><td>116</td></tr><tr><td>7월</td><td>54</td><td>116</td></tr><tr><td>8월</td><td>51</td><td>117</td></tr><tr><td>9월</td><td>71</td><td>110</td></tr><tr><td>10월</td><td>78</td><td>107</td></tr><tr><td>11월</td><td>79</td><td>107</td></tr><tr><td>12월</td><td>77</td><td>108</td></tr></tbody></table>
+      </gy-chart>
+      <figcaption><span>나간 자전거 100대당 돌아온 자전거 수. 100%보다 낮으면 비고, 높으면 쌓입니다.</span><cite class="gy-figure-source">자료: 가온바퀴 대여 기록</cite></figcaption>
+    </figure>
+    <div class="gy-prose"><p>9월 1일, 시범으로 전기자전거 60대를 중앙역과 언덕 세 곳에 나눠 놓았습니다. <mark data-gy-marker>한 달 만에 언덕의 반납 비율이 51%에서 71%로 뛰었고</mark>, 추워진 12월에도 77%를 지켰습니다. 밤에 옮길 자전거는 하루 636대에서 305대로 줄었습니다.</p><p>다만 넉 달의 결과입니다. 같은 기간 해오름마을 버스 노선이 하루 여섯 번 줄어 그 영향이 섞였을 수 있습니다.<gy-footnote>8월 25일 마을버스 3번의 배차 간격이 15분에서 20분으로 늘었다. 노선 변경이 없던 성터공원에서도 반납 비율이 18%포인트 올라, 전기자전거의 효과가 더 컸다고 보았다.</gy-footnote></p></div>
+  </section>
+
+  <section class="gy-container part">
+    <h2>내년에 할 세 가지 일</h2>
+    <div class="gy-table-wrap" data-stack style="margin-top:var(--gy-sp-8)">
+      <table class="gy-table">
+        <caption class="gy-sr">2026년 제안과 비용, 기대하는 변화</caption>
+        <thead><tr><th scope="col">제안</th><th scope="col">어떻게</th><th scope="col">기대하는 변화</th><th scope="col" data-num>드는 돈</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">전기자전거를 180대로</th><td data-label="어떻게">3월까지 120대를 더 사서 언덕 세 곳과 중앙역에 놓는다</td><td data-label="기대하는 변화">언덕 반납 비율 90%</td><td data-label="드는 돈" data-num>2억 5,200만 원</td></tr>
+          <tr><th scope="row">언덕 반납 적립</th><td data-label="어떻게">해발 50미터가 넘는 대여소에 세우면 300원을 돌려준다</td><td data-label="기대하는 변화">하루 150대가 스스로 올라옴</td><td data-label="드는 돈" data-num>8,200만 원</td></tr>
+          <tr><th scope="row">트럭을 오전에도</th><td data-label="어떻게">새벽 운행 두 번 중 한 번을 오전 10시로 옮긴다</td><td data-label="기대하는 변화">낮 시간 빈 거치대 절반으로</td><td data-label="드는 돈" data-num>추가 없음</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">합계</th><td></td><td data-label="기대하는 변화">트럭 비용 한 해 1억 7,000만 원 절감</td><td data-label="드는 돈" data-num>3억 3,400만 원</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="gy-prose" style="margin-top:var(--gy-sp-8)"><p>전기자전거는 한 번 사면 6년을 씁니다. 줄어드는 트럭 비용만으로 2년 안에 살 때 든 돈을 되찾습니다. 6월에 중간 결과를 다시 보고, 언덕 반납 비율이 80%에 못 미치면 적립금을 500원으로 올릴지 정합니다.</p></div>
+  </section>
+
+  <section class="gy-container part">
+    <h2>조사 방법과 주석</h2>
+    <div class="gy-prose" data-size="sm">
+      <p>2025년 1월 1일부터 12월 31일까지의 대여와 반납 기록 1,837,045건을 썼습니다. 대여소 214곳을 생활권에 따라 여덟 구역으로 묶고, 구역 안에서 가장 붐비는 대여소의 이름을 붙였습니다. 개인을 알아볼 수 있는 정보는 분석 전에 지웠습니다.</p>
+      <p><strong>이 보고서의 도시, 기관, 수치, 발언은 모두 양식을 보여 주기 위한 예시입니다.</strong></p>
+      <section class="gy-footnotes" aria-label="주석"></section>
+    </div>
+  </section>
+
+  <footer class="gy-container"><div class="colophon gy-row gy-between">
+    <p class="gy-small gy-muted">가온시 교통정책과 자전거팀, 2026년 1월 20일<br>문의 bike@gaon.example</p>
+    <button type="button" class="gy-btn gy-print-hide" id="print"><gy-icon name="printer"></gy-icon>인쇄하거나 PDF로 저장</button>
+  </div></footer>
+</main>
+
+<script>
+document.addEventListener('gy:ready', () => {
+  document.getElementById('print').onclick = () => Gyeol.renderAll().then(() => print());
+
+  /* 언덕 단면: 점 하나 = 자전거 10대. 단계마다 점이 옮겨 간다 */
+  const box = document.getElementById('flow'), scrolly = box.closest('gy-scrolly'), NS = 'http://www.w3.org/2000/svg';
+  const place = [['해오름마을', '해오름', 86], ['성터공원', '성터', 71], ['북문시장', '북문', 58], ['가온대', '가온대', 44], ['시청', '시청', 31], ['중앙역', '중앙역', 22], ['물빛공원', '공원', 12], ['강나루', '나루', 7]];
+  const morning = [14, 14, 16, 15, 15, 18, 14, 14];
+  const scene = [['오전 4시', morning], ['오전 9시', [3, 4, 9, 17, 18, 31, 20, 18]], ['오후 3시', [4, 5, 10, 16, 17, 27, 22, 19]], ['밤 11시', [2, 3, 8, 13, 15, 26, 28, 25]], ['다시 오전 4시', morning]];
+  const el = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
+  const table = box.firstElementChild; table.classList.add('gy-sr'); table.removeAttribute('tabindex');
+  const svg = el('svg', { 'aria-hidden': 'true' }); box.append(svg);
+  const dots = [], at = place.map(() => []);
+  morning.forEach((n, p) => { for (let i = 0; i < n; i++) { const c = el('circle', {}); c.style.setProperty('--i', dots.length); dots.push(c); at[p].push(c); } });
+  let step = 0, spot, clock, nums;
+  const lay = () => {
+    const [name, want] = scene[step], pool = [];
+    want.forEach((n, p) => { while (at[p].length > n) pool.push(at[p].pop()); });
+    want.forEach((n, p) => { while (at[p].length < n) at[p].push(pool.shift()); });
+    at.forEach((list, p) => {
+      const { x, y, r, cols } = spot[p];
+      list.forEach((c, i) => { c.style.transform = `translate(${x + (i % cols - (cols - 1) / 2) * r * 2.5}px, ${y - r * 1.6 - Math.floor(i / cols) * r * 2.5}px)`; });
+      nums[p].textContent = list.length * 10; nums[p].setAttribute('y', y - r * 1.6 - Math.ceil(list.length / cols) * r * 2.5 - 3);
+      nums[p].classList.toggle('low', list.length < 5);
+    });
+    clock.textContent = name;
+  };
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+    const small = W < 480, cols = small ? 3 : 4, gap = W / 8, r = Math.min(gap / cols / 2.9, (H * 0.62) / 11 / 2.5, 7.5), top = H * 0.34, base = H - 34;
+    spot = place.map((p, i) => ({ x: gap * (i + 0.5), y: base - (p[2] - 7) / 79 * (base - top), r, cols }));
+    const half = gap * 0.42; let d = `M0 ${spot[0].y}`;
+    spot.forEach((s, i) => { d += `L${s.x + half} ${s.y}`; const n = spot[i + 1]; if (n) { const m = (s.x + n.x) / 2; d += `C${m} ${s.y} ${m} ${n.y} ${n.x - half} ${n.y}`; } });
+    d += `L${W} ${spot[7].y}`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren(el('path', { class: 'land', d: `${d}V${H}H0Z` }), el('path', { class: 'ground', d }), ...dots);
+    dots.forEach((c) => c.setAttribute('r', r));
+    nums = spot.map((s) => el('text', { class: 'n', x: s.x })); clock = el('text', { class: 'clock', x: W, y: 26 });
+    svg.append(...nums, clock, ...spot.map((s, i) => el('text', { x: s.x, y: s.y + 18 }, place[i][small ? 1 : 0])));
+    if (!small) svg.append(...spot.slice(0, -1).map((s, i) => el('text', { x: s.x, y: s.y + 34 }, place[i][2] + 'm')));
+    lay();
+  };
+  new ResizeObserver(draw).observe(box);
+  scrolly.addEventListener('gy-step', (e) => { step = e.detail.index; if (spot) lay(); });
+});
+</script>
+</body>
+</html>

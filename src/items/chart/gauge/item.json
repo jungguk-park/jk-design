@@ -1,0 +1,17 @@
+{
+  "kind": "chart",
+  "title": "게이지·불릿",
+  "summary": "값 하나를 범위와 목표에 견준다. 여러 지표는 자리를 덜 쓰는 bullet 모드를 쓴다.",
+  "use": [ "사용률, 달성률 같은 한 값", "bullet은 지표 여러 개와 목표 비교" ],
+  "avoid": [ "추이가 중요하면 sparkline이 든 지표 타일", "범위가 없는 값" ],
+  "tags": [ "gauge", "bullet", "kpi", "target", "meter" ],
+  "params": {
+    "mode": { "type": "enum", "default": "arc", "options": [ "arc", "bullet" ], "desc": "반원 또는 가로 막대" },
+    "min": { "type": "number", "default": 0, "desc": "최솟값" },
+    "max": { "type": "number", "default": 0, "desc": "최댓값. arc의 0은 100, bullet의 0은 행마다 자동" },
+    "status": { "type": "bool", "default": false, "desc": "구간 순서대로 좋음, 주의, 위험 색을 쓴다" },
+    "over": { "type": "enum", "default": "mark", "options": [ "mark", "good", "bad" ], "desc": "bullet에서 목표를 넘은 행의 뜻. mark는 '초과' 글자와 짙은 막대, good은 '달성'과 좋음 색(목표와 같아도 달성), bad는 '초과'와 위험 색. status와 bands를 함께 쓰면 막대는 구간 색을 따른다" }
+  },
+  "attrs": { "data": "[72] 또는 [{\"항목\",\"값\",\"목표\"}]", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "height": "arc의 높이(px). bullet은 행마다 58px로 정해지므로 쓰지 않는다", "table": "표로 보기 추가", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "target": "목표 열(기본 둘째 숫자 열). 열 이름이 범례와 행의 글자에 그대로 쓰인다(예: 택트 초과)", "bands": "구간 이름과 끝값 \"여유:60; 주의:85; 위험:100\"" },
+  "a11y": "구간 이름이 글자로 표시되어 색에 기대지 않는다. bullet에서 목표를 넘은 행은 색과 함께 글자로 알린다. 기본 형식에서는 한 차트의 소수 자릿수를 모두 맞춘다."
+}

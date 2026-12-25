@@ -1,0 +1,14 @@
+gy-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem; width: fit-content; max-width: 100%; padding: 0.25rem; border: var(--gy-border) solid var(--gy-line); border-radius: calc(var(--gy-r-control) + 0.25rem * min(1, var(--gy-radius))); background: var(--gy-surface); font-size: var(--gy-fs-sm); }
+gy-toolbar[orientation="vertical"] { flex-direction: column; align-items: stretch; }
+gy-toolbar > [role="group"] { display: inherit; gap: inherit; flex-direction: inherit; }
+gy-toolbar :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-width: 2.5rem; min-height: 2.5rem; padding: 0 0.65rem; border: 0; border-radius: var(--gy-r-control); background: none; color: var(--gy-text-2); font-weight: var(--gy-fw-medium); text-decoration: none; transition: background-color var(--gy-dur-1), color var(--gy-dur-1); }
+gy-toolbar gy-icon { width: 1.15rem; height: 1.15rem; }
+gy-toolbar :is(button, a):hover { background: color-mix(in oklab, var(--gy-text) 7%, transparent); color: var(--gy-text); }
+gy-toolbar button:active { background: color-mix(in oklab, var(--gy-text) 13%, transparent); }
+gy-toolbar button[aria-pressed="true"] { background: var(--gy-primary-soft); color: var(--gy-primary-text); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gy-primary) 55%, transparent); }
+gy-toolbar button:disabled { opacity: 0.38; pointer-events: none; }
+gy-toolbar :focus-visible { outline-offset: -2px; }
+gy-toolbar > hr { align-self: stretch; width: 1px; margin: 0.4rem 0.25rem; border: 0; background: var(--gy-line); }
+gy-toolbar[orientation="vertical"] > hr { width: auto; height: 1px; margin: 0.25rem 0.4rem; }
+gy-toolbar[data-floating] { border-color: var(--gy-line); background: var(--gy-overlay); backdrop-filter: blur(var(--gy-blur, 0)); box-shadow: var(--gy-shadow-2); }
+@media (pointer: coarse) { gy-toolbar :is(button, a) { min-width: 2.75rem; min-height: 2.75rem; } }

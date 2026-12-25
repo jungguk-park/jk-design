@@ -1,0 +1,7 @@
+<!-- @example 조각보 -->
+<gy-fx name="cloth" style="height:32rem;border-radius:var(--gy-r-card)"></gy-fx>
+<!-- @example 깃발과 사진 걸개 -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem">
+  <gy-fx name="cloth" hang="pole" wind="1.6" sheer="0.2" seed="12" style="height:22rem;border-radius:var(--gy-r-card)"></gy-fx>
+  <gy-fx name="cloth" src="{{media}}/sea.webp" ratio="1.6" sheer="0.25" wind="0.7" role="img" aria-label="바다 사진을 인쇄한 걸개" style="height:22rem;border-radius:var(--gy-r-card)"></gy-fx>
+</div>

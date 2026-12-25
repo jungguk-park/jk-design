@@ -1,0 +1,86 @@
+{
+  "kind": "behavior",
+  "title": "등장",
+  "summary": "요소가 화면에 들어올 때 한 번 나타난다. 스크립트가 없거나 늦어도 내용은 반드시 보인다.",
+  "use": [
+    "본문 구획, 목록, 이미지의 첫 등장",
+    "여러 자식을 차례로 보여줄 때 stagger"
+  ],
+  "avoid": [
+    "모든 구획에 반복하지 않는다. 한 화면에 한두 곳이면 충분하다",
+    "첫 화면의 핵심 제목과 버튼에 긴 지연을 주지 않는다"
+  ],
+  "tags": [
+    "scroll",
+    "enter",
+    "fade",
+    "stagger",
+    "reveal"
+  ],
+  "params": {
+    "variant": {
+      "type": "enum",
+      "options": [
+        "rise",
+        "clip",
+        "scale",
+        "blur",
+        "slide",
+        "none"
+      ],
+      "default": "rise",
+      "desc": "등장 방식. none은 이동 없이 서서히 나타난다"
+    },
+    "stagger": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "desc": "0보다 크면 자식이 이 간격(ms)으로 차례로 나타난다"
+    },
+    "from": {
+      "type": "enum",
+      "options": [
+        "auto",
+        "bottom",
+        "top",
+        "left",
+        "right"
+      ],
+      "default": "auto",
+      "desc": "clip과 slide의 방향"
+    },
+    "distance": {
+      "type": "number",
+      "default": 28,
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "desc": "이동 거리(px)"
+    },
+    "duration": {
+      "type": "number",
+      "default": 900,
+      "min": 200,
+      "max": 2400,
+      "step": 50,
+      "desc": "걸리는 시간(ms)"
+    },
+    "delay": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "desc": "시작 지연(ms)"
+    },
+    "once": {
+      "type": "bool",
+      "default": true,
+      "desc": "false면 화면을 벗어났다 들어올 때마다 다시 나타난다"
+    }
+  },
+  "reduced": "움직이지 않고 처음부터 보인다.",
+  "a11y": "내용을 DOM에서 옮기지 않으므로 읽는 순서가 그대로다."
+}

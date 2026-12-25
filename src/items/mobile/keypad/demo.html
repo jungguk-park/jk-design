@@ -1,0 +1,18 @@
+<!-- @example 금액 키패드 | wide -->
+<div style="max-width: 390px; margin-inline: auto; padding: 0.5rem 1.25rem">
+  <gy-keypad>
+    <gy-amount-input max="3000000" max-message="통장에 있는 300만 원까지 보낼 수 있어요">
+      <label for="send">서다은 님께 얼마를 보낼까요?</label>
+      <div class="gy-amount-input-field"><input id="send" name="send" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="125,000"><span aria-hidden="true">원</span></div>
+      <p class="gy-amount-input-hint">보낼 수 있는 금액 300만 원</p>
+      <div class="gy-amount-input-quick" role="group" aria-label="빠른 금액"><button type="button" data-add="10000">+1만</button><button type="button" data-add="50000">+5만</button><button type="button" data-add="100000">+10만</button><button type="button" data-set="3000000">전액</button></div>
+    </gy-amount-input>
+  </gy-keypad>
+</div>
+<!-- @example 번호 입력, 화면 아래에 붙는 키판 | wide -->
+<div style="max-width: 390px; margin-inline: auto; padding: 0.5rem 1.25rem">
+  <gy-keypad extra="none" data-tray>
+    <label for="box-no" style="display: block; font-weight: var(--gy-fw-bold)">보관함 번호 4자리</label>
+    <input id="box-no" name="box" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" style="width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 2px solid var(--gy-line-2); outline-offset: 4px; background: none; font-size: 2rem; font-weight: var(--gy-fw-bold); letter-spacing: 0.3em; font-variant-numeric: tabular-nums">
+  </gy-keypad>
+</div>

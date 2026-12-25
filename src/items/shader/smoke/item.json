@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "향 연기",
+  "summary": "한 줄기로 오르다 흐트러지는 향 연기. 얇은 막이 접히는 자리가 진해진다.",
+  "use": ["차, 향, 명상, 전시 소개", "넓은 여백이 주인공인 화면"],
+  "avoid": ["여러 줄기를 한 화면에 겹치지 않는다"],
+  "tags": ["background", "smoke", "incense", "calm", "minimal"],
+  "params": {
+    "speed": {"type": "number", "default": 0.8, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "x": {"type": "number", "default": 0.42, "min": -1, "max": 1, "step": 0.02, "desc": "줄기의 가로 자리 (-1 왼쪽, 1 오른쪽)"},
+    "spread": {"type": "number", "default": 0.9, "min": 0.1, "max": 1.5, "step": 0.05, "desc": "위로 갈수록 퍼지는 정도"},
+    "curl": {"type": "number", "default": 1, "min": 0, "max": 1.5, "step": 0.05, "desc": "흐트러짐"},
+    "density": {"type": "number", "default": 0.75, "min": 0.1, "max": 1.5, "step": 0.05, "desc": "짙기"},
+    "ember": {"type": "bool", "default": true, "desc": "아래쪽 불씨"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

@@ -1,0 +1,36 @@
+<!-- @example 주문 관리 -->
+<gy-data-table label="주문 목록" page-size="6" selectable resizable sticky-first columns export>
+  <div data-bulk>
+    <button type="button" class="gy-btn" data-size="sm">송장 출력</button>
+    <button type="button" class="gy-btn" data-size="sm">배송 보류</button>
+  </div>
+  <table>
+    <thead><tr><th>주문 번호</th><th>품목</th><th data-filter>산지</th><th data-filter>상태</th><th data-type="number">수량</th><th data-type="number">금액</th><th data-type="date">주문일</th></tr></thead>
+    <tbody>
+      <tr><td>26-0418</td><td>성주 참외 5kg</td><td>경북 성주</td><td><span class="gy-badge" data-tone="success" data-dot>출하 완료</span></td><td>12</td><td>346,800원</td><td>2026-06-03</td></tr>
+      <tr><td>26-0417</td><td>영천 거봉 2kg</td><td>경북 영천</td><td><span class="gy-badge" data-tone="info" data-dot>선별 중</span></td><td>4</td><td>78,000원</td><td>2026-06-03</td></tr>
+      <tr><td>26-0416</td><td>제주 하귤 3kg</td><td>제주 서귀포</td><td><span class="gy-badge" data-tone="warning" data-dot>입금 대기</span></td><td>2</td><td>44,000원</td><td>2026-06-02</td></tr>
+      <tr><td>26-0415</td><td>성주 참외 10kg</td><td>경북 성주</td><td><span class="gy-badge" data-tone="info" data-dot>선별 중</span></td><td>30</td><td>1,560,000원</td><td>2026-06-02</td></tr>
+      <tr><td>26-0414</td><td>무안 양파 15kg</td><td>전남 무안</td><td><span class="gy-badge" data-tone="success" data-dot>출하 완료</span></td><td>8</td><td>152,000원</td><td>2026-06-01</td></tr>
+      <tr><td>26-0413</td><td>강릉 감자 10kg</td><td>강원 강릉</td><td><span class="gy-badge" data-tone="danger" data-dot>배송 지연</span></td><td>5</td><td>112,500원</td><td>2026-05-31</td></tr>
+      <tr><td>26-0412</td><td>제주 하귤 5kg</td><td>제주 서귀포</td><td><span class="gy-badge" data-tone="success" data-dot>출하 완료</span></td><td>3</td><td>98,400원</td><td>2026-05-31</td></tr>
+      <tr><td>26-0411</td><td>고창 수박 1통</td><td>전북 고창</td><td><span class="gy-badge" data-tone="success" data-dot>출하 완료</span></td><td>16</td><td>384,000원</td><td>2026-05-30</td></tr>
+    </tbody>
+  </table>
+</gy-data-table>
+<!-- @example 2,000행 불러오기 -->
+<gy-data-table id="stock-table" label="창고 입출고 기록" page-size="8">
+  <table>
+    <thead><tr><th>기록 번호</th><th data-filter>창고</th><th>품목</th><th data-type="number">수량</th><th data-type="date">시각</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</gy-data-table>
+<script>
+customElements.whenDefined('gy-data-table').then(() => {
+  const places = ['이천 1동', '이천 2동', '옥천', '김해'], goods = ['쌀 20kg', '현미 10kg', '들기름 350ml', '국산 콩 5kg', '표고버섯 1kg'];
+  document.getElementById('stock-table').load(Array.from({ length: 2000 }, (_, i) => {
+    const q = ((i * 37) % 180) - 60;
+    return ['R' + (20480 - i), places[(i * 7) % 4], goods[(i * 3) % 5], { value: q, html: (q > 0 ? '+' : '') + q }, `2026-06-${String(28 - Math.floor(i / 80)).padStart(2, '0')} ${String(18 - (i % 10)).padStart(2, '0')}:${String((i * 13) % 60).padStart(2, '0')}`];
+  }));
+});
+</script>

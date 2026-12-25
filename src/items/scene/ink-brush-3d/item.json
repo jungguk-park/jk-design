@@ -1,0 +1,23 @@
+{
+  "kind": "fx",
+  "title": "먹 붓질",
+  "summary": "붓 한 획이 공간에 그어진다. 처음은 먹이 진하고 끝으로 갈수록 갈필이 드러나며, 다 그어진 뒤에는 종이 띠처럼 천천히 흔들린다.",
+  "use": ["글씨, 차, 도예, 공연처럼 손맛이 있는 주제의 첫 화면", "제목 둘레나 빈 자리에 놓는 큰 획 하나"],
+  "avoid": ["작은 카드나 목록", "한 화면에 두 획 이상"],
+  "tags": ["3d", "three", "brush", "ink", "calligraphy", "ribbon", "stroke", "korean", "hero"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "그어진 뒤 흔들리는 속도" },
+    "path": { "type": "string", "default": "circle", "desc": "circle(한 획 동그라미) | swirl(소용돌이) | wave(물결) | loop(고리) 또는 지나갈 점 \"x,y,z; x,y,z; ...\". 가로 -3~3, 세로 -2~2 정도" },
+    "width": { "type": "number", "default": 1, "min": 0.3, "max": 2, "step": 0.1, "desc": "붓의 굵기" },
+    "dry": { "type": "number", "default": 0.55, "min": 0, "max": 1, "step": 0.05, "desc": "갈필의 정도. 0이면 먹이 끝까지 진하다" },
+    "tint": { "type": "color", "default": "text", "desc": "먹 색. 토큰 이름이나 CSS 색" },
+    "tip": { "type": "color", "default": "", "desc": "획 끝의 색. 비우면 한 색" },
+    "duration": { "type": "number", "default": 2.6, "min": 0.4, "max": 8, "step": 0.2, "desc": "한 획을 긋는 시간(초)" },
+    "scroll": { "type": "bool", "default": false, "desc": "시간 대신 스크롤에 맞춰 긋는다. 바깥에 data-scene-track을 둔 긴 요소가 있으면 그 길이를 쓴다" },
+    "progress": { "type": "number", "default": -1, "min": -1, "max": 1, "step": 0.01, "desc": "직접 정하는 정도 0~1. -1이면 스스로 긋는다" },
+    "seed": { "type": "number", "default": 2, "min": 0, "max": 99, "step": 1, "desc": "갈필의 무늬" }
+  },
+  "a11y": "장식이다. 뜻이 있는 글자는 HTML로 적는다.",
+  "touch": "좌우로 끌면 기운다. 세로 스크롤은 막지 않는다.",
+  "reduced": "다 그어진 획이 멈춘 채로 보인다."
+}

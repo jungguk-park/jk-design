@@ -1,0 +1,54 @@
+<!-- @example 흐르며 바뀌기 -->
+<figure>
+  <gy-media fx="displace-slides" style="aspect-ratio:16/10;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/sea.webp" alt="해 뜨는 남쪽 바다와 섬">
+    <img src="{{media}}/dune.webp" alt="두 사람이 걷는 모래 언덕">
+    <img src="{{media}}/forest.webp" alt="아침 빛이 드는 숲">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+<!-- @example 녹아내리기, 물결, 프리즘 -->
+<div class="gy-grid" style="--gy-min:18rem">
+<figure>
+  <gy-media fx="displace-slides" mode="melt" duration="1800" style="aspect-ratio:4/3;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/bloom.webp" alt="주홍색 꽃 한 송이">
+    <img src="{{media}}/still.webp" alt="창가의 청자와 감">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+<figure>
+  <gy-media fx="displace-slides" mode="ripple" duration="1600" style="aspect-ratio:4/3;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/ridge.webp" alt="안개 낀 산줄기">
+    <img src="{{media}}/city.webp" alt="불 켜진 아파트의 밤">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+<figure>
+  <gy-media fx="displace-slides" mode="prism" style="aspect-ratio:4/3;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/paper.webp" alt="색종이로 접은 꽃무늬 장식">
+    <img src="{{media}}/forest.webp" alt="아침 빛이 드는 숲">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+</div>
+<!-- @example 자동으로 넘기기 -->
+<figure>
+  <gy-media fx="displace-slides" autoplay="4" mode="melt" style="width:100%;aspect-ratio:21/9;min-height:14rem;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/ridge.webp" alt="안개 낀 산줄기">
+    <img src="{{media}}/still.webp" alt="창가의 청자와 감">
+    <img src="{{media}}/city.webp" alt="불 켜진 아파트의 밤">
+  </gy-media>
+  <button type="button" class="gy-btn" data-size="sm" aria-pressed="false" style="margin-top:var(--gy-sp-3)" onclick="this.setAttribute('aria-pressed',this.closest('figure').querySelector('gy-media').toggleAttribute('paused'))">자동 넘김 멈추기</button>
+</figure>

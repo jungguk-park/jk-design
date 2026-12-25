@@ -1,0 +1,23 @@
+gy-journey { --_top: var(--gy-journey-top, 0px); --_h: calc(100svh - var(--_top)); display: block; position: relative; isolation: isolate; }
+.gy-journey-stage { position: sticky; top: var(--_top); z-index: -1; height: var(--_h); margin-bottom: calc(-1 * var(--_h)); overflow: clip; }
+.gy-journey-stage > :is(gy-fx, gy-media) { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* one screen of words, then a stretch of picture only. The picture stays draggable between the words */
+.gy-journey-beat { box-sizing: border-box; min-height: var(--_h); margin-block-end: calc(var(--gy-journey-beat, 130svh) - 100svh); display: grid; grid-template-columns: minmax(0, var(--gy-journey-text, 27rem)); align-content: center; justify-items: start; gap: var(--gy-sp-4); padding: var(--gy-sp-16) max(var(--gy-sp-6), (100% - var(--gy-container)) / 2); scroll-margin-top: calc(var(--_top) - 5rem); /* takes back the page's scroll-padding: a beat fills the screen */ pointer-events: none; text-shadow: 0 0 0.35em var(--gy-fx-bg), 0 0 1.4em var(--gy-fx-bg); }
+.gy-journey-beat:last-of-type { margin-block-end: 0; }
+.gy-journey-beat > * { pointer-events: auto; }
+.gy-journey-beat > .gy-btn { text-shadow: none; }
+.gy-journey-beat[data-side="end"] { justify-content: end; }
+.gy-journey-beat[data-side="center"] { justify-content: center; justify-items: center; text-align: center; }
+@container (max-width: 48rem) {
+  .gy-journey-beat { grid-template-columns: minmax(0, 1fr); align-content: end; padding-block-end: max(var(--gy-sp-12), 9svh); }
+  .gy-journey-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in oklab, var(--gy-fx-bg) 92%, transparent) 12%, color-mix(in oklab, var(--gy-fx-bg) 70%, transparent) 38%, transparent 62%); }
+}
+gy-journey.is-plain .gy-journey-stage { position: relative; top: auto; height: auto; margin: 0; z-index: 0; }
+gy-journey.is-plain .gy-journey-stage::after { content: none; }
+gy-journey.is-plain .gy-journey-stage > :is(gy-fx, gy-media) { position: relative; inset: auto; }
+gy-journey.is-plain .gy-journey-stage > gy-fx:not(:has(> *)) { display: none; }
+gy-journey.is-plain .gy-journey-beat { min-height: 0; margin: 0; justify-content: start; padding-block: var(--gy-sp-10); text-shadow: none; }
+@media print {
+  .gy-journey-stage { display: none; }
+  .gy-journey-beat { min-height: 0; margin: 0; padding-block: var(--gy-sp-6); text-shadow: none; }
+}

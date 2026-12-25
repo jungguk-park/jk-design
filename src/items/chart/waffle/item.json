@@ -1,0 +1,13 @@
+{
+  "kind": "chart",
+  "title": "와플 차트",
+  "summary": "100칸 중 몇 칸인지로 구성비를 보여 준다. 도넛보다 비율을 정확히 읽는다.",
+  "use": [ "설문 응답, 목표 대비 비율", "조각 2~5개" ],
+  "avoid": [ "항목이 6개를 넘으면 bar", "시간 변화는 area mode=\"percent\"" ],
+  "tags": [ "waffle", "share", "percent", "grid" ],
+  "params": {
+    "total": { "type": "number", "default": 0, "desc": "전체 값. 합계보다 크면 남는 칸을 비워 둔다" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "palette": "seq면 나이대, 만족도처럼 순서가 있는 계열을 브랜드 색 한 가지의 옅고 짙은 단계로 칠한다(6단계까지 권장). 이름만 다른 계열에는 쓰지 않는다", "height": "쓰지 않는다. 내용에 맞춰 자동으로 정해진다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "항목 열", "y": "값 열" },
+  "a11y": "방향키로 항목을 옮긴다. 값은 옆 목록에도 있다. 항목이 6개를 넘으면 여섯째부터 \"기타\"로 묶는다."
+}

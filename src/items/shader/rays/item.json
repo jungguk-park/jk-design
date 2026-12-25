@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "창 빛",
+  "summary": "창살이나 나뭇잎을 지나 벽에 떨어지는 햇빛. 공기 속 빛줄기와 번진 그림자까지 그린다.",
+  "use": ["숙소, 카페, 인테리어, 독서 콘텐츠의 첫 화면", "아침이나 오후의 시간감을 줄 때"],
+  "avoid": ["어두운 화면에서는 beam을 0.6 이하로 둔다"],
+  "tags": ["background", "light", "window", "leaves", "warm"],
+  "params": {
+    "speed": {"type": "number", "default": 0.8, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "mask": {"type": "enum", "default": "lattice", "options": ["lattice", "leaves", "window"], "desc": "lattice 창살과 잎, leaves 잎만, window 큰 창"},
+    "light": {"type": "number", "default": 0.8, "min": 0, "max": 1.5, "step": 0.05, "desc": "벽에 닿은 빛의 세기"},
+    "beam": {"type": "number", "default": 0.45, "min": 0, "max": 1.5, "step": 0.05, "desc": "공기 속 빛줄기"},
+    "slant": {"type": "number", "default": 0.55, "min": -1.2, "max": 1.2, "step": 0.05, "desc": "빛이 기운 정도"},
+    "soft": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "그림자 번짐"},
+    "sway": {"type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "잎이 흔들리는 정도"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

@@ -1,0 +1,17 @@
+<!-- @example 사진이 화면을 채움 | wide -->
+<section data-gy-expand="from: 46">
+  <div>
+    <img src="{{media}}/sea.webp" alt="해가 뜨기 직전의 바다" width="1600" height="1000">
+    <div>
+      <h2 class="gy-title">배는 새벽 다섯 시 십 분에 떠납니다</h2>
+      <p style="margin-top:.75rem;max-width:32em">첫 배에는 스물네 명이 탑니다. 섬에 내리면 해가 능선 위로 올라올 때까지 40분이 남습니다.</p>
+    </div>
+  </div>
+</section>
+<!-- @example 영상으로 | wide -->
+<section data-gy-expand="from: 60; length: 0.8">
+  <div>
+    <video src="{{media}}/loop.mp4" poster="{{media}}/still.webp" autoplay muted loop playsinline aria-label="창가 그림자가 항아리 위를 지나가는 모습"></video>
+    <div><h2 class="gy-title">오후 네 시, 창살 그림자가 항아리를 지나갑니다</h2><button type="button" class="gy-btn" data-size="sm" aria-pressed="false" onclick="const v=this.closest('section').querySelector('video');v.paused?v.play():v.pause();this.ariaPressed=v.paused" style="margin-top:1rem">영상 멈추기</button></div>
+  </div>
+</section>

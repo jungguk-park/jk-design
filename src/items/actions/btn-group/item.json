@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "버튼 묶음",
+  "summary": "서로 관련된 버튼을 틈 없이 이어 붙인다.",
+  "use": ["이전/다음, 확대/축소처럼 짝을 이루는 동작", "글자 서식처럼 여러 개를 동시에 켜는 도구"],
+  "avoid": ["하나만 고르는 선택에는 segmented를 쓴다", "성격이 다른 동작을 한데 붙이지 않는다", "네 개를 넘으면 menu로 접는다"],
+  "tags": ["button", "toolbar", "toggle", "group"],
+  "classes": {
+    "gy-btn-group": "gy-btn 여러 개를 직접 자식으로 둔다",
+    "data-orient": "horizontal(기본) | vertical",
+    "data-full": "부모 폭을 똑같이 나눠 채운다",
+    "aria-pressed=true": "버튼이 켜진 상태로 보인다"
+  },
+  "a11y": "묶음에 role=group과 aria-label을 단다. 켜고 끄는 버튼은 aria-pressed로 상태를 알린다."
+}

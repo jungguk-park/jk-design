@@ -1,0 +1,11 @@
+gy-read-progress { display: block; position: sticky; top: 0; z-index: var(--gy-z-sticky); height: 3px; margin-block-end: -3px; }
+gy-read-progress > i { display: block; height: 100%; background: var(--gy-primary-text); transform: scaleX(var(--_p, 0)); transform-origin: 0 50%; border-end-end-radius: 3px; }
+gy-read-progress[variant="ring"] { position: fixed; inset: auto 1.25rem max(1.25rem, env(safe-area-inset-bottom)) auto; width: 3rem; height: 3rem; margin: 0; }
+gy-read-progress[variant="ring"][inline] { position: relative; inset: auto; flex: none; z-index: auto; }
+gy-read-progress > button { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: var(--gy-overlay); -webkit-backdrop-filter: blur(var(--gy-blur, 0)); backdrop-filter: blur(var(--gy-blur, 0)); color: var(--gy-text); box-shadow: var(--gy-shadow-1); }
+gy-read-progress > button > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+gy-read-progress circle { fill: none; stroke: var(--gy-surface-3); stroke-width: 2.5; }
+gy-read-progress circle + circle { stroke: var(--gy-primary-text); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--_p, 0) * 100); stroke-linecap: round; opacity: min(1, var(--_p, 0) * 50); }
+gy-read-progress > button > svg:last-child { width: 1.05rem; height: 1.05rem; transition: translate var(--gy-dur-2) var(--gy-ease); }
+gy-read-progress > button:hover > svg:last-child { translate: 0 -2px; }
+@media print { gy-read-progress { display: none; } }

@@ -1,0 +1,22 @@
+<!-- @example 가격 범위 -->
+<gy-range unit="원" gap="5000" open="이상" aria-label="상자 가격" style="max-width:28rem">
+  <input type="range" name="min" min="0" max="100000" step="1000" value="18000" aria-label="가장 낮은 가격">
+  <input type="range" name="max" min="0" max="100000" step="1000" value="62000" aria-label="가장 높은 가격">
+</gy-range>
+<!-- @example 라벨과 함께, 사용할 수 없음 -->
+<div class="gy-grid" style="max-width:44rem;--gy-gap:var(--gy-sp-8)">
+  <div class="gy-field">
+    <span class="gy-field-label" id="rg-age">참가 나이</span>
+    <gy-range unit="세" aria-labelledby="rg-age">
+      <input type="range" name="age-min" min="5" max="80" value="20" aria-label="최소 나이">
+      <input type="range" name="age-max" min="5" max="80" value="45" aria-label="최대 나이">
+    </gy-range>
+  </div>
+  <div class="gy-field">
+    <span class="gy-field-label" id="rg-dist">배송 거리</span>
+    <gy-range unit="km" aria-labelledby="rg-dist">
+      <input type="range" name="d-min" value="0" disabled aria-label="최소 거리">
+      <input type="range" name="d-max" value="40" disabled aria-label="최대 거리">
+    </gy-range>
+  </div>
+</div>

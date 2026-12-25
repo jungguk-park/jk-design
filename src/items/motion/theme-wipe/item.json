@@ -1,0 +1,52 @@
+{
+  "kind": "behavior",
+  "title": "테마 전환",
+  "summary": "누른 버튼에서 원이 퍼지며 밝기나 테마가 바뀐다.",
+  "use": [
+    "밝게/어둡게 버튼",
+    "테마 고르기"
+  ],
+  "avoid": [
+    "자동 실행"
+  ],
+  "tags": [
+    "theme",
+    "dark-mode",
+    "toggle",
+    "view-transition",
+    "button"
+  ],
+  "params": {
+    "mode": {
+      "type": "enum",
+      "options": [
+        "toggle",
+        "light",
+        "dark"
+      ],
+      "default": "toggle",
+      "desc": "바꿀 밝기"
+    },
+    "theme": {
+      "type": "string",
+      "default": "",
+      "desc": "테마 이름을 쓰면 밝기 대신 그 테마로 바꾼다"
+    },
+    "duration": {
+      "type": "number",
+      "default": 650,
+      "min": 200,
+      "max": 1500,
+      "step": 50,
+      "desc": "퍼지는 시간(ms)"
+    }
+  },
+  "events": {
+    "gy-change": "바뀐 뒤. detail에 theme, mode"
+  },
+  "reduced": "바로 바뀐다.",
+  "a11y": "지금 켜진 버튼에 aria-pressed=true가 자동으로 붙는다(밝기 토글은 어두움 = true). 토글은 data-variant=ghost 버튼에서 눌린 모양을 칠하지 않는다. 글자가 있는 버튼과 테마 고르기는 눌린 모양이 보인다.",
+  "attrs": {
+    "기억하기": "고른 값을 저장하지 않는다. gy-change의 detail을 localStorage에 넣고 다음 방문 때 html의 data-theme, data-mode에 쓴다"
+  }
+}

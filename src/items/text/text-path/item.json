@@ -1,0 +1,53 @@
+{
+  "kind": "element",
+  "title": "곡선 글자",
+  "summary": "글이 호, 물결, 원을 따라 놓인다. 너비에 맞춰 크기가 정해진다.",
+  "use": [
+    "배지, 도장, 포스터 제목"
+  ],
+  "avoid": [
+    "본문",
+    "글자가 작아지는 좁은 자리"
+  ],
+  "tags": [
+    "svg",
+    "curve",
+    "badge",
+    "circle",
+    "arc"
+  ],
+  "params": {
+    "curve": {
+      "type": "enum",
+      "options": [
+        "arc",
+        "wave",
+        "circle"
+      ],
+      "default": "arc",
+      "desc": "따라갈 선"
+    },
+    "bend": {
+      "type": "number",
+      "default": 0.35,
+      "min": -1,
+      "max": 1,
+      "step": 0.05,
+      "desc": "휘는 정도. 음수면 아래로 휜다. circle에서는 쓰지 않는다"
+    },
+    "spin": {
+      "type": "number",
+      "default": 0,
+      "min": -60,
+      "max": 60,
+      "step": 1,
+      "desc": "circle이 한 바퀴 도는 시간(초). 음수는 반대 방향, 0은 멈춤"
+    }
+  },
+  "attrs": {
+    "크기": "요소의 width로 정한다. 글자 크기와 굵기는 font-size, font-weight를 따른다(circle은 원둘레에 맞춰 자간을 편다)",
+    "내용": "한 줄 글. 태그는 글로 바뀐다"
+  },
+  "reduced": "돌지 않는다.",
+  "a11y": "글은 한 번만 읽힌다. 포인터를 올리면 회전이 멈춘다. 계속 도는 글에는 Gyeol.theme({ motion: \"off\" }) 버튼을 함께 둔다."
+}

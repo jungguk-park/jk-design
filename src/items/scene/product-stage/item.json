@@ -1,0 +1,20 @@
+{
+  "kind": "fx",
+  "title": "제품 무대",
+  "summary": "스튜디오 조명 아래에서 제품을 돌려 보는 무대. GLB 파일을 넣거나 내장된 라디오로 자리를 잡고, 스크롤에 맞춰 카메라 위치를 옮긴다.",
+  "use": ["제품 소개 첫 화면과 특징 설명", "GLB 파일이 있는 상품 상세"],
+  "avoid": ["모형 없이 사진만 있는 상품", "한 화면에 여러 개"],
+  "tags": ["3d", "three", "product", "glb", "gltf", "viewer", "scroll", "camera", "hero"],
+  "params": {
+    "src": { "type": "string", "default": "", "desc": "GLB 주소. 비우면 내장 라디오. 압축(Draco, Meshopt) 없이 내보낸 파일이어야 한다" },
+    "views": { "type": "string", "default": "-28,12,1", "desc": "카메라 위치 \"좌우각,상하각,확대\"를 ;로 이어 적는다. 진행도에 따라 차례로 지난다" },
+    "progress": { "type": "number", "default": -1, "min": -1, "max": 1, "step": 0.01, "desc": "0~1을 직접 줄 때. -1이면 CSS --p 또는 가장 가까운 [data-scene-track]의 스크롤을 쓴다" },
+    "spin": { "type": "number", "default": 0.12, "min": 0, "max": 1, "step": 0.02, "desc": "가만히 둘 때 좌우로 흔들리듯 도는 정도" },
+    "tint": { "type": "color", "default": "fx-3", "desc": "내장 라디오의 몸통 색" },
+    "x": { "type": "number", "default": 0, "min": -1, "max": 1, "step": 0.05, "desc": "제품의 가로 위치. 좁은 화면에서는 가운데로 온다" }
+  },
+  "attrs": { "role, aria-label, tabindex": "role=\"group\" aria-label=\"제품 이름, 방향키로 돌려 보기\" tabindex=\"0\"" },
+  "a11y": "초점을 받으면 방향키로 돌린다. 제품 설명은 HTML로 따로 적는다.",
+  "touch": "좌우로 끌면 돈다.",
+  "reduced": "스스로 움직이지 않는다. 끌기와 스크롤은 그대로 된다."
+}

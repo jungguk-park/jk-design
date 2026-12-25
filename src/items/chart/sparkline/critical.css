@@ -1,0 +1,3 @@
+gy-chart[type="sparkline"] { display: inline-block; width: 7rem; height: 2rem; min-height: 0; vertical-align: middle; }
+gy-chart[type="sparkline"] .gy-chart-body { display: block; }
+gy-chart[type="sparkline"] .gy-chart-empty { min-height: 0; height: 2rem; border: 0; }

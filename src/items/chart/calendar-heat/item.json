@@ -1,0 +1,14 @@
+{
+  "kind": "chart",
+  "title": "달력 히트맵",
+  "summary": "1년의 하루하루를 칸 색으로 보여 준다. 좁은 곳에서는 상·하반기로 나눠 쌓는다.",
+  "use": [ "매일 쌓이는 기록(학습, 운동, 대출)", "요일과 계절 습관 찾기" ],
+  "avoid": [ "한두 달 자료는 bar", "시간 단위는 heatmap" ],
+  "tags": [ "calendar", "contribution", "streak", "heatmap", "habit" ],
+  "params": {
+    "year": { "type": "number", "default": 0, "desc": "연도. 0이면 자료의 마지막 해" },
+    "max": { "type": "number", "default": 0, "desc": "가장 진한 색의 값. 0이면 상위 5% 값" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "height": "쓰지 않는다. 내용에 맞춰 자동으로 정해진다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "x": "날짜 열(2026-03-01)", "y": "값 열" },
+  "a11y": "색 단계는 --gy-seq-0(옅음), --gy-seq-1(진함)을 따른다. 방향키로 하루씩 옮겨 다닌다."
+}

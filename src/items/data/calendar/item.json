@@ -1,0 +1,22 @@
+{
+  "kind": "element",
+  "title": "월간 달력",
+  "summary": "일정 목록을 월간 달력으로 펼친다. 여러 날 일정은 띠로 이어지고, 좁은 자리에서는 점과 그날 목록으로 바뀐다.",
+  "use": ["예약 현황, 강좌 일정, 휴무 안내", "며칠에 걸친 일정이 섞여 있을 때"],
+  "avoid": ["입력란의 날짜 고르기는 날짜 선택 항목을 쓴다", "시간 단위 배치는 schedule"],
+  "tags": ["month", "events", "date", "agenda", "holiday", "booking"],
+  "attrs": {
+    "label": "달력 이름",
+    "month": "처음 보일 달. 2026-06 형식, 없으면 이번 달",
+    "date": "처음 선택할 날짜",
+    "week-start": "0 일요일(기본) | 1 월요일",
+    "li data-date": "일정 시작일 YYYY-MM-DD",
+    "li data-end": "마지막 날(포함)",
+    "li data-time": "시각 글자. 예: 14:00",
+    "li data-color": "1~8",
+    "li data-holiday": "공휴일. 날짜가 붉게 표시된다"
+  },
+  "events": { "gy-select": "{date, items} 날짜를 고름", "gy-month": "{month}" },
+  "methods": { "go('2026-07')": "달 이동", "refresh()": "li를 바꾼 뒤 다시 그린다" },
+  "a11y": "화살표로 하루, 위아래로 한 주, Home/End로 주의 처음과 끝, PageUp/PageDown으로 달을 옮기고 Enter로 고른다. 고른 날의 일정은 아래 목록에서 링크로 접근한다."
+}

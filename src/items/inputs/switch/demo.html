@@ -1,0 +1,15 @@
+<!-- @example 기본 -->
+<div class="gy-stack" style="--gy-gap:.35rem;align-items:flex-start">
+  <label class="gy-switch"><input type="checkbox" role="switch" name="arrive" checked><span>도착 10분 전에 알려 주기</span></label>
+  <label class="gy-switch"><input type="checkbox" role="switch" name="night"><span>밤 9시 이후 소리 끄기</span></label>
+  <label class="gy-switch"><input type="checkbox" role="switch" name="sms" disabled><span>문자 알림 (전화번호를 먼저 등록해 주세요)</span></label>
+  <label class="gy-switch" data-size="sm"><input type="checkbox" role="switch" name="dense" checked><span>좁게 보기</span></label>
+</div>
+<!-- @example 설정 목록 -->
+<div style="max-width:30rem;padding:.25rem var(--gy-sp-5);border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-card);background:var(--gy-surface)">
+  <label class="gy-switch" data-row><input type="checkbox" role="switch" name="due" checked><span>반납일 하루 전 알림<small>책마다 한 번씩 보냅니다.</small></span></label>
+  <hr>
+  <label class="gy-switch" data-row><input type="checkbox" role="switch" name="hold" checked><span>예약 도서 도착<small>도착한 날부터 사흘 동안 보관합니다.</small></span></label>
+  <hr>
+  <label class="gy-switch" data-row><input type="checkbox" role="switch" name="event"><span>이달의 낭독회 소식</span></label>
+</div>

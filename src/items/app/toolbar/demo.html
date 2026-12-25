@@ -1,0 +1,24 @@
+<!-- @example 글 편집 -->
+<gy-toolbar label="글 꾸미기">
+  <button type="button" data-value="undo" aria-label="되돌리기" title="되돌리기"><gy-icon name="undo-2"></gy-icon></button>
+  <button type="button" data-value="redo" aria-label="다시 하기" title="다시 하기" disabled><gy-icon name="redo-2"></gy-icon></button>
+  <hr>
+  <button type="button" data-value="bold" aria-pressed="true" aria-label="굵게" title="굵게"><gy-icon name="bold"></gy-icon></button>
+  <button type="button" data-value="underline" aria-pressed="false" aria-label="밑줄" title="밑줄"><gy-icon name="underline"></gy-icon></button>
+  <button type="button" data-value="strike" aria-pressed="false" aria-label="취소선" title="취소선"><gy-icon name="strikethrough"></gy-icon></button>
+  <hr>
+  <div role="group" aria-label="정렬" data-single>
+    <button type="button" data-value="left" aria-pressed="true" aria-label="왼쪽 맞춤" title="왼쪽 맞춤"><gy-icon name="align-left"></gy-icon></button>
+    <button type="button" data-value="center" aria-pressed="false" aria-label="가운데 맞춤" title="가운데 맞춤"><gy-icon name="align-center"></gy-icon></button>
+    <button type="button" data-value="right" aria-pressed="false" aria-label="오른쪽 맞춤" title="오른쪽 맞춤"><gy-icon name="align-right"></gy-icon></button>
+  </div>
+  <hr>
+  <button type="button" data-value="image"><gy-icon name="image"></gy-icon>사진 넣기</button>
+</gy-toolbar>
+<!-- @example 떠 있는 세로 막대 -->
+<gy-toolbar label="지도 도구" orientation="vertical" data-floating>
+  <button type="button" data-value="in" aria-label="확대" title="확대"><gy-icon name="plus"></gy-icon></button>
+  <button type="button" data-value="out" aria-label="축소" title="축소"><gy-icon name="minus"></gy-icon></button>
+  <hr>
+  <button type="button" data-value="me" aria-pressed="false" aria-label="내 위치 따라가기" title="내 위치 따라가기"><gy-icon name="locate-fixed"></gy-icon></button>
+</gy-toolbar>

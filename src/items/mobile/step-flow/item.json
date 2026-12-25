@@ -1,0 +1,25 @@
+{
+  "kind": "element",
+  "title": "단계별 질문",
+  "summary": "한 화면에 하나씩 묻는 폼. 앞 답을 다음 질문에서 다시 쓰고, 화면 키보드 위로 버튼을 올린다.",
+  "use": ["예약, 가입처럼 3~7개를 차례로 묻는 모바일 폼", "앞 답에 따라 문장이 달라지는 대화형 입력"],
+  "avoid": ["한눈에 비교하며 고쳐야 하는 폼은 한 화면에", "질문이 두 개 이하일 때", "안에 app-bar나 bottom-cta를 더 넣지 않는다. 위 막대와 아래 버튼이 이미 들어 있다"],
+  "tags": ["form", "wizard", "steps", "onboarding", "validation", "mobile"],
+  "attrs": {
+    "history": "휴대폰의 뒤로 가기가 앞 질문으로 간다. 질문마다 방문 기록이 하나씩 쌓이고, 새로고침 뒤에는 답이 남아 있는 데까지 이어 간다. 한 화면에 하나만 켠다. 이 폼을 쓰는 동안 같은 화면에서 주소를 직접 바꾸는 코드(pushState)는 history.state를 펼쳐 넣는다. 끝난 뒤 다른 화면을 보였다면 gy-step에서 폼을 다시 보인다"
+  },
+  "classes": {
+    "gy-step-flow-step": "질문 하나. 첫 label, legend, h2가 큰 제목이 된다. data-next(버튼 글), data-auto(고르면 넘어감), data-error(이 질문의 기본 오류 글). 입력칸을 여러 개 넣어도 된다",
+    "gy-step-flow-input": "밑줄형 큰 입력. gy-input, gy-number-input, gy-phone-input 같은 다른 입력도 그대로 쓴다",
+    "입력칸의 data-error": "그 칸의 오류 글. 오류는 틀린 첫 칸 바로 뒤에 나오고 화면 안으로 옮겨진다. 순서는 setCustomValidity의 글, 칸의 data-error, 질문의 data-error, 브라우저 글. gy-field 안에 글이 있는 gy-field-error가 있으면 그것을 쓴다",
+    "hidden, disabled": "숨긴 부분과 disabled인 칸은 검사하지 않는다. 답에 따라 나오는 칸은 감싼 요소의 hidden을 바꾼다",
+    "gy-step-flow-choice": "radio나 checkbox를 담은 큰 선택지. gy-step-flow-choices로 묶는다",
+    "gy-step-flow-foot": "제출 버튼 자리. 버튼 글은 마지막 단계에서 쓰인다",
+    "data-echo": "앞 답을 보여줄 필드 이름. radio는 data-text를 보여준다",
+    "--gy-step-h": "최소 높이 (기본 100dvh)"
+  },
+  "events": { "gy-step": "{index} 질문이 바뀐 뒤. 뒤로 가기로 바뀌어도 온다", "gy-submit": "{data}. preventDefault하면 전송하지 않는다" },
+  "methods": { "show(i)": "i번째(0부터) 질문으로 간다. 검사하지 않는다. 지금 질문을 다시 부르면 제목으로 초점을 돌리고 gy-step을 보낸다" },
+  "a11y": "Enter로 다음 질문. 넘어가면 첫 칸이 글을 적는 칸일 때는 그 칸, 선택지·숫자·날짜이거나 숨은 칸이면 제목에 초점이 가서 질문이 먼저 읽히고 숫자 자판이 갑자기 뜨지 않는다. 오류는 role=alert와 aria-describedby(직접 준 값은 남긴다). 자동 넘김은 손가락이나 마우스로 골랐을 때만 일어나고 화살표 키로 고르면 기다린다. JS가 없으면 모든 질문이 한 화면에 보인다. 질문이 바뀌면 흐름의 맨 위로 올라간다. 흐름이 첫 화면 안에서 시작하면 페이지 맨 위까지 올라가 위에 둔 머리글이 가려지지 않는다.",
+  "reduced": "질문이 미끄러지지 않고 바로 바뀐다."
+}

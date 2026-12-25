@@ -1,0 +1,15 @@
+{
+  "kind": "chart",
+  "title": "스파크라인",
+  "summary": "글자나 표 안에 들어가는 아주 작은 추이. 축 없이 흐름만 보여 준다.",
+  "use": [ "지표 타일, 표의 행마다 추이" ],
+  "avoid": [ "값을 정확히 읽어야 하면 line" ],
+  "tags": [ "sparkline", "inline", "kpi", "table", "trend" ],
+  "params": {
+    "mode": { "type": "enum", "default": "line", "options": [ "line", "bar", "winloss" ], "desc": "선, 막대, 승패" },
+    "fill": { "type": "bool", "default": false, "desc": "선 아래를 옅게 채운다" },
+    "tone": { "type": "enum", "default": "data", "options": [ "data", "auto", "muted" ], "desc": "auto는 오르면 좋음, 내리면 나쁨 색" }
+  },
+  "attrs": { "data": "[3, 5, 4, ...] 또는 행 배열", "label": "무엇의 추이인지(필수)", "unit": "값 뒤 단위", "style": "width와 height로 크기 지정(기본 7rem x 2rem)" },
+  "a11y": "처음, 마지막, 최저, 최고 값을 설명에 자동으로 붙인다. 작은 크기라 키보드 정지점은 만들지 않는다."
+}

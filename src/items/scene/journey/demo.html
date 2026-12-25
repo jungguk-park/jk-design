@@ -1,0 +1,30 @@
+<!-- @example 달까지 가는 길 | wide -->
+<gy-journey>
+  <div class="gy-journey-stage">
+    <gy-fx name="planet" body="moon" light="-64"></gy-fx>
+  </div>
+  <section class="gy-journey-beat" id="moon-start" data-fx="zoom: 0.34; x: 0.45; y: 0.1; turn: -30">
+    <h2 class="gy-display">달까지 가는 길</h2>
+    <p class="gy-lead">지구에서 달까지 평균 38만 4,400킬로미터. 무엇을 타느냐에 따라 전혀 다른 거리가 됩니다.</p>
+  </section>
+  <section class="gy-journey-beat" id="moon-walk" data-fx="zoom: 0.8; turn: 0">
+    <h3 class="gy-title">걸어서 열한 해</h3>
+    <p>한 시간에 4킬로미터씩, 자지 않고 걸었을 때입니다. 초등학교에 들어간 아이가 고등학교를 마칠 무렵 도착합니다.</p>
+  </section>
+  <section class="gy-journey-beat" id="moon-train" data-fx="zoom: 1.7; x: -0.5; turn: 35; light: -40" data-side="end">
+    <h3 class="gy-title">고속열차로 쉰사흘</h3>
+    <p>시속 300킬로미터로 한 번도 서지 않으면 두 달이 채 걸리지 않습니다.</p>
+  </section>
+  <section class="gy-journey-beat" id="moon-light" data-fx="zoom: 3.2; x: 0.3; y: -2.55; turn: 60; light: -72">
+    <h3 class="gy-title">빛으로 1.3초</h3>
+    <p>지금 보이는 달은 1.3초 전의 달입니다.</p>
+    <a class="gy-btn" href="#moon-start">처음으로 돌아가기</a>
+  </section>
+</gy-journey>
+<!-- @example 진행만 넘기기 | wide -->
+<gy-journey style="--gy-journey-beat:110svh">
+  <div class="gy-journey-stage"><gy-fx name="particles-morph" shapes="sphere,ridge,helix"></gy-fx></div>
+  <section class="gy-journey-beat"><h2 class="gy-title">흙 한 덩이</h2><p>영암에서 캔 붉은 흙을 사흘 동안 물에 가라앉힙니다.</p></section>
+  <section class="gy-journey-beat"><h3 class="gy-title">산의 결</h3><p>체에 거른 흙을 켜켜이 쌓아 한 달을 재웁니다.</p></section>
+  <section class="gy-journey-beat"><h3 class="gy-title">물레 위에서</h3><p>가운데를 잡고 천천히 끌어 올립니다.</p></section>
+</gy-journey>

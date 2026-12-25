@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "빈칸 채우기",
+  "summary": "문장 속 빈칸에 직접 쓰거나 보기 낱말을 골라 넣는다.",
+  "use": ["용어와 문장 구조를 익힐 때", "낱말 보기를 주려면 bank를 쓴다"],
+  "avoid": ["한 문장에 빈칸 네 개 이상", "답이 여러 가지로 갈리는 문장"],
+  "tags": ["cloze", "blank", "word-bank", "exercise", "language"],
+  "attrs": {
+    "bank": "보기 낱말을 보여 주고 눌러서 채운다. 값에 헷갈리는 낱말을 쉼표로 더할 수 있다",
+    "input[data-answer]": "정답. 여러 개는 |로 나눈다"
+  },
+  "events": { "gy-complete": "확인을 누름. detail: { score, total }" },
+  "methods": { "reset()": "다시 풀기" },
+  "a11y": "보기 낱말은 버튼이다. 누르면 비어 있는 첫 칸이나 고른 칸에 들어가고, 채운 칸에서 Enter나 Backspace를 누르면 빠진다.",
+  "touch": "보기 방식에서는 화면 키보드가 뜨지 않는다."
+}

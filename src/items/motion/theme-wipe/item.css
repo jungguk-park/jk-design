@@ -1,0 +1,4 @@
+.gy-wiping::view-transition-old(root), .gy-wiping::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* the light and dark switch shows its state on the whole page, so a ghost button stays a bare icon */
+.gy-btn[data-gy-theme-wipe][data-variant="ghost"][aria-pressed="true"]:not([data-gy-theme-wipe*="theme:"]) { --_bg: transparent; --_fg: var(--gy-text); --_bd: transparent; }
+.gy-wiping::view-transition-new(root) { clip-path: circle(0); z-index: 1; }

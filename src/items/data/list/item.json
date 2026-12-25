@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "목록",
+  "summary": "앞 그림, 본문, 뒤 정보로 이루어진 행 목록. 행 전체를 링크나 버튼으로 쓸 수 있다.",
+  "use": ["모바일 화면의 설정, 연락처, 문서 목록", "카드보다 촘촘하게 훑어볼 항목"],
+  "avoid": ["열끼리 비교해야 하면 table"],
+  "tags": ["rows", "items", "mobile", "leading", "trailing"],
+  "classes": {
+    "gy-list": "ul이나 ol에 붙인다",
+    "gy-list-item": "행 내용. div, a, button, label 모두 가능",
+    "gy-list-lead": "앞 그림이나 아이콘",
+    "gy-list-main": "제목(strong)과 설명(span)",
+    "gy-list-trail": "뒤쪽 정보나 아이콘",
+    "data-variant=framed": "바깥 테두리가 있는 묶음",
+    "aria-current=true": "현재 선택된 행"
+  },
+  "a11y": "행이 이동이면 a, 동작이면 button을 쓴다. 한 행에 여러 동작이 있으면 행은 div로 두고 안에 버튼을 놓는다."
+}

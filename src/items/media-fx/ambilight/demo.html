@@ -1,0 +1,11 @@
+<!-- @example 영상 뒤로 번지는 빛 -->
+<div data-mode="dark" style="padding:clamp(2rem,8cqi,5rem);border-radius:var(--gy-r-card);overflow:clip">
+  <gy-ambilight style="max-width:44rem;margin-inline:auto">
+    <video src="{{media}}/loop.mp4" poster="{{media}}/loop.webp" muted loop playsinline autoplay controls aria-label="창가의 청자 위로 하루의 빛이 지나가는 모습"></video>
+  </gy-ambilight>
+</div>
+<!-- @example 사진 -->
+<div class="gy-grid" style="--gy-min:16rem;--gy-gap:4.5rem;padding:2.5rem">
+  <gy-ambilight spread="36"><img src="{{media}}/bloom.webp" alt="주홍색 꽃 한 송이"></gy-ambilight>
+  <gy-ambilight spread="36" strength="1"><img src="{{media}}/sea.webp" alt="해 뜨는 남쪽 바다와 섬"></gy-ambilight>
+</div>

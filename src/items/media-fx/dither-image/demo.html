@@ -1,0 +1,10 @@
+<!-- @example 두 색 -->
+<gy-media fx="dither-image" style="aspect-ratio:16/10;border-radius:var(--gy-r-card)"><img src="{{media}}/dune.webp" alt="두 사람이 능선을 걷는 모래 언덕"></gy-media>
+<!-- @example 테마 네 색과 사진 색 -->
+<div class="gy-grid" style="--gy-min:18rem">
+  <gy-media fx="dither-image" palette="theme" pixel="2" style="aspect-ratio:4/3;border-radius:var(--gy-r-card)"><img src="{{media}}/paper.webp" alt="색종이를 접어 만든 꽃무늬 장식"></gy-media>
+  <gy-media fx="dither-image" palette="source" pixel="4" style="aspect-ratio:4/3;border-radius:var(--gy-r-card)"><img src="{{media}}/city.webp" alt="불 켜진 아파트의 밤"></gy-media>
+  <gy-media fx="dither-image" pattern="line" pixel="2" style="aspect-ratio:4/3;border-radius:var(--gy-r-card)"><img src="{{media}}/p1.webp" alt="단발머리 여성의 초상"></gy-media>
+</div>
+<!-- @example 영상에 쓰기 -->
+<gy-media fx="dither-image" palette="source" pattern="noise" pixel="2" style="aspect-ratio:16/9;border-radius:var(--gy-r-card)"><video src="{{media}}/loop.mp4" muted loop playsinline autoplay aria-label="창가의 청자 위로 하루의 빛이 지나가는 영상"></video></gy-media>

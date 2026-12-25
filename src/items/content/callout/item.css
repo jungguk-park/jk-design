@@ -1,0 +1,24 @@
+.gy-callout {
+  --_ink: var(--gy-text); --_bg: var(--gy-surface-2); --_bd: var(--gy-line);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.8em; row-gap: 0.3em;
+  padding: 1.05em 1.25em; border: var(--gy-border) solid var(--_bd); border-radius: var(--gy-r-md); background: var(--_bg);
+  font-size: 0.9688rem; line-height: 1.68; color: var(--gy-text);
+}
+.gy-callout[data-tone="info"] { --_ink: var(--gy-info-text); --_bg: var(--gy-info-soft); --_bd: color-mix(in oklab, var(--gy-info) 24%, transparent); }
+.gy-callout[data-tone="tip"] { --_ink: var(--gy-success-text); --_bg: var(--gy-success-soft); --_bd: color-mix(in oklab, var(--gy-success) 24%, transparent); }
+.gy-callout[data-tone="warn"] { --_ink: var(--gy-warning-text); --_bg: var(--gy-warning-soft); --_bd: color-mix(in oklab, var(--gy-warning) 28%, transparent); }
+.gy-callout[data-tone="danger"] { --_ink: var(--gy-danger-text); --_bg: var(--gy-danger-soft); --_bd: color-mix(in oklab, var(--gy-danger) 26%, transparent); }
+.gy-callout[data-variant="line"] { background: transparent; border-color: var(--_ink); }
+[data-theme="block"] .gy-callout { border-color: var(--gy-line); }
+.gy-callout > * { grid-column: 2; }
+.gy-callout > gy-icon { grid-column: 1; grid-row: 1; margin-block-start: 0.2em; color: var(--_ink); }
+.gy-callout-title { font-weight: var(--gy-fw-bold); color: var(--_ink); }
+.gy-callout :where(ul, ol) { padding-inline-start: 1.3em; }
+.gy-callout :where(a) { color: var(--_ink); font-weight: var(--gy-fw-medium); }
+details.gy-callout { display: block; padding: 0; }
+details.gy-callout > summary { display: flex; align-items: center; gap: 0.8em; padding: 0.85em 1.25em; list-style: none; cursor: pointer; border-radius: inherit; }
+details.gy-callout > summary::-webkit-details-marker { display: none; }
+details.gy-callout > summary::after { content: ""; flex: none; width: 0.5em; height: 0.5em; margin: -0.25em 0.2em 0 auto; border: solid currentColor; border-width: 0 1.75px 1.75px 0; rotate: 45deg; transition: rotate var(--gy-dur-2) var(--gy-ease), margin var(--gy-dur-2) var(--gy-ease); }
+details.gy-callout[open] > summary::after { rotate: 225deg; margin-block-start: 0.25em; }
+details.gy-callout > :not(summary) { margin-inline: 3.3em 1.25em; }
+details.gy-callout > :last-child:not(summary) { padding-block-end: 1.1em; }

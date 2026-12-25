@@ -1,0 +1,25 @@
+<!-- @example 조건 고르기 -->
+<fieldset class="gy-chips">
+  <legend>수업 종류</legend>
+  <label class="gy-chip"><input type="checkbox" name="kind" value="wheel" checked>물레</label>
+  <label class="gy-chip"><input type="checkbox" name="kind" value="hand">손으로 빚기</label>
+  <label class="gy-chip"><input type="checkbox" name="kind" value="glaze" checked>유약 칠하기</label>
+  <label class="gy-chip"><input type="checkbox" name="kind" value="kids">어린이와 함께</label>
+  <label class="gy-chip"><input type="checkbox" name="kind" value="night" disabled>야간반 (마감)</label>
+</fieldset>
+<!-- @example 적용된 조건 지우기 -->
+<div class="gy-chips" role="group" aria-label="적용된 조건">
+  <span class="gy-chip">마포구<button type="button" class="gy-chip-x" aria-label="마포구 조건 지우기" onclick="this.parentElement.remove()"></button></span>
+  <span class="gy-chip">주차 가능<button type="button" class="gy-chip-x" aria-label="주차 가능 조건 지우기" onclick="this.parentElement.remove()"></button></span>
+  <span class="gy-chip"><img src="{{media}}/p4.webp" alt="">담당 한지우<button type="button" class="gy-chip-x" aria-label="담당 한지우 조건 지우기" onclick="this.parentElement.remove()"></button></span>
+</div>
+<!-- @example 하나만 고르기, 가로 스크롤 -->
+<div class="gy-chips" data-scroll role="group" aria-label="지역" style="max-width:24rem">
+  <label class="gy-chip"><input type="radio" name="area" checked>전체</label>
+  <label class="gy-chip"><input type="radio" name="area">서울</label>
+  <label class="gy-chip"><input type="radio" name="area">경기 북부</label>
+  <label class="gy-chip"><input type="radio" name="area">경기 남부</label>
+  <label class="gy-chip"><input type="radio" name="area">강원</label>
+  <label class="gy-chip"><input type="radio" name="area">충청</label>
+  <label class="gy-chip"><input type="radio" name="area">전라</label>
+</div>

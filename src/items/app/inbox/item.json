@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "알림함",
+  "summary": "읽지 않음, 보낸 사람, 내용, 시각을 갖춘 알림 목록. 날짜별로 묶고 행 안에서 바로 처리한다.",
+  "use": ["알림 화면, 알림 팝오버 안", "문의함, 승인 요청 목록"],
+  "avoid": ["대화가 오가면 chat", "잠깐 뜨는 안내는 토스트"],
+  "tags": ["notification", "message", "unread", "feed", "mail"],
+  "classes": {
+    "gy-inbox": "필수 바깥 상자. 안에 h3(날짜)와 ul을 반복한다",
+    "li data-unread": "읽지 않은 알림",
+    "gy-inbox-body": "내용. 링크를 두면 행 전체가 눌린다",
+    "gy-inbox-note": "인용한 글이나 덧붙인 내용",
+    "gy-inbox-actions": "행 안의 버튼"
+  },
+  "a11y": "읽지 않음은 점과 굵기로 보이고, gy-sr 문구로도 적는다."
+}

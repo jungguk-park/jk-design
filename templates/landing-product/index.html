@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko" data-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>한짐, 작은 물류팀의 배차표</title>
+  <meta name="description" content="트럭 세 대에서 서른 대까지. 화물을 고르고 빈 시간을 누르면 기사 휴대폰에 바로 뜨는 배차 앱입니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/marketing.css">
+  <link rel="stylesheet" href="../../dist/packs/mobile.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    :root { --gy-container: 80rem; }
+
+    /* 첫 화면의 배차판: 화물, 시간표, 기사 휴대폰 */
+    .orders { border-bottom: var(--gy-border) solid var(--gy-line); }
+    .orders label:has(:disabled) { cursor: default; }
+    .orders label:has(:disabled) b { color: var(--gy-text-3); text-decoration: line-through; }
+    .orders label:has(:disabled:checked) { background: none; }
+    .gy-hero-product-slot { background: none; text-align: left; font-family: inherit; }
+    .gy-hero-product-slot:disabled { border-color: transparent; background: var(--gy-surface-2); color: var(--gy-text-3); cursor: default; }
+    .gy-hero-product-slot[data-fit] { border-color: var(--gy-primary); color: var(--gy-primary-text); background: var(--gy-primary-soft); font-weight: var(--gy-fw-medium); }
+    .gy-hero-product-slot[aria-pressed="true"] { border: var(--gy-border) solid transparent; background: var(--gy-primary); color: var(--gy-on-primary); font-weight: var(--gy-fw-medium); animation: land var(--gy-dur-3) var(--gy-spring); }
+    @keyframes land { from { scale: 0.9; } }
+    .gy-hero-product-result { min-height: 4.5rem; padding-bottom: var(--gy-sp-3); border-top: var(--gy-border) solid var(--gy-line); }
+    .gy-hero-product-result b { color: var(--gy-text); font-weight: var(--gy-fw-bold); }
+    .phone { position: relative; height: 20rem; padding-top: var(--gy-sp-6); background: var(--gy-surface-2); border-top: var(--gy-border) solid var(--gy-line); overflow: clip; }
+    .phone .gy-device-frame { --gy-device-w: 320px; --gy-device-h: 700px; --gy-device-zoom: 0.84; }
+    .phone .day { padding: var(--gy-sp-3) var(--gy-sp-5); }
+    .phone h2 { font-size: var(--gy-fs-lg); margin-bottom: var(--gy-sp-4); }
+    .phone h2 small { display: block; margin-top: 0.2em; color: var(--gy-text-2); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-body); letter-spacing: 0; }
+    .push { display: flex; gap: var(--gy-sp-3); margin: 0 var(--gy-sp-3); padding: var(--gy-sp-3); border-radius: var(--gy-r-lg); background: var(--gy-primary); color: var(--gy-on-primary); font-size: var(--gy-fs-xs); line-height: 1.45; animation: push var(--gy-dur-3) var(--gy-ease); }
+    .push b { display: block; font-size: var(--gy-fs-sm); }
+    @keyframes push { from { translate: 0 -120%; } }
+    @container (max-width: 55.99rem) { .gy-hero-product-job, .gy-hero-product-slot { padding-inline: var(--gy-sp-2); } }
+    @container (min-width: 68rem) {
+      .stagegrid { display: grid; grid-template: 1fr auto / 16.5rem 1fr 19rem; }
+      .orders { grid-row: 1 / 3; border-bottom: 0; border-right: var(--gy-border) solid var(--gy-line); align-content: start; }
+      .orders > label:last-of-type { border-bottom: var(--gy-border) solid var(--gy-line); }
+      .phone { grid-area: 1 / 3 / 3 / 4; height: auto; border-top: 0; border-left: var(--gy-border) solid var(--gy-line); }
+      .phone .gy-device-frame { position: absolute; left: 50%; translate: -50%; }
+      .gy-hero-product-hours { margin-left: 7.5rem; }
+      .gy-hero-product-lane { padding-left: 7.5rem; }
+    }
+
+    /* 단톡방 */
+    .room { --gy-cols: 5fr 7fr; align-items: start; }
+    .room gy-chat { border-radius: var(--gy-r-xl); }
+    .answers { margin: var(--gy-sp-10) 0 0; }
+    .answers div { display: grid; gap: var(--gy-sp-1) var(--gy-sp-8); padding-block: var(--gy-sp-5); border-top: var(--gy-border) solid var(--gy-line); }
+    .answers dt { color: var(--gy-text-3); }
+    .answers dd { margin: 0; font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-medium); }
+    @container (min-width: 56rem) { .answers div { grid-template-columns: 11rem 1fr; } }
+
+    /* 하루 이야기 속 화면 조각 */
+    .gy-feature-story { background: var(--gy-surface); }
+    .gy-feature-story-list figure > .shot { aspect-ratio: auto; padding: clamp(1rem, 4cqi, 2.5rem); border-radius: var(--gy-r-xl); background: var(--gy-bg); }
+    .gy-feature-story-list .panel { padding: var(--gy-pad-card); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); }
+    .panel h4 { margin-bottom: var(--gy-sp-4); }
+    .panel .gy-timeline p, .panel p { margin-top: 0; font-size: var(--gy-fs-sm); }
+    .move { list-style: none; margin: 0; padding: 0; }
+    .move li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gy-sp-1) var(--gy-sp-4); padding-block: var(--gy-sp-3); border-top: var(--gy-border) solid var(--gy-line); font-size: var(--gy-fs-sm); }
+
+    /* 빈 차 거리 */
+    .proof { --gy-cols: 7fr 4fr; --gy-gap: var(--gy-sp-16); align-items: end; }
+    .proof blockquote { margin: 0; display: grid; gap: var(--gy-sp-5); }
+    .proof blockquote p { font-size: var(--gy-fs-2xl); font-weight: var(--gy-fw-medium); line-height: 1.45; letter-spacing: -0.02em; }
+    .proof footer { font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    .prices { background: var(--gy-surface); }
+    .prices .gy-container { padding-bottom: var(--gy-section); }
+  </style>
+</head>
+<body>
+  <header class="gy-site-header" id="top">
+    <div class="gy-site-header-in">
+      <a class="gy-site-header-brand" href="#top">한짐</a>
+      <nav class="gy-site-header-nav" id="site-nav" popover aria-label="주 메뉴" onclick="if(event.target.closest('a')&&this.matches(':popover-open'))this.hidePopover()">
+        <ul><li><a href="#try">배차 해 보기</a></li><li><a href="#day">하루 쓰임새</a></li><li><a href="#price">요금</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul>
+      </nav>
+      <div class="gy-site-header-actions">
+        <a href="#start" class="gy-btn" data-variant="primary">30일 써 보기</a>
+        <button type="button" class="gy-site-header-toggle" popovertarget="site-nav" aria-label="메뉴"><gy-icon name="menu"></gy-icon></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="gy-hero-product">
+      <div class="gy-hero-product-in">
+        <h1 class="gy-hero-product-title">단톡방 말고<br>배차표 한 장</h1>
+        <div class="gy-hero-product-lead">
+          <p>화물을 고르고 빈 시간을 누르면 기사 휴대폰에 바로 뜹니다. 트럭 세&nbsp;대에서 서른&nbsp;대까지, 작은 물류팀이 씁니다.</p>
+          <div class="gy-row"><a href="#start" class="gy-btn" data-variant="primary" data-size="lg">우리 트럭으로 30일 써 보기</a><a href="#price" class="gy-btn" data-size="lg">요금 보기</a></div>
+        </div>
+        <form class="gy-hero-product-ui" id="try" aria-label="배차 해 보기" onsubmit="return false">
+          <div class="gy-hero-product-bar"><b>1월 11일 월요일 배차</b><span id="left">기다리는 화물 3건</span></div>
+          <div class="stagegrid">
+            <div class="gy-hero-product-list orders" role="radiogroup" aria-label="배차할 화물">
+              <label><input type="radio" name="order" value="berry" checked><span><b>딸기 40상자</b><small>가락시장에서 성남, 냉장, 2시간</small></span></label>
+              <label><input type="radio" name="order" value="chair"><span><b>사무용 의자 24개</b><small>경기 광주에서 판교, 3시간</small></span></label>
+              <label><input type="radio" name="order" value="tile"><span><b>타일 180상자</b><small>이천에서 오산, 5톤, 4시간</small></span></label>
+            </div>
+            <div class="gy-hero-product-board">
+              <div class="gy-hero-product-hours" aria-hidden="true"><span>08시</span><span>10시</span><span>12시</span><span>14시</span><span>16시</span></div>
+              <fieldset class="gy-hero-product-lane" data-truck="kim"><legend>김도현 <small>1톤 냉장</small></legend>
+                <span class="gy-hero-product-job" style="--at:1;--len:3">가락 → 분당</span>
+                <button type="button" class="gy-hero-product-slot" data-from="11" style="--at:4;--len:3">11~14시</button>
+                <span class="gy-hero-product-job" style="--at:7;--len:4">용인 → 수원</span></fieldset>
+              <fieldset class="gy-hero-product-lane" data-truck="park"><legend>박서연 <small>2.5톤</small></legend>
+                <button type="button" class="gy-hero-product-slot" data-from="8" style="--at:1;--len:2">8~10시</button>
+                <span class="gy-hero-product-job" style="--at:3;--len:5">이천 → 평택 → 천안</span>
+                <button type="button" class="gy-hero-product-slot" data-from="15" style="--at:8;--len:3">15~18시</button></fieldset>
+              <fieldset class="gy-hero-product-lane" data-truck="lee"><legend>이준호 <small>5톤 윙바디</small></legend>
+                <span class="gy-hero-product-job" style="--at:1;--len:6">인천항 → 안성</span>
+                <button type="button" class="gy-hero-product-slot" data-from="14" style="--at:7;--len:4">14~18시</button></fieldset>
+              <fieldset class="gy-hero-product-lane" data-truck="oh"><legend>오민재 <small>1톤 카고</small></legend>
+                <span class="gy-hero-product-job" style="--at:1;--len:2">하남 → 구리</span>
+                <button type="button" class="gy-hero-product-slot" data-from="10" style="--at:3;--len:4">10~14시</button>
+                <span class="gy-hero-product-job" style="--at:7;--len:4">곤지암 → 의왕</span></fieldset>
+            </div>
+            <div class="gy-hero-product-result"><output id="say">화물을 하나 고르면 들어갈 수 있는 시간만 보라색으로 켜집니다.</output><button type="reset" class="gy-btn" data-size="sm" id="again" hidden>처음부터</button></div>
+            <div class="phone">
+              <figure class="gy-device-frame" data-device="phone" aria-label="기사 휴대폰에 보이는 화면">
+                <div class="gy-device-frame-status" aria-hidden="true">07:12</div>
+                <div class="gy-device-frame-screen" id="phone">
+                  <div class="day"><h2>김도현 기사님<small>오늘 두 건, 1톤 냉장</small></h2>
+                    <ol class="gy-timeline"><li data-state="upcoming"><time>08:00</time><div><strong>가락 → 분당</strong></div></li><li data-state="upcoming"><time>14:00</time><div><strong>용인 → 수원</strong></div></li></ol></div>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="gy-section">
+      <div class="gy-container gy-split room">
+        <gy-chat label="배차방" readonly>
+          <ol>
+            <li data-from="me" data-time="07:02">도현님 오늘 성남 딸기 되세요?</li>
+            <li data-from="them" data-name="이준호" data-time="07:03">저 인천항 도착했습니다</li>
+            <li data-from="them" data-name="박서연" data-time="07:05">의자는 제가 갈까요</li>
+            <li data-from="them" data-name="김도현" data-time="07:19">운전 중이었어요. 뭐라고 하셨죠?</li>
+            <li data-from="me" data-time="07:20">성남이요. 가락에서 11시</li>
+            <li data-from="them" data-name="오민재" data-time="07:21">저요?</li>
+          </ol>
+        </gy-chat>
+        <div>
+          <h2>“저요?”가 나오면<br>그날 배차는 꼬입니다</h2>
+          <p class="gy-lead" style="margin-top:var(--gy-sp-5)">기사 네 명이 있는 방에서 아침마다 오가던 말을 한짐은 이렇게 바꿉니다.</p>
+          <dl class="answers">
+            <div><dt>“되세요?”</dt><dd>냉장, 적재량, 남은 시간이 안 맞는 차는 처음부터 고를 수 없습니다.</dd></div>
+            <div><dt>“뭐라고 하셨죠?”</dt><dd>주소와 상차 시각이 그 기사 화면에만 뜹니다. 확인을 누르면 배차표에 표시됩니다.</dd></div>
+            <div><dt>“어디쯤이세요?”</dt><dd>운행 중인 차만 지도에 보입니다. 일을 마치면 위치도 꺼집니다.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="gy-feature-story" id="day">
+      <div class="gy-feature-story-head">
+        <h2>배차가 끝나도 하루는 깁니다</h2>
+        <p>전화가 몰리는 세 번의 고비를 따라가 봤습니다.</p>
+      </div>
+      <ol class="gy-feature-story-list">
+        <li>
+          <figure><div class="shot"><div class="panel">
+            <h4>딸기 40상자, 13시 5분 도착 예정</h4>
+            <ol class="gy-timeline">
+              <li><time datetime="2027-01-11T11:08">11:08</time><div><strong>가락시장에서 실었습니다</strong><p>짐칸 온도 3.1℃</p></div></li>
+              <li data-state="current" aria-current="step"><time datetime="2027-01-11T12:31">12:31</time><div><strong>복정역 부근을 지났습니다</strong><p>공사 구간이 있어 6분 늦어졌습니다</p></div></li>
+              <li data-state="upcoming"><time datetime="2027-01-11T13:05">13:05</time><div><strong>성남 물류센터 3번 문</strong></div></li>
+            </ol>
+          </div></div></figure>
+          <h3>점심 무렵, 받는 분이 전화하지 않습니다</h3>
+          <p>출발하면 받는 분께 링크가 갑니다. 앱을 깔지 않아도 열리고, 늦어지면 시각이 스스로 바뀝니다.</p>
+        </li>
+        <li>
+          <figure><div class="shot"><div class="panel">
+            <h4>이준호 5톤, 오산 나들목에서 멈춤</h4>
+            <ul class="move">
+              <li><span><b>타일 96상자</b> 오산 자재상</span><span class="gy-badge" data-tone="success">박서연 2.5톤</span></li>
+              <li><span><b>타일 84상자</b> 오산 자재상</span><span class="gy-badge" data-tone="success">내일 첫 배차로</span></li>
+              <li><span><b>빈 팔레트 6장</b> 이천 반납</span><span class="gy-badge">그대로 둠</span></li>
+            </ul>
+          </div></div></figure>
+          <h3>오후 두 시, 차가 서면 남은 짐만 옮깁니다</h3>
+          <p>이미 내린 짐은 건드리지 않습니다. 옮긴 짐의 받는 분께는 바뀐 시각이 함께 전달됩니다.</p>
+        </li>
+        <li>
+          <figure><div class="shot">
+            <div class="gy-table-wrap">
+              <table class="gy-table" data-density="compact">
+                <caption>1월 11일 기사별 운임</caption>
+                <thead><tr><th scope="col">기사</th><th scope="col" data-num>건수</th><th scope="col" data-num>운임</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">김도현</th><td data-num>3</td><td data-num>214,000원</td></tr>
+                  <tr><th scope="row">박서연</th><td data-num>3</td><td data-num>338,000원</td></tr>
+                  <tr><th scope="row">이준호</th><td data-num>2</td><td data-num>402,000원</td></tr>
+                  <tr><th scope="row">오민재</th><td data-num>2</td><td data-num>156,000원</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">합계</th><td data-num>10</td><td data-num>1,110,000원</td></tr></tfoot>
+              </table>
+            </div>
+          </div></figure>
+          <h3>저녁 여섯 시, 정산표는 이미 나와 있습니다</h3>
+          <p>기사가 받은 서명과 사진이 건마다 붙어 있습니다. 월말에는 거래처별로 묶어 엑셀로 내려받습니다.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="gy-section">
+      <div class="gy-container gy-split proof">
+        <figure>
+          <h2>빈 차로 달리던 길이<br>석 달 만에 60%로 줄었습니다</h2>
+          <gy-chart style="margin-top:var(--gy-sp-8)" type="line" colors="var(--gy-primary)" label="석 달 만에 빈 차로 달린 거리가 하루 312km에서 187km로 줄었다" unit="km" base="zero" annotate="4주: 돌아오는 짐 추천을 켬" height="340">
+          <table>
+            <tr><th>주</th><th>빈 차 거리</th></tr>
+            <tr><td>1주</td><td>312</td></tr><tr><td>2주</td><td>306</td></tr><tr><td>3주</td><td>298</td></tr><tr><td>4주</td><td>289</td></tr><tr><td>5주</td><td>251</td></tr><tr><td>6주</td><td>243</td></tr><tr><td>7주</td><td>228</td></tr><tr><td>8주</td><td>231</td></tr><tr><td>9주</td><td>210</td></tr><tr><td>10주</td><td>204</td></tr><tr><td>11주</td><td>192</td></tr><tr><td>12주</td><td>187</td></tr>
+          </table>
+        </gy-chart>
+          <figcaption class="gy-caption" style="margin-top:var(--gy-sp-3)">두레운수 일곱 대가 하루에 빈 차로 달린 거리, 12주 동안의 주별 평균</figcaption>
+        </figure>
+        <blockquote>
+          <p>내려간 김에 실을 짐이 있는지, 예전에는 제 머릿속에만 있었어요. 이제는 다른 사람이 배차해도 됩니다.</p>
+          <footer>윤상호, 곤지암 두레운수 배차 담당<br>1톤에서 5톤까지 일곱 대. 예시로 적은 후기와 수치입니다.</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <div class="prices" id="price">
+      <gy-pricing year-note="약 17% 덜 냅니다">
+        <header class="gy-pricing-head"><h2>트럭 대수만큼만 냅니다</h2><p>기사 앱은 몇 명이 깔아도 무료입니다. 대수가 바뀌면 다음 달부터 요금도 바뀝니다.</p></header>
+        <div class="gy-pricing-plans">
+          <article class="gy-pricing-plan">
+            <h3>세 대까지</h3><p>사장님이 직접 배차하고 운전도 하는 팀</p>
+            <p class="gy-pricing-price"><b data-month="29000" data-year="24000">29,000</b>원<small>한 달</small></p>
+            <p class="gy-pricing-bill" data-month="매달 결제" data-year="1년치 288,000원 결제">매달 결제</p>
+            <ul><li>배차표와 기사 앱</li><li>도착 안내 링크 월 300건</li><li>하루 정산표</li></ul>
+            <a href="#start" class="gy-btn">세 대로 써 보기</a>
+          </article>
+          <article class="gy-pricing-plan" data-highlight>
+            <h3>열두 대까지</h3><p>배차 담당이 따로 있는 팀</p>
+            <p class="gy-pricing-price"><b data-month="79000" data-year="66000">79,000</b>원<small>한 달</small></p>
+            <p class="gy-pricing-bill" data-month="매달 결제" data-year="1년치 792,000원 결제">매달 결제</p>
+            <ul><li>세 대 요금제의 모든 기능</li><li>돌아오는 짐 추천</li><li>거래처별 월말 정산</li><li>짐칸 온도 기록</li></ul>
+            <a href="#start" class="gy-btn">열두 대로 써 보기</a>
+          </article>
+          <article class="gy-pricing-plan">
+            <h3>서른 대까지</h3><p>차고지가 둘 이상인 팀</p>
+            <p class="gy-pricing-price"><b data-month="190000" data-year="158000">190,000</b>원<small>한 달</small></p>
+            <p class="gy-pricing-bill" data-month="매달 결제" data-year="1년치 1,896,000원 결제">매달 결제</p>
+            <ul><li>열두 대 요금제의 모든 기능</li><li>차고지별 배차표와 권한</li><li>주문 프로그램 연결</li></ul>
+            <a href="#start" class="gy-btn">상담 시간 잡기</a>
+          </article>
+        </div>
+      </gy-pricing>
+      <div class="gy-container">
+        <table class="gy-plan-compare" data-pick="2">
+          <caption>요금제별로 다른 것만 모았습니다</caption>
+          <thead><tr><td></td><th scope="col">세 대까지 <small>월 29,000원</small></th><th scope="col">열두 대까지 <small>월 79,000원</small></th><th scope="col">서른 대까지 <small>월 190,000원</small></th></tr></thead>
+          <tbody>
+            <tr><th colspan="4" scope="colgroup">배차</th></tr>
+            <tr><th scope="row">함께 배차하는 사람</th><td>1명</td><td>4명</td><td>제한 없음</td></tr>
+            <tr><th scope="row">돌아오는 짐 추천</th><td data-no><gy-icon name="minus"></gy-icon><span class="gy-sr">없음</span></td><td><gy-icon name="check"></gy-icon><span class="gy-sr">있음</span></td><td><gy-icon name="check"></gy-icon><span class="gy-sr">있음</span></td></tr>
+            <tr><th scope="row">차고지 나누기</th><td data-no><gy-icon name="minus"></gy-icon><span class="gy-sr">없음</span></td><td data-no><gy-icon name="minus"></gy-icon><span class="gy-sr">없음</span></td><td><gy-icon name="check"></gy-icon><span class="gy-sr">있음</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="4" scope="colgroup">기록과 정산</th></tr>
+            <tr><th scope="row">운행 기록 보관</th><td>3개월</td><td>2년</td><td>5년</td></tr>
+            <tr><th scope="row">도착 안내 링크</th><td>월 300건</td><td>월 3,000건</td><td>제한 없음</td></tr>
+            <tr><th scope="row">거래처별 월말 정산</th><td data-no><gy-icon name="minus"></gy-icon><span class="gy-sr">없음</span></td><td><gy-icon name="check"></gy-icon><span class="gy-sr">있음</span></td><td><gy-icon name="check"></gy-icon><span class="gy-sr">있음</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="gy-faq" id="faq">
+      <div class="gy-faq-head"><h2>바꾸기 전에 묻는 것들</h2><p>여기에 없으면 <a href="tel:02-000-0000">02-000-0000</a>으로 전화 주세요. 배차가 시작되는 새벽 여섯 시부터 받습니다.</p></div>
+      <div class="gy-faq-list">
+        <details name="faq" open><summary>기사님들이 앱을 어려워하지 않을까요?</summary><p>기사 화면에는 오늘 갈 곳과 ‘확인했습니다’ 단추 하나만 있습니다. 앱을 깔기 싫어하시면 문자로 같은 내용을 보냅니다.</p></details>
+        <details name="faq"><summary>기사 위치를 계속 추적하나요?</summary><p>운행을 시작한 뒤부터 마칠 때까지만 봅니다. 쉬는 시간과 퇴근 뒤에는 위치를 받지 않고, 기사 본인이 언제든 끌 수 있습니다.</p></details>
+        <details name="faq"><summary>지금 쓰는 엑셀은 어떻게 하나요?</summary><p>차량과 거래처 목록을 엑셀 그대로 올리면 됩니다. 열 이름이 달라도 짝을 맞춰 드리고, 첫날은 직원이 전화로 함께합니다.</p></details>
+        <details name="faq"><summary>용차나 지입 차량도 넣을 수 있나요?</summary><p>넣을 수 있습니다. 그날만 쓰는 차는 대수에 세지 않고, 번호와 연락처만 적으면 하루 동안 배차표에 보입니다.</p></details>
+        <details name="faq"><summary>그만두면 기록은 어떻게 되나요?</summary><p>운행 기록과 서명 사진을 한 번에 내려받을 수 있습니다. 30일 뒤에 저희 쪽 기록은 지웁니다.</p></details>
+      </div>
+    </section>
+
+    <section class="gy-cta-band" id="start">
+      <p>카드 등록 없이 30일. 오늘 밤에 차량 목록을 올리면</p>
+      <a class="gy-cta-band-link" href="mailto:start@hanjim.example"><span>내일 첫차부터 배차합니다</span><gy-icon name="arrow-right"></gy-icon></a>
+    </section>
+  </main>
+
+  <footer class="gy-footer">
+    <div class="gy-footer-in">
+      <div class="gy-footer-lead"><h2>한짐</h2><p>경기 광주시 곤지암읍 물류단지길 0, 2층<br>평일과 토요일, 새벽 6시부터 저녁 7시까지</p><a href="tel:02-000-0000">02-000-0000</a></div>
+      <nav class="gy-footer-nav" aria-label="바닥글">
+        <div><h3>쓰는 법</h3><ul><li><a href="#try">배차 해 보기</a></li><li><a href="#day">하루 쓰임새</a></li><li><a href="#excel">엑셀 옮기기</a></li></ul></div>
+        <div><h3>기사님</h3><ul><li><a href="#ios">아이폰 앱</a></li><li><a href="#android">안드로이드 앱</a></li><li><a href="#sms">문자로 받기</a></li></ul></div>
+        <div><h3>도움</h3><ul><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#price">요금</a></li><li><a href="#location">위치 정보 기준</a></li></ul></div>
+      </nav>
+      <div class="gy-footer-legal"><p>한짐, 대표 문지호, 사업자등록번호 000-00-00000</p><ul><li><a href="#terms">이용약관</a></li><li><a href="#privacy"><b>개인정보처리방침</b></a></li></ul></div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const ui = document.getElementById('try'), $ = (id) => document.getElementById(id), slots = [...ui.querySelectorAll('.gy-hero-product-slot')];
+      const orders = {
+        berry: { name: '딸기 40상자', route: '가락시장 → 성남', hours: 2, cold: true, min: 1, max: 5 },
+        chair: { name: '사무용 의자 24개', route: '경기 광주 → 판교', hours: 3, min: 1, max: 2.5 },
+        tile: { name: '타일 180상자', route: '이천 → 오산', hours: 4, min: 5, max: 5 },
+      };
+      const trucks = {
+        kim: { name: '김도현', kind: '1톤 냉장', ton: 1, cold: true, jobs: [[8, '가락 → 분당'], [14, '용인 → 수원']] },
+        park: { name: '박서연', kind: '2.5톤', ton: 2.5, jobs: [[10, '이천 → 평택 → 천안']] },
+        lee: { name: '이준호', kind: '5톤 윙바디', ton: 5, jobs: [[8, '인천항 → 안성']] },
+        oh: { name: '오민재', kind: '1톤 카고', ton: 1, jobs: [[8, '하남 → 구리'], [14, '곤지암 → 의왕']] },
+      };
+      const count = ['', '한', '두', '세', '네'], clock = (h) => String(h).padStart(2, '0') + ':00';
+      const base = $('phone').innerHTML, hint = $('say').textContent, placed = new Map();
+      let began = 0, taps = 0;
+      slots.forEach((s) => { s.time = s.textContent; s.truck = trucks[s.closest('fieldset').dataset.truck]; s.len = +s.style.getPropertyValue('--len'); });
+
+      const why = (o, s) => o.cold && !s.truck.cold ? '냉장 아님' : s.truck.ton < o.min ? '짐칸 부족' : s.truck.ton > o.max ? '골목 좁음' : s.len < o.hours ? '시간 부족' : '';
+      const current = () => ui.querySelector('[name=order]:checked:not(:disabled)')?.value;
+
+      const draw = () => {
+        const o = orders[current()];
+        for (const s of slots) {
+          const mine = placed.get(s), no = !mine && (o ? why(o, s) : ' ');
+          s.toggleAttribute('data-fit', !mine && !no); s.disabled = !!no;
+          s.setAttribute('aria-pressed', !!mine);
+          s.textContent = mine ? orders[mine].name : no ? no.trim() || s.time : s.time + ' 넣기';
+          s.setAttribute('aria-label', mine ? `${s.truck.name} ${s.time}, ${orders[mine].name}. 누르면 뺍니다` : `${s.truck.name} ${s.time}${no ? ', ' + no : '에 넣기'}`);
+        }
+        const used = new Set(placed.values());
+        ui.querySelectorAll('[name=order]').forEach((r) => { r.disabled = used.has(r.value); });
+        $('left').textContent = used.size < 3 ? `기다리는 화물 ${3 - used.size}건` : '모두 배차했습니다';
+        $('again').hidden = !used.size;
+      };
+
+      const show = (t, s, id) => {
+        const o = orders[id], jobs = t.jobs.map(([h, r]) => ({ h, r })).concat({ h: +s.dataset.from, r: o.route, fresh: o.name }).sort((a, b) => a.h - b.h);
+        $('phone').innerHTML = `<div class="push"><gy-icon name="bell"></gy-icon><div><b>새 배차가 왔습니다</b>${clock(+s.dataset.from)}, ${o.name}</div></div>
+          <div class="day"><h2>${t.name} 기사님<small>오늘 ${count[jobs.length]} 건, ${t.kind}</small></h2><ol class="gy-timeline">${jobs.map((j) => `<li data-state="${j.fresh ? 'current' : 'upcoming'}"><time>${clock(j.h)}</time><div><strong>${j.r}</strong>${j.fresh ? `<p>${j.fresh}</p>` : ''}</div></li>`).join('')}</ol></div>`;
+      };
+
+      const put = (s) => {
+        const id = current(); if (!began) began = performance.now(); taps++;
+        placed.set(s, id); show(s.truck, s, id);
+        const next = Object.keys(orders).find((k) => ![...placed.values()].includes(k));
+        if (next) ui.querySelector(`[value=${next}]`).checked = true;
+        const sec = Math.max(1, Math.round((performance.now() - began) / 1000));
+        $('say').innerHTML = next ? `<b>${orders[id].name}</b>, ${s.truck.name} 기사에게 ${s.dataset.from}시 배차로 보냈습니다.` : `<b>오늘 배차를 마쳤습니다.</b> 첫 화물을 넣고 ${sec}초, ${taps}번 눌렀습니다.`;
+        draw();
+      };
+      const take = (s) => { const id = placed.get(s); placed.delete(s); taps++; $('phone').innerHTML = base; draw(); const r = ui.querySelector(`[value=${id}]`); r.checked = true; $('say').textContent = `${orders[id].name}, 배차를 뺐습니다.`; draw(); };
+
+      ui.addEventListener('click', (e) => { const s = e.target.closest('.gy-hero-product-slot'); if (s) placed.has(s) ? take(s) : put(s); });
+      ui.addEventListener('change', draw);
+      ui.addEventListener('reset', () => setTimeout(() => { placed.clear(); began = taps = 0; $('phone').innerHTML = base; $('say').textContent = hint; draw(); ui.querySelector('[name=order]').focus(); }));
+      draw();
+    })();
+  </script>
+</body>
+</html>

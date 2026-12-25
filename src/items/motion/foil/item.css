@@ -1,0 +1,29 @@
+:where(.gy-foil) { position: relative; }
+.gy-foil { isolation: isolate; }
+.gy-foil-film { position: absolute; inset: 0; border-radius: inherit; overflow: clip; pointer-events: none; z-index: -1; mix-blend-mode: hard-light; opacity: calc(0.72 * var(--_k)); transition: opacity var(--gy-dur-3); --_tilt: calc(var(--_x) * 46deg + var(--_y) * 38deg); }
+.gy-foil-film.is-over { z-index: 1; }
+.gy-foil-film.is-lit { opacity: var(--_k); }
+.gy-foil-film > i { position: absolute; inset: 0; }
+/* 1 spectrum: diffraction bands. Lightness swings with hue so it reads as metal, not as a rainbow */
+.gy-foil-film > i:nth-child(1) {
+  background: repeating-linear-gradient(calc(102deg + var(--_tilt)),
+    oklch(0.62 0.03 250) 0%, oklch(0.8 0.1 195) 7%, oklch(0.93 0.07 130) 11%, oklch(0.86 0.11 85) 15%, oklch(0.68 0.13 25) 20%, oklch(0.6 0.12 330) 25%, oklch(0.55 0.08 280) 30%, oklch(0.62 0.03 250) 36%);
+  background-size: 260% 260%; background-position: calc(var(--_x) * 100%) calc(var(--_y) * 100%);
+  opacity: 0.62; mask-image: var(--_grain); mask-size: var(--_grain-size, auto);
+}
+/* 2 the engraving itself: fine relief lines that catch light */
+.gy-foil-film > i:nth-child(2) { background: var(--_relief); background-size: var(--_relief-size, auto); mix-blend-mode: overlay; opacity: 0.7; mask-image: radial-gradient(circle at calc(var(--_x) * 100%) calc(var(--_y) * 100%), #000, transparent 78%); }
+/* 3 the lamp */
+.gy-foil-film > i:nth-child(3) { background: radial-gradient(farthest-corner circle at calc(var(--_x) * 100%) calc(var(--_y) * 100%), oklch(1 0 0 / 0.75), oklch(1 0 0 / 0.16) 22%, transparent 45%, oklch(0 0 0 / 0.22)); mix-blend-mode: soft-light; }
+.gy-foil-film[data-pattern="wave"] {
+  --_grain: radial-gradient(120% 60% at 20% -10%, #000 20%, transparent 62%), radial-gradient(90% 70% at 105% 110%, #000 25%, transparent 70%), linear-gradient(calc(118deg + var(--_tilt)), rgb(0 0 0 / 0.2), #000 calc(var(--_x) * 100%), rgb(0 0 0 / 0.2));
+  --_relief: repeating-radial-gradient(ellipse 70% 120% at -10% 120%, oklch(1 0 0 / 0.55) 0 1px, transparent 1.6px 4px, oklch(0 0 0 / 0.5) 4.6px 5px, transparent 6px 9px), repeating-radial-gradient(ellipse 90% 80% at 115% -20%, oklch(1 0 0 / 0.5) 0 1px, transparent 1.6px 5px, oklch(0 0 0 / 0.4) 5.6px 6px, transparent 7px 11px);
+}
+.gy-foil-film[data-pattern="prism"] {
+  --_grain: conic-gradient(from calc(30deg + var(--_tilt) * 3) at 50% 50%, #000 0 60deg, rgb(0 0 0 / 0.35) 0 120deg, rgb(0 0 0 / 0.75) 0 180deg, rgb(0 0 0 / 0.2) 0 240deg, #000 0 300deg, rgb(0 0 0 / 0.5) 0); --_grain-size: 44px 50.8px;
+  --_relief: conic-gradient(from 30deg at 50% 50%, oklch(1 0 0 / 0.55) 0 60deg, oklch(0 0 0 / 0.2) 0 120deg, oklch(1 0 0 / 0.25) 0 180deg, oklch(0 0 0 / 0.45) 0 240deg, oklch(1 0 0 / 0.4) 0 300deg, oklch(0 0 0 / 0.1) 0); --_relief-size: 44px 50.8px;
+}
+.gy-foil-film[data-pattern="brush"] {
+  --_grain: linear-gradient(calc(100deg + var(--_tilt)), rgb(0 0 0 / 0.15), #000 calc(var(--_x) * 100%), rgb(0 0 0 / 0.15));
+  --_relief: repeating-linear-gradient(91deg, oklch(1 0 0 / 0.35) 0 0.6px, transparent 1px 2.3px), repeating-linear-gradient(89.4deg, oklch(0 0 0 / 0.35) 0 0.7px, transparent 1.2px 3.7px), repeating-linear-gradient(90.5deg, oklch(1 0 0 / 0.3) 0 1px, transparent 1.4px 7.1px);
+}

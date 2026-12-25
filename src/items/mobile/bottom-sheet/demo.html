@@ -1,0 +1,44 @@
+<!-- @example 내용만큼 올라오는 시트 -->
+<button type="button" class="gy-btn" data-variant="primary" command="show-modal" commandfor="sheet-pickup">받는 방법 고르기</button>
+<gy-bottom-sheet>
+  <dialog id="sheet-pickup" aria-labelledby="sheet-pickup-title">
+    <header><h2 id="sheet-pickup-title">그릇을 어떻게 받으시겠어요?</h2><p>가마에서 꺼낸 뒤 2주 동안 보관해 드려요.</p></header>
+    <div class="gy-bottom-sheet-body">
+      <form method="dialog" id="sheet-pickup-form" class="gy-stack" style="--gy-gap: 0">
+        <label class="gy-list-row" style="--gy-row-pad: 0px"><span class="gy-list-row-body"><strong>공방에서 찾기</strong><small>화요일부터 토요일, 오전 11시~오후 7시</small></span><input type="radio" name="how" value="visit" checked style="width: 1.375rem; height: 1.375rem; accent-color: var(--gy-primary)"></label>
+        <label class="gy-list-row" style="--gy-row-pad: 0px"><span class="gy-list-row-body"><strong>택배로 받기</strong><small>포장비 포함 5,000원</small></span><input type="radio" name="how" value="parcel" style="width: 1.375rem; height: 1.375rem; accent-color: var(--gy-primary)"></label>
+      </form>
+    </div>
+    <footer><button class="gy-btn" data-variant="primary" form="sheet-pickup-form" value="ok">이 방법으로 받기</button></footer>
+  </dialog>
+</gy-bottom-sheet>
+<!-- @example 두 단계 높이 -->
+<button type="button" class="gy-btn" command="show-modal" commandfor="sheet-stops">오늘 배송지 보기</button>
+<gy-bottom-sheet snaps="0.46, 0.9">
+  <dialog id="sheet-stops" aria-labelledby="sheet-stops-title">
+    <header><h2 id="sheet-stops-title">남은 배송지 9곳</h2><p>손잡이를 올리면 전체가 보여요.</p></header>
+    <div class="gy-bottom-sheet-body" style="padding-inline: 0">
+      <ol style="list-style: none; padding: 0">
+        <li><a class="gy-list-row" href="#s1"><span class="gy-list-row-lead" data-tone="primary">1</span><span class="gy-list-row-body"><strong>망원시장 청과</strong><small>냉장 6상자, 10시 40분 도착</small></span></a></li>
+        <li><a class="gy-list-row" href="#s2"><span class="gy-list-row-lead">2</span><span class="gy-list-row-body"><strong>성산 어린이집</strong><small>상온 2상자, 뒷문으로 전달</small></span></a></li>
+        <li><a class="gy-list-row" href="#s3"><span class="gy-list-row-lead">3</span><span class="gy-list-row-body"><strong>연남 두부집</strong><small>냉장 1상자, 11시 이후</small></span></a></li>
+        <li><a class="gy-list-row" href="#s4"><span class="gy-list-row-lead">4</span><span class="gy-list-row-body"><strong>홍은 반찬가게</strong><small>냉장 4상자, 주차 가능</small></span></a></li>
+        <li><a class="gy-list-row" href="#s5"><span class="gy-list-row-lead">5</span><span class="gy-list-row-body"><strong>녹번 도서관 매점</strong><small>상온 3상자, 1층 안내대</small></span></a></li>
+        <li><a class="gy-list-row" href="#s6"><span class="gy-list-row-lead">6</span><span class="gy-list-row-body"><strong>불광 채소상회</strong><small>냉장 5상자, 13시 전</small></span></a></li>
+        <li><a class="gy-list-row" href="#s7"><span class="gy-list-row-lead">7</span><span class="gy-list-row-body"><strong>구파발 급식센터</strong><small>냉장 12상자, 하차 도움 있음</small></span></a></li>
+        <li><a class="gy-list-row" href="#s8"><span class="gy-list-row-lead">8</span><span class="gy-list-row-body"><strong>삼송 과일나라</strong><small>냉장 3상자</small></span></a></li>
+        <li><a class="gy-list-row" href="#s9"><span class="gy-list-row-lead">9</span><span class="gy-list-row-body"><strong>원흥 이웃부엌</strong><small>상온 1상자, 문 앞에 두기</small></span></a></li>
+      </ol>
+    </div>
+    <footer><button type="button" class="gy-btn" data-variant="primary">길안내 시작하기</button></footer>
+  </dialog>
+</gy-bottom-sheet>
+<!-- @example 입력이 있는 시트 -->
+<button type="button" class="gy-btn" command="show-modal" commandfor="sheet-memo">기사님께 남길 말 쓰기</button>
+<gy-bottom-sheet>
+  <dialog id="sheet-memo" aria-labelledby="sheet-memo-title">
+    <header><h2 id="sheet-memo-title">기사님께 남길 말</h2></header>
+    <div class="gy-bottom-sheet-body"><form method="dialog" id="sheet-memo-form"><label for="sheet-memo-text" class="gy-small gy-muted">공동현관 비밀번호는 적지 마세요</label><textarea id="sheet-memo-text" rows="3" placeholder="예) 경비실에 맡겨 주세요" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); resize: none"></textarea></form></div>
+    <footer><button class="gy-btn" data-variant="primary" form="sheet-memo-form" value="save">메모 저장하기</button></footer>
+  </dialog>
+</gy-bottom-sheet>

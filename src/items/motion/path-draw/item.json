@@ -1,0 +1,51 @@
+{
+  "kind": "behavior",
+  "title": "선 그리기",
+  "summary": "SVG의 선이 손으로 긋듯 차례로 그려진다.",
+  "use": [
+    "과정 도해, 약도, 서명, 선 그림"
+  ],
+  "avoid": [
+    "작은 아이콘 여러 개를 동시에",
+    "vector-effect: non-scaling-stroke를 쓴 선"
+  ],
+  "tags": [
+    "svg",
+    "line",
+    "draw",
+    "scroll",
+    "diagram"
+  ],
+  "params": {
+    "on": {
+      "type": "enum",
+      "options": [
+        "view",
+        "scroll"
+      ],
+      "default": "view",
+      "desc": "view: 보일 때 한 번. scroll: 스크롤한 만큼"
+    },
+    "duration": {
+      "type": "number",
+      "default": 1600,
+      "min": 300,
+      "max": 6000,
+      "step": 100,
+      "desc": "선 하나에 걸리는 시간(ms)"
+    },
+    "stagger": {
+      "type": "number",
+      "default": 140,
+      "min": 0,
+      "max": 1000,
+      "step": 20,
+      "desc": "선 사이 간격(ms)"
+    }
+  },
+  "attrs": {
+    "data-static": "그리지 않고 그대로 둘 도형에 붙인다",
+    "구조": "svg에 붙인다. 안쪽 도형이 문서 순서대로 그려진다. stroke가 없는 도형과 글은 서서히 나타난다"
+  },
+  "reduced": "완성된 그림이 바로 보인다."
+}

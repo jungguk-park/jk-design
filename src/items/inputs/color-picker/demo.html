@@ -1,0 +1,12 @@
+<!-- @example 자주 쓰는 색과 함께 -->
+<div class="gy-field" style="justify-items:start">
+  <label class="gy-field-label" for="cp-glaze">유약 표시 색</label>
+  <gy-color-picker swatches="#1f5e52 청자, #7a9e8e 옥빛, #e8dcc4 백자, #b5733c 철유, #5b3a29 갈유, #22262b 흑유, #c9b36b 재유, #3e5c8a 청화">
+    <input type="color" id="cp-glaze" name="glaze" value="#7a9e8e">
+  </gy-color-picker>
+</div>
+<!-- @example 색만 고르기, 사용할 수 없음 -->
+<div class="gy-row">
+  <gy-color-picker><input type="color" name="line" value="#c0432b" aria-label="노선 색"></gy-color-picker>
+  <gy-color-picker><input type="color" name="fixed" value="#3e5c8a" aria-label="고정 색" disabled></gy-color-picker>
+</div>

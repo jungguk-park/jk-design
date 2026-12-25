@@ -1,0 +1,14 @@
+<!-- @example 배차 화면의 기능 여섯 가지 -->
+<style>
+  .dispatch { display: grid; gap: var(--gy-sp-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); list-style: none; padding: 0; margin: 0; }
+  .dispatch li { padding: var(--gy-pad-card); min-height: 10.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: var(--gy-sp-6); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); }
+  .dispatch p { color: var(--gy-text-2); font-size: var(--gy-fs-sm); margin-top: var(--gy-sp-1); }
+</style>
+<ul class="dispatch" data-gy-spotlight>
+  <li><gy-icon name="route"></gy-icon><div><h3>빈 차로 돌아오지 않게</h3><p>내린 곳에서 20km 안의 다음 짐을 먼저 보여줍니다.</p></div></li>
+  <li><gy-icon name="thermometer-snowflake"></gy-icon><div><h3>냉동칸 온도 기록</h3><p>영하 18도를 벗어나면 기사와 창고에 함께 알립니다.</p></div></li>
+  <li><gy-icon name="clock"></gy-icon><div><h3>상차 대기 시간</h3><p>창고별 평균 대기를 보고 도착 시각을 정합니다.</p></div></li>
+  <li><gy-icon name="signature"></gy-icon><div><h3>인수증은 휴대폰으로</h3><p>받는 분의 서명이 바로 정산에 붙습니다.</p></div></li>
+  <li><gy-icon name="fuel"></gy-icon><div><h3>유류비 정산</h3><p>주행 기록과 주유 영수증을 맞춰 월말에 한 번만 확인합니다.</p></div></li>
+  <li><gy-icon name="phone"></gy-icon><div><h3>안심 번호 통화</h3><p>기사와 화주가 서로의 번호를 모른 채 통화합니다.</p></div></li>
+</ul>

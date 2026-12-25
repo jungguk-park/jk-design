@@ -1,0 +1,18 @@
+{
+  "kind": "chart",
+  "title": "실시간 선",
+  "summary": "계속 들어오는 값을 캔버스로 부드럽게 흘려 그린다. 화면 밖에서는 멈춘다.",
+  "use": [ "센서, 서버, 주문량 모니터링", "초당 여러 번 갱신" ],
+  "avoid": [ "고정된 자료는 line" ],
+  "tags": [ "realtime", "streaming", "live", "canvas", "monitoring" ],
+  "params": {
+    "span": { "type": "number", "default": 30, "min": 5, "max": 600, "step": 5, "desc": "화면에 담는 시간(초)" },
+    "min": { "type": "number", "default": 0, "desc": "세로축 최솟값(max와 같으면 자동)" },
+    "max": { "type": "number", "default": 0, "desc": "세로축 최댓값" },
+    "simulate": { "type": "number", "default": 0, "min": 0, "max": 5000, "step": 100, "desc": "시연용. 이 간격(ms)으로 가짜 값을 넣는다. 실제 사용에서는 뺀다" }
+  },
+  "attrs": { "data": "처음에 채울 숫자 배열 또는 행 배열(세 계열까지)", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "name": "숫자 배열일 때 값 이름", "unit": "값 뒤 단위", "limit": "기준선 \"경고: 80\"", "height": "높이(px)" },
+  "methods": { "push(값)": "새 값을 넣는다. 숫자 또는 {계열: 값}. 차트가 그려진 뒤(gy:live 이벤트 이후) 쓸 수 있다. el.data = [...]는 쌓인 값을 비우고 새로 시작한다" },
+  "a11y": "현재 값을 글자로 함께 보여 준다. 멈춤 버튼이 있다.",
+  "reduced": "흘러가는 움직임 없이 값이 들어올 때만 다시 그린다"
+}

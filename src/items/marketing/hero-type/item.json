@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "글자 포스터 히어로",
+  "summary": "사진 없이 글자 크기와 색면만으로 만드는 포스터형 첫 화면. 줄마다 글자 수에 맞춰 폭을 채운다.",
+  "use": ["축제, 전시, 모집 공고처럼 한마디가 핵심일 때", "쓸 만한 사진이 없을 때"],
+  "avoid": ["설명이 길어야 이해되는 제품", "한 줄이 아홉 글자를 넘는 제목"],
+  "tags": ["hero", "typography", "poster", "text-only", "bold"],
+  "classes": {
+    "gy-hero-type": "바깥 section",
+    "gy-hero-type-in": "안쪽 틀(필수)",
+    "gy-hero-type-title": "h1. 줄마다 span을 쓰고 style=\"--n:글자수\"를 준다. 빈칸은 0.3으로 센다",
+    "gy-hero-type-foot": "아래 정보 줄. 설명과 버튼",
+    "--gy-fit": "줄 폭 보정. 기본 1. 글꼴을 바꿔 줄이 넘치면 0.9처럼 줄인다",
+    "--gy-container": "글자가 채우는 폭의 한계(기본 75rem). 아주 넓은 화면을 끝까지 채우려면 이 section에 style=\"--gy-container: 120rem\"처럼 준다",
+    "data-layout": "fill(기본, 줄마다 폭을 채움) | stair(같은 크기로 계단처럼)",
+    "data-tone": "primary | accent | plain(기본)"
+  },
+  "a11y": "span 사이에 빈칸을 두어 화면 읽기 프로그램이 제목을 한 문장으로 읽게 한다."
+}

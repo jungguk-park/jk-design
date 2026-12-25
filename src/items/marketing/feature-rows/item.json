@@ -1,0 +1,13 @@
+{
+  "kind": "css",
+  "title": "교차 소개 줄",
+  "summary": "글과 그림이 번갈아 놓이되 줄마다 비율과 정렬이 달라 단조롭지 않은 소개 구역.",
+  "use": ["기능이나 공간을 두세 가지 깊게 설명할 때"],
+  "avoid": ["여섯 줄 이상 길게 반복하지 않는다", "그림 없이 글만 있으면 feature-index를 쓴다"],
+  "tags": ["features", "alternating", "zigzag", "image-text"],
+  "classes": {
+    "gy-feature-rows": "바깥 section. 직계 gy-feature-rows-item이 세 줄 주기로 비율을 바꾼다",
+    "gy-feature-rows-item": "한 줄. figure와 gy-feature-rows-text를 담는다",
+    "data-layout": "vary(기본) | ledger(가는 선으로 나눈 목록형, 작은 사진)"
+  }
+}

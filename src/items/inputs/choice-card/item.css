@@ -1,0 +1,24 @@
+.gy-choice-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.9rem; align-content: start; padding: var(--gy-sp-4); border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); font-size: var(--gy-fs-sm); line-height: 1.5; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--gy-dur-1), background-color var(--gy-dur-1), box-shadow var(--gy-dur-1);
+}
+.gy-choice-card > input {
+  grid-area: 1 / 2; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; margin: 0.1rem 0 0; appearance: none; outline: 0; border: max(1.5px, var(--gy-border)) solid var(--gy-line-2); border-radius: 50%; background: var(--gy-surface); cursor: inherit; transition: background-color var(--gy-dur-1), border-color var(--gy-dur-1);
+}
+.gy-choice-card > input[type="checkbox"] { border-radius: var(--gy-r-xs); }
+.gy-choice-card > input::before { content: ""; width: 0.95rem; height: 0.95rem; background: var(--gy-on-primary); scale: 0; transition: scale var(--gy-dur-2) var(--gy-spring); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.gy-choice-card > input:checked { background: var(--gy-primary); border-color: var(--gy-primary); }
+.gy-choice-card > input:checked::before { scale: 1; }
+.gy-choice-card > :not(input) { grid-column: 1; min-width: 0; }
+.gy-choice-card > strong { font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); line-height: 1.4; }
+.gy-choice-card > small { font-size: var(--gy-fs-xs); line-height: 1.6; color: var(--gy-text-2); }
+.gy-choice-card > :is(img, [data-media]) { grid-column: 1 / -1; order: -1; width: calc(100% + 2 * var(--gy-sp-4)); max-width: none; margin: calc(-1 * var(--gy-sp-4)) calc(-1 * var(--gy-sp-4)) 0.6rem; aspect-ratio: var(--gy-ratio, 16 / 9); object-fit: cover; border-radius: calc(var(--gy-r-control) - var(--gy-border)) calc(var(--gy-r-control) - var(--gy-border)) 0 0; }
+.gy-choice-card:has(> img) > input { grid-row: 2; }
+.gy-choice-card > output, .gy-choice-card > [data-meta] { margin-top: 0.5rem; font-weight: var(--gy-fw-bold); font-variant-numeric: tabular-nums; }
+.gy-choice-card:hover { border-color: var(--gy-primary-text); }
+.gy-choice-card:has(> input:checked) { border-color: var(--gy-primary-text); background: var(--gy-primary-soft); box-shadow: inset 0 0 0 1px var(--gy-primary-text); }
+.gy-choice-card:has(> input:focus-visible) { outline: 2px solid var(--gy-focus); outline-offset: 2px; }
+.gy-choice-card:has(> input:disabled) { cursor: not-allowed; border-color: var(--gy-line); background: var(--gy-surface-2); }
+.gy-choice-card:has(> input:disabled) > * { opacity: 0.6; }
+.gy-choice-card:has(> input[aria-invalid="true"]) { border-color: var(--gy-danger); }
+[data-theme="block"] .gy-choice-card:has(> input:checked) { border-color: var(--gy-line); box-shadow: var(--gy-shadow-1); }

@@ -1,0 +1,18 @@
+gy-fx[name="solar"].is-live :is([data-orbit], [data-center]) { position: absolute; left: 0; top: 0; z-index: 1; margin: 0; padding: 0.2rem 0.5rem; border-radius: var(--gy-r-sm); background: color-mix(in oklab, var(--gy-overlay) 86%, transparent); color: var(--gy-text); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); line-height: 1.4; white-space: nowrap; text-decoration: none; }
+gy-fx[name="solar"].is-live [data-center] { font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-bold); }
+gy-fx[name="solar"].is-live a[data-orbit] { min-height: 1.75rem; display: inline-flex; align-items: center; }
+gy-fx[name="solar"].is-live a[data-orbit]:hover { background: var(--gy-overlay); text-decoration: underline; text-underline-offset: 0.2em; }
+gy-fx[name="solar"] small { font-size: inherit; font-weight: var(--gy-fw-body); color: var(--gy-text-2); margin-inline-start: 0.35em; }
+/* the line back to its planet */
+gy-fx[name="solar"].is-live :is([data-orbit], [data-center])::before { content: ""; position: absolute; left: var(--lx, 0); top: var(--ly, 0); width: var(--ll, 0); height: 1px; background: var(--gy-text-3); transform-origin: 0 50%; rotate: var(--la, 0rad); pointer-events: none; }
+gy-fx[name="solar"].is-live .is-hot { z-index: 2; background: var(--gy-overlay); box-shadow: 0 0 0 var(--gy-border) var(--gy-line-2); }
+gy-fx[name="solar"].is-narrow small { display: block; margin: 0; line-height: 1.25; }
+gy-fx[name="solar"].is-narrow a[data-orbit] { display: block; }
+/* too many for the space: names stay, the rest is read aloud and opens on hover, focus or tap */
+gy-fx[name="solar"].is-tight [data-orbit]:not(.is-hot) small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* no WebGL: the same words as a list */
+gy-fx[name="solar"].is-fallback { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding: var(--gy-pad-card); }
+gy-fx[name="solar"].is-fallback :is([data-orbit], [data-center]) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--gy-sp-4); padding-block: var(--gy-sp-2); color: var(--gy-text); }
+gy-fx[name="solar"].is-fallback [data-center] { order: -1; font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-bold); }
+gy-fx[name="solar"].is-fallback [data-orbit] { border-top: var(--gy-border) solid var(--gy-line); }
+gy-fx[name="solar"].is-fallback small { margin: 0; }

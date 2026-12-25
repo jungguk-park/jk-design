@@ -1,0 +1,1 @@
+@layer gy.components{@media(prefers-reduced-motion:no-preference){.gy-js gy-media[fx=slats]:not(.is-live,.is-fallback,[trigger=manual])>:is(img,video){animation:gy-slats-wait 1ms 2.5s both}}@keyframes gy-slats-wait{0%{opacity:0}}}

@@ -1,0 +1,18 @@
+<!-- @example 스크롤로 지나가기 | wide -->
+<section data-scene-track style="height:300vh">
+  <div class="gy-stage" style="position:sticky;top:0;height:100vh;height:100svh;display:grid;align-items:end">
+    <gy-fx name="tunnel" data-back></gy-fx>
+    <div class="gy-container" style="padding-block:2.5rem">
+      <div class="gy-card" style="max-width:24rem;padding:1.5rem">
+        <h2 class="gy-title">열네 장의 문</h2>
+        <p style="margin-top:.5rem">한지에 물들인 색으로 사계절을 이었습니다. 아래로 내리면 한 장씩 지나갑니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- @example 멈춘 장면, 다른 모양 -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem">
+  <gy-fx name="tunnel" shape="circle" progress="0.1" style="height:20rem;border-radius:var(--gy-r-card)"></gy-fx>
+  <gy-fx name="tunnel" shape="door" progress="0.3" style="height:20rem;border-radius:var(--gy-r-card)"></gy-fx>
+  <gy-fx name="tunnel" shape="cave" progress="0.55" style="height:20rem;border-radius:var(--gy-r-card)"></gy-fx>
+</div>

@@ -1,0 +1,12 @@
+<!-- @example 화면에 떠 있는 대표 동작 -->
+<!-- 바깥 div는 데모용 화면이다. 실제로는 a.gy-fab만 body 안에 둔다. -->
+<div style="contain:layout;height:22rem;max-width:24rem;overflow:hidden;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-lg);background:var(--gy-surface);padding:1.25rem">
+  <h3>오늘 가마 일지</h3>
+  <p class="gy-muted gy-small" style="margin-top:.5rem">초벌 860도, 9시간. 2단 선반에 찻잔 24개를 넣었습니다. 내일 오전 10시에 문을 엽니다.</p>
+  <a class="gy-fab" href="#new-log"><gy-icon name="plus"></gy-icon><span>일지 쓰기</span></a>
+</div>
+<!-- @example 아이콘만, 보조 색, 위치 -->
+<div style="contain:layout;height:12rem;max-width:24rem;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-lg);background:var(--gy-surface-2)">
+  <button type="button" class="gy-fab" data-pos="start" data-variant="surface" aria-label="내 위치로 이동"><gy-icon name="locate"></gy-icon></button>
+  <button type="button" class="gy-fab" aria-label="배송지 추가"><gy-icon name="map-pin-plus"></gy-icon></button>
+</div>

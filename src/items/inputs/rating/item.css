@@ -1,0 +1,17 @@
+gy-rating { --_s: 1.75rem; --_star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.9c.4 0 .75.22.93.58l2.3 4.67 5.15.75c.86.13 1.2 1.18.58 1.78l-3.73 3.63.88 5.13c.15.85-.75 1.5-1.51 1.1L12 18.12l-4.6 2.42c-.77.4-1.66-.25-1.52-1.1l.88-5.13-3.72-3.63c-.62-.6-.28-1.65.57-1.78l5.15-.75 2.3-4.67c.18-.36.54-.58.94-.58Z'/%3E%3C/svg%3E"); --_line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M12 3.4 14.7 8.8l5.95.87-4.3 4.2 1.01 5.93L12 17l-5.36 2.8 1.02-5.93-4.31-4.2 5.95-.87Z'/%3E%3C/svg%3E"); display: inline-flex; align-items: center; gap: 0.6em; font-size: var(--gy-fs-sm); vertical-align: middle; }
+gy-rating > input { accent-color: var(--gy-primary); }
+.gy-rating-stars { position: relative; flex: none; display: block; width: calc(var(--_s) * var(--_n, 5)); height: var(--_s); border-radius: var(--gy-r-sm); }
+.gy-rating-stars::before, .gy-rating-stars::after { content: ""; position: absolute; inset: 0; mask: var(--_line) left center / var(--_s) var(--_s) repeat-x; background: var(--gy-line-2); }
+.gy-rating-stars::after { mask-image: var(--_star); background: var(--gy-accent); clip-path: inset(0 calc(100% - var(--_p, 0) * 100%) 0 0); transition: clip-path var(--gy-dur-1) var(--gy-ease); }
+gy-rating:not([readonly]) .gy-rating-stars { cursor: pointer; touch-action: pan-y; }
+gy-rating[data-pop] .gy-rating-stars { animation: gy-rating-pop var(--gy-dur-3) var(--gy-spring); }
+@keyframes gy-rating-pop { 0% { scale: 0.96; } }
+.gy-rating-stars > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.gy-rating-stars:has(:focus-visible) { outline: 2px solid var(--gy-focus); outline-offset: 3px; }
+.gy-rating-stars:has(:disabled) { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.gy-rating-text { min-width: 4.2em; color: var(--gy-text-2); font-variant-numeric: tabular-nums; }
+gy-rating[data-size="sm"] { --_s: 1.125rem; gap: 0.4em; font-size: var(--gy-fs-xs); }
+gy-rating[data-size="lg"] { --_s: 2.375rem; font-size: var(--gy-fs-md); }
+gy-rating > small { color: var(--gy-text-3); font-size: inherit; }
+@media (pointer: coarse) { gy-rating:not([readonly], [data-size]) { --_s: 2.25rem; } }
+@media (forced-colors: active) { .gy-rating-stars::after { background: Highlight; } .gy-rating-stars::before { background: CanvasText; } }

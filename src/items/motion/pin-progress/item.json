@@ -1,0 +1,44 @@
+{
+  "kind": "behavior",
+  "title": "스크롤 진행값",
+  "summary": "요소의 스크롤 진행을 --p(0~1)로 넣어 준다. CSS만으로 고정 장면, 도표, 숫자를 움직일 수 있다.",
+  "use": [
+    "position: sticky 무대와 함께 쓰는 단계별 설명",
+    "차트나 도해를 스크롤로 진행시킬 때"
+  ],
+  "avoid": [
+    "300vh를 넘는 긴 고정",
+    "필수 정보를 특정 진행 구간에만 두지 않는다"
+  ],
+  "tags": [
+    "scroll",
+    "progress",
+    "sticky",
+    "scrollytelling",
+    "pin"
+  ],
+  "params": {
+    "range": {
+      "type": "enum",
+      "options": [
+        "pin",
+        "view",
+        "enter"
+      ],
+      "default": "pin",
+      "desc": "pin: 위가 닿아서 아래가 닿을 때까지. view: 들어와서 나갈 때까지. enter: 들어오는 동안"
+    },
+    "steps": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "desc": "단계 수. data-step에 0부터 현재 단계를 넣는다"
+    }
+  },
+  "events": {
+    "gy-step": "단계가 바뀔 때. detail.step"
+  },
+  "reduced": "--p는 1로 고정되고 data-step만 바뀐다."
+}

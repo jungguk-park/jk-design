@@ -1,0 +1,22 @@
+<!-- @example 문의 목록과 내용 -->
+<gy-splitter value="34" min="22" max="60" collapsible label="문의 목록 너비" style="height:20rem;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-card);background:var(--gy-surface)">
+  <div>
+    <ul class="gy-list" data-variant="plain" style="padding:var(--gy-sp-2) var(--gy-sp-4)">
+      <li><a class="gy-list-item" href="#q1"><span class="gy-list-main"><strong>환불 날짜 문의</strong><span>한지우, 09:40</span></span></a></li>
+      <li><a class="gy-list-item" href="#q2"><span class="gy-list-main"><strong>주차 가능한가요</strong><span>박말순, 어제</span></span></a></li>
+      <li><a class="gy-list-item" href="#q3"><span class="gy-list-main"><strong>잔 굽 높이 조절</strong><span>이도현, 월요일</span></span></a></li>
+    </ul>
+  </div>
+  <div style="padding:var(--gy-sp-6)">
+    <h3>환불 날짜 문의</h3>
+    <p class="gy-muted" style="margin-top:var(--gy-sp-3)">6월 13일 수업을 못 가게 되었습니다. 오늘 취소하면 언제 환불되나요? 카드로 결제했습니다.</p>
+  </div>
+</gy-splitter>
+<!-- @example 위아래로, 겹쳐서 -->
+<gy-splitter value="30" label="자료 목록 너비" style="height:20rem;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-card)">
+  <div style="padding:var(--gy-sp-4)"><strong>자료</strong><p class="gy-small gy-muted">단면도, 배관도, 견적서</p></div>
+  <gy-splitter orientation="vertical" value="60" label="미리보기 높이">
+    <div style="padding:var(--gy-sp-4)"><strong>단면도 미리보기</strong></div>
+    <div style="padding:var(--gy-sp-4);background:var(--gy-surface-2)"><strong>메모</strong><p class="gy-small gy-muted">2층 배관은 6월 둘째 주에 다시 잰다.</p></div>
+  </gy-splitter>
+</gy-splitter>

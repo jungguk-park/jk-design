@@ -1,0 +1,19 @@
+{
+  "kind": "element",
+  "title": "분할 선택",
+  "summary": "두세 개 보기 중 하나를 고르면 바탕이 미끄러져 옮겨 간다.",
+  "use": ["일/주/월처럼 같은 내용을 보는 방식 바꾸기", "2~5개의 짧은 선택지"],
+  "avoid": ["서로 다른 화면으로 옮겨 가면 탭을 쓴다", "글자가 길거나 다섯 개를 넘으면 select나 radio"],
+  "tags": ["button", "toggle", "radio", "view-switch", "tabs"],
+  "attrs": {
+    "aria-label": "묶음 이름(필수)",
+    "data-size": "sm | md(기본) | lg",
+    "data-variant": "surface(기본) | primary",
+    "data-full": "부모 폭을 똑같이 나눠 채운다"
+  },
+  "events": { "gy-change": "고른 값이 바뀜. detail.value" },
+  "methods": { "value": "고른 값을 읽거나 바꾼다" },
+  "a11y": "실제 라디오 버튼이라 방향키로 옮기고 폼에 값이 담긴다. label 안에 input과 span을 둔다.",
+  "touch": "높이가 44px로 커진다. sm은 누르는 자리만 넓어진다.",
+  "reduced": "바탕이 바로 옮겨진다."
+}

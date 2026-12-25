@@ -1,0 +1,15 @@
+{
+  "kind": "media",
+  "title": "스크롤 색 번짐",
+  "summary": "빠르게 스크롤할수록 사진의 색이 움직이는 방향으로 갈라지고, 멈추면 다시 합쳐진다.",
+  "use": ["긴 이미지 목록이나 작품 모음"],
+  "avoid": ["정확한 색 비교가 필요한 상품 목록"],
+  "tags": ["scroll", "velocity", "chromatic", "gallery"],
+  "touch": "스크롤에 그대로 반응한다.",
+  "reduced": "원본으로 정지한다.",
+  "params": {
+    "amount": { "type": "number", "default": 0.6, "min": 0, "max": 2, "step": 0.05, "desc": "갈라지는 정도" },
+    "bend": { "type": "number", "default": 0.4, "min": 0, "max": 1, "step": 0.05, "desc": "가운데가 뒤처지는 정도" },
+    "rest": { "type": "number", "default": 0, "min": 0, "max": 1, "step": 0.05, "desc": "멈춰 있을 때도 남는 양" }
+  }
+}

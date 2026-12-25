@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "토스트",
+  "summary": "방금 한 일의 결과를 구석에 잠깐 알린다. 여러 개는 겹쳐 쌓이고 포인터를 올리면 펼쳐지며, 옆으로 밀어 치운다.",
+  "use": ["저장, 복사, 삭제처럼 끝난 일을 알리고 되돌리기를 줄 때"],
+  "avoid": ["꼭 읽어야 하는 내용은 alert나 dialog", "입력 오류는 입력칸 옆에 쓴다", "계속 이어지는 저장 상태는 save-state"],
+  "tags": ["toast", "snackbar", "notification", "undo", "live-region", "swipe"],
+  "attrs": { "position": "bottom-right(기본) | bottom | bottom-left | top | top-right. 좁은 화면에서는 너비를 채운다", "style --gy-toast-offset": "화면 끝에서 더 띄울 길이. 아래에 탭 막대나 구매 버튼이 붙어 있으면 그 높이(예: 4.5rem)를 준다" },
+  "methods": {
+    "Gyeol.toast(글, { type, action, duration })": "토스트를 띄우고 { close() }를 돌려준다. type은 info(기본) | success | warning | danger. action은 { label, onClick }. duration은 ms이며 0이면 직접 닫을 때까지 남는다"
+  },
+  "events": { "gy-dismiss": "토스트가 사라질 때 gy-toast에서 난다" },
+  "a11y": "페이지에 <gy-toast>를 미리 둔다. 빈 알림 영역이 먼저 있어야 스크린리더가 읽는다. danger는 바로, 나머지는 하던 말이 끝난 뒤 읽힌다. F8로 초점을 옮긴다. 포인터나 초점이 있는 동안, 탭이 숨은 동안에는 시간이 멈춘다. dialog나 drawer가 열려 있으면 그 안으로 옮겨 가 누를 수 있고, 아래 버튼 줄은 가리지 않는다. 되돌리기가 있으면 10초, danger는 닫을 때까지 남는다.",
+  "touch": "옆으로 밀어 치운다. 누르면 펼쳐진다.",
+  "reduced": "움직임 없이 나타나고 사라진다."
+}

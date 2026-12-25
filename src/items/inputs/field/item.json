@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "입력 필드 틀",
+  "summary": "라벨, 도움말, 오류 문구를 입력 요소와 한 묶음으로 배치한다.",
+  "use": ["모든 입력 요소의 바깥 틀", "라디오나 체크박스 묶음은 fieldset과 legend에 같은 클래스를 쓴다"],
+  "avoid": ["라벨을 placeholder로 대신하지 않는다", "오류 문구에 '잘못된 값'만 적지 않고 고치는 방법을 적는다"],
+  "tags": ["form", "label", "error", "help", "validation"],
+  "classes": {
+    "gy-field": "묶음. 안에 required 입력이 있으면 라벨 옆에 '필수'가 붙는다",
+    "gy-field-label": "label 또는 legend. small을 넣어 '선택' 같은 보조 표시",
+    "gy-field-help": "도움말",
+    "gy-field-error": "평소에는 숨고 :user-invalid, aria-invalid=true, data-invalid일 때 보인다",
+    "data-layout=row": "자리가 36rem 이상이면 라벨이 왼쪽에 놓인다. 폭은 --gy-label-w",
+    "data-required": "라디오 묶음처럼 자동 감지가 안 될 때 '필수'를 직접 표시"
+  },
+  "a11y": "도움말은 aria-describedby, 오류는 aria-errormessage로 잇고, 오류가 보이는 동안에는 aria-describedby에도 그 id를 더한다. 제출할 때 오류를 모아 보여주려면 gy-form-summary를 폼 안에 둔다."
+}

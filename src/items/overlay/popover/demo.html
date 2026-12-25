@@ -1,0 +1,20 @@
+<!-- @example 버튼 옆 설정 -->
+<gy-popover>
+  <button type="button" class="gy-btn" popovertarget="pop-size"><gy-icon name="settings"></gy-icon> 글자 크기</button>
+  <div popover id="pop-size" aria-label="글자 크기 설정">
+    <h3>글자 크기</h3>
+    <p>이 기기에서만 바뀝니다.</p>
+    <div class="gy-row" style="--gy-gap:.5rem;margin-top:.875rem">
+      <button type="button" class="gy-btn" data-size="sm">작게</button>
+      <button type="button" class="gy-btn" data-size="sm" data-variant="primary">보통</button>
+      <button type="button" class="gy-btn" data-size="sm">크게</button>
+    </div>
+  </div>
+</gy-popover>
+<!-- @example 네 방향 -->
+<div class="gy-row" style="justify-content:center;padding-block:5rem">
+  <gy-popover side="left"><button type="button" class="gy-btn" popovertarget="pop-l">왼쪽</button><div popover id="pop-l"><p>대출 기간은 14일이고 한 번 연장할 수 있습니다.</p></div></gy-popover>
+  <gy-popover side="top"><button type="button" class="gy-btn" popovertarget="pop-t">위</button><div popover id="pop-t"><p>대출 기간은 14일이고 한 번 연장할 수 있습니다.</p></div></gy-popover>
+  <gy-popover side="bottom" align="start"><button type="button" class="gy-btn" popovertarget="pop-b">아래</button><div popover id="pop-b"><p>대출 기간은 14일이고 한 번 연장할 수 있습니다.</p></div></gy-popover>
+  <gy-popover side="right"><button type="button" class="gy-btn" popovertarget="pop-r">오른쪽</button><div popover id="pop-r"><p>대출 기간은 14일이고 한 번 연장할 수 있습니다.</p></div></gy-popover>
+</div>

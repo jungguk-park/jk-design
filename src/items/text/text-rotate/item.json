@@ -1,0 +1,52 @@
+{
+  "kind": "element",
+  "title": "낱말 바꾸기",
+  "summary": "문장 속 한 자리가 다른 낱말로 바뀐다. 줄 높이는 흔들리지 않고 너비만 부드럽게 맞춘다.",
+  "use": [
+    "\"~을 위한\" 같은 문장의 한 낱말"
+  ],
+  "avoid": [
+    "바뀌는 낱말이 6개를 넘을 때",
+    "핵심 정보를 바뀌는 자리에만 두기"
+  ],
+  "tags": [
+    "words",
+    "swap",
+    "heading",
+    "loop",
+    "slot"
+  ],
+  "params": {
+    "interval": {
+      "type": "number",
+      "default": 2200,
+      "min": 1000,
+      "max": 8000,
+      "step": 100,
+      "desc": "낱말이 머무는 시간(ms)"
+    },
+    "effect": {
+      "type": "enum",
+      "options": [
+        "roll",
+        "flip",
+        "blur"
+      ],
+      "default": "roll",
+      "desc": "바뀌는 방식"
+    },
+    "rounds": {
+      "type": "number",
+      "default": 2,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "desc": "몇 바퀴 돌고 첫 낱말에서 멈출지. 0이면 계속"
+    }
+  },
+  "attrs": {
+    "구조": "낱말마다 span 하나"
+  },
+  "reduced": "첫 낱말에 멈춰 있다.",
+  "a11y": "낱말이 쉼표로 이어져 한 번 읽힌다. 포인터를 올리면 멈춘다. rounds=0이면 멈춤 버튼을 따로 둔다."
+}

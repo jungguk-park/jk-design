@@ -1,0 +1,45 @@
+<!-- @example 켜는 단추와 소리 붙이기 -->
+<div class="gy-row" style="--gy-gap:var(--gy-sp-3)">
+  <button class="gy-btn" type="button" data-gy-sfx="switch" aria-pressed="false"><gy-icon-motion name="volume"></gy-icon-motion> 효과음</button>
+  <button class="gy-btn" data-variant="primary" type="button" data-gy-sfx="success">주문 접수</button>
+  <button class="gy-btn" type="button" data-gy-sfx="tap">한 잔 더</button>
+</div>
+<!-- @example 전체 소리 -->
+<p class="gy-muted" style="margin-bottom:var(--gy-sp-3)">위에서 효과음을 켠 뒤 눌러 보세요.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:var(--gy-sp-2)">
+  <button class="gy-btn" type="button" data-gy-sfx="tap">톡 tap</button>
+  <button class="gy-btn" type="button" data-gy-sfx="tick">틱 tick</button>
+  <button class="gy-btn" type="button" data-gy-sfx="pop">퐁 pop</button>
+  <button class="gy-btn" type="button" data-gy-sfx="wood">목탁 wood</button>
+  <button class="gy-btn" type="button" data-gy-sfx="on">켬 on</button>
+  <button class="gy-btn" type="button" data-gy-sfx="off">끔 off</button>
+  <button class="gy-btn" type="button" data-gy-sfx="success">완료 success</button>
+  <button class="gy-btn" type="button" data-gy-sfx="error">오류 error</button>
+  <button class="gy-btn" type="button" data-gy-sfx="notify">알림 notify</button>
+  <button class="gy-btn" type="button" data-gy-sfx="swipe">넘김 swipe</button>
+</div>
+<!-- @example 체크할 때 -->
+<fieldset style="border:0;padding:0;margin:0;display:grid;gap:var(--gy-sp-2)">
+  <legend style="font-weight:var(--gy-fw-bold);margin-bottom:var(--gy-sp-2)">문 닫기 전 확인</legend>
+  <label class="gy-checkbox"><input type="checkbox" data-gy-sfx="toggle"><span>가스 밸브 잠금</span></label>
+  <label class="gy-checkbox"><input type="checkbox" data-gy-sfx="toggle"><span>냉장고 온도 기록</span></label>
+</fieldset>
+<!-- @example 음과 이어지는 소리 -->
+<div class="gy-stack" style="--gy-gap:var(--gy-sp-4)">
+  <div class="gy-row" role="group" aria-label="다섯 음">
+    <button class="gy-btn" type="button" data-gy-sfx="sound: note; freq: 262">도</button>
+    <button class="gy-btn" type="button" data-gy-sfx="sound: note; freq: 294">레</button>
+    <button class="gy-btn" type="button" data-gy-sfx="sound: note; freq: 330">미</button>
+    <button class="gy-btn" type="button" data-gy-sfx="sound: note; freq: 392">솔</button>
+    <button class="gy-btn" type="button" data-gy-sfx="sound: note; freq: 440">라</button>
+  </div>
+  <button class="gy-btn" type="button" id="rain-toggle" aria-pressed="false" style="justify-self:start">빗소리</button>
+</div>
+<script>
+  document.getElementById('rain-toggle').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    await Gyeol.use('behavior', 'sfx');
+    if (b.rain) { b.rain.stop(); b.rain = null; } else b.rain = Gyeol.sfx.hold('rain', { gain: 0.6 });
+    b.setAttribute('aria-pressed', !!b.rain);
+  });
+</script>

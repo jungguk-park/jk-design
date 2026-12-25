@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "분할 버튼",
+  "summary": "자주 쓰는 동작은 바로 누르고, 같은 일의 다른 방법은 옆 화살표에서 고른다.",
+  "use": ["저장/다른 이름으로 저장처럼 대표 동작과 변형이 있을 때"],
+  "avoid": ["서로 관련 없는 동작 모음은 menu", "대표 동작이 뚜렷하지 않으면 일반 메뉴 버튼"],
+  "tags": ["button", "dropdown", "menu", "popover"],
+  "attrs": {
+    "popovertarget": "두 번째 버튼에 메뉴 id를 적는다. JS가 없어도 메뉴가 열린다",
+    "role=menuitem": "메뉴 안 버튼. value가 이벤트로 전달된다",
+    "data-danger": "위험한 항목"
+  },
+  "events": { "gy-select": "메뉴 항목을 고름. detail.value, detail.item. 대표 버튼은 일반 click을 쓴다" },
+  "a11y": "화살표 버튼에 aria-label이 필요하다. 아래/위 방향키로 열고, 방향키, Home, End, 첫 글자로 옮기고, Esc로 닫는다.",
+  "touch": "버튼과 메뉴 줄 높이가 44px로 커진다. 메뉴가 화면 끝에 닿으면 위로 펼친다."
+}

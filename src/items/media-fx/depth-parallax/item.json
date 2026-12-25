@@ -1,0 +1,21 @@
+{
+  "kind": "media",
+  "title": "깊이 시차",
+  "summary": "깊이 그림을 이용해 사진 한 장 안에서 가까운 곳과 먼 곳이 따로 움직인다.",
+  "use": ["풍경이나 공간의 대표 이미지"],
+  "avoid": ["깊이 그림이 없는 사진"],
+  "tags": ["depth", "parallax", "3d", "pointer", "hero"],
+  "attrs": {
+    "depth": "깊이 그림 주소. 밝을수록 가깝고, 사진과 비율이 같아야 한다"
+  },
+  "touch": "스스로 천천히 움직이고 스크롤에 반응한다.",
+  "reduced": "원본으로 정지한다.",
+  "a11y": "멈추려면 paused 속성을 준다.",
+  "params": {
+    "depth": { "type": "string", "default": "", "desc": "깊이 그림 주소" },
+    "strength": { "type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "움직이는 폭" },
+    "focus": { "type": "number", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "desc": "제자리에 머무는 깊이" },
+    "drift": { "type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "포인터가 없을 때 스스로 움직이는 정도" },
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "스스로 움직이는 속도" }
+  }
+}

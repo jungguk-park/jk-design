@@ -1,0 +1,21 @@
+{
+  "kind": "element",
+  "title": "날짜 선택",
+  "summary": "직접 적거나 달력에서 하루 또는 기간을 고른다. 일요일과 휴일은 빨강, 토요일은 파랑으로 보인다.",
+  "use": ["예약일, 마감일", "숙박이나 조회 기간은 input을 두 개 넣는다"],
+  "avoid": ["생년월일처럼 외우는 날짜는 적기만 해도 되게 라벨에 예를 보여준다", "'최근 7일' 같은 정해진 기간은 segmented가 빠르다", "앞으로 며칠 중 하루와 시간을 고르는 예약은 slot-picker"],
+  "tags": ["form", "calendar", "date", "range", "booking"],
+  "attrs": {
+    "data-size": "sm | md(기본) | lg. 옆에 놓는 gy-input, gy-btn과 같은 값을 준다",
+    "input type=date": "하나면 하루, 두 개면 기간. min, max, value는 YYYY-MM-DD. 달력의 '오늘' 버튼은 오늘로 옮겨 갈 뿐 고르지는 않고, 오늘이 min~max 밖이면 나오지 않는다",
+    "disabled-days": "고를 수 없는 요일. 0=일 … 6=토, 쉼표로 나눈다",
+    "disabled-dates": "고를 수 없는 날. 쉼표로 나눈다",
+    "holidays": "'날짜 이름'을 쉼표로 나눈다. 빨간 날로 보이고 이름을 읽어 준다",
+    "count": "days(기본, 6일) | nights(5박 6일)",
+    "week-start": "한 주의 시작. 0=일요일(기본), 1=월요일"
+  },
+  "events": { "gy-change": "detail.value, 기간이면 detail.start, detail.end, detail.days" },
+  "methods": { "value": "문자열 또는 [시작, 끝]", "isDisabled": "(YYYY-MM-DD) => bool. 서버에서 받은 예약 현황으로 막을 때" },
+  "a11y": "아래 방향키로 달력에 들어간다. 방향키는 하루와 한 주, Page 키는 한 달, Shift와 함께면 한 해, Home/End는 한 주의 처음과 끝, Esc는 닫기. 막힌 날도 옮겨 갈 수 있고 '고를 수 없음'으로 읽힌다.",
+  "touch": "자판 대신 달력이 뜬다. 날짜 칸은 최대 44px."
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "css",
+  "title": "배경 무늬",
+  "summary": "결, 구름, 물결, 기와, 창살, 조각보 같은 전통 무늬와 모눈, 점, 빗금 등 19가지 배경. 내용 뒤에 깔리고 색은 토큰을 따른다.",
+  "use": [
+    "넓은 면이 비어 보일 때 안내 영역, 표지, 카드 윗부분의 바탕",
+    "한 화면에 한 가지 무늬만, data-fade로 글자 쪽을 비운다"
+  ],
+  "avoid": [
+    "작은 본문이나 표 바로 뒤",
+    "조각보와 색동은 색이 강하므로 글자를 직접 올리지 않는다"
+  ],
+  "tags": [
+    "pattern",
+    "background",
+    "korean",
+    "traditional",
+    "lattice",
+    "grid",
+    "dots"
+  ],
+  "classes": {
+    "gy-patterns": "필수. 요소의 배경색 위, 내용 아래에 무늬를 깐다",
+    "data-variant": "gyeol | gureum | mulgyeol | giwa | ttisal | ajasal | kkotsal | geobuk | bojagi | saekdong | dotjari | topo | truchet | herringbone | grid | dots | plus | hatch | checker",
+    "data-fade": "top | bottom | left | right(이쪽으로 옅어짐) | center(가운데 비움) | edge(가장자리 비움)",
+    "--gy-pattern-ink": "무늬 색. 토큰이나 그라데이션 (기본 --gy-primary-text)",
+    "--gy-pattern-strength": "진하기 0~1 (기본 0.2, 조각보와 색동은 0.85)",
+    "--gy-pattern-scale": "크기 배율 (기본 1)"
+  },
+  "a11y": "장식이라 스크린리더에 읽히지 않는다. 글자가 올라가는 자리는 0.25 이하로 둔다."
+}

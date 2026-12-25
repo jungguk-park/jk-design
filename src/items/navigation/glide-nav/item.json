@@ -1,0 +1,12 @@
+{
+  "kind": "element",
+  "title": "미끄러지는 메뉴",
+  "summary": "강조 배경 하나가 링크 사이를 미끄러져 다닌다. 포인터와 키보드 초점을 따라가고, 떠나면 현재 페이지로 돌아온다.",
+  "use": ["네댓 개 링크로 된 짧은 메뉴", "포트폴리오나 제품 소개의 상단 메뉴"],
+  "avoid": ["같은 페이지의 내용 전환은 tabs", "링크가 일곱 개를 넘는 메뉴"],
+  "tags": ["navigation", "highlight", "pill", "hover", "indicator", "motion"],
+  "attrs": { "variant": "pill(기본) | bar(틀 있는 막대) | line(밑줄)" },
+  "a11y": "nav와 링크 그대로 읽힌다. 현재 페이지에 aria-current=\"page\"를 쓰며, 바뀌면 강조도 따라간다. 좁으면 옆으로 밀어 본다.",
+  "touch": "강조가 현재 페이지에 머문다.",
+  "reduced": "미끄러지지 않고 바로 옮겨 간다."
+}

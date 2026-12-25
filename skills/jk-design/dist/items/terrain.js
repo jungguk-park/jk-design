@@ -1,0 +1,37 @@
+(()=>{var _=Object.create;var T=Object.defineProperty;var $=Object.getOwnPropertyDescriptor;var U=Object.getOwnPropertyNames;var W=Object.getPrototypeOf,Y=Object.prototype.hasOwnProperty;var B=(a,o)=>()=>{try{return o||a((o={exports:{}}).exports,o),o.exports}catch(t){throw o=0,t}};var V=(a,o,t,l)=>{if(o&&typeof o=="object"||typeof o=="function")for(let e of U(o))!Y.call(a,e)&&e!==t&&T(a,e,{get:()=>o[e],enumerable:!(l=$(o,e))||l.enumerable});return a};var c=(a,o,t)=>(t=a!=null?_(W(a)):{},V(o||!a||!a.__esModule?T(t,"default",{value:a,enumerable:!0}):t,a));var m=B((Z,N)=>{N.exports=window.Gyeol});var h=B((J,O)=>{O.exports=window.Gyeol.lib.three});var D=c(m(),1),r=c(h(),1);var z={speed:{type:"number",default:.6,min:0,max:3,step:.1,desc:"나아가는 속도"},height:{type:"number",default:1,min:.3,max:1.8,step:.05,desc:"산의 높이"},mist:{type:"number",default:.6,min:0,max:1,step:.05,desc:"골짜기 안개의 양"},lines:{type:"number",default:.35,min:0,max:1,step:.05,desc:"등고선의 진하기"},sun:{type:"bool",default:!0,desc:"해(어두운 화면에서는 달)를 띄운다"},scroll:{type:"number",default:1,min:0,max:3,step:.1,desc:"스크롤이 시점을 올리는 정도"},seed:{type:"number",default:4,min:1,max:99,step:1,desc:"다른 산세"}};var R=c(m(),1);var te=c(h(),1);var X=c(m(),1),f=`
+vec3 kGrad(ivec3 p){ uint h=uint(p.x)*73856093u^uint(p.y)*19349663u^uint(p.z)*83492791u; h^=h>>13; h*=1274126177u; h^=h>>16; h*=2654435769u; h^=h>>15; return vec3(float(h&1023u),float((h>>10)&1023u),float((h>>20)&1023u))/511.5-1.; }
+float kNoise(vec3 p){ vec3 b=floor(p),f=p-b,u=f*f*f*(f*(f*6.-15.)+10.); ivec3 i=ivec3(b); ivec2 e=ivec2(0,1);
+  #define K(o) dot(kGrad(i+o),f-vec3(o))
+  return mix(mix(mix(K(e.xxx),K(e.yxx),u.x),mix(K(e.xyx),K(e.yyx),u.x),u.y),mix(mix(K(e.xxy),K(e.yxy),u.x),mix(K(e.xyy),K(e.yyy),u.x),u.y),u.z);
+  #undef K
+}
+float kFbm(vec3 p,int n){ float s=0.,a=.5; for(int i=0;i<n;i++){ s+=a*kNoise(p); p=p.yzx*2.03+vec3(3.1,7.7,1.3); a*=.5; } return s; }
+float kRand(vec2 p){ uvec2 q=uvec2(ivec2(p)); uint h=q.x*1597334677u^q.y*3812015801u; h^=h>>15; h*=2246822519u; h^=h>>13; return float(h&65535u)/65535.; }
+`;var s=c(h(),1);var q=(a,o)=>{let t=a.host.closest("[data-scene-track]")||a.host,l=t!==a.host;return R.default.progress(t,e=>{o(e),a.redraw()},l?{from:0,to:1}:{})},Mo=new s.Vector3;var w=72,M=64,I=.27;D.default.fx("terrain",{params:z,start:20,setup:(0,r.scene)(({scene:a,camera:o,ctx:t,fxColors:l})=>{let e={t:{value:0},off:{value:new r.Vector2},height:{value:1},mist:{value:0},lines:{value:0},seed:{value:0},dark:{value:0},sunOn:{value:1},aspect:{value:1},sun:{value:new r.Vector3},sunUv:{value:new r.Vector2(.5,.2)},c1:{value:null},c2:{value:null},c3:{value:null},c4:{value:null},bg:{value:null}},b=`uniform vec3 c1,c2,c3,c4,bg;uniform float dark,aspect,sunOn,mist;uniform vec2 sunUv;
+      vec3 sky(vec2 s){float h=smoothstep(.42,1.,s.y);vec3 lo=mix(mix(bg,vec3(1.),.35),mix(bg,c2,.5),dark),hi=mix(mix(bg,c1,.42),bg*.55,dark);vec3 c=mix(lo,hi,h);
+      vec2 d=(s-sunUv)*vec2(aspect,1.);float g=exp(-dot(d,d)*mix(9.,14.,dark));return mix(c,mix(c4,mix(c4,c1,.3),dark),g*mix(.62,.32,dark)*(.35+.65*sunOn));}`,k=`uniform float height,seed;
+      float H(vec2 p){vec3 q=vec3(p*.115,seed*7.31);float a=1.,s=0.,prev=1.;float warp=kNoise(q*.8+9.)*.9;q.xy+=warp;
+        for(int i=0;i<OCT;i++){float r=1.-abs(kNoise(q)*1.9);r*=r;s+=r*a*prev;prev=clamp(r*1.35,0.,1.);q=q*2.07+vec3(1.7,9.2,.4);a*=.46;}
+        float path=smoothstep(.3,7.5,abs(p.x+sin(p.y*.09)*2.2));return (s-.62)*3.5*height*mix(.16,1.,path);}
+`,p=new r.Mesh(new r.PlaneGeometry(2,2),new r.ShaderMaterial({uniforms:e,depthTest:!1,depthWrite:!1,vertexShader:"varying vec2 s;void main(){s=uv;gl_Position=vec4(position.xy,1.,1.);}",fragmentShader:`${b}${f}uniform float t;varying vec2 s;void main(){vec3 c=sky(s);vec2 d=(s-sunUv)*vec2(aspect,1.);float r=length(d),w=fwidth(r);float disc=smoothstep(.074+w,.074-w,r)*sunOn;
+      vec3 sc=mix(mix(c3,c4,smoothstep(.09,-.09,d.y)*.35),mix(c4,vec3(1.),.35)*(.88+.16*kFbm(vec3(d*26.,2.),4)),dark);c=mix(c,sc,disc*.96);
+      float cl=smoothstep(.02,.5,kFbm(vec3(s.x*aspect*1.6+t*.012,s.y*9.,t*.02),4)+.08);c=mix(c,mix(bg,vec3(1.),.45*(1.-dark)),cl*.3*smoothstep(.95,.6,s.y));
+      gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+      gl_FragColor.rgb+=(kRand(gl_FragCoord.xy)-.5)/200.;
+      }`}));p.frustumCulled=!1,p.renderOrder=-1,a.add(p);let d=new r.PlaneGeometry(w,M,Math.round(w/I/(t.low?1.6:1)),Math.round(M/I/(t.low?1.6:1)));d.rotateX(-Math.PI/2);let u=new r.Mesh(d,new r.ShaderMaterial({uniforms:e,defines:{OCT:6,FINE:t.low?0:1},vertexShader:`${f}uniform vec2 off;${k}varying vec3 w,n;varying float dist;
+      void main(){vec3 p=position;vec2 g=p.xz+off;float e=.16;p.y=H(g);n=vec3(p.y-H(g+vec2(e,0.)),e,p.y-H(g+vec2(0.,e)));w=vec3(g.x,p.y,g.y);vec4 q=viewMatrix*vec4(p.x,p.y,p.z,1.);dist=-q.z;gl_Position=projectionMatrix*q;}`,fragmentShader:`${b}${f}${k}uniform float t,lines;uniform vec3 sun;varying vec3 w,n;varying float dist;uniform vec2 res;
+      void main(){vec3 N=normalize(n);float hy=w.y;
+        /* near ground gets its relief per pixel, so the mesh can stay coarse */
+        if(FINE==1&&dist<22.){float e=.03+dist*.004;hy=H(w.xz);vec3 q=normalize(vec3(hy-H(w.xz+vec2(e,0.)),e,hy-H(w.xz+vec2(0.,e))));float k=smoothstep(22.,14.,dist);N=normalize(mix(N,q,k*.85));hy=mix(w.y,hy,k);}
+        vec2 s=gl_FragCoord.xy/res;float l=dot(N,sun),d=smoothstep(-.35,.85,l),steep=1.-N.y;
+        vec3 rock=mix(mix(c2,c1,.12)*.62,mix(bg,c2,.42)*.9,dark),lit=mix(mix(c1,c4,.42),mix(mix(c2,c1,.42),bg,.25),dark);
+        float grain=kFbm(vec3(w.xz*2.6,w.y*5.),3);vec3 c=mix(rock,lit,d*(.78+grain*.7)-steep*.18);
+        c=mix(c,mix(c4,vec3(1.),.4)*mix(1.,.8,dark),smoothstep(1.7,3.4,w.y/height+grain*1.3)*d*mix(.55,.4,dark));
+        float y=hy*4.2,f=abs(fract(y-.5)-.5)/fwidth(y);float big=abs(fract(y/5.-.5)-.5)/fwidth(y/5.);c=mix(c,mix(vec3(1.),c4,.5+.3*dark),lines*mix(1.,.6,dark)*(smoothstep(1.1,.25,f)*.38+smoothstep(1.5,.4,big)*.5)*smoothstep(34.,8.,dist));
+        vec3 air=sky(vec2(s.x,max(s.y,.5)));
+        float drift=kFbm(vec3(w.xz*.17+vec2(t*.05,0.),t*.04),3)*1.6;float pool=smoothstep(1.35,-1.2,w.y/height+drift)*mist*smoothstep(1.5,11.,dist);
+        float far=1.-exp(-pow(dist/mix(34.,17.,mist),1.7));c=mix(c,air,clamp(max(far,pool*.95),0.,1.));gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+      gl_FragColor.rgb+=(kRand(gl_FragCoord.xy)-.5)/200.;
+      }`}));e.res={value:new r.Vector2},u.material.uniforms.res=e.res,p.material.uniforms.res=e.res,u.frustumCulled=!1,u.position.z=0,a.add(u);let S=0,H=q(t,i=>{S=i}),F=()=>{let i=l(),n=t.params;e.c1.value=i[0],e.c2.value=i[1],e.c3.value=i[2],e.c4.value=i[3],e.bg.value=i.bg,e.dark.value=t.dark?1:0,e.height.value=n.height,e.mist.value=n.mist,e.lines.value=n.lines,e.seed.value=n.seed,e.sunOn.value=n.sun?1:0};F();let C=new r.Vector3;return{update:F,resize(i,n){e.aspect.value=i/n,e.res.value.set(t.canvas.width,t.canvas.height),o.fov=i<n?62:46,o.updateProjectionMatrix()},frame(i){e.t.value=i;let n=t.params,v=-i*.9,G=M/d.parameters.heightSegments,L=w/d.parameters.widthSegments,E=(t.pointer.x-.5)*2.4,A=Math.round(v/G)*G,x=-Math.sin((v-4)*.09)*2.2+E,y=Math.round(x/L)*L,g=(S-.5)*n.scroll;e.off.value.set(y,A-25),u.position.set(0,0,0);let P=2.75*Math.max(.75,n.height)+g*1.8+(.5-t.pointer.y)*.5;o.position.set(x-y,P,v-A+25),C.set(x-y-E*.5,P-.75-g*.7,o.position.z-10),o.lookAt(C);let K=.62;e.sunUv.value.set(.7-t.pointer.x*.04+.02,e.aspect.value<1?.8:.79-g*.12),e.sun.value.set(.75,K,-.42).normalize()},destroy(){H()}}},{fov:46,tone:!1,alpha:!1})});})();

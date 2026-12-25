@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "띠",
+  "summary": "꼬이며 흐르는 넓은 띠. 앞면과 뒷면, 겹친 그림자를 실제 곡면으로 계산한다.",
+  "use": ["제품 소개 첫 화면에서 방향과 속도감을 줄 때", "연결, 흐름, 이동을 말하는 구역"],
+  "avoid": ["글자를 띠의 한가운데에 겹치지 않는다. y로 자리를 옮긴다"],
+  "tags": ["background", "band", "3d", "flow", "hero"],
+  "params": {
+    "speed": {"type": "number", "default": 0.7, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "count": {"type": "number", "default": 3, "min": 1, "max": 5, "step": 1, "desc": "띠의 수"},
+    "width": {"type": "number", "default": 0.34, "min": 0.08, "max": 0.8, "step": 0.02, "desc": "띠의 폭"},
+    "twist": {"type": "number", "default": 1, "min": 0, "max": 3, "step": 0.05, "desc": "꼬임의 정도"},
+    "angle": {"type": "number", "default": -16, "min": -60, "max": 60, "step": 1, "desc": "흐르는 방향(도)"},
+    "y": {"type": "number", "default": 0.25, "min": -1, "max": 1, "step": 0.05, "desc": "세로 위치 (위가 1)"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

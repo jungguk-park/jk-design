@@ -1,0 +1,58 @@
+{
+  "kind": "behavior",
+  "title": "초점 맞추기",
+  "summary": "흐린 글이 낱말마다 초점이 맞듯 또렷해진다.",
+  "use": [
+    "사진 위의 짧은 제목",
+    "차분한 첫 문장"
+  ],
+  "avoid": [
+    "낱말 40개가 넘는 글(흐림 효과가 무겁다)"
+  ],
+  "tags": [
+    "blur",
+    "reveal",
+    "word",
+    "soft"
+  ],
+  "params": {
+    "blur": {
+      "type": "number",
+      "default": 14,
+      "min": 2,
+      "max": 40,
+      "step": 1,
+      "desc": "처음 흐림(px)"
+    },
+    "stagger": {
+      "type": "number",
+      "default": 70,
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "desc": "낱말 사이 간격(ms)"
+    },
+    "duration": {
+      "type": "number",
+      "default": 1100,
+      "min": 300,
+      "max": 3000,
+      "step": 50,
+      "desc": "낱말 하나의 시간(ms)"
+    },
+    "order": {
+      "type": "enum",
+      "options": [
+        "read",
+        "random"
+      ],
+      "default": "read",
+      "desc": "읽는 순서대로 또는 흩어진 순서로"
+    }
+  },
+  "reduced": "처음부터 또렷하다.",
+  "a11y": "원문은 스크린리더에 한 번만 읽힌다.",
+  "attrs": {
+    "내용": "글과 strong, em, br 같은 인라인 태그. 줄바꿈은 원래 글과 같다"
+  }
+}

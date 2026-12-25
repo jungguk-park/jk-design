@@ -1,0 +1,15 @@
+<!-- @example 과수원의 네 계절 -->
+<style>
+  .orchard { display: grid; gap: var(--gy-sp-8); max-width: 60rem; margin-inline: auto; padding-bottom: 30vh; }
+  .orchard > article { display: grid; grid-template-columns: 1fr; overflow: clip; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-xl); background: var(--card, var(--gy-surface)); color: var(--ink, var(--gy-text)); }
+  .orchard .body { display: flex; flex-direction: column; justify-content: space-between; gap: var(--gy-sp-6); padding: clamp(1.25rem, 4cqi, 2.75rem); }
+  .orchard img { width: 100%; height: 100%; aspect-ratio: 16/8; object-fit: cover; }
+  .orchard dl { display: flex; gap: var(--gy-sp-8); } .orchard dt { font-size: var(--gy-fs-sm); } .orchard dd { margin: 0; font-weight: var(--gy-fw-bold); }
+  @container (min-width: 44rem) { .orchard > article { grid-template-columns: 1.1fr 1fr; min-height: 25rem; } .orchard img { aspect-ratio: auto; } }
+</style>
+<div class="orchard" data-gy-stack-cards="gap: 14; scale: 0.045">
+  <article><div class="body"><div><h3 class="gy-title">봄, 꽃을 솎는 일</h3><p style="margin-top:.75rem">한 가지에 다섯 송이가 피면 두 송이만 남깁니다. 남은 꽃이 여름에 단맛을 모읍니다.</p></div><dl><div><dt>작업 기간</dt><dd>4월 중순부터 2주</dd></div></dl></div><img src="{{media}}/bloom.webp" alt="봄 햇빛을 받는 꽃" width="1600" height="1000"></article>
+  <article style="--card:var(--gy-primary);--ink:var(--gy-on-primary)"><div class="body"><div><h3 class="gy-title">여름, 새벽 네 시 수확</h3><p style="margin-top:.75rem">해가 뜨기 전 차가운 과육을 따서 그날 낮에 부칩니다. 냉장 창고를 거치지 않습니다.</p></div><dl><div><dt>보내는 품목</dt><dd>백도, 천도, 자두</dd></div></dl></div><img src="{{media}}/dune.webp" alt="아침 햇빛이 닿은 모래언덕" width="1600" height="1000"></article>
+  <article style="--card:var(--gy-accent);--ink:var(--gy-on-accent)"><div class="body"><div><h3 class="gy-title">가을, 열매마다 다른 상자</h3><p style="margin-top:.75rem">크기로 줄 세우지 않고 익은 정도로 나눕니다. 바로 먹을 것과 사흘 뒤 먹을 것을 따로 담습니다.</p></div><dl><div><dt>보내는 품목</dt><dd>홍로, 신고배, 단감</dd></div></dl></div><img src="{{media}}/still.webp" alt="항아리 옆 그릇에 담긴 감" width="1600" height="1000"></article>
+  <article><div class="body"><div><h3 class="gy-title">겨울, 가지치기와 예약</h3><p style="margin-top:.75rem">이듬해 나무 한 그루를 미리 맡을 수 있습니다. 딴 열매는 모두 맡은 분께 보냅니다.</p></div><dl><div><dt>남은 나무</dt><dd>18그루</dd></div></dl></div><img src="{{media}}/ridge.webp" alt="안개 낀 겨울 능선" width="1600" height="1000"></article>
+</div>

@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "선택 카드",
+  "summary": "라디오나 체크박스를 설명, 가격, 사진이 담긴 카드로 보여준다.",
+  "use": ["요금제나 배송 방법처럼 비교할 정보가 있는 선택", "사진을 보고 고르는 설문"],
+  "avoid": ["이름만으로 충분하면 radio나 checkbox", "카드 안에 버튼이나 링크를 넣지 않는다"],
+  "tags": ["form", "radio", "checkbox", "card", "plan", "tile"],
+  "classes": {
+    "gy-choice-card": "label에 붙인다. 첫 자식은 input, 이어서 strong(제목), small(설명)",
+    "data-meta": "가격이나 수량처럼 아래에 두는 값",
+    "img": "직접 자식 이미지는 카드 위쪽을 채운다. 비율은 --gy-ratio"
+  },
+  "a11y": "카드 전체가 label이라 어디를 눌러도 선택된다. 선택은 색과 함께 체크 표시로 보인다. 제목이 이름을 대신하므로 이미지 alt는 비운다."
+}

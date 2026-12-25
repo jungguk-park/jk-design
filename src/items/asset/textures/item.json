@@ -1,0 +1,28 @@
+{
+  "kind": "css",
+  "title": "질감",
+  "summary": "필름 입자, 종이, 한지, 모시, 흙벽 등 9가지 표면 질감. 작은 SVG 잡음 하나로 만들어 이미지 파일이 없다.",
+  "use": [
+    "단색 면이나 그라데이션이 플라스틱처럼 매끈해 보일 때",
+    "사진 위에 data-over로 필름 입자를 얹을 때"
+  ],
+  "avoid": [
+    "스크롤 내내 화면 전체를 덮는 용도(그리기 비용이 크다)",
+    "작은 버튼이나 입력칸"
+  ],
+  "tags": [
+    "texture",
+    "grain",
+    "noise",
+    "paper",
+    "linen",
+    "overlay"
+  ],
+  "classes": {
+    "gy-textures": "필수. 배경과 내용 사이에 질감을 깐다",
+    "data-variant": "grain | paper | gugim | hanji | linen | brushed | clay | halftone | scanline",
+    "data-over": "내용(사진) 위에 얹는다",
+    "--gy-texture-strength": "세기 배율 (기본 1)"
+  },
+  "a11y": "장식이라 읽히지 않으며 고대비 모드에서는 사라진다."
+}

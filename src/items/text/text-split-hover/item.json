@@ -1,0 +1,40 @@
+{
+  "kind": "behavior",
+  "title": "글자 굴림 링크",
+  "summary": "포인터를 올리면 글자가 하나씩 굴러 같은 글자로 바뀐다.",
+  "use": [
+    "상단 메뉴, 큰 링크 목록"
+  ],
+  "avoid": [
+    "문장 속 링크",
+    "모든 버튼"
+  ],
+  "tags": [
+    "hover",
+    "link",
+    "menu",
+    "roll",
+    "char"
+  ],
+  "params": {
+    "stagger": {
+      "type": "number",
+      "default": 22,
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "desc": "글자 사이 간격(ms)"
+    },
+    "color": {
+      "type": "color",
+      "default": "",
+      "desc": "새로 올라오는 글자의 색 토큰 이름. 비우면 그대로"
+    }
+  },
+  "touch": "움직이지 않는다.",
+  "reduced": "색만 바뀐다.",
+  "a11y": "키보드 초점에도 반응한다. 원문은 스크린리더에 한 번만 읽힌다.",
+  "attrs": {
+    "내용": "글과 strong, em, br 같은 인라인 태그. 줄바꿈은 원래 글과 같다"
+  }
+}

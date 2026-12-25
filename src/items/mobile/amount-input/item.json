@@ -1,0 +1,21 @@
+{
+  "kind": "element",
+  "title": "금액 입력",
+  "summary": "큰 글자로 금액을 받는다. 입력하는 동안 쉼표를 찍고 아래에 만과 억 단위로 읽어 준다.",
+  "use": ["송금, 충전, 예산처럼 금액이 화면의 주인공일 때", "\"1만 5천원\", \"3억 2,500만\"을 붙여 넣는 경우도 처리"],
+  "avoid": ["표 안의 여러 금액 칸에는 일반 입력을 쓴다", "수량처럼 작은 수는 증감 입력"],
+  "tags": ["amount", "currency", "money", "input", "korean", "format"],
+  "attrs": {
+    "max, min": "허용 범위. 넘으면 안내 줄이 오류로 바뀌고 폼 제출이 막힌다",
+    "max-message, min-message": "오류 문장"
+  },
+  "classes": {
+    "gy-amount-input-field": "input과 단위 span",
+    "gy-amount-input-hint": "안내 줄. 만 원 이상이면 읽는 금액으로 바뀐다",
+    "gy-amount-input-quick": "data-add(더하기), data-set(정하기) 버튼 줄"
+  },
+  "events": { "gy-change": "{value, text, valid}. value는 숫자나 null" },
+  "methods": { "value": "숫자를 읽거나 넣는다" },
+  "a11y": "label을 for로 연결한다. 안내 줄은 aria-live와 aria-describedby로 이어진다. 폼에는 쉼표 없는 숫자가 전송된다.",
+  "touch": "inputmode=numeric이라 숫자 키보드가 나온다."
+}

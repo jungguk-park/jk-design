@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "회원증과 지갑 카드",
+  "summary": "회원증, 이용권, 승선권을 담는 카드. 여러 장은 지갑처럼 겹쳐 두고 누르면 한 장만 펼쳐진다.",
+  "use": ["앱의 회원증, 적립 카드, 입장권", "가진 이용권이 여러 장이면 gy-pass-card-stack"],
+  "avoid": ["기본 바코드 무늬는 그림일 뿐 스캔되지 않는다. 실제 서비스에서는 생성한 바코드 img로 바꾼다", "실제 신용카드 모양을 흉내 내지 않는다"],
+  "tags": ["wallet", "membership", "barcode", "pass", "ticket", "stack"],
+  "classes": {
+    "gy-pass-card": "article(항상 펼침)이나 details(지갑 안)",
+    "data-tone": "기본(대표색) | accent | ink | paper",
+    "header 또는 summary": "아이콘, 이름, 마지막 span은 오른쪽 정보",
+    "gy-pass-card-body": "펼친 내용. gy-pass-card-main, dl",
+    "gy-pass-card-code": "흰 판. gy-pass-card-bars(무늬)나 img, 마지막 span은 번호",
+    "gy-pass-card-stack": "details 여러 장을 겹친다. 같은 name을 주면 하나만 열린다"
+  },
+  "a11y": "바코드에는 role=img와 이름을, 아래에는 번호를 글자로 적는다. 지갑은 details라 Tab과 Enter로 연다. 실제 화면에서는 밝기를 높이는 안내를 함께 준다.",
+  "reduced": "카드가 바로 펼쳐진다."
+}

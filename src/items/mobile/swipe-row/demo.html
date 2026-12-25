@@ -1,0 +1,18 @@
+<!-- @example 밀어서 동작 고르기 | wide -->
+<ul style="list-style: none; padding: 0; max-width: 390px; margin-inline: auto">
+  <li><gy-swipe-row label="양지농원 메시지">
+    <div><a class="gy-list-row" href="#m1"><span class="gy-list-row-lead" data-round><img src="{{media}}/p1.webp" alt=""></span><span class="gy-list-row-body"><strong>양지농원</strong><small>한라봉 오늘 오후 3시에 보냈습니다</small></span></a></div>
+    <div class="gy-swipe-row-actions"><button type="button" data-action="read"><gy-icon name="check"></gy-icon>읽음</button><button type="button" data-action="delete" data-tone="danger"><gy-icon name="trash-2"></gy-icon>지우기</button></div>
+  </gy-swipe-row></li>
+  <li><gy-swipe-row label="흙과 물레 공방 메시지">
+    <div><a class="gy-list-row" href="#m2"><span class="gy-list-row-lead" data-round><img src="{{media}}/p3.webp" alt=""></span><span class="gy-list-row-body"><strong>흙과 물레 공방</strong><small>초벌 마쳤어요. 유약 색을 골라 주세요</small></span></a></div>
+    <div class="gy-swipe-row-actions"><button type="button" data-action="read"><gy-icon name="check"></gy-icon>읽음</button><button type="button" data-action="delete" data-tone="danger"><gy-icon name="trash-2"></gy-icon>지우기</button></div>
+  </gy-swipe-row></li>
+  <li><gy-swipe-row label="흑산도서관 메시지">
+    <div><a class="gy-list-row" href="#m3"><span class="gy-list-row-lead" data-tone="primary" data-round><gy-icon name="library"></gy-icon></span><span class="gy-list-row-body"><strong>흑산도서관</strong><small>예약하신 책이 도착했어요</small></span></a></div>
+    <div class="gy-swipe-row-actions"><button type="button" data-action="pin" data-tone="primary"><gy-icon name="pin"></gy-icon>고정</button><button type="button" data-action="delete" data-tone="danger"><gy-icon name="trash-2"></gy-icon>지우기</button></div>
+  </gy-swipe-row></li>
+</ul>
+<script>
+document.addEventListener('gy-action', (e) => { if (e.detail.action === 'delete') { e.preventDefault(); e.target.dismiss(); } });
+</script>

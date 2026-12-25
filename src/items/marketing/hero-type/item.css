@@ -1,0 +1,30 @@
+.gy-hero-type { container-type: inline-size; overflow: clip; --_bg: var(--gy-bg); --_fg: var(--gy-text); background: var(--_bg); color: var(--_fg); }
+.gy-hero-type[data-tone="primary"] { --_bg: var(--gy-primary); --_fg: var(--gy-on-primary); }
+.gy-hero-type[data-tone="accent"] { --_bg: var(--gy-accent); --_fg: var(--gy-on-accent); }
+.gy-hero-type[data-tone]:not([data-tone="plain"]) :focus-visible { outline-color: var(--_fg); }
+/* a plain button on the fill inverts it: translucent surfaces would turn muddy here */
+.gy-hero-type:is([data-tone="primary"], [data-tone="accent"]) .gy-btn:not([data-variant]) { --_bd: transparent; }
+.gy-hero-type[data-tone="primary"] .gy-btn:not([data-variant]) { --_bg: var(--gy-on-primary); --_fg: var(--gy-primary); }
+.gy-hero-type[data-tone="accent"] .gy-btn:not([data-variant]) { --_bg: var(--gy-on-accent); --_fg: var(--gy-accent); }
+.gy-hero-type-in { min-height: clamp(32rem, 100svh - 4.5rem, 56rem); padding: var(--gy-sp-6) max(var(--gy-gutter), (100% - var(--gy-container)) / 2) var(--gy-sp-8); display: flex; flex-direction: column; justify-content: space-between; gap: var(--gy-sp-8); }
+.gy-hero-type-title { font-size: 1rem; letter-spacing: -0.055em; text-wrap: nowrap; white-space: nowrap; }
+/* one Hangul glyph is about 0.88em wide with this tracking, so width / n * 1.12 fills the row */
+.gy-hero-type-title > span { display: block; width: fit-content; margin-left: -0.035em; font-size: min(calc(min(100cqi - 2 * var(--gy-gutter), var(--gy-container)) / var(--n, 6) * 1.1 * var(--gy-fit, 1)), 37svh); line-height: 1; }
+.gy-hero-type:not([data-layout="stair"]) .gy-hero-type-title > span:last-child:not(:first-child) { margin-left: auto; }
+/* serif Hangul and monospaced blanks run wider than the default face */
+:where([data-theme="paper"], [data-theme="mono"]) .gy-hero-type { --gy-fit: 0.91; }
+.gy-hero-type-foot { display: grid; gap: var(--gy-sp-4); justify-items: start; padding-top: var(--gy-sp-4); border-top: max(2px, var(--gy-border)) solid currentColor; }
+.gy-hero-type-foot > p { max-width: 27em; }
+.gy-hero-type[data-layout="stair"] .gy-hero-type-title > span { font-size: min(15.5cqi, 19svh); line-height: 1.12; }
+@container (min-width: 48rem) {
+  .gy-hero-type-foot { display: flex; align-items: end; justify-content: space-between; gap: var(--gy-sp-8); }
+  .gy-hero-type-foot > p { font-size: var(--gy-fs-lg); }
+  .gy-hero-type[data-layout="stair"] .gy-hero-type-title > span { font-size: min(12.5cqi, var(--gy-container) * 0.14, 21svh); }
+  .gy-hero-type[data-layout="stair"] .gy-hero-type-title > span:nth-child(2) { margin-left: auto; margin-right: auto; }
+  .gy-hero-type[data-layout="stair"] .gy-hero-type-title > span:nth-child(3) { margin-left: auto; color: var(--gy-accent-text); }
+}
+@container (max-width: 47.99rem) {
+  .gy-hero-type-in { min-height: clamp(30rem, 100svh - 9rem, 38rem); }
+  .gy-hero-type[data-layout="stair"] .gy-hero-type-title > span { font-size: min(19cqi, 17svh); }
+  .gy-hero-type[data-layout="stair"] .gy-hero-type-title > span:nth-child(3) { margin-left: auto; color: var(--gy-accent-text); }
+}

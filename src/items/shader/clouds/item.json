@@ -1,0 +1,16 @@
+{
+  "kind": "fx",
+  "title": "구름",
+  "summary": "해가 비추는 쪽은 밝고 속은 어두운 뭉게구름. 어두운 화면에서는 달빛 구름이 된다.",
+  "use": ["날씨, 여행, 항공, 아침 안내 화면", "넓은 여백에 깊이를 줄 때"],
+  "avoid": ["구름이 가장 밝은 곳에 흰 글자를 올리지 않는다"],
+  "tags": ["background", "sky", "weather", "volume", "calm"],
+  "params": {
+    "speed": {"type": "number", "default": 0.7, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "cover": {"type": "number", "default": 0.48, "min": 0, "max": 1, "step": 0.02, "desc": "하늘을 덮은 정도"},
+    "scale": {"type": "number", "default": 0.8, "min": 0.3, "max": 3, "step": 0.05, "desc": "구름 크기 (클수록 잘게)"},
+    "detail": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "가장자리의 잔 뭉치"},
+    "light": {"type": "number", "default": 0.7, "min": 0, "max": 1.5, "step": 0.05, "desc": "햇빛의 세기"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko" data-theme="block">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>골목책장, 제6회 느티골목 책 축제 (4월 24일~25일)</title>
+  <meta name="description" content="헌책 한 권을 놓고 다른 한 권을 가져가는 이틀. 책방 다섯 곳과 작은 출판사 열한 곳이 느티골목에 책상을 폅니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/marketing.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    :root { --gy-container: 85rem; }
+    /* 책장: 제목 네 글자와 행사 정보가 책등이다. --h 높이, --w 두께, --c 표지, --i 종이 위 글자색 */
+    .shelf { display: flex; align-items: end; gap: 0; height: min(max(26rem, 100svh - 12.5rem), 52rem, 60cqi); padding: 0 var(--gy-gutter); border-bottom: 1rem solid var(--gy-text); overflow: clip; }
+    .shelf h1 { display: contents; }
+    .book { --c: var(--gy-surface); --i: var(--gy-text); position: relative; flex: var(--w, 3) 1 0; min-width: 0; height: var(--h, 80%); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: var(--gy-sp-4) 0 var(--gy-sp-5); background: var(--c); color: var(--i); border: var(--gy-border) solid var(--gy-text); border-bottom: 0; border-radius: var(--gy-r-xs) var(--gy-r-xs) 0 0; text-decoration: none; transform-origin: 0 100%; transition: translate var(--gy-dur-3) var(--gy-spring); }
+    .book + .book, .shelf h1 .book + .book { margin-left: calc(var(--gy-border) * -1); }
+    .book:hover, .book:focus-visible { translate: 0 -5%; z-index: 2; }
+    /* 뽑힌 자리도 가리킨 것으로 쳐서 책이 떨리지 않게 한다 */
+    .book::after { content: ""; position: absolute; inset: 100% 0 auto; height: 3rem; }
+    .blue { --c: var(--gy-primary); --i: var(--gy-on-primary); } .sun { --c: var(--gy-accent); --i: var(--gy-on-accent); } .red { --c: var(--gy-fx-3); --i: var(--gy-on-accent); } .ink { --c: var(--gy-text); --i: var(--gy-bg); }
+    .big { flex: 15 1 0; overflow: visible; container-type: size; padding: 0; justify-content: start; }
+    .big b { font: 900 min(94cqi, 73cqb / var(--s))/1 var(--gy-font-body); letter-spacing: 0; margin-top: 4cqb; transform: scaleY(var(--s)); transform-origin: 50% 0; }
+    .call { position: absolute; left: 50%; bottom: 4.5cqb; translate: -50% 0; min-width: 4.6em; padding: 0.4em 0.5em; border: var(--gy-border) solid var(--gy-text); background: var(--gy-surface); color: var(--gy-text); font: 600 clamp(0.6875rem, 7cqi, 1rem)/1.35 var(--gy-font-mono); text-align: center; }
+    .thin { writing-mode: vertical-rl; flex-direction: row; justify-content: space-between; font-weight: 760; font-size: clamp(0.95rem, 2cqi, 2.1rem); letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    .thin small { font-size: 0.72em; font-weight: 550; } .thin i { font-style: normal; text-combine-upright: all; }
+    .lean { rotate: 6deg; margin-left: 1.2rem !important; margin-right: 3.6rem; }
+    @media (prefers-reduced-motion: no-preference) { .book { animation: put 700ms var(--gy-spring) backwards; animation-delay: calc(var(--n) * 45ms); } @keyframes put { from { transform: translateY(-16%); } } }
+
+    .after { display: grid; gap: var(--gy-sp-5); padding: var(--gy-sp-6) var(--gy-gutter); border-bottom: var(--gy-border) solid var(--gy-line); }
+    .after p { max-width: 34em; font-size: var(--gy-fs-lg); }
+    @container (min-width: 52rem) { .after { grid-template-columns: 1fr auto; align-items: center; } }
+
+    .rule { display: grid; gap: var(--gy-sp-10); }
+    .rule h2 { font-size: var(--gy-fs-5xl); }
+    .rule mark { background: var(--gy-accent); color: var(--gy-on-accent); padding: 0 0.12em; margin-left: -0.12em; white-space: nowrap; }
+    @container (min-width: 60rem) { .rule { grid-template-columns: 7fr 6fr; align-items: center; gap: 5rem; } }
+    /* 도서 대출 카드 */
+    .card { background: var(--gy-surface); border: var(--gy-border) solid var(--gy-line); box-shadow: var(--gy-shadow-3); padding: var(--gy-sp-5); }
+    .card > h3 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--gy-sp-3); border-bottom: var(--gy-border) solid var(--gy-line); }
+    .card h3 small { font: 500 var(--gy-fs-xs) var(--gy-font-mono); letter-spacing: 0; }
+    .card table { width: 100%; border-collapse: collapse; font-size: var(--gy-fs-sm); }
+    .card :is(th, td) { text-align: left; padding: var(--gy-sp-3) var(--gy-sp-2) var(--gy-sp-3) 0; border-bottom: 1px solid color-mix(in oklab, var(--gy-text) 30%, transparent); vertical-align: top; }
+    .card th { font-size: var(--gy-fs-xs); color: var(--gy-text-3); font-weight: 550; } .card td:first-child { font-family: var(--gy-font-mono); color: var(--gy-danger-text); font-weight: 600; white-space: nowrap; } .card td b { display: block; }
+
+    .plan { background: var(--gy-accent); --gy-section: 4.5rem; color: var(--gy-on-accent); }
+    .plan gy-tabs > :first-child { border: 0; gap: var(--gy-sp-2); }
+    .plan gy-tabs > :first-child > a { min-height: 3.25rem; padding-inline: var(--gy-sp-5); font-size: var(--gy-fs-xl); font-weight: 760; color: var(--gy-on-accent); border: var(--gy-border) solid var(--gy-on-accent); }
+    .plan gy-tabs > :first-child > a[aria-selected="true"] { background: var(--gy-on-accent); color: var(--gy-accent); }
+    .plan .gy-tabs-ink { display: none; }
+    .plan .gy-event-schedule { padding: 0; color: var(--gy-text); } .plan .gy-event-schedule-list > li > time, .plan li[data-break] { color: var(--gy-on-accent) !important; }
+    .plan li[data-break] { border-color: var(--gy-on-accent) !important; } .plan article { background: var(--gy-surface) !important; } .plan article[data-full] { background: color-mix(in oklab, var(--gy-surface) 70%, var(--gy-accent)) !important; }
+    .plan-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--gy-sp-4); margin-bottom: var(--gy-sp-8); } .plan-head p { max-width: 26em; }
+
+    .way { display: grid; gap: var(--gy-sp-8); }
+    .way .gy-contact-map svg { aspect-ratio: 5 / 4; } .way svg a { cursor: pointer; } .way .shop { fill: var(--gy-surface); stroke: var(--gy-text); stroke-width: 3; transition: fill var(--gy-dur-1); } .way svg .num { fill: var(--gy-text); font-size: 22px; font-weight: 800; text-anchor: middle; }
+    .shops { list-style: none; padding: 0; border-top: var(--gy-border) solid var(--gy-line); }
+    .shops li { display: grid; grid-template-columns: 2.5rem 1fr; padding-block: var(--gy-sp-4); border-bottom: var(--gy-border) solid var(--gy-line); transition: background-color var(--gy-dur-1); }
+    .shops li > b { font-size: var(--gy-fs-xl); line-height: 1.3; } .shops h3 { font-size: var(--gy-fs-lg); } .shops p { color: var(--gy-text-2); font-size: var(--gy-fs-sm); }
+    .way:has([data-shop="1"]:hover) .s1, .way:has([data-shop="2"]:hover) .s2, .way:has([data-shop="3"]:hover) .s3, .way:has([data-shop="4"]:hover) .s4, .way:has([data-shop="5"]:hover) .s5 { fill: var(--gy-accent); }
+    @container (min-width: 60rem) { .way { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: start; } .way-side { order: 2; } }
+
+    .join { background: var(--gy-primary); color: var(--gy-on-primary); }
+    .join-in { display: grid; gap: var(--gy-sp-10); } .join-text h2 { font-size: var(--gy-fs-5xl); } .join-text ul { padding-left: 1.2em; margin-top: var(--gy-sp-5); display: grid; gap: var(--gy-sp-2); }
+    .join .card { color: var(--gy-text); position: relative; } .join form { display: grid; gap: var(--gy-sp-5); padding-top: var(--gy-sp-5); } .pair { display: grid; gap: var(--gy-sp-5); }
+    @container (min-width: 60rem) { .join-in { grid-template-columns: 5fr 7fr; align-items: start; gap: 5rem; } .pair { grid-template-columns: 1fr 1fr; } .join .card { padding: var(--gy-sp-8); } }
+    .stamp { position: absolute; right: 1.5rem; top: 5.5rem; padding: 0.4em 0.7em; border: 4px solid var(--gy-danger-text); color: var(--gy-danger-text); font-weight: 800; font-size: var(--gy-fs-2xl); line-height: 1.15; rotate: -9deg; text-align: center; animation: stamp 420ms var(--gy-ease) backwards; }
+    .stamp small { display: block; font-size: 0.5em; } @keyframes stamp { from { scale: 2; opacity: 0; } }
+    .done { display: grid; gap: var(--gy-sp-4); padding-top: 6.5rem; min-height: 16rem; align-content: end; justify-items: start; } .done h3 { font-size: var(--gy-fs-2xl); max-width: 11em; }
+    /* 좁은 화면: 두 칸짜리 책장 */
+    @container (max-width: 47.99rem) {
+      .shelf { height: auto; display: grid; grid-template-columns: 5fr 1.6fr 5fr 1.6fr; grid-auto-rows: 15.5rem; row-gap: 1.25rem; padding: 1.5rem var(--gy-gutter) 0; background: linear-gradient(var(--gy-text), var(--gy-text)) 0 17rem / 100% 0.5rem no-repeat; border-bottom-width: 0.5rem; }
+      .book:nth-of-type(n) { order: var(--o); } .wide-only { display: none !important; } .lean { rotate: 0deg; margin: 0 0 0 calc(var(--gy-border) * -1) !important; }
+      .thin { font-size: 1rem; } .fest { --h: 94% !important; font-size: 0.9rem; } .fest small { display: none; } .book::after { display: none; }
+      .way svg text { font-size: 24px; } .way svg .num { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gy-site-header">
+    <div class="gy-site-header-in">
+      <a class="gy-site-header-brand" href="#top">골목책장</a>
+      <nav class="gy-site-header-nav" id="nav" popover aria-label="주 메뉴" onclick="if(event.target.closest('a')&&this.matches(':popover-open'))this.hidePopover()">
+        <ul><li><a href="#rule">규칙</a></li><li><a href="#plan">시간표</a></li><li><a href="#way">오시는 길</a></li><li><a href="#ask">질문</a></li></ul>
+      </nav>
+      <div class="gy-site-header-actions">
+        <a href="#join" class="gy-btn" data-variant="primary">자리 신청</a>
+        <button type="button" class="gy-site-header-toggle" popovertarget="nav" aria-label="메뉴"><gy-icon name="menu"></gy-icon></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section aria-label="행사 안내">
+      <div class="shelf">
+        <a class="book thin fest" href="#plan" style="--n:0;--h:68%;--o:9" ><span>제6회 느티골목 책 축제</span><small>시간표</small></a>
+        <h1 aria-label="골목책장">
+          <span class="book big blue" aria-hidden="true" style="--n:1;--h:93%;--s:1.8;--o:1"><b>골</b><span class="call">813.8<br>느888골</span></span>
+          <span class="book big sun" aria-hidden="true" style="--n:3;--h:80%;--s:1.5;--o:3"><b>목</b><span class="call">981.1<br>느888목</span></span>
+          <span class="book big red" aria-hidden="true" style="--n:5;--h:97%;--s:1.9;--o:5"><b>책</b><span class="call">020.7<br>느888책</span></span>
+          <span class="book big" aria-hidden="true" style="--n:7;--h:84%;--s:1.6;--o:7"><b>장</b><span class="call">592.9<br>느888장</span></span>
+        </h1>
+        <a class="book thin ink" href="#plan" style="--n:8;--h:91%;--w:3.4;--o:2"><span><i>4</i>월 <i>24</i>일 토, <i>25</i>일 일</span><small>2027</small></a>
+        <a class="book thin sun wide-only" href="#join" style="--n:9;--h:72%"><span>아침 <i>11</i>시 ~ 저녁 <i>7</i>시</span><small>무료</small></a>
+        <a class="book thin red" href="#way" style="--n:9;--h:64%;--o:4"><span>책방 다섯 곳</span><small>약도</small></a>
+        <a class="book thin blue wide-only" href="#way" style="--n:10;--h:78%"><span>작은 출판사 열한 곳</span><small>책상</small></a>
+        <a class="book thin lean" href="#rule" style="--n:11;--h:70%;--o:6"><span>헌책 한 권 들고</span><small>규칙</small></a>
+      </div>
+      <div class="after">
+        <p>차 없는 이틀, 느티나무 아래 골목에 책상 마흔 개를 폅니다. 다 읽은 책을 한 권 들고 오시면 누군가 다 읽은 책을 한 권 가져가실 수 있습니다.</p>
+        <a class="gy-btn" data-variant="accent" data-size="lg" href="#join">이야기 자리 신청하기</a>
+      </div>
+    </section>
+
+    <section class="gy-section" id="rule">
+      <div class="gy-container rule">
+        <div class="gy-stack" style="--gy-gap:var(--gy-sp-6)">
+          <h2>한 권 놓고,<br><mark>한 권 가져가기</mark></h2>
+          <p class="gy-lead">값은 매기지 않습니다. 대신 책 뒤에 대출 카드를 끼우고 다음 사람에게 한 줄을 적습니다. 문제집, 잡지, 물에 젖은 책만 빼면 무엇이든 괜찮습니다.</p>
+          <p>책을 못 챙겼다면 골목 끝 새벽서점에서 천 원짜리 헌책을 골라 오시면 됩니다.</p>
+        </div>
+        <div class="card">
+          <h3>도서 대출 카드 <small>지난해 골목에서</small></h3>
+          <table>
+            <thead><tr><th scope="col">날짜</th><th scope="col">놓고 간 책과 한 줄</th><th scope="col">누가</th></tr></thead>
+            <tbody>
+              <tr><td>26.4.25</td><td><b>월든</b>이사할 때마다 들고 다녔는데 이제 다 읽었어요</td><td>3층 세입자</td></tr>
+              <tr><td>26.4.25</td><td><b>어린 왕자</b>밑줄은 우리 딸이 일곱 살에 그은 거예요</td><td>문방구 김씨</td></tr>
+              <tr><td>26.4.26</td><td><b>메밀꽃 필 무렵</b>강원도 가는 버스에서 읽으세요</td><td>버스 기사</td></tr>
+              <tr><td>26.4.26</td><td><b>여름 요리 백 가지</b>63쪽 오이무침이 맛있습니다</td><td>익명</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="plan gy-section" id="plan">
+      <div class="gy-container">
+        <div class="plan-head"><h2>이틀 동안 열리는 자리</h2><p>이름을 누르면 신청서에 담깁니다. 책 바꾸기와 책상 구경은 신청 없이 오시면 됩니다.</p></div>
+        <gy-tabs>
+          <div aria-label="날짜"><a href="#sat">24일 토요일</a><a href="#sun">25일 일요일</a></div>
+          <section class="gy-event-schedule" id="sat" aria-label="24일 토요일">
+            <ol class="gy-event-schedule-list">
+              <li><time datetime="2027-04-24T11:00">11:00</time><div class="gy-event-schedule-slots">
+                <article><h3><a href="#join" data-pick="sat-open">골목 여는 낭독</a></h3><p class="gy-event-schedule-meta">느티나무 아래, 동네 사람 여섯 명</p></article></div></li>
+              <li><time datetime="2027-04-24T13:00">13:00</time><div class="gy-event-schedule-slots">
+                <article><h3><a href="#join" data-pick="sat-press">내 이름 활자로 찍기</a></h3><p class="gy-event-schedule-meta">활자공방 납작, 배준영. 12명</p></article>
+                <article data-full><h3>그림책 소리 내어 읽기</h3><p class="gy-event-schedule-meta">그림책방 토끼풀, 신유나</p></article></div></li>
+              <li data-break><time datetime="2027-04-24T14:30">14:30</time><p>골목 부엌에서 국수를 냅니다. 한&nbsp;그릇 5,000원</p></li>
+              <li><time datetime="2027-04-24T16:00">16:00</time><div class="gy-event-schedule-slots">
+                <article><h3><a href="#join" data-pick="sat-shop">책방 주인 다섯 명의 장부</a></h3><p class="gy-event-schedule-meta">작은도서관 마루, 사회 문지호. 40명</p></article>
+                <article><h3><a href="#join" data-pick="sat-poem">종점까지 시 읽는 버스</a></h3><p class="gy-event-schedule-meta">종점문고 앞에서 출발, 강예린. 24명</p></article></div></li>
+              <li><time datetime="2027-04-24T19:00">19:00</time><div class="gy-event-schedule-slots">
+                <article><h3><a href="#join" data-pick="sat-film">담벼락 영화</a></h3><p class="gy-event-schedule-meta">새벽서점 옆 담, 담요를 빌려드립니다</p></article></div></li>
+            </ol>
+          </section>
+          <section class="gy-event-schedule" id="sun" aria-label="25일 일요일">
+            <ol class="gy-event-schedule-list">
+              <li><time datetime="2027-04-25T11:00">11:00</time><div class="gy-event-schedule-slots">
+                <article><h3><a href="#join" data-pick="sun-bind">실로 묶는 공책</a></h3><p class="gy-event-schedule-meta">작은도서관 다락, 서지우. 10명</p></article>
+                <article><h3><a href="#join" data-pick="sun-walk">간판 글자 보며 걷기</a></h3><p class="gy-event-schedule-meta">느티나무에서 출발, 오태경. 20명</p></article></div></li>
+              <li><time datetime="2027-04-25T14:00">14:00</time><div class="gy-event-schedule-slots">
+                <article><h3><a href="#join" data-pick="sun-trans">번역가의 하루 일과</a></h3><p class="gy-event-schedule-meta">종점문고, 이하늘. 30명</p></article>
+                <article><h3><a href="#join" data-pick="sun-fix">찢어진 책 고치기</a></h3><p class="gy-event-schedule-meta">활자공방 납작, 배준영. 8명</p></article></div></li>
+              <li><time datetime="2027-04-25T17:00">17:00</time><div class="gy-event-schedule-slots">
+                <article><h3><a href="#join" data-pick="sun-left">남은 책 나누기</a></h3><p class="gy-event-schedule-meta">골목 전체. 상자를 가져오시면 좋습니다</p></article></div></li>
+            </ol>
+          </section>
+        </gy-tabs>
+      </div>
+    </section>
+
+    <section class="gy-section" id="way">
+      <div class="gy-container way">
+        <div class="way-side gy-stack" style="--gy-gap:var(--gy-sp-5)">
+          <h2>가온역 2번 출구에서<br>걸어서 7분</h2>
+          <p class="gy-muted">축제 이틀은 골목에 차가 들어오지 못합니다. 유모차와 휠체어는 느티나무 쪽 입구가 평평합니다. 자전거는 도서관 뒤에 서른 대까지 세울 수 있습니다.</p>
+          <ol class="shops">
+            <li data-shop="1"><b>1</b><div><h3>새벽서점</h3><p>헌책. 담벼락 영화가 열리는 곳</p></div></li>
+            <li data-shop="2"><b>2</b><div><h3>그림책방 토끼풀</h3><p>그림책과 아이들 자리</p></div></li>
+            <li data-shop="3"><b>3</b><div><h3>느티 작은도서관</h3><p>안내소, 화장실, 수유실</p></div></li>
+            <li data-shop="4"><b>4</b><div><h3>활자공방 납작</h3><p>활판 인쇄와 책 고치기</p></div></li>
+            <li data-shop="5"><b>5</b><div><h3>종점문고</h3><p>시집과 번역서. 버스 종점 바로 앞</p></div></li>
+          </ol>
+        </div>
+        <figure class="gy-contact-map">
+          <svg viewBox="0 0 750 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="가온역 2번 출구에서 큰길을 따라 느티나무까지 온 뒤 골목으로 들어서는 약도. 골목을 따라 새벽서점, 토끼풀, 작은도서관, 납작, 종점문고가 차례로 있다">
+            <path class="park" d="M-10 330h190q70 60 20 150T-10 560z"/><path class="water" d="M760 40Q600 90 560-20"/>
+            <path class="road" style="stroke-width:46" d="M-20 520 230 540 330 610"/><path class="road" style="stroke-width:34" d="M200 536 250 420 400 370 430 220 600 170 780 190M400 370 560 440 780 430M250 420 130 230 170-20M430 220 360 90 380-20"/>
+            <path class="route" d="M40 526 205 536 250 420 400 370 430 220 600 170 690 178"/>
+            <g><path class="shop s1" d="M270 330l58-20 12 40-58 20z"/><text class="num" x="306" y="348">1</text><path class="shop s2" d="M420 386l60 26-18 42-60-26z"/><text class="num" x="441" y="428">2</text><path class="shop s3" d="M322 210l72 14-14 72-72-14z"/><text class="num" x="351" y="261">3</text><path class="shop s4" d="M470 222l62-20 14 44-62 20z"/><text class="num" x="508" y="242">4</text><path class="shop s5" d="M640 88l66 8-6 50-66-8z"/><text class="num" x="670" y="125">5</text></g>
+            <circle cx="236" cy="436" r="27" style="fill:color-mix(in oklab,var(--gy-success) 60%,var(--gy-surface));stroke:var(--gy-text);stroke-width:3"/><path d="M236 436v34" stroke="var(--gy-text)" stroke-width="5"/>
+            <circle class="stop" cx="40" cy="526" r="11"/><circle class="stop" cx="704" cy="180" r="9"/>
+            <text x="22" y="492" class="strong">가온역 2번 출구</text><text x="112" y="412" class="strong">느티나무</text><text x="620" y="222">버스 종점</text><text x="40" y="380">가온공원</text>
+          </svg>
+          <figcaption>버스 7번, 7-1번은 종점에서 내리면 바로 종점문고입니다</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="join gy-section" id="join">
+      <div class="gy-container join-in">
+        <div class="join-text">
+          <h2>자리를 맡아 둘게요</h2>
+          <ul><li>신청은 4월 18일 일요일 밤 12시까지 받습니다</li><li>자리보다 신청이 많으면 19일에 뽑아 문자로 알립니다</li><li>모두 무료입니다. 못 오시면 문자에 답장만 주세요</li></ul>
+        </div>
+        <div class="card" id="slip" tabindex="-1">
+          <h3>자리 신청서 <small>느888 27</small></h3>
+          <form id="seat" action="#join">
+            <gy-form-summary></gy-form-summary>
+            <div class="gy-field">
+              <label class="gy-field-label" for="pick">오실 자리</label>
+              <select class="gy-select" id="pick" name="pick" required>
+                <option value="">자리를 고르세요</option>
+                <optgroup label="24일 토요일"><option value="sat-open">11:00 골목 여는 낭독</option><option value="sat-press">13:00 내 이름 활자로 찍기</option><option value="sat-shop">16:00 책방 주인 다섯 명의 장부</option><option value="sat-poem">16:00 종점까지 시 읽는 버스</option><option value="sat-film">19:00 담벼락 영화</option></optgroup>
+                <optgroup label="25일 일요일"><option value="sun-bind">11:00 실로 묶는 공책</option><option value="sun-walk">11:00 간판 글자 보며 걷기</option><option value="sun-trans">14:00 번역가의 하루 일과</option><option value="sun-fix">14:00 찢어진 책 고치기</option><option value="sun-left">17:00 남은 책 나누기</option></optgroup>
+              </select>
+              <p class="gy-field-error"></p>
+            </div>
+            <div class="pair">
+              <div class="gy-field"><label class="gy-field-label" for="who">이름</label><input class="gy-input" id="who" name="who" autocomplete="name" required><p class="gy-field-error"></p></div>
+              <div class="gy-field"><label class="gy-field-label" for="tel">휴대폰 번호</label><input class="gy-input" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" pattern="01[0-9][\- ]?[0-9]{3,4}[\- ]?[0-9]{4}" title="010-0000-0000처럼 적어 주세요" placeholder="010-0000-0000" required><p class="gy-field-error"></p></div>
+            </div>
+            <div class="pair">
+              <div class="gy-field"><label class="gy-field-label" for="many">함께 오는 사람</label><gy-number-input unit="명"><input type="number" id="many" name="many" min="1" max="4" value="1" required></gy-number-input><p class="gy-field-help">본인까지 넷까지 신청할 수 있습니다.</p></div>
+              <div class="gy-field"><label class="gy-field-label" for="book">놓고 갈 책 <small>선택</small></label><input class="gy-input" id="book" name="book" aria-describedby="book-h"><p class="gy-field-help" id="book-h">적어 주시면 대출 카드를 미리 써 둡니다.</p></div>
+            </div>
+            <div class="gy-field"><label class="gy-checkbox"><input type="checkbox" name="agree" required data-msg="문자를 보내려면 번호 사용에 동의해 주셔야 합니다"><span>신청 확인 문자에 번호를 쓰는 데 동의합니다<small>축제가 끝나고 7일 뒤에 지웁니다.</small></span></label><p class="gy-field-error"></p></div>
+            <button type="submit" class="gy-btn" data-variant="primary" data-size="lg">신청서 넣기</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="gy-faq" id="ask" data-layout="columns">
+      <div class="gy-faq-head"><h2>골목에 오기 전에</h2><p>여기에 없으면 전화로 물어보세요. 평일 11시부터 18시까지 받습니다.</p></div>
+      <div class="gy-faq-list">
+        <details open><summary>비가 오면 어떻게 하나요?</summary><p>책상은 다섯 책방 안으로 들어가고 시간표는 그대로입니다. 담벼락 영화만 도서관 마루로 옮깁니다. 아침 8시에 문자로 알립니다.</p></details>
+        <details><summary>개와 함께 가도 되나요?</summary><p>목줄을 하면 됩니다. 책방 안은 새벽서점과 종점문고만 들어갈 수 있습니다.</p></details>
+        <details><summary>책을 여러 권 가져가도 되나요?</summary><p>가져오신 만큼 가져가실 수 있습니다. 25일 저녁 5시부터는 권수를 세지 않습니다.</p></details>
+        <details><summary>책상을 하나 맡고 싶어요</summary><p>올해 책상은 마감했습니다. 내년 2월에 다시 받습니다. <a href="mailto:hello@example.com">hello@example.com</a>에 이름을 남겨 두세요.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gy-footer">
+    <div class="gy-footer-in">
+      <div class="gy-footer-lead"><h2>느티골목 책방 다섯 곳</h2><p>함께 준비한 사람들: 느티 작은도서관 자원봉사 스물두 명, 느티골목 상인회</p><a href="tel:02-000-0000">02-000-0000</a></div>
+      <nav class="gy-footer-nav" aria-label="바닥글">
+        <div><h3>축제</h3><ul><li><a href="#plan">시간표</a></li><li><a href="#join">자리 신청</a></li><li><a href="#way">오시는 길</a></li></ul></div>
+        <div><h3>더 보기</h3><ul><li><a href="#rule">책 바꾸는 규칙</a></li><li><a href="#ask">질문</a></li><li><a href="mailto:hello@example.com">편지 쓰기</a></li></ul></div>
+      </nav>
+      <div class="gy-footer-legal"><p>느티골목 책 축제 준비모임, 대표 문지호</p><ul><li><a href="#privacy"><b>개인정보처리방침</b></a></li></ul></div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener('gy:ready', () => {
+    const G = Gyeol, form = document.getElementById('seat'), slip = document.getElementById('slip');
+    /* 시간표에서 고른 자리를 신청서에 담는다 */
+    document.getElementById('plan').addEventListener('click', (e) => { const a = e.target.closest('[data-pick]'); if (a) form.pick.value = a.dataset.pick; });
+    /* 오류가 있으면 gy-form-summary가 먼저 막으므로 여기는 다 채운 신청서만 온다 */
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); if (!form.checkValidity()) return;
+      const seat = form.pick.selectedOptions[0], day = seat.parentNode.label;
+      form.hidden = true;
+      slip.append(G.h('p', { class: 'stamp' }, '접수', G.h('small', {}, '느티골목')), G.h('div', { class: 'done', role: 'status' }, G.h('h3', {}, `${form.who.value} 님, ${day} ${seat.text}`), G.h('p', {}, `${form.many.value}명 자리로 받았습니다. 19일 저녁까지 문자로 알려 드리겠습니다. 받는 번호는 `, G.h('span', { style: 'white-space:nowrap' }, form.tel.value), '입니다.'), G.h('button', { type: 'button', class: 'gy-btn', onclick: () => { slip.querySelectorAll('.stamp,.done').forEach((n) => n.remove()); form.hidden = false; form.pick.value = ''; form.pick.focus(); } }, '다른 자리도 신청하기')));
+      slip.focus({ preventScroll: true }); slip.scrollIntoView({ block: 'center', behavior: G.reduced ? 'auto' : 'smooth' });
+    });
+  });
+  </script>
+</body>
+</html>

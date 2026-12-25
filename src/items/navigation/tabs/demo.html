@@ -1,0 +1,38 @@
+<!-- @example 기본 밑줄 -->
+<gy-tabs style="max-width:44rem">
+  <div aria-label="수업 정보">
+    <a href="#tab-intro">수업 소개</a>
+    <a href="#tab-prep">준비물</a>
+    <a href="#tab-refund">취소와 환불</a>
+  </div>
+  <section id="tab-intro">
+    <h3>물레 첫걸음, 네 번 과정</h3>
+    <p>중심 잡기부터 시작해 마지막 날에는 밥그릇 두 개를 완성합니다. 한 반은 여섯 명이고, 물레는 한 사람이 하나씩 씁니다.</p>
+  </section>
+  <section id="tab-prep">
+    <h3>편한 옷과 짧은 손톱</h3>
+    <p>앞치마와 수건은 공방에 있습니다. 흙이 묻어도 괜찮은 신발을 신고 오세요.</p>
+  </section>
+  <section id="tab-refund">
+    <h3>이틀 전까지 전액 환불</h3>
+    <p>하루 전에는 절반을 돌려드립니다. 다른 날짜로 옮기는 것은 한 번까지 무료입니다.</p>
+  </section>
+</gy-tabs>
+<!-- @example 알약 모양 -->
+<gy-tabs variant="pill" style="max-width:44rem">
+  <div aria-label="기간">
+    <a href="#tab-day">오늘</a><a href="#tab-week">이번 주</a><a href="#tab-month">3월 전체</a>
+  </div>
+  <p id="tab-day">배차 12건 중 9건이 출발했습니다. 전주 방면 두 대는 오후 3시에 나갑니다.</p>
+  <p id="tab-week">이번 주 배차는 64건입니다. 수요일에 가장 많이 몰렸습니다.</p>
+  <p id="tab-month">3월 배차는 241건이고, 지연은 7건입니다.</p>
+</gy-tabs>
+<!-- @example 세로 -->
+<gy-tabs vertical style="max-width:44rem">
+  <div aria-label="도서관 설정">
+    <a href="#tab-profile">내 정보</a><a href="#tab-notify">알림 받기</a><a href="#tab-branch">자주 가는 도서관</a>
+  </div>
+  <section id="tab-profile"><h3>내 정보</h3><p>회원증 번호와 연락처를 확인하고 바꿉니다.</p></section>
+  <section id="tab-notify"><h3>알림 받기</h3><p>반납 이틀 전과 예약 도서가 도착한 날 문자를 보냅니다.</p></section>
+  <section id="tab-branch"><h3>자주 가는 도서관</h3><p>평화도서관의 휴관일과 행사를 먼저 보여 줍니다.</p></section>
+</gy-tabs>

@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "이은 고리",
+  "summary": "조각마다 두 갈래로 꺾인 띠가 끝없이 이어진다. 어떤 조각에서는 띠가 위아래로 엇갈린다.",
+  "use": ["표지, 포장지, 카드 뒷면 무늬", "네트워크나 연결을 추상으로 보일 때"],
+  "avoid": ["작은 글자 뒤에는 contrast를 0.4 아래로 둔다"],
+  "tags": ["background", "pattern", "tile", "weave", "geometric"],
+  "params": {
+    "speed": {"type": "number", "default": 0.7, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "scale": {"type": "number", "default": 3, "min": 1, "max": 9, "step": 0.5, "desc": "조각의 촘촘함"},
+    "strands": {"type": "number", "default": 4, "min": 1, "max": 7, "step": 1, "desc": "띠 하나의 가닥 수"},
+    "width": {"type": "number", "default": 0.62, "min": 0.2, "max": 0.95, "step": 0.05, "desc": "띠의 폭"},
+    "contrast": {"type": "number", "default": 0.55, "min": 0.1, "max": 1, "step": 0.05, "desc": "무늬의 진하기"},
+    "pulse": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "띠를 따라 흐르는 빛"},
+    "quiet": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

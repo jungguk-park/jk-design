@@ -1,0 +1,19 @@
+{
+  "kind": "fx",
+  "title": "흐름 선",
+  "summary": "수백 가닥의 가는 선이 보이지 않는 바람을 따라 흐른다. 포인터 둘레에서 소용돌이친다. WebGL 없이 그린다.",
+  "use": ["물류, 기상, 데이터 흐름을 말하는 화면", "가벼운 배경이 필요할 때"],
+  "avoid": ["선 위에 가는 글자를 겹치지 않는다"],
+  "tags": ["background", "line", "particles", "canvas2d", "interactive", "flow"],
+  "params": {
+    "speed": {"type": "number", "default": 1, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "density": {"type": "number", "default": 0.5, "min": 0.1, "max": 1, "step": 0.05, "desc": "선의 수"},
+    "length": {"type": "number", "default": 0.6, "min": 0.1, "max": 1, "step": 0.05, "desc": "꼬리의 길이"},
+    "scale": {"type": "number", "default": 1, "min": 0.3, "max": 3, "step": 0.05, "desc": "흐름 무늬의 크기 (클수록 촘촘)"},
+    "weight": {"type": "number", "default": 1.1, "min": 0.4, "max": 3, "step": 0.1, "desc": "선 굵기"},
+    "swirl": {"type": "number", "default": 0.7, "min": -1.5, "max": 1.5, "step": 0.05, "desc": "포인터 둘레의 소용돌이 (음수면 반대로)"},
+    "quiet": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "touch": "손가락이 닿은 자리에서 소용돌이친다.",
+  "reduced": "선이 그려진 한 장면에서 멈춘다."
+}

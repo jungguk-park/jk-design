@@ -1,0 +1,42 @@
+{
+  "kind": "behavior",
+  "title": "손전등",
+  "summary": "포인터의 빛이 카드 묶음의 테두리와 표면을 이어서 비춘다. 색 없는 중성 빛이다.",
+  "use": [
+    "같은 급의 카드 4~9장이 붙어 있는 격자"
+  ],
+  "avoid": [
+    "카드 한 장(기울기나 박 효과가 낫다)",
+    "항목 사이가 아주 넓은 배치"
+  ],
+  "tags": [
+    "hover",
+    "pointer",
+    "cards",
+    "border",
+    "light"
+  ],
+  "params": {
+    "size": {
+      "type": "number",
+      "default": 340,
+      "min": 120,
+      "max": 800,
+      "step": 10,
+      "desc": "빛의 지름(px)"
+    },
+    "strength": {
+      "type": "number",
+      "default": 1,
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "desc": "빛 세기"
+    }
+  },
+  "touch": "빛 없이 원래 테두리로 보인다.",
+  "reduced": "색만 바뀌므로 그대로 동작한다.",
+  "attrs": {
+    "구조": "바로 아래 자식이 카드가 된다. 나중에 카드를 더하면 속성을 다시 써서 새로 붙인다"
+  }
+}

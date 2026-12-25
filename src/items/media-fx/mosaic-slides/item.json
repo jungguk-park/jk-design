@@ -1,0 +1,30 @@
+{
+  "kind": "media",
+  "title": "타일 뒤집기",
+  "summary": "사진이 작은 판으로 나뉘어 물결치듯 뒤집히며 다음 사진이 된다.",
+  "use": ["공지판, 행사 포스터, 작품 모음"],
+  "avoid": ["판이 너무 작으면 산만하다. 40px 이상을 권한다"],
+  "tags": ["slides", "tiles", "flip", "3d", "grid"],
+  "events": {
+    "gy:slide": "넘어가기 시작할 때. detail.index에 새 순번"
+  },
+  "methods": {
+    "next()": "다음 사진",
+    "prev()": "이전 사진",
+    "go(n)": "n번째 사진(0부터)"
+  },
+  "attrs": {
+    "duration": "전환 시간(ms). 기본 1400",
+    "autoplay": "자동으로 넘기는 간격(초). 포인터나 포커스가 있으면 멈춘다",
+    "paused": "자동 넘김을 멈춘다"
+  },
+  "a11y": "이전, 다음 버튼을 함께 둔다. 자동 넘김을 쓰면 멈춤 버튼이 필요하다.",
+  "touch": "버튼으로 넘긴다.",
+  "reduced": "전환 없이 바로 바뀐다.",
+  "params": {
+    "tile": { "type": "number", "default": 80, "min": 28, "max": 220, "step": 4, "desc": "판 크기(px)" },
+    "order": { "type": "enum", "default": "wave", "options": ["wave", "center", "random", "rows"], "desc": "뒤집히는 순서" },
+    "spread": { "type": "number", "default": 0.6, "min": 0, "max": 0.9, "step": 0.05, "desc": "차례로 뒤집히는 정도" },
+    "gap": { "type": "color", "default": "surface-3", "desc": "판 사이로 보이는 색" }
+  }
+}

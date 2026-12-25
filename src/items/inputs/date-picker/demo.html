@@ -1,0 +1,16 @@
+<!-- @example 하루 고르기 -->
+<div class="gy-field" style="max-width:18rem">
+  <label class="gy-field-label" for="dp-day">수업 날짜</label>
+  <gy-date-picker disabled-days="1" holidays="2026-12-25 성탄절, 2027-01-01 새해 첫날">
+    <input type="date" id="dp-day" name="day" min="2026-12-01" max="2027-03-31" value="2026-12-19" required aria-describedby="dp-day-h">
+  </gy-date-picker>
+  <p class="gy-field-help" id="dp-day-h">월요일은 쉽니다. 12/19처럼 적어도 됩니다.</p>
+</div>
+<!-- @example 기간 고르기 -->
+<div class="gy-field" style="max-width:24rem">
+  <span class="gy-field-label">가마터 숙소 이용일</span>
+  <gy-date-picker count="nights" disabled-dates="2026-12-24, 2026-12-25">
+    <input type="date" name="in" value="2026-12-11" min="2026-12-01" aria-label="들어오는 날" placeholder="들어오는 날">
+    <input type="date" name="out" value="2026-12-16" min="2026-12-01" aria-label="나가는 날" placeholder="나가는 날">
+  </gy-date-picker>
+</div>

@@ -1,0 +1,45 @@
+{
+  "kind": "behavior",
+  "title": "글자 해독",
+  "summary": "뒤섞인 글자가 왼쪽부터 제자리를 찾는다. 한글은 초성, 중성, 종성이 차례로 붙는다.",
+  "use": [
+    "짧은 이름표, 편명, 상태 글",
+    "링크에 포인터를 올렸을 때"
+  ],
+  "avoid": [
+    "모든 제목",
+    "긴 문장"
+  ],
+  "tags": [
+    "decode",
+    "hangul",
+    "jamo",
+    "label",
+    "hover"
+  ],
+  "params": {
+    "on": {
+      "type": "enum",
+      "options": [
+        "view",
+        "hover"
+      ],
+      "default": "view",
+      "desc": "보일 때 한 번 또는 포인터를 올릴 때"
+    },
+    "duration": {
+      "type": "number",
+      "default": 1200,
+      "min": 300,
+      "max": 4000,
+      "step": 50,
+      "desc": "모두 풀리는 데 걸리는 시간(ms)"
+    }
+  },
+  "touch": "hover는 누를 때 동작한다.",
+  "reduced": "섞이지 않는다.",
+  "a11y": "원문은 스크린리더에 한 번만 읽힌다.",
+  "attrs": {
+    "내용": "글과 strong, em, br 같은 인라인 태그. 줄바꿈은 원래 글과 같다"
+  }
+}

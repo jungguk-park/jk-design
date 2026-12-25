@@ -1,0 +1,26 @@
+{
+  "kind": "media",
+  "title": "픽셀로 나타나기",
+  "summary": "큰 색 조각이 넷으로 쪼개지고 또 쪼개지며 사진이 맺힌다.",
+  "use": ["사진이 처음 보일 때 한 번", "기술, 데이터 주제의 대표 이미지"],
+  "avoid": ["본문 사진마다 반복하지 않는다"],
+  "tags": ["reveal", "pixel", "mosaic", "quadtree", "enter"],
+  "events": {
+    "gy:live": "효과가 준비됨"
+  },
+  "methods": {
+    "play()": "처음부터 다시 나타낸다",
+    "reset()": "감춘 상태로 되돌린다"
+  },
+  "attrs": {
+    "duration": "나타나는 시간(ms). 기본 1400",
+    "trigger": "manual이면 play()를 부를 때까지 기다린다"
+  },
+  "touch": "그대로 동작한다.",
+  "reduced": "완성된 사진을 바로 보인다.",
+  "params": {
+    "block": { "type": "number", "default": 120, "min": 32, "max": 240, "step": 8, "desc": "가장 큰 조각(px)" },
+    "from": { "type": "enum", "default": "left", "options": ["left", "top", "center", "random"], "desc": "시작 방향" },
+    "gap": { "type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "조각 사이 틈" }
+  }
+}

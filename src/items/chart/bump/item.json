@@ -1,0 +1,14 @@
+{
+  "kind": "chart",
+  "title": "범프 차트",
+  "summary": "순위가 시간에 따라 뒤바뀌는 모습을 보여 준다.",
+  "use": [ "인기 순위, 시장 점유 순위의 변화", "항목 3~8개" ],
+  "avoid": [ "순위가 아닌 실제 차이가 중요하면 line" ],
+  "tags": [ "bump", "rank", "ranking", "over time" ],
+  "params": {
+    "input": { "type": "enum", "default": "value", "options": [ "value", "rank" ], "desc": "값에서 순위를 계산하거나, 이미 순위인 자료" },
+    "highlight": { "type": "string", "default": "", "desc": "강조할 항목, 쉼표로 여러 개" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "시점 열", "y": "항목 열들" },
+  "a11y": "순위 숫자가 점 안에 표시된다. 방향키로 옮겨 다닌다."
+}

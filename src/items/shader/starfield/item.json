@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "별밭",
+  "summary": "깊이가 다른 별과 은하수 먼지. chart를 켜면 옛 천문도처럼 별을 선으로 잇고 도수를 새긴다.",
+  "use": ["우주, 천문대, 과학관 화면의 배경", "천문, 여행, 밤 화면", "빈 상태나 오류 화면의 조용한 바탕"],
+  "avoid": ["별을 빠르게 날아가게 하지 않는다"],
+  "tags": ["background", "stars", "night", "chart", "korean", "calm"],
+  "params": {
+    "speed": {"type": "number", "default": 0.6, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "density": {"type": "number", "default": 0.5, "min": 0.1, "max": 1, "step": 0.05, "desc": "별의 수"},
+    "twinkle": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "깜빡임"},
+    "dust": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "은하수 먼지"},
+    "parallax": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "포인터를 따라 깊이가 어긋나는 정도"},
+    "chart": {"type": "bool", "default": false, "desc": "천문도 (별자리 선과 도수 고리)"},
+    "quiet": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

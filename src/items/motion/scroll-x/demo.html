@@ -1,0 +1,18 @@
+<!-- @example 마을 도서관 연표 | wide -->
+<style>
+  .years li { width: min(74cqi, 25rem); display: grid; gap: var(--gy-sp-4); }
+  .years li.wide { width: min(86cqi, 40rem); } .years li.low { margin-top: 9vh; } .years li.high { margin-bottom: 9vh; }
+  .years img { width: 100%; height: clamp(12rem, 42vh, 24rem); object-fit: cover; border-radius: var(--gy-r-card); }
+  .years .intro { width: min(84cqi, 32rem); align-content: center; }
+  .years time { font: var(--gy-fw-display) var(--gy-fs-3xl)/1 var(--gy-font-display); font-variant-numeric: tabular-nums; letter-spacing: var(--gy-tracking-display); }
+</style>
+<section data-gy-scroll-x class="years" aria-label="도서관 연표">
+  <ul>
+    <li class="intro"><h2 class="gy-title">책 340권으로 시작한 방앗간 도서관</h2><p class="gy-lead">문을 닫은 방앗간을 고쳐 열람실을 만들었습니다. 서른 해 동안 서가가 어떻게 늘었는지 봅니다.</p></li>
+    <li class="wide low"><img src="{{media}}/still.webp" alt="첫 열람실 창가의 항아리와 감" width="1600" height="1000"><time>1994</time><p>주민 열두 명이 집에 있던 책을 모아 방앗간 한쪽에 꽂았습니다.</p></li>
+    <li class="high"><img src="{{media}}/paper.webp" alt="아이들이 접은 색색의 종이꽃" width="1600" height="1000"><time>2003</time><p>어린이 책방이 생기던 날, 아이들이 종이꽃을 접어 벽을 채웠습니다.</p></li>
+    <li class="wide"><img src="{{media}}/forest.webp" alt="도서관 뒤편 숲길" width="1600" height="1000"><time>2011</time><p>뒷산 길을 열어 책을 들고 걷는 열람 코스를 만들었습니다.</p></li>
+    <li class="low"><img src="{{media}}/city.webp" alt="불이 켜진 밤의 읍내" width="1600" height="1000"><time>2019</time><p>평일 밤 열 시까지 문을 엽니다. 퇴근길에 들르는 사람이 늘었습니다.</p></li>
+    <li class="wide high"><img src="{{media}}/sea.webp" alt="바다가 보이는 분관" width="1600" height="1000"><time>2026</time><p>포구에 분관이 열립니다. <a href="#visit">개관일 방문 신청하기</a></p></li>
+  </ul>
+</section>

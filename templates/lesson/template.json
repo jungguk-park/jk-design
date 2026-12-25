@@ -1,0 +1,7 @@
+{
+  "title": "인터랙티브 학습",
+  "summary": "두 스피커 사이에서 소리가 사라지는 자리를 직접 찾는 과학 수업 한 차시. 기억에 남는 한 장면은 손으로 끄는 소리 지도로, 스피커와 귀를 옮기면 간섭 무늬와 소리 크기가 바로 바뀌고 실제 소리로도 들린다. 값 바꿔 보기, 퀴즈, 암기 카드, 진도가 이어진다. 기관과 과정은 예시 내용.",
+  "theme": "mallow",
+  "tags": ["lesson", "education", "interactive", "canvas", "physics", "학습", "수업", "퀴즈"],
+  "uses": ["playground", "quiz", "flashcard", "progress", "formula", "glossary", "takeaway", "progress-map", "slider"]
+}

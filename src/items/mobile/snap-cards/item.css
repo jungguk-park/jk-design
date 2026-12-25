@@ -1,0 +1,30 @@
+.gy-snap-cards { --_pad: var(--gy-row-pad, 1.25rem); display: flex; gap: var(--gy-gap, 0.75rem); padding: 0.5rem var(--_pad) 1rem; margin: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--_pad); overscroll-behavior-x: contain; scrollbar-width: none; }
+.gy-snap-cards::-webkit-scrollbar { display: none; }
+.gy-snap-cards > * { flex: 0 0 var(--gy-card-w, min(100% - 2 * var(--_pad) - var(--gy-peek, 1.25rem), 20rem)); min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.gy-snap-cards[data-align="center"] { scroll-padding-inline: 0; }
+.gy-snap-cards[data-align="center"] > * { scroll-snap-align: center; }
+.gy-snap-cards-card { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); color: inherit; text-decoration: none; }
+.gy-snap-cards-card > img { width: 100%; aspect-ratio: var(--gy-ratio, 4 / 3); object-fit: cover; }
+.gy-snap-cards-card > div { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.875rem 1rem 1rem; }
+.gy-snap-cards-card strong { font-size: 1.0625rem; font-weight: var(--gy-fw-bold); line-height: 1.4; letter-spacing: -0.015em; }
+.gy-snap-cards-card small { font-size: var(--gy-fs-sm); line-height: 1.5; color: var(--gy-text-2); }
+.gy-snap-cards-card > div > :last-child:not(:first-child, small) { margin-top: auto; padding-top: 0.5rem; }
+/* poster: text over a full-height image, shaded so white text stays readable */
+.gy-snap-cards-card[data-variant="poster"] { border: 0; color: oklch(1 0 0); aspect-ratio: var(--gy-ratio, 3 / 4); justify-content: end; isolation: isolate; }
+.gy-snap-cards-card[data-variant="poster"] > img { position: absolute; z-index: -2; inset: 0; height: 100%; aspect-ratio: auto; }
+.gy-snap-cards-card[data-variant="poster"]::before { content: ""; position: absolute; z-index: -1; inset: 30% 0 0; background: linear-gradient(to top, oklch(0 0 0 / 0.78), oklch(0 0 0 / 0.5) 45%, transparent); }
+.gy-snap-cards-card[data-variant="poster"] > div { flex: none; padding: 1.25rem; }
+.gy-snap-cards-card[data-variant="poster"] small { color: oklch(1 0 0 / 0.88); }
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* not on the snap target: its transform would move the stop position */ .gy-snap-cards[data-depth] > * > * { animation: gy-snap-cards-depth linear both; animation-timeline: view(inline); }
+  }
+}
+@keyframes gy-snap-cards-depth { 0% { transform: scale(0.9); } 35%, 65% { transform: none; } 100% { transform: scale(0.9); } }
+/* native dots where the browser can draw them */
+@supports selector(::scroll-marker) {
+  .gy-snap-cards[data-dots] { scroll-marker-group: after; }
+  .gy-snap-cards[data-dots]::scroll-marker-group { display: flex; justify-content: center; gap: 0.375rem; height: 1.5rem; align-items: center; }
+  .gy-snap-cards[data-dots] > *::scroll-marker { content: "" / attr(data-label); width: 0.4375rem; height: 0.4375rem; border-radius: 99px; background: var(--gy-line-2); transition: width var(--gy-dur-2) var(--gy-ease); }
+  .gy-snap-cards[data-dots] > *::scroll-marker:target-current { width: 1.25rem; background: var(--gy-text); }
+}

@@ -1,0 +1,24 @@
+gy-password { --_h: var(--gy-control-md); position: relative; display: block; font-size: var(--gy-fs-sm); }
+gy-password > input { width: 100%; min-height: var(--_h); padding: 0 0.85em; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); color: var(--gy-text); font-family: inherit; font-size: inherit; line-height: 1.4; transition: border-color var(--gy-dur-1); }
+gy-password[ready] > input { padding-inline-end: calc(var(--_h) + 0.25rem); }
+gy-password[data-caps] > input { padding-inline-end: calc(var(--_h) + 5.2rem); }
+gy-password > input:hover { border-color: var(--gy-text-2); }
+gy-password > input:focus { outline: 2px solid var(--gy-focus); outline-offset: -1px; border-color: transparent; }
+gy-password > input:is(:user-invalid, [aria-invalid="true"]):not(:focus) { border-color: var(--gy-danger); box-shadow: inset 0 0 0 1px var(--gy-danger); }
+gy-password > input::-ms-reveal { display: none; }
+.gy-password-eye { position: absolute; top: 0; inset-inline-end: 0; display: grid; place-items: center; width: var(--_h); height: var(--_h); padding: 0; border: 0; border-radius: var(--gy-r-control); background: none; color: var(--gy-text-2); }
+.gy-password-eye:hover { color: var(--gy-text); }
+.gy-password-eye:focus-visible { outline-offset: -5px; }
+.gy-password-eye > svg { width: 1.2rem; height: 1.2rem; }
+.gy-password-caps { position: absolute; top: calc((var(--_h) - 1.5rem) / 2); inset-inline-end: calc(var(--_h) - 0.1rem); padding: 0 0.55em; border-radius: var(--gy-r-sm); background: var(--gy-warning-soft); color: var(--gy-warning-text); font-size: var(--gy-fs-2xs); font-weight: var(--gy-fw-medium); line-height: 1.5rem; }
+.gy-password-meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; margin-top: 0.5rem; font-size: var(--gy-fs-xs); line-height: 1.55; }
+.gy-password-meter > i { height: 0.25rem; border-radius: var(--gy-r-full); background: linear-gradient(var(--_c), var(--_c)) left / 0 100% no-repeat, var(--gy-surface-3); transition: background-size var(--gy-dur-3) var(--gy-ease); }
+.gy-password-meter > i[data-on] { background-size: 100% 100%, auto; }
+.gy-password-meter > span { grid-column: 1 / -1; color: var(--gy-text-3); }
+.gy-password-meter b { color: var(--_t); font-weight: var(--gy-fw-bold); }
+.gy-password-meter { --_c: var(--gy-danger); --_t: var(--gy-danger-text); }
+.gy-password-meter[data-level="2"] { --_c: var(--gy-warning); --_t: var(--gy-warning-text); }
+.gy-password-meter:is([data-level="3"], [data-level="4"]) { --_c: var(--gy-success); --_t: var(--gy-success-text); }
+gy-password[data-size="sm"] { --_h: var(--gy-control-sm); font-size: var(--gy-fs-xs); }
+gy-password[data-size="lg"] { --_h: var(--gy-control-lg); font-size: var(--gy-fs-md); }
+@media (pointer: coarse) { gy-password { --_h: max(var(--gy-control-md), 2.75rem); } gy-password[data-size="sm"] { --_h: 2.75rem; } gy-password > input { font-size: max(1rem, var(--gy-fs-sm)); } }

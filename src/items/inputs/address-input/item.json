@@ -1,0 +1,24 @@
+{
+  "kind": "element",
+  "title": "주소 입력",
+  "summary": "우편번호, 도로명 주소, 상세 주소(동, 호수) 세 칸과 주소 찾기 자리. 카카오 우편번호 같은 검색 서비스를 이벤트 하나로 붙인다.",
+  "use": ["배송지, 수거지, 방문지 주소를 받을 때"],
+  "avoid": ["동네 이름만 알면 되는 곳은 gy-input", "지도를 보여 주려면 contact나 korea-tiles"],
+  "tags": ["form", "address", "postcode", "zipcode", "shipping", "delivery", "korean"],
+  "attrs": {
+    "input autocomplete": "칸을 이것으로 알아본다. postal-code(우편번호), address-line1(도로명 주소), address-line2(상세 주소). shipping postal-code처럼 앞에 말을 붙여도 된다",
+    "button data-find": "주소 찾기 버튼. gy-address-input-code 안에 둔다",
+    "readonly를 쓰지 않는다": "readonly인 칸은 required 검사에서 빠진다. 검색 서비스가 멈춰도 직접 적을 수 있게 열어 둔다"
+  },
+  "classes": {
+    "gy-address-input-code": "우편번호 칸과 찾기 버튼 줄(필수)",
+    "gy-address-input-list": "검색 결과를 직접 그릴 때의 ul. li 안에 button, 그 안에 b(도로명), small(지번), span(우편번호)",
+    "--gy-address-h": "찾기 자리의 높이. 기본 26rem"
+  },
+  "events": {
+    "gy-find": "찾기를 눌렀다. preventDefault()를 부르고 detail.slot(빈 div)에 검색 화면을 넣는다. 고르면 detail.done({postcode, address, detail}), 그만두면 detail.cancel(). detail.query는 이미 적은 주소. 아무도 받지 않으면 우편번호 칸으로 초점이 가서 직접 적는다. 이 요소는 외부를 부르지 않는다. 카카오 우편번호 서비스라면 그 스크립트를 페이지에 넣고: el.addEventListener('gy-find', (e) => { e.preventDefault(); new daum.Postcode({ width: '100%', height: '100%', oncomplete: (r) => e.detail.done({ postcode: r.zonecode, address: r.roadAddress || r.jibunAddress }) }).embed(e.detail.slot); })",
+    "gy-change": "주소가 채워지거나 고쳐진 뒤. detail.postcode, detail.address, detail.detail"
+  },
+  "methods": { "value": "{postcode, address, detail}을 읽거나 바꾼다. 준 것만 바뀐다" },
+  "a11y": "찾기 버튼이 펼침 상태를 알리고, 고르면 상세 주소로 초점이 가며 넣은 주소를 읽어 준다. Esc와 닫기 버튼으로 닫힌다. 칸마다 aria-label이나 label이 필요하다. JS가 없으면 세 칸에 직접 적는다."
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "element",
+  "title": "그 자리 고치기",
+  "summary": "글자를 누르면 같은 자리, 같은 글꼴의 입력칸으로 바뀐다. Enter로 저장, Esc로 취소.",
+  "use": ["문서 제목, 표의 한 칸, 카드 이름 고치기"],
+  "avoid": ["여러 값을 함께 고치면 폼을 연다", "잘못 고치면 위험한 값은 확인 단계를 둔다"],
+  "tags": ["edit", "rename", "input", "title", "autosave"],
+  "attrs": {
+    "label": "무엇을 고치는지 (필수)",
+    "name": "폼에 함께 보낼 이름(숨은 input을 만든다)",
+    "placeholder": "값이 비었을 때 보이는 글",
+    "multiline": "여러 줄. Ctrl+Enter로 저장",
+    "required": "빈 값이면 저장하지 않고 되돌린다"
+  },
+  "events": { "gy-save": "{value, old, waitUntil(promise)}. preventDefault()하면 되돌린다. waitUntil에 넘긴 약속이 실패하면 이전 값으로 돌아간다" },
+  "methods": { "value": "현재 값(읽기, 쓰기)", "edit()": "고치기 시작" },
+  "a11y": "보기 상태는 '제목 고치기: 값'으로 읽히는 버튼이다. 저장 결과는 live 영역으로 알린다. 한글 조합 중 Enter는 저장하지 않는다."
+}

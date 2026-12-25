@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "진행 순서",
+  "summary": "걸리는 시간을 같은 눈금의 막대로 보여 주는 순서 안내.",
+  "use": ["신청부터 완료까지의 절차", "단계마다 걸리는 기간이 다른 일정"],
+  "avoid": ["순서가 없는 장점 나열", "여덟 단계 이상의 긴 절차"],
+  "tags": ["process", "steps", "timeline", "sequence", "duration"],
+  "classes": {
+    "gy-process": "바깥 section",
+    "gy-process-list": "ol. li마다 style=\"--start:앞에서 지난 기간;--span:기간\"을 정수로 준다. 막대 길이가 기간에 정확히 비례하고, --start를 빼면 모두 왼쪽에서 시작한다. li 안에는 gy-process-time, h3, p를 바로 둔다",
+    "gy-process-time": "시점이나 기간",
+    "aria-current=step": "지금 단계 표시",
+    "data-layout": "track(기본, 기간 막대. 여덟 단계까지) | stair(내려가는 계단. 네 단계까지, 기간 비례 없음)"
+  },
+  "a11y": "순서는 ol이 전달한다. 지금 단계는 li에 aria-current=\"step\"을 쓰면 색과 함께 '지금'이라는 글자가 붙는다."
+}

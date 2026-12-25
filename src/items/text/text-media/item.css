@@ -1,0 +1,11 @@
+.gy-text-media:not([data-video]) { color: transparent; filter: var(--_tf, none); background: var(--gy-img) var(--gy-media-pos, center) / cover; background-clip: text; -webkit-background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.gy-text-media[data-pan] { background-size: 135% auto; background-position: 50% 30%; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { html:not([data-motion="off"]) .gy-text-media[data-pan] { animation: gy-text-pan linear both; animation-timeline: view(); } } }
+@keyframes gy-text-pan { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+/* video: the sheet is painted in the page colour and only the letters let the picture through */
+.gy-text-media[data-video] { position: relative; display: grid; isolation: isolate; overflow: clip; background: var(--gy-media-bg, var(--gy-bg)); }
+.gy-text-media[data-video] > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--_tv, brightness(0.72) contrast(1.1)); }
+.gy-text-media[data-video] > :not(video) { position: relative; margin: 0; background: var(--gy-media-bg, var(--gy-bg)); color: light-dark(oklch(0 0 0), oklch(1 0 0)); mix-blend-mode: var(--_tm, lighten); }
+[data-mode="light"] { --_tm: lighten; --_tf: none; --_tv: brightness(0.72) contrast(1.1); } [data-mode="dark"] { --_tm: darken; --_tf: brightness(1.75); --_tv: brightness(1.7); }
+@media (prefers-color-scheme: dark) { :root:not([data-mode]) { --_tm: darken; --_tf: brightness(1.75); --_tv: brightness(1.7); } }
+@media (forced-colors: active) { .gy-text-media:not([data-video]) { color: CanvasText; background: none; } .gy-text-media > video { display: none; } }

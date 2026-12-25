@@ -1,0 +1,18 @@
+<!-- @example 글 아래 반응 -->
+<div class="gy-row" role="group" aria-label="이 글에 반응 남기기" style="--gy-gap:var(--gy-sp-2)">
+  <button type="button" class="gy-reactions" aria-pressed="false" aria-label="좋아요 24명" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"><i class="gy-reactions-art" data-variant="good" aria-hidden="true"></i>24</button>
+  <button type="button" class="gy-reactions" aria-pressed="true" aria-label="사랑해요 11명" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"><i class="gy-reactions-art" data-variant="love" aria-hidden="true"></i>11</button>
+  <button type="button" class="gy-reactions" aria-pressed="false" aria-label="고마워요 6명" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"><i class="gy-reactions-art" data-variant="thanks" aria-hidden="true"></i>6</button>
+  <button type="button" class="gy-reactions" aria-pressed="false" aria-label="확인했어요 38명" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"><i class="gy-reactions-art" data-variant="seen" aria-hidden="true"></i>38</button>
+</div>
+<!-- @example 전체 그림 -->
+<div class="gy-grid" style="--gy-min:6.5rem;--gy-gap:var(--gy-sp-6);--gy-reaction-size:4.5rem">
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="good" aria-hidden="true"></i><figcaption class="gy-small">좋아요</figcaption></figure>
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="love" aria-hidden="true"></i><figcaption class="gy-small">사랑해요</figcaption></figure>
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="laugh" aria-hidden="true"></i><figcaption class="gy-small">웃겨요</figcaption></figure>
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="wow" aria-hidden="true"></i><figcaption class="gy-small">놀라워요</figcaption></figure>
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="sad" aria-hidden="true"></i><figcaption class="gy-small">슬퍼요</figcaption></figure>
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="best" aria-hidden="true"></i><figcaption class="gy-small">최고예요</figcaption></figure>
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="thanks" aria-hidden="true"></i><figcaption class="gy-small">고마워요</figcaption></figure>
+  <figure style="display:grid;justify-items:center;gap:var(--gy-sp-2)"><i class="gy-reactions-art" data-variant="seen" aria-hidden="true"></i><figcaption class="gy-small">확인했어요</figcaption></figure>
+</div>

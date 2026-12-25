@@ -1,0 +1,38 @@
+gy-flashcard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; width: 100%; max-width: var(--gy-flashcard-w, 32rem); }
+gy-flashcard:not([ready]) dt { font-weight: var(--gy-fw-bold); }
+gy-flashcard:not([ready]) dd { margin: 0 0 0.75rem; color: var(--gy-text-2); }
+gy-flashcard[ready] > dl { display: none; }
+.gy-flashcard-head { display: flex; align-items: center; gap: 1rem; font-size: var(--gy-fs-sm); color: var(--gy-text-2); font-variant-numeric: tabular-nums; }
+.gy-flashcard-track { flex: 1; height: 6px; overflow: hidden; border-radius: 6px; background: var(--gy-surface-3); }
+.gy-flashcard-track > i { display: block; height: 100%; border-radius: inherit; background: var(--gy-primary-text); transform: scaleX(var(--_p, 0)); transform-origin: 0 50%; transition: transform var(--gy-dur-3) var(--gy-ease); }
+.gy-flashcard-deck { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); perspective: 1400px; padding-block-end: 1rem; }
+.gy-flashcard-deck::before, .gy-flashcard-deck::after { content: ""; position: absolute; inset: auto 3.5% 0.45rem; height: 3rem; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface-2); }
+.gy-flashcard-deck::before { inset: auto 7% 0; background: var(--gy-surface-3); }
+.gy-flashcard-deck[data-left="1"]::before, .gy-flashcard-deck[data-left="1"]::after, .gy-flashcard-deck[data-left="2"]::before { display: none; }
+.gy-flashcard-card { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-height: 15.5rem; padding: 0; border: 0; border-radius: var(--gy-r-card); background: none; text-align: center; touch-action: pan-y; transform-style: preserve-3d; user-select: none; -webkit-user-select: none; transform: translateX(var(--_x, 0px)) rotate(calc(var(--_x, 0) / 1px * 0.04deg)) rotateY(var(--_r, 0deg)); transform: translateX(var(--_x, 0px)) rotate(var(--_t, 0deg)) rotateY(var(--_r, 0deg)); transition: transform var(--gy-dur-3) var(--gy-ease); }
+.gy-flashcard-card[data-drag] { transition: none; }
+.gy-flashcard-face { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; display: grid; place-content: center; gap: 0.5rem; padding: 2rem 1.5rem; border: var(--gy-border) solid var(--gy-line); border-radius: inherit; background: color-mix(in oklab, var(--gy-surface) 100%, var(--gy-bg)); background: linear-gradient(var(--gy-surface), var(--gy-surface)), var(--gy-bg); box-shadow: var(--gy-shadow-2); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gy-flashcard-face:first-child { font-family: var(--gy-font-display); font-size: var(--gy-fs-2xl); font-weight: var(--gy-fw-display); line-height: 1.35; letter-spacing: -0.03em; text-wrap: balance; }
+.gy-flashcard-face:last-child { transform: rotateY(180deg); font-size: var(--gy-fs-lg); line-height: 1.65; text-wrap: balance; }
+.gy-flashcard-face:last-child small { font-size: var(--gy-fs-sm); color: var(--gy-text-3); }
+.gy-flashcard-verdict { position: absolute; z-index: 2; inset: 1rem 1rem auto auto; padding: 0.35em 0.8em; border-radius: var(--gy-r-sm); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-bold); opacity: var(--_v, 0); pointer-events: none; }
+.gy-flashcard-verdict[data-known="true"] { background: var(--gy-success); color: var(--gy-on-success); }
+.gy-flashcard-verdict[data-known="false"] { inset-inline: 1rem auto; background: var(--gy-danger); color: var(--gy-on-danger); }
+.gy-flashcard-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.gy-flashcard-acts > button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 3rem; padding: 0 1rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); color: var(--gy-text); font-weight: var(--gy-fw-medium); transition: background-color var(--gy-dur-1), opacity var(--gy-dur-2); }
+.gy-flashcard-acts > button:hover { background: var(--gy-surface-2); }
+.gy-flashcard-acts > button[data-main] { border-color: transparent; background: var(--gy-primary); color: var(--gy-on-primary); }
+.gy-flashcard-acts > button[data-main]:hover { background: var(--gy-primary-hover); }
+.gy-flashcard-acts > button:only-child { grid-column: 1 / -1; }
+.gy-flashcard-acts svg { width: 1.15em; height: 1.15em; }
+.gy-flashcard-end { position: relative; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 0.4rem; min-height: 15.5rem; padding: 2rem; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); text-align: center; outline: 0; }
+.gy-flashcard-end strong { font-size: var(--gy-fs-2xl); font-weight: var(--gy-fw-display); letter-spacing: -0.03em; }
+.gy-flashcard-end p { color: var(--gy-text-2); }
+@media print {
+  gy-flashcard > :not(dl) { display: none !important; }
+  gy-flashcard { max-width: none; }
+  gy-flashcard[ready] > dl { display: grid; gap: 0.75rem; }
+  gy-flashcard > dl > div { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; padding-block-end: 0.75rem; border-block-end: 1px solid var(--gy-line); break-inside: avoid; }
+  gy-flashcard[ready] dt { font-weight: var(--gy-fw-bold); }
+  gy-flashcard[ready] dd { margin: 0; }
+}

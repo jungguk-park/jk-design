@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "바닥글",
+  "summary": "화면 폭을 채우는 큰 이름, 링크 묶음, 한 줄 요약 세 가지 배치.",
+  "use": ["모든 페이지의 끝. 사업자 정보와 약관 링크를 담는다"],
+  "avoid": ["위 메뉴와 똑같은 링크만 반복하지 않는다"],
+  "tags": ["footer", "sitemap", "wordmark", "legal"],
+  "classes": {
+    "gy-footer": "footer에 붙인다",
+    "gy-footer-lead": "이름이나 한마디",
+    "gy-footer-nav": "링크 묶음 nav. 안에 h3와 ul을 여러 벌 둔다",
+    "gy-footer-legal": "사업자 정보와 약관",
+    "gy-footer-word": "wordmark의 큰 이름. style=\"--n:글자수\"를 준다(라틴은 0.62로 센다). 라틴 이름은 lang=\"en\"을 함께 준다",
+    "--gy-fit": "큰 이름의 폭 보정. 기본 1. gy-footer에 준다. 명조(--gy-font-serif)로 바꾸면 0.92, 그래도 넘치면 더 줄이고, 남으면 1.05처럼 늘린다. 남는 폭은 좌우로 똑같이 나뉜다",
+    "data-layout": "columns(기본) | wordmark | compact"
+  },
+  "a11y": "nav가 여럿이면 aria-label로 구분한다. 큰 이름은 장식이면 aria-hidden을 쓴다."
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "기기 틀",
+  "summary": "휴대폰, 태블릿, 브라우저, 손목시계 틀 안에 실제 화면이나 이미지를 넣는다. 안쪽의 position: fixed 요소도 틀 안에 머문다.",
+  "use": ["소개 페이지에서 앱 화면을 보여줄 때", "모바일 화면을 데스크톱에서 미리 볼 때"],
+  "avoid": ["실제 앱의 바깥 틀로 쓰지 않는다", "틀만 여러 개 늘어놓아 화면 내용이 읽히지 않을 때"],
+  "tags": ["mockup", "phone", "tablet", "browser", "watch", "frame", "preview"],
+  "classes": {
+    "gy-device-frame": "바깥 틀",
+    "data-device": "phone | tablet | browser | watch | plain(장식 없는 390px 화면)",
+    "gy-device-frame-screen": "필수. 스크롤되는 화면 영역. img나 video 하나만 넣으면 가득 채운다",
+    "gy-device-frame-status": "휴대폰 상태 표시줄. 시간을 적고 aria-hidden",
+    "gy-device-frame-bar": "브라우저 위쪽 줄. 안에 gy-device-frame-url",
+    "--gy-device-w, --gy-device-h": "화면의 너비와 높이",
+    "--gy-device-zoom": "비율을 유지한 채 전체를 축소한다 (예: 0.5)"
+  },
+  "a11y": "장식용 화면이면 figure에 aria-hidden과 inert를 함께 준다. 스크롤해야 볼 수 있는 내용이면 screen에 tabindex=0과 이름을 준다."
+}

@@ -1,0 +1,41 @@
+gy-slot-picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; font-variant-numeric: tabular-nums; }
+gy-slot-picker label { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+gy-slot-picker label > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+gy-slot-picker label:has(> input:focus-visible) { outline: 2px solid var(--gy-focus); outline-offset: 2px; }
+gy-slot-picker label:has(> input:disabled) { cursor: not-allowed; }
+
+.gy-slot-picker-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(4.25rem, 1fr); gap: 0.375rem; overflow-x: auto; scrollbar-width: thin; scroll-padding-inline: 2rem; overscroll-behavior-x: contain; }
+.gy-slot-picker-days > label { display: grid; align-content: start; justify-items: center; gap: 0.15rem; min-height: 5.25rem; padding: 0.6rem 0.25rem 0.5rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); line-height: 1.25; transition: background-color var(--gy-dur-1), border-color var(--gy-dur-1); }
+/* the row scrolls and would clip an outer ring */
+gy-slot-picker .gy-slot-picker-days > label:has(> input:focus-visible) { outline-color: currentColor; outline-offset: -5px; }
+.gy-slot-picker-days span { font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+.gy-slot-picker-days [data-day="0"] > span { color: var(--gy-danger-text); }
+.gy-slot-picker-days [data-day="6"] > span { color: var(--gy-info-text); }
+.gy-slot-picker-days b { position: relative; font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-bold); }
+.gy-slot-picker-days i { font-style: normal; font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); margin-inline-end: 0.3em; }
+.gy-slot-picker-days small { font-size: var(--gy-fs-2xs); color: var(--gy-text-2); white-space: nowrap; }
+.gy-slot-picker-days > label:has(> input:enabled):hover { border-color: var(--gy-primary-text); }
+.gy-slot-picker-days > label:has(> input:checked) { border-color: var(--gy-primary); background: var(--gy-primary); color: var(--gy-on-primary); }
+.gy-slot-picker-days > label:has(> input:checked) > :is(span, small) { color: inherit; }
+.gy-slot-picker-days > label:has(> input:disabled) { border-color: var(--gy-line); background: var(--gy-surface-2); }
+.gy-slot-picker-days > label:has(> input:disabled) > :is(span, b) { color: var(--gy-text-3); font-weight: var(--gy-fw-body); }
+/* the day that holds the chosen time, seen while looking at another day */
+.gy-slot-picker-days > label[data-picked] > b::after { content: ""; position: absolute; top: 0.1rem; right: -0.6rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor; }
+
+gy-slot-picker [data-date] { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+gy-slot-picker [data-date] > legend { float: left; grid-column: 1 / -1; width: 100%; padding: 0; font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); }
+gy-slot-picker [data-date] > p { grid-column: 1 / -1; color: var(--gy-text-2); font-size: var(--gy-fs-sm); }
+.gy-slot-picker-half { grid-column: 1 / -1; font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+.gy-slot-picker-half:not(:nth-child(2)) { margin-top: 0.375rem; }
+gy-slot-picker [data-date] > label { display: grid; place-content: center; justify-items: center; min-height: 3.5rem; padding: 0.35rem 0.5rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); line-height: 1.3; transition: background-color var(--gy-dur-1), border-color var(--gy-dur-1); }
+gy-slot-picker [data-date] time { font-weight: var(--gy-fw-medium); }
+gy-slot-picker [data-date] small { font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+gy-slot-picker [data-date] > label:has(> input:enabled):hover { border-color: var(--gy-primary-text); background: var(--gy-primary-soft); }
+gy-slot-picker [data-date] > label:has(> input:checked) { border-color: var(--gy-primary); background: var(--gy-primary); color: var(--gy-on-primary); }
+gy-slot-picker [data-date] > label:has(> input:checked) small { color: inherit; }
+gy-slot-picker [data-date] > label:has(> input:disabled) { border-color: var(--gy-line); background: var(--gy-surface-2); }
+gy-slot-picker [data-date] > label:has(> input:disabled) time { color: var(--gy-text-3); font-weight: var(--gy-fw-body); text-decoration: line-through; }
+gy-slot-picker:has(> [data-date] input:is(:user-invalid, [aria-invalid="true"])) [data-date] > label:has(> input:enabled) { border-color: var(--gy-danger); }
+.gy-slot-picker-out { font-weight: var(--gy-fw-medium); color: var(--gy-primary-text); }
+.gy-slot-picker-out:empty { display: none; }
+[data-theme="block"] gy-slot-picker label:has(> input:checked) { border-color: var(--gy-line); }

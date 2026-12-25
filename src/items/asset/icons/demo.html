@@ -1,0 +1,70 @@
+<!-- @example 자주 쓰는 아이콘 찾기 -->
+<div class="gy-stack">
+  <label style="display:grid;gap:var(--gy-sp-2);max-width:22rem"><span class="gy-small">이름이나 뜻으로 찾기</span>
+    <input type="search" placeholder="예: 배송, calendar" style="min-height:var(--gy-control-md);padding:0 var(--gy-sp-4);border:var(--gy-border) solid var(--gy-line-2);border-radius:var(--gy-r-control);background:var(--gy-surface);width:100%" oninput="const q=this.value.trim().toLowerCase();for(const li of this.closest('.gy-stack').querySelectorAll('.gy-icons>li'))li.hidden=!li.textContent.toLowerCase().includes(q)"></label>
+  <ul class="gy-icons">
+    <li><gy-icon name="house"></gy-icon><span>집<br><span class="gy-mono gy-subtle">house</span></span></li>
+    <li><gy-icon name="search"></gy-icon><span>검색<br><span class="gy-mono gy-subtle">search</span></span></li>
+    <li><gy-icon name="bell"></gy-icon><span>알림<br><span class="gy-mono gy-subtle">bell</span></span></li>
+    <li><gy-icon name="calendar-days"></gy-icon><span>일정<br><span class="gy-mono gy-subtle">calendar-days</span></span></li>
+    <li><gy-icon name="map-pin"></gy-icon><span>위치<br><span class="gy-mono gy-subtle">map-pin</span></span></li>
+    <li><gy-icon name="truck"></gy-icon><span>배송<br><span class="gy-mono gy-subtle">truck</span></span></li>
+    <li><gy-icon name="package"></gy-icon><span>상자<br><span class="gy-mono gy-subtle">package</span></span></li>
+    <li><gy-icon name="receipt"></gy-icon><span>영수증<br><span class="gy-mono gy-subtle">receipt</span></span></li>
+    <li><gy-icon name="credit-card"></gy-icon><span>카드<br><span class="gy-mono gy-subtle">credit-card</span></span></li>
+    <li><gy-icon name="wallet"></gy-icon><span>지갑<br><span class="gy-mono gy-subtle">wallet</span></span></li>
+    <li><gy-icon name="shopping-basket"></gy-icon><span>장바구니<br><span class="gy-mono gy-subtle">shopping-basket</span></span></li>
+    <li><gy-icon name="store"></gy-icon><span>가게<br><span class="gy-mono gy-subtle">store</span></span></li>
+    <li><gy-icon name="ticket"></gy-icon><span>표<br><span class="gy-mono gy-subtle">ticket</span></span></li>
+    <li><gy-icon name="heart"></gy-icon><span>관심<br><span class="gy-mono gy-subtle">heart</span></span></li>
+    <li><gy-icon name="star"></gy-icon><span>별점<br><span class="gy-mono gy-subtle">star</span></span></li>
+    <li><gy-icon name="message-circle"></gy-icon><span>대화<br><span class="gy-mono gy-subtle">message-circle</span></span></li>
+    <li><gy-icon name="mail"></gy-icon><span>편지<br><span class="gy-mono gy-subtle">mail</span></span></li>
+    <li><gy-icon name="phone"></gy-icon><span>전화<br><span class="gy-mono gy-subtle">phone</span></span></li>
+    <li><gy-icon name="camera"></gy-icon><span>사진<br><span class="gy-mono gy-subtle">camera</span></span></li>
+    <li><gy-icon name="image"></gy-icon><span>그림<br><span class="gy-mono gy-subtle">image</span></span></li>
+    <li><gy-icon name="file-text"></gy-icon><span>문서<br><span class="gy-mono gy-subtle">file-text</span></span></li>
+    <li><gy-icon name="folder"></gy-icon><span>폴더<br><span class="gy-mono gy-subtle">folder</span></span></li>
+    <li><gy-icon name="download"></gy-icon><span>내려받기<br><span class="gy-mono gy-subtle">download</span></span></li>
+    <li><gy-icon name="upload"></gy-icon><span>올리기<br><span class="gy-mono gy-subtle">upload</span></span></li>
+    <li><gy-icon name="share-2"></gy-icon><span>공유<br><span class="gy-mono gy-subtle">share-2</span></span></li>
+    <li><gy-icon name="link"></gy-icon><span>링크<br><span class="gy-mono gy-subtle">link</span></span></li>
+    <li><gy-icon name="lock"></gy-icon><span>잠금<br><span class="gy-mono gy-subtle">lock</span></span></li>
+    <li><gy-icon name="shield-check"></gy-icon><span>보안<br><span class="gy-mono gy-subtle">shield-check</span></span></li>
+    <li><gy-icon name="user"></gy-icon><span>사용자<br><span class="gy-mono gy-subtle">user</span></span></li>
+    <li><gy-icon name="users"></gy-icon><span>모임<br><span class="gy-mono gy-subtle">users</span></span></li>
+    <li><gy-icon name="settings"></gy-icon><span>설정<br><span class="gy-mono gy-subtle">settings</span></span></li>
+    <li><gy-icon name="sliders-horizontal"></gy-icon><span>조건<br><span class="gy-mono gy-subtle">sliders-horizontal</span></span></li>
+    <li><gy-icon name="chart-line"></gy-icon><span>추이<br><span class="gy-mono gy-subtle">chart-line</span></span></li>
+    <li><gy-icon name="chart-pie"></gy-icon><span>비율<br><span class="gy-mono gy-subtle">chart-pie</span></span></li>
+    <li><gy-icon name="book-open"></gy-icon><span>책<br><span class="gy-mono gy-subtle">book-open</span></span></li>
+    <li><gy-icon name="graduation-cap"></gy-icon><span>수업<br><span class="gy-mono gy-subtle">graduation-cap</span></span></li>
+    <li><gy-icon name="pencil"></gy-icon><span>쓰기<br><span class="gy-mono gy-subtle">pencil</span></span></li>
+    <li><gy-icon name="trash-2"></gy-icon><span>삭제<br><span class="gy-mono gy-subtle">trash-2</span></span></li>
+    <li><gy-icon name="clock"></gy-icon><span>시간<br><span class="gy-mono gy-subtle">clock</span></span></li>
+    <li><gy-icon name="sun"></gy-icon><span>낮<br><span class="gy-mono gy-subtle">sun</span></span></li>
+    <li><gy-icon name="moon"></gy-icon><span>밤<br><span class="gy-mono gy-subtle">moon</span></span></li>
+    <li><gy-icon name="cloud-rain"></gy-icon><span>비<br><span class="gy-mono gy-subtle">cloud-rain</span></span></li>
+    <li><gy-icon name="leaf"></gy-icon><span>잎<br><span class="gy-mono gy-subtle">leaf</span></span></li>
+    <li><gy-icon name="coffee"></gy-icon><span>커피<br><span class="gy-mono gy-subtle">coffee</span></span></li>
+    <li><gy-icon name="utensils"></gy-icon><span>식사<br><span class="gy-mono gy-subtle">utensils</span></span></li>
+    <li><gy-icon name="bike"></gy-icon><span>자전거<br><span class="gy-mono gy-subtle">bike</span></span></li>
+    <li><gy-icon name="bus"></gy-icon><span>버스<br><span class="gy-mono gy-subtle">bus</span></span></li>
+    <li><gy-icon name="headphones"></gy-icon><span>듣기<br><span class="gy-mono gy-subtle">headphones</span></span></li>
+  </ul>
+</div>
+<!-- @example 크기 -->
+<div class="gy-row" style="--gy-gap:var(--gy-sp-6);align-items:flex-end">
+  <gy-icon name="truck" data-size="sm"></gy-icon><gy-icon name="truck" data-size="md"></gy-icon><gy-icon name="truck" data-size="lg"></gy-icon><gy-icon name="truck" data-size="xl"></gy-icon>
+</div>
+<!-- @example 선 굵기와 색조 -->
+<div class="gy-row" style="--gy-gap:var(--gy-sp-6);font-size:2rem">
+  <gy-icon name="book-open" style="--gy-icon-stroke:1"></gy-icon><gy-icon name="book-open"></gy-icon><gy-icon name="book-open" style="--gy-icon-stroke:2.5"></gy-icon>
+  <gy-icon name="book-open" data-tone="duo" class="gy-text-accent"></gy-icon><gy-icon name="book-open" data-tone="tile"></gy-icon>
+</div>
+<!-- @example 글자와 나란히 -->
+<ul class="gy-stack" style="--gy-gap:var(--gy-sp-3);list-style:none;padding:0">
+  <li><gy-icon name="map-pin"></gy-icon> 강릉시 창해로 17, 안목해변 정류장에서 걸어서 4분</li>
+  <li><gy-icon name="clock"></gy-icon> 매일 오전 8시부터 저녁 9시, 화요일은 쉽니다</li>
+  <li><gy-icon name="phone"></gy-icon> 단체 예약은 하루 전까지 전화로 받습니다</li>
+</ul>

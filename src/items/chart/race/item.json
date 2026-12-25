@@ -1,0 +1,15 @@
+{
+  "kind": "chart",
+  "title": "막대 레이스",
+  "summary": "순위와 크기가 시간에 따라 바뀌는 모습을 움직임으로 보여 준다. 재생, 멈춤, 시점 이동이 있다.",
+  "use": [ "발표와 이야기 흐름의 한 장면" ],
+  "avoid": [ "값을 꼼꼼히 비교할 때는 line이나 bump" ],
+  "tags": [ "bar chart race", "animated", "ranking", "play" ],
+  "params": {
+    "top": { "type": "number", "default": 8, "min": 3, "max": 12, "step": 1, "desc": "보여 줄 순위 수" },
+    "step": { "type": "number", "default": 1300, "min": 400, "max": 5000, "step": 100, "desc": "한 시점에 머무는 시간(ms)" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "시점 열", "y": "항목 열들" },
+  "a11y": "재생 버튼과 시점 막대를 키보드로 쓴다. table 속성으로 전체 값을 함께 준다.",
+  "reduced": "자동 재생하지 않고 마지막 시점을 보인다"
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "chart",
+  "title": "막대 차트",
+  "summary": "항목별 크기를 비교한다. 여러 계열은 묶음이나 누적으로 그린다.",
+  "use": ["항목 3~20개의 크기를 비교할 때", "값의 0점이 의미 있을 때"],
+  "avoid": ["긴 시계열은 line을 쓴다", "항목 이름이 길면 orient=\"h\"를 쓴다"],
+  "tags": ["bar", "column", "compare", "stacked", "grouped"],
+  "params": {
+    "orient": { "type": "enum", "default": "v", "options": ["v", "h"], "desc": "세로 또는 가로" },
+    "stack": { "type": "bool", "default": false, "desc": "계열을 쌓는다. 칸이 넉넉하면 값을 안에 적고, 합이 모두 100이면 합계를 생략한다" },
+    "sort": { "type": "bool", "default": false, "desc": "큰 값부터 정렬" },
+    "highlight": { "type": "string", "default": "", "desc": "강조할 항목 이름. 나머지는 옅어진다" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "x": "항목 열 이름(생략 시 자동)", "y": "값 열 이름, 쉼표로 여러 개", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "palette": "seq면 나이대, 만족도처럼 순서가 있는 계열을 브랜드 색 한 가지의 옅고 짙은 단계로 칠한다(6단계까지 권장). 다크 모드에서는 짙고 옅음이 반대이니 글에 '짙을수록'이라고 쓰지 않는다. 이름만 다른 계열에는 쓰지 않는다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "limit": "기준선 \"목표: 500; 최대: 900\". 이름은 빈자리에 놓이고, 자리가 없으면 범례로 간다. 가로 막대에서는 선 위쪽에 적는다", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다" },
+  "a11y": "label로 결론을 적는다. 방향키로 막대를 옮겨 다니며 값을 읽을 수 있다."
+}

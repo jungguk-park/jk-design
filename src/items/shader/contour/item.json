@@ -1,0 +1,16 @@
+{
+  "kind": "fx",
+  "title": "결 (등고선)",
+  "summary": "나뭇결과 지형도를 닮은 가는 선이 천천히 흐른다. jk-design의 대표 배경.",
+  "use": ["글자가 위에 올라가는 히어로나 구역 배경", "차분하지만 살아 있는 표면이 필요할 때"],
+  "avoid": ["한 화면에 다른 배경 효과와 함께 쓰지 않는다"],
+  "tags": ["background", "line", "topography", "signature", "calm"],
+  "params": {
+    "speed": { "type": "number", "default": 0.5, "min": 0, "max": 2, "step": 0.05, "desc": "흐르는 속도" },
+    "scale": { "type": "number", "default": 0.7, "min": 0.2, "max": 3, "step": 0.05, "desc": "무늬 크기 (클수록 촘촘)" },
+    "lines": { "type": "number", "default": 9, "min": 2, "max": 30, "step": 1, "desc": "선의 수" },
+    "weight": { "type": "number", "default": 1.1, "min": 0.4, "max": 4, "step": 0.1, "desc": "선 굵기" },
+    "bump": { "type": "number", "default": 0.35, "min": 0, "max": 1.5, "step": 0.05, "desc": "포인터 주변이 솟는 정도" }
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

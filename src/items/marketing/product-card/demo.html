@@ -1,0 +1,44 @@
+<!-- @example 상품 목록 -->
+<div class="gy-grid" style="--gy-min:15rem">
+  <article class="gy-product-card">
+    <div class="gy-product-card-media"><img src="{{media}}/still.webp" alt="햇빛 드는 탁자 위의 청자 항아리와 감" width="1600" height="1000" loading="lazy"><label class="gy-product-card-wish"><input type="checkbox" aria-label="찜하기, 청자 항아리"><gy-icon name="heart"></gy-icon></label></div>
+    <h3><a href="#jar">청자 항아리, 높이 24cm</a></h3>
+    <p class="gy-product-card-price"><em>15%</em><strong>127,500원</strong><del><span class="gy-sr">원래 값 </span>150,000원</del></p>
+    <fieldset class="gy-product-card-options"><legend class="gy-sr">유약 색</legend><label style="--c:var(--gy-c1)"><input type="radio" name="glaze" aria-label="청록" checked></label><label style="--c:var(--gy-c4)"><input type="radio" name="glaze" aria-label="황토"></label><label style="--c:var(--gy-c3)"><input type="radio" name="glaze" aria-label="남색"></label></fieldset>
+    <p class="gy-product-card-note">주문 뒤 빚어 3주 걸립니다</p>
+    <button type="button" class="gy-btn">장바구니에 담기</button>
+  </article>
+  <article class="gy-product-card">
+    <div class="gy-product-card-media"><img src="{{media}}/paper.webp" alt="벽에 겹쳐 건 색색의 종이 부채" width="1600" height="1000" loading="lazy"><label class="gy-product-card-wish"><input type="checkbox" checked aria-label="찜하기, 종이 부채"><gy-icon name="heart"></gy-icon></label></div>
+    <h3><a href="#fan">전주 한지 부채 다섯 개 묶음</a></h3>
+    <p class="gy-product-card-price"><strong>32,000원</strong></p>
+    <p class="gy-product-card-note">내일 도착, 무료 배송</p>
+    <button type="button" class="gy-btn">장바구니에 담기</button>
+  </article>
+  <article class="gy-product-card" data-soldout>
+    <div class="gy-product-card-media"><img src="{{media}}/bloom.webp" alt="종이로 만든 주황빛 연꽃" width="1600" height="1000" loading="lazy"><label class="gy-product-card-wish"><input type="checkbox" aria-label="찜하기, 종이 연꽃"><gy-icon name="heart"></gy-icon></label></div>
+    <h3><a href="#lotus">손으로 접은 종이 연꽃 등</a></h3>
+    <p class="gy-product-card-price"><strong>48,000원</strong></p>
+    <p class="gy-product-card-note">5월 2일에 다시 들어옵니다</p>
+    <button type="button" class="gy-btn">들어오면 알림 받기</button>
+  </article>
+</div>
+<!-- @example 가로 줄 -->
+<div style="max-width:34rem">
+  <article class="gy-product-card" data-layout="row">
+    <div class="gy-product-card-media"><img src="{{media}}/still.webp" alt="햇빛 드는 탁자 위의 청자 항아리와 감" width="1600" height="1000" loading="lazy"></div>
+    <h3><a href="#persimmon">상주 단감 5kg</a></h3>
+    <p class="gy-product-card-price"><em>10%</em><strong>26,100원</strong><del><span class="gy-sr">원래 값 </span>29,000원</del></p>
+    <p class="gy-product-card-note">중간 크기 18~20개</p>
+    <button type="button" class="gy-btn" data-size="sm">담기</button>
+  </article>
+</div>
+<!-- @example 사진 위에 글 -->
+<div style="max-width:26rem">
+  <article class="gy-product-card" data-layout="cover">
+    <div class="gy-product-card-media"><img src="{{media}}/forest.webp" alt="아침 햇살이 드는 숲" width="1600" height="1000" loading="lazy"></div>
+    <h3><a href="#stay">편백숲 오두막 1박</a></h3>
+    <p class="gy-product-card-price"><strong>140,000원</strong></p>
+    <p class="gy-product-card-note">어른 둘, 아침 포함. 평일 기준</p>
+  </article>
+</div>

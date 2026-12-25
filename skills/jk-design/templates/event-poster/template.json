@@ -1,0 +1,7 @@
+{
+  "title": "행사 한 장 페이지",
+  "summary": "동네 축제를 알리고 신청을 받는 한 장짜리 페이지. 연출 하나: 제목 네 글자와 날짜, 장소가 책등이 되어 책장에 꽂히고, 가리키면 한 권씩 뽑혀 나온다. 시간표에서 고른 자리가 신청서로 이어진다. 행사, 책방, 사람 이름은 예시 내용.",
+  "theme": "block",
+  "tags": ["event", "festival", "poster", "typography", "schedule", "map", "form", "validation"],
+  "uses": ["site-header", "event-schedule", "tabs", "contact", "field", "form-summary", "input", "select", "number-input", "checkbox", "faq", "footer"]
+}

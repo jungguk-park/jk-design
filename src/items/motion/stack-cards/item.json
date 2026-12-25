@@ -1,0 +1,58 @@
+{
+  "kind": "behavior",
+  "title": "쌓이는 카드",
+  "summary": "스크롤하면 다음 카드가 앞 카드를 덮고, 덮인 카드는 뒤로 물러난다.",
+  "use": [
+    "서비스 3~6가지를 차례로 읽힐 때",
+    "3단 카드 격자를 대신할 때"
+  ],
+  "avoid": [
+    "화면보다 긴 카드(자동으로 일반 목록이 된다)",
+    "조상에 overflow: hidden이 있는 곳"
+  ],
+  "tags": [
+    "scroll",
+    "sticky",
+    "cards",
+    "stack"
+  ],
+  "params": {
+    "gap": {
+      "type": "number",
+      "default": 14,
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "desc": "쌓일 때 드러나는 윗단 높이(px)"
+    },
+    "scale": {
+      "type": "number",
+      "default": 0.045,
+      "min": 0,
+      "max": 0.12,
+      "step": 0.005,
+      "desc": "한 장 덮일 때마다 줄어드는 비율"
+    },
+    "dim": {
+      "type": "number",
+      "default": 0.35,
+      "min": 0,
+      "max": 0.8,
+      "step": 0.05,
+      "desc": "덮인 카드가 흐려지는 정도"
+    },
+    "top": {
+      "type": "number",
+      "default": 72,
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "desc": "화면 위에서 멈추는 위치(px)"
+    }
+  },
+  "reduced": "쌓이지 않는 일반 목록이 된다.",
+  "a11y": "덮인 카드 안의 링크에 키보드 초점이 가면 그 카드가 다시 위로 온다.",
+  "attrs": {
+    "구조": "자식 하나하나가 카드다. 카드에 불투명한 배경이 있어야 하고, 간격은 부모의 gap으로 준다"
+  }
+}

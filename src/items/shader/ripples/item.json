@@ -1,0 +1,19 @@
+{
+  "kind": "fx",
+  "title": "물결 고리",
+  "summary": "물 위에 떨어진 물방울과 포인터가 고리를 만들고, 고리끼리 부딪쳐 간섭한다. 물결 방정식을 계산한다.",
+  "use": ["차분한 안내, 숙소, 명상, 결제 완료 화면", "포인터 반응이 은근해야 할 때"],
+  "avoid": ["한 화면에 하나만 둔다"],
+  "tags": ["background", "water", "interactive", "simulation", "calm"],
+  "params": {
+    "speed": {"type": "number", "default": 1, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "rain": {"type": "number", "default": 0.45, "min": 0, "max": 1, "step": 0.05, "desc": "저절로 떨어지는 물방울의 잦기"},
+    "touch": {"type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "포인터가 만드는 물결의 세기"},
+    "damp": {"type": "number", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "desc": "물결이 잦아드는 빠르기"},
+    "depth": {"type": "number", "default": 0.6, "min": 0.1, "max": 1.5, "step": 0.05, "desc": "빛이 꺾이는 정도"},
+    "shine": {"type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "수면의 반짝임"}
+  },
+  "touch": "손가락이 지나간 자리에 물결이 생긴다.",
+  "a11y": "그래픽 가속(WebGL2)과 실수 텍스처가 없으면 테마 색 그라데이션만 보인다.",
+  "reduced": "고리 몇 개가 퍼진 한 장면에서 멈춘다."
+}

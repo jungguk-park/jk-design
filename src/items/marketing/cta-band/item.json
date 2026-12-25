@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "마무리 요청",
+  "summary": "페이지 끝에서 한 가지 행동만 청하는 띠. 큰 글자 줄, 색면, 사진 세 가지 배치.",
+  "use": ["소개를 다 읽은 뒤 신청이나 문의로 이어 줄 때"],
+  "avoid": ["한 페이지에 두 번 이상", "서로 다른 버튼 세 개 이상"],
+  "tags": ["cta", "conversion", "banner", "closing"],
+  "classes": {
+    "gy-cta-band": "바깥 section",
+    "gy-cta-band-link": "line에서 줄 전체가 되는 큰 링크",
+    "gy-cta-band-text / -media": "fill, media에서 쓰는 글 묶음과 그림",
+    "data-layout": "line(기본, 큰 글자 링크) | fill(색면) | media(사진과 나란히)"
+  }
+}

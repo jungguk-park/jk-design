@@ -1,0 +1,17 @@
+.gy-textarea {
+  display: block; width: 100%; min-height: calc(var(--gy-lines, 3) * 1.6em + 1.3em + 2 * var(--gy-border)); max-height: var(--gy-max-h, 24rem); padding: 0.65em 0.85em; resize: vertical; field-sizing: content;
+  border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); color: var(--gy-text); font-family: inherit; font-size: var(--gy-fs-sm); line-height: 1.6; word-break: inherit; scrollbar-width: thin; transition: border-color var(--gy-dur-1);
+}
+.gy-textarea::placeholder { color: var(--gy-text-3); opacity: 1; }
+.gy-textarea:hover { border-color: var(--gy-text-2); }
+.gy-textarea:focus { outline: 2px solid var(--gy-focus); outline-offset: -1px; border-color: transparent; }
+.gy-textarea:is(:user-invalid, [aria-invalid="true"]):not(:focus) { border-color: var(--gy-danger); box-shadow: inset 0 0 0 1px var(--gy-danger); }
+.gy-textarea:is(:disabled, :read-only) { background: var(--gy-surface-2); border-color: var(--gy-line); }
+.gy-textarea:disabled { color: var(--gy-text-3); cursor: not-allowed; resize: none; }
+/* composer: text on top, tools underneath, one frame */
+.gy-textarea-box { border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); transition: border-color var(--gy-dur-1); }
+.gy-textarea-box:hover { border-color: var(--gy-text-2); }
+.gy-textarea-box:has(> .gy-textarea:focus) { outline: 2px solid var(--gy-focus); outline-offset: -1px; border-color: transparent; }
+.gy-textarea-box > .gy-textarea { border: 0; background: none; outline: 0; resize: none; }
+.gy-textarea-box > :not(.gy-textarea) { display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.4rem 0.4rem; }
+@media (pointer: coarse) { .gy-textarea { font-size: max(1rem, var(--gy-fs-sm)); } }

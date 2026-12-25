@@ -1,0 +1,13 @@
+{
+  "kind": "element",
+  "title": "시간 선택",
+  "summary": "'오후 3시 반'처럼 적거나 오전/오후, 시, 분 세 줄에서 고른다.",
+  "use": ["방문, 예약, 알림 시각"],
+  "avoid": ["비어 있는 시간대가 몇 개뿐이면 choice-card나 radio로 보여준다", "걸리는 시간(길이)은 gy-number-input"],
+  "tags": ["form", "time", "clock", "schedule"],
+  "attrs": { "data-size": "sm | md(기본) | lg. 옆에 놓는 gy-input, gy-btn과 같은 값을 준다", "input type=time": "min, max, value는 HH:MM. step은 초 단위라 10분이면 600(기본)" },
+  "events": { "gy-change": "시각이 바뀜. detail.value(HH:MM)" },
+  "methods": { "value": "HH:MM으로 읽거나 바꾼다" },
+  "a11y": "아래 방향키로 목록에 들어가 위/아래로 고르고 좌우로 줄을 옮긴다. Enter로 정하고 Esc로 닫는다.",
+  "touch": "칸 높이 44px. 자판 대신 목록이 뜬다."
+}

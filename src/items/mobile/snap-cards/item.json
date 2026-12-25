@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "밀어 보는 카드 줄",
+  "summary": "한 장씩 멈추는 가로 카드 줄. 다음 카드가 살짝 보여 더 있음을 알린다.",
+  "use": ["상품, 이야기처럼 가볍게 훑어보는 3~8장", "모바일 첫 화면의 추천 영역"],
+  "avoid": ["모두 비교해야 하는 내용은 세로 목록으로", "중요한 동작을 마지막 카드에 숨기지 않는다"],
+  "tags": ["carousel", "scroll-snap", "cards", "peek", "horizontal"],
+  "classes": {
+    "gy-snap-cards": "ul에 붙인다. tabindex=0과 aria-label을 준다",
+    "--gy-peek": "다음 카드가 보이는 너비 (기본 1.25rem)",
+    "--gy-card-w": "카드 너비를 직접 정한다",
+    "data-align": "center: 가운데에 멈춘다",
+    "data-depth": "가장자리 카드가 살짝 작아진다",
+    "data-dots": "지원 브라우저(Chrome 135 이상)에서 위치 점을 그린다. li에 data-label",
+    "gy-snap-cards-card": "카드. data-variant=poster면 이미지 위에 글을 얹는다"
+  },
+  "a11y": "줄에 초점을 두고 좌우 화살표로 민다. 카드의 링크로 Tab 이동하면 자동으로 보인다.",
+  "reduced": "data-depth 크기 변화가 없다."
+}

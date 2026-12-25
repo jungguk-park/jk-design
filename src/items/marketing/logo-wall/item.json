@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "함께하는 곳 로고",
+  "summary": "크기와 무게가 다른 로고를 눈에 같은 크기로 보이게 맞춰 한 줄 또는 칸으로 놓는다.",
+  "use": ["거래처, 협력 기관, 후원사를 보여 줄 때"],
+  "avoid": ["허락받지 않은 상표", "로고가 세 개 이하면 문장으로 쓴다"],
+  "tags": ["logos", "clients", "partners", "trust"],
+  "classes": {
+    "gy-logo-wall": "바깥 section. 첫 문단이 설명",
+    "gy-logo-wall-list": "ul. li 안에 svg, img 또는 a를 둔다",
+    "data-layout": "line(기본, 설명 옆에 흐르는 줄) | cells(가는 선으로 나눈 칸)",
+    "--gy-logo": "로고 높이. 기본 1.75rem. 로고마다 style로 --gy-logo를 바꿔 크기를 맞춘다"
+  },
+  "a11y": "img는 기관 이름을 alt로, svg는 role=img와 aria-label로 이름을 준다. 색은 currentColor를 쓴다."
+}

@@ -1,0 +1,43 @@
+.gy-plan-compare { --_pick: var(--gy-primary-soft); width: 100%; border-collapse: collapse; font-size: var(--gy-fs-sm); text-align: left; }
+.gy-plan-compare > caption { text-align: left; padding-bottom: var(--gy-sp-6); font-family: var(--gy-font-display); font-size: var(--gy-fs-2xl); font-weight: var(--gy-fw-display); letter-spacing: var(--gy-tracking-display); }
+.gy-plan-compare :is(th, td) { padding: var(--gy-sp-3) var(--gy-sp-4); font-weight: var(--gy-fw-body); vertical-align: middle; }
+.gy-plan-compare thead { position: sticky; top: var(--gy-compare-top, 0); z-index: 2; background: var(--gy-bg); }
+.gy-plan-compare thead th { font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); vertical-align: bottom; }
+.gy-plan-compare thead small { display: block; font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-body); color: var(--gy-text-2); font-variant-numeric: tabular-nums; }
+.gy-plan-compare tbody td { font-variant-numeric: tabular-nums; }
+.gy-plan-compare td[data-no] { color: var(--gy-text-3); }
+.gy-plan-compare td > gy-icon { color: var(--gy-primary-text); }
+.gy-plan-compare td[data-no] > gy-icon { color: inherit; }
+/* without JavaScript the icon stays empty, so its hidden wording takes its place */
+:root:not(.gy-js) .gy-plan-compare td > gy-icon:empty { display: none; }
+:root:not(.gy-js) .gy-plan-compare td > gy-icon:empty + .gy-sr { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip-path: none !important; }
+.gy-plan-compare th[scope="colgroup"] { padding: var(--gy-sp-8) var(--gy-sp-4) var(--gy-sp-2) 0; font-weight: var(--gy-fw-bold); font-size: var(--gy-fs-lg); }
+.gy-plan-compare tfoot .gy-btn { width: 100%; min-height: 2.75rem; }
+
+@container (min-width: 44rem) {
+  .gy-plan-compare { table-layout: fixed; }
+  .gy-plan-compare thead > tr > :first-child { width: 32%; }
+  .gy-plan-compare thead tr, .gy-plan-compare tbody tr:not(:first-child) { border-bottom: var(--gy-border) solid var(--gy-line); }
+  .gy-plan-compare th[scope="row"] { padding-left: 0; color: var(--gy-text-2); }
+  .gy-plan-compare tfoot td { padding-block: var(--gy-sp-5); }
+  .gy-plan-compare[data-pick="1"] tr > :nth-child(2), .gy-plan-compare[data-pick="2"] tr > :nth-child(3), .gy-plan-compare[data-pick="3"] tr > :nth-child(4), .gy-plan-compare[data-pick="4"] tr > :nth-child(5) { background: var(--_pick); }
+  .gy-plan-compare thead th:nth-child(n) { border-radius: var(--gy-r-md) var(--gy-r-md) 0 0; }
+  .gy-plan-compare tfoot td:nth-child(n) { border-radius: 0 0 var(--gy-r-md) var(--gy-r-md); }
+}
+/* narrow: the row name becomes a line above its values, so nothing scrolls sideways */
+@container (max-width: 43.99rem) {
+  .gy-plan-compare, .gy-plan-compare > :is(thead, tbody, tfoot, caption) { display: block; }
+  .gy-plan-compare tr { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .gy-plan-compare tr > :first-child:is(td) { display: none; }
+  .gy-plan-compare tr > th[scope="row"] { grid-column: 1 / -1; grid-row: 1; padding: var(--gy-sp-3) var(--gy-sp-2) 0; font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+  .gy-plan-compare tbody tr > td { grid-row: 2; }
+  .gy-plan-compare tr:has(> th[scope="row"]) { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-template-columns: repeat(var(--_n, 3), minmax(0, 1fr)); }
+  .gy-plan-compare:has(thead tr > :nth-child(3):last-child) { --_n: 2; }
+  .gy-plan-compare:has(thead tr > :nth-child(5):last-child) { --_n: 4; }
+  .gy-plan-compare :is(th, td) { padding-inline: var(--gy-sp-2); }
+  .gy-plan-compare thead tr { border-bottom: var(--gy-border) solid var(--gy-line-2); }
+  .gy-plan-compare thead th { align-self: end; font-size: var(--gy-fs-sm); }
+  .gy-plan-compare tbody tr:not(:first-child) { border-bottom: var(--gy-border) solid var(--gy-line); }
+  .gy-plan-compare tbody td { padding-top: var(--gy-sp-1); font-weight: var(--gy-fw-medium); }
+  .gy-plan-compare tfoot .gy-btn { padding-inline: var(--gy-sp-1); font-size: var(--gy-fs-xs); }
+}

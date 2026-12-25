@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "한지",
+  "summary": "닥나무 섬유가 엉킨 종이에 옆에서 빛이 든다. 창살이나 나뭇가지 그림자를 얹을 수 있다. jk-design의 대표 바탕.",
+  "use": ["긴 글, 보고서, 초대장의 바탕", "전통 공예, 서점, 찻집"],
+  "avoid": ["이미 질감이 있는 사진과 겹치지 않는다"],
+  "tags": ["background", "paper", "texture", "signature", "korean", "calm"],
+  "params": {
+    "speed": {"type": "number", "default": 0.6, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "fiber": {"type": "number", "default": 0.6, "min": 0, "max": 1.2, "step": 0.05, "desc": "섬유가 보이는 정도"},
+    "relief": {"type": "number", "default": 0.5, "min": 0, "max": 1.2, "step": 0.05, "desc": "종이의 우둘투둘함"},
+    "shadow": {"type": "enum", "default": "branch", "options": ["branch", "lattice", "none"], "desc": "branch 나뭇가지, lattice 문살, none 없음"},
+    "shade": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "그림자의 짙기"},
+    "fleck": {"type": "number", "default": 0.4, "min": 0, "max": 1, "step": 0.05, "desc": "섞인 닥 껍질과 꽃잎 조각"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

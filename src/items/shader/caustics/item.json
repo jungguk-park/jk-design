@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "물빛",
+  "summary": "얕은 물 바닥에 어른거리는 빛의 그물. 물결이 빛을 모으는 정도를 굴절식으로 계산한다.",
+  "use": ["수영장, 숙소, 화장품, 여름 안내", "맑고 시원한 바탕이 필요할 때"],
+  "avoid": ["빛이 강한 설정에서 가는 글자를 올리지 않는다"],
+  "tags": ["background", "water", "light", "calm", "summer"],
+  "params": {
+    "speed": {"type": "number", "default": 0.8, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "scale": {"type": "number", "default": 2.1, "min": 0.5, "max": 4, "step": 0.05, "desc": "물결 크기 (클수록 촘촘)"},
+    "depth": {"type": "number", "default": 0.6, "min": 0.1, "max": 1.5, "step": 0.05, "desc": "물의 깊이 (빛줄이 가늘고 또렷해진다)"},
+    "light": {"type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "빛의 세기"},
+    "split": {"type": "number", "default": 0.4, "min": 0, "max": 1, "step": 0.05, "desc": "빛줄 가장자리의 색 번짐"},
+    "bump": {"type": "number", "default": 0.4, "min": 0, "max": 1, "step": 0.05, "desc": "포인터가 만드는 물결"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

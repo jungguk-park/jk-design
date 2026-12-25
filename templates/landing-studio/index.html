@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko" data-theme="gyeol">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>보름가마, 여주에서 달항아리를 빚습니다</title>
+  <meta name="description" content="사발 둘을 맞붙여 달항아리를 빚는 여주 강천의 도예 공방. 물레 수업과 가마 여는 날을 예약합니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/marketing.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    :root { --gy-font-display: var(--gy-font-serif); --gy-fw-display: 560; --gy-tracking-display: -0.045em; --gy-container: 80rem; }
+
+    /* 첫 화면: 항아리가 방 하나를 다 쓴다 */
+    .hero { display: grid; }
+    .hero gy-fx { height: 27rem; }
+    .hero-text { padding-block: var(--gy-sp-8) var(--gy-sp-10); display: grid; gap: var(--gy-sp-5); justify-items: start; }
+    .hero h1 { font-size: var(--gy-fs-5xl); line-height: 1.14; }
+    .hero-text > p { max-width: 25em; color: var(--gy-text-2); }
+    .glaze { padding-top: var(--gy-sp-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--gy-sp-2) var(--gy-sp-4); font-size: var(--gy-fs-sm); }
+    @container (min-width: 72rem) {
+      .hero { min-height: min(100svh - 4rem, 52rem); align-content: end; }
+      .hero gy-fx { position: absolute; inset: 0; height: 100%; z-index: -1; }
+      .hero-text { padding-block: var(--gy-sp-16); max-width: none; }
+      .glaze { position: absolute; left: 0; right: 0; bottom: var(--gy-sp-5); justify-content: flex-end; pointer-events: none; }
+      .glaze > * { pointer-events: auto; }
+    }
+    @container (min-width: 48rem) and (max-width: 71.99rem) { .hero gy-fx { height: 36rem; } }
+    /* 아주 넓은 화면에서 창 밖의 빛이 왼쪽 끝에 새어 드는 것을 잘라 낸다 */
+    @container (min-width: 96rem) { .hero gy-fx { transform: scale(1.18); transform-origin: 100% 100%; } }
+
+    /* 도면 */
+    .drawing { --gy-cols: 7fr 5fr; }
+    .drawing svg { width: 100%; fill: none; stroke-linejoin: round; overflow: visible; }
+    .drawing .guide { stroke: var(--gy-text-3); stroke-width: 1.5; stroke-dasharray: 3 7; }
+    .drawing .wall { stroke: var(--gy-text); stroke-width: 2; fill: color-mix(in oklab, var(--gy-text) 18%, transparent); }
+    .drawing .line { stroke: var(--gy-text); stroke-width: 3; }
+    .drawing :is(.thin, .dim) { stroke: var(--gy-text-3); stroke-width: 1.5; }
+    .drawing .mark { stroke: var(--gy-accent); stroke-width: 3; }
+    .drawing text { fill: var(--gy-text-2); font: 400 20px var(--gy-font-body); }
+    .drawing .hot { fill: var(--gy-accent-text); font-weight: 650; }
+    .notes { display: grid; gap: var(--gy-sp-5); margin-top: var(--gy-sp-8); }
+    .notes div { padding-top: var(--gy-sp-4); border-top: var(--gy-border) solid var(--gy-line); }
+    .notes dt { font-weight: var(--gy-fw-bold); }
+    .notes dd { margin: var(--gy-sp-1) 0 0; color: var(--gy-text-2); }
+
+    @container (max-width: 40rem) { .drawing text { font-size: 28px; } }
+
+    /* 선반: 여섯 점을 같은 축척으로 세운다 */
+    .shelf-wrap { background: var(--gy-surface-2); padding-block: var(--gy-section); container-type: inline-size; }
+    .shelf-head { display: grid; gap: var(--gy-sp-3); margin-bottom: var(--gy-sp-10); }
+    .shelf-head p { color: var(--gy-text-2); max-width: 32em; }
+    .shelf { --cm: clamp(0.26rem, 0.415cqi, 0.375rem); list-style: none; margin: 0; padding: 0 max(var(--gy-gutter), (100cqi - var(--gy-container)) / 2) var(--gy-sp-4); display: grid; grid-auto-flow: column; grid-template-rows: auto repeat(5, auto); column-gap: var(--gy-sp-8); justify-content: start; }
+    .shelf li { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; justify-items: start; width: max(9rem, var(--w) * var(--cm)); font-size: var(--gy-fs-sm); }
+    .shelf svg { align-self: end; width: calc(var(--w) * var(--cm)); overflow: visible; }
+    .shelf h3 { position: relative; width: 100%; padding-top: var(--gy-sp-5); font-size: var(--gy-fs-lg); }
+    .shelf h3::before { content: ""; position: absolute; inset: 0 calc(var(--gy-sp-8) * -1) auto 0; height: 2px; background: var(--gy-text); }
+    .shelf li:last-child h3::before { right: 0; }
+    .shelf li p { margin-top: var(--gy-sp-2); color: var(--gy-text-2); }
+    .shelf li .price { color: var(--gy-text); font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); font-variant-numeric: tabular-nums; }
+    .shelf .gy-btn, .shelf .state { margin-top: var(--gy-sp-3); }
+    .shelf .state { min-height: var(--gy-control-sm); display: flex; align-items: center; color: var(--gy-text-3); }
+    .shelf [data-sold] svg { opacity: 0.42; }
+    .shelf .moon { fill: color-mix(in oklab, white 93%, var(--gy-fx-4)); }
+    .shelf .cel { fill: color-mix(in oklab, var(--gy-fx-1) 52%, white); }
+    .shelf .iron { fill: color-mix(in oklab, var(--gy-fx-3) 16%, black); }
+    .shelf .seam { fill: none; stroke: black; stroke-opacity: 0.09; stroke-width: 3; }
+
+    /* 도공의 말 */
+    .maker { display: grid; }
+    .maker img { width: 100%; height: 100%; min-height: 20rem; object-fit: cover; object-position: 38% 50%; }
+    .maker blockquote { margin: 0; padding: var(--gy-sp-10) var(--gy-gutter); display: grid; gap: var(--gy-sp-5); align-content: end; background: var(--gy-surface-3); }
+    .maker blockquote > p { font-family: var(--gy-font-serif); font-size: var(--gy-fs-2xl); line-height: 1.55; letter-spacing: -0.03em; max-width: 15em; text-wrap: balance; }
+    .maker footer { font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    @container (min-width: 56rem) { .maker { grid-template-columns: 7fr 5fr; height: 38rem; } .maker > * { min-height: 0; } .maker figure { min-height: 0; } .maker blockquote { padding: var(--gy-sp-16); } }
+
+    /* 예약 */
+    .book { --gy-cols: 4fr 7fr; align-items: start; }
+    .slip { margin-top: var(--gy-sp-8); padding: var(--gy-pad-card); background: var(--gy-surface); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); }
+    .slip h3 { margin-bottom: var(--gy-sp-3); }
+    .pair { display: grid; gap: var(--gy-sp-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+    @container (min-width: 56rem) { .book > :first-child { position: sticky; top: 6rem; } }
+
+    /* 오시는 길 */
+    .visit { --gy-cols: 5fr 7fr; align-items: end; }
+    .days { list-style: none; margin: var(--gy-sp-8) 0; padding: 0; }
+    .days li { display: flex; justify-content: space-between; gap: var(--gy-sp-4); padding-block: var(--gy-sp-3); border-top: var(--gy-border) solid var(--gy-line); }
+    .days span { color: var(--gy-text-2); }
+
+    .gy-footer { --gy-fit: 0.92; } .gy-footer-word { margin-left: 0; } /* 명조는 글자 폭이 넓고 왼쪽 끝까지 찬다 */
+  </style>
+</head>
+<body>
+  <header class="gy-site-header" id="top">
+    <div class="gy-site-header-in">
+      <a class="gy-site-header-brand" href="#top">보름가마</a>
+      <nav class="gy-site-header-nav" id="site-nav" popover aria-label="주 메뉴" onclick="if(event.target.closest('a')&&this.matches(':popover-open'))this.hidePopover()">
+        <ul><li><a href="#why">달항아리</a></li><li><a href="#works">이번 가마</a></li><li><a href="#days">만드는 날들</a></li><li><a href="#visit">오시는 길</a></li></ul>
+      </nav>
+      <div class="gy-site-header-actions">
+        <a href="#reserve" class="gy-btn" data-variant="primary">자리 예약</a>
+        <button type="button" class="gy-site-header-toggle" popovertarget="site-nav" aria-label="메뉴"><gy-icon name="menu"></gy-icon></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="gy-stage hero" aria-label="보름가마 소개">
+      <gy-fx name="moon-jar" id="jar" x="0.95"></gy-fx>
+      <div class="gy-container glaze" id="glaze" hidden>
+        <span id="glaze-l">유약 바꿔 입히기</span>
+        <gy-segmented aria-labelledby="glaze-l">
+          <label><input type="radio" name="glaze" value="moon" checked><span>백자</span></label>
+          <label><input type="radio" name="glaze" value="celadon"><span>청자</span></label>
+          <label><input type="radio" name="glaze" value="iron"><span>흑유</span></label>
+        </gy-segmented>
+      </div>
+      <div class="gy-container hero-text">
+        <h1>사발 둘을 맞붙여<br>달 하나를 빚습니다</h1>
+        <p>여주 강천 남한강 가의 작은 가마입니다. 물레로 큰 사발 두 개를 따로 빚어 입을 맞대고, 소나무 장작으로 서른 시간을 굽습니다.</p>
+        <div class="gy-row">
+          <a href="#reserve" class="gy-btn" data-variant="primary" data-size="lg">물레 자리 예약하기</a>
+          <a href="#works" class="gy-btn" data-size="lg">이번 가마 여섯 점 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gy-section" id="why">
+      <div class="gy-container gy-split drawing">
+        <figure><svg viewBox="0 0 700 640" role="img" aria-label="높이 45.2cm, 지름 44.6cm 달항아리의 단면 도면. 왼쪽은 벽 두께, 오른쪽은 겉모습이다. 점선으로 그린 원보다 오른쪽 어깨가 1.7cm 안으로 들어가 있다" data-gy-path-draw="duration: 1800; stagger: 160">
+          <circle class="guide" data-static cx="350" cy="329" r="245"/>
+          <path class="guide" data-static d="M350 52V591"/>
+          <path class="wall" d="M239.1 78.0L241.1 94.5C234.4 98.8 213.5 110.6 201.1 120.5C188.6 130.4 176.9 141.8 166.5 154.0C156.1 166.2 146.7 179.8 138.8 193.8C130.8 207.9 124.1 223.1 118.8 238.5C113.6 253.9 109.8 270.1 107.3 286.2C104.7 302.4 102.7 319.1 103.4 335.4C104.1 351.8 107.6 368.3 111.5 384.2C115.5 400.1 120.4 416.0 126.9 430.8C133.4 445.7 141.5 460.2 150.6 473.5C159.7 486.8 170.2 499.4 181.6 510.6C193.0 521.8 205.6 532.1 218.8 540.9C232.0 549.6 253.9 559.4 260.9 563.1L261.9 575.2L272.9 575.2L276.9 561.2L350.0 561.2L350.0 545.2L281.0 545.2C272.6 544.5 245.1 546.6 230.3 540.9C215.6 535.1 204.1 521.8 192.5 510.6C181.0 499.4 170.3 486.8 161.0 473.5C151.7 460.2 143.6 445.7 136.9 430.8C130.2 416.0 125.1 400.1 121.1 384.2C117.0 368.3 113.4 351.8 112.6 335.4C111.8 319.1 113.7 302.4 116.2 286.2C118.7 270.1 122.3 253.9 127.5 238.5C132.7 223.1 139.4 207.9 147.3 193.8C155.2 179.8 164.5 166.2 174.9 154.0C185.2 141.8 196.9 130.4 209.3 120.5C221.8 110.6 242.7 98.8 249.3 94.5L248.1 78.0Z"/>
+          <path class="line" d="M350.0 78.0L460.9 78.0L455.5 94.5C460.7 98.8 477.0 110.6 486.9 120.5C496.7 130.4 504.5 141.8 514.8 154.0C525.1 166.2 538.1 179.8 548.7 193.8C559.3 207.9 570.5 223.1 578.3 238.5C586.0 253.9 591.1 270.1 595.1 286.2C599.1 302.4 602.3 319.1 602.5 335.4C602.7 351.8 600.0 368.3 596.2 384.2C592.3 400.1 586.6 416.0 579.4 430.8C572.1 445.7 562.6 460.2 552.7 473.5C542.7 486.8 531.3 499.4 519.5 510.6C507.6 521.8 494.8 532.1 481.4 540.9C468.0 549.6 446.2 559.4 439.1 563.1L438.1 575.2L350.0 575.2"/>
+          <path class="thin" d="M350 324Q480 340 603 324"/>
+          <path class="dim" d="M46 78H74M46 575H74M60 78V575M105 601V625M595 601V625M105 613H595M241 36V56M459 36V56M241 46H459"/>
+          <path class="mark" d="M520 152L578 113"/>
+          <g data-static><text x="350" y="34" text-anchor="middle">입 19.8</text><text x="350" y="637" text-anchor="middle">지름 44.6</text><text transform="translate(38 327) rotate(-90)" text-anchor="middle">높이 45.2</text><text class="hot" x="582" y="109">1.7cm</text></g>
+        </svg></figure>
+        <div>
+          <h2>완전히 둥근 달항아리는 없습니다</h2>
+          <p class="gy-muted" style="margin-top:var(--gy-sp-4)">지난가을에 구운 41-1번을 재서 그렸습니다. 점선은 컴퍼스로 그은 원이고, 실선이 항아리입니다. 벌어진 틈만큼이 흙과 불과 손이 한 일입니다.</p>
+          <dl class="notes">
+            <div><dt>허리에 남은 이음매</dt><dd>이만한 크기는 한 번에 빚으면 주저앉습니다. 위아래를 따로 빚어 반쯤 말린 뒤 맞붙입니다.</dd></div>
+            <div><dt>내려앉은 어깨</dt><dd>1,280도에서 흙이 물러지면 무거운 쪽이 먼저 기웁니다. 이 항아리는 오른쪽 어깨가 1.7cm 안으로 들어갔습니다. 어느 쪽일지는 가마를 열어야 압니다.</dd></div>
+            <div><dt>입보다 좁은 굽</dt><dd>굽이 좁아서 바닥에서 떠 보입니다. 옛 항아리에서 배운 비례입니다.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf-wrap" id="works" aria-labelledby="works-h">
+      <div class="gy-container shelf-head">
+        <h2 id="works-h">마흔한 번째 가마에서<br>여섯 점이 나왔습니다</h2>
+        <p>열한 점을 넣어 여섯 점을 남겼습니다. 치수는 높이와 지름이고, 크기를 견주어 볼 수 있게 같은 축척으로 세웠습니다. 값에는 오동나무 상자가 들어 있습니다.</p>
+      </div>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><radialGradient id="lit" cx=".3" cy=".26" r=".85"><stop offset="0" stop-color="white" stop-opacity=".5"/><stop offset=".3" stop-color="white" stop-opacity="0"/><stop offset=".62" stop-color="black" stop-opacity=".12"/><stop offset="1" stop-color="black" stop-opacity=".46"/></radialGradient></defs></svg>
+      <div class="gy-scroll-x" tabindex="0" role="region" aria-label="이번 가마 작품 여섯 점">
+        <ul class="shelf">
+          <li style="--w:46.2">
+            <svg viewBox="0 0 462 452" role="img" aria-label="달항아리 큰 것의 실루엣, 높이 45.2cm"><path class="moon" d="M130.5 1.5Q231.0 -1.5 331.5 1.5L331.0 15.0C337.3 18.9 357.2 29.6 369.1 38.6C380.9 47.7 392.5 58.0 402.3 69.1C412.1 80.2 420.9 92.5 427.9 105.3C434.9 118.1 440.3 131.9 444.5 145.9C448.7 159.9 451.2 174.6 453.1 189.3C454.9 204.0 456.4 219.2 455.6 234.0C454.7 248.9 451.5 263.9 447.9 278.4C444.2 292.9 439.7 307.2 433.8 320.8C427.9 334.3 420.6 347.4 412.3 359.5C404.0 371.6 394.4 383.1 384.1 393.3C373.8 403.5 362.3 412.8 350.3 420.8C338.2 428.7 318.4 437.6 312.0 441.0L311.0 452.0L151.0 452.0L150.1 441.0C143.8 437.6 124.1 428.7 112.4 420.8C100.6 412.8 89.5 403.5 79.5 393.3C69.5 383.1 60.5 371.6 52.4 359.5C44.4 347.4 37.2 334.3 31.1 320.8C25.1 307.2 20.1 292.9 16.2 278.4C12.2 263.9 8.5 248.9 7.6 234.0C6.7 219.2 8.3 204.0 10.5 189.3C12.7 174.6 16.1 159.9 20.9 145.9C25.6 131.9 31.8 118.1 39.0 105.3C46.2 92.5 54.8 80.2 64.2 69.1C73.6 58.0 84.3 47.7 95.6 38.6C106.9 29.6 125.9 18.9 132.0 15.0Z"/><path fill="url(#lit)" d="M130.5 1.5Q231.0 -1.5 331.5 1.5L331.0 15.0C337.3 18.9 357.2 29.6 369.1 38.6C380.9 47.7 392.5 58.0 402.3 69.1C412.1 80.2 420.9 92.5 427.9 105.3C434.9 118.1 440.3 131.9 444.5 145.9C448.7 159.9 451.2 174.6 453.1 189.3C454.9 204.0 456.4 219.2 455.6 234.0C454.7 248.9 451.5 263.9 447.9 278.4C444.2 292.9 439.7 307.2 433.8 320.8C427.9 334.3 420.6 347.4 412.3 359.5C404.0 371.6 394.4 383.1 384.1 393.3C373.8 403.5 362.3 412.8 350.3 420.8C338.2 428.7 318.4 437.6 312.0 441.0L311.0 452.0L151.0 452.0L150.1 441.0C143.8 437.6 124.1 428.7 112.4 420.8C100.6 412.8 89.5 403.5 79.5 393.3C69.5 383.1 60.5 371.6 52.4 359.5C44.4 347.4 37.2 334.3 31.1 320.8C25.1 307.2 20.1 292.9 16.2 278.4C12.2 263.9 8.5 248.9 7.6 234.0C6.7 219.2 8.3 204.0 10.5 189.3C12.7 174.6 16.1 159.9 20.9 145.9C25.6 131.9 31.8 118.1 39.0 105.3C46.2 92.5 54.8 80.2 64.2 69.1C73.6 58.0 84.3 47.7 95.6 38.6C106.9 29.6 125.9 18.9 132.0 15.0Z"/><path class="seam" d="M28 224q203 23 407 0"/></svg>
+            <h3>달항아리 큰 것</h3>
+            <p class="size">백자, 45.2 × 44.6cm</p>
+            <p>나무 재 유약을 두 번 입혔습니다.</p>
+            <p class="price">2,800,000원</p>
+            <a class="gy-btn" data-size="sm" href="tel:031-000-0000">전화로 맡아 두기</a>
+          </li>
+          <li style="--w:34.6" data-sold>
+            <svg viewBox="0 0 346 324" role="img" aria-label="달항아리의 실루엣, 높이 32.4cm"><path class="moon" d="M98.5 1.5Q173.0 -1.5 247.5 1.5L245.6 15.0C249.9 17.7 263.6 25.1 271.5 31.4C279.4 37.6 286.6 44.8 293.1 52.5C299.7 60.2 305.5 68.7 310.7 77.6C316.0 86.5 320.8 96.0 324.7 105.7C328.7 115.4 331.9 125.7 334.2 135.9C336.6 146.1 338.9 156.6 338.8 167.0C338.7 177.4 336.1 188.0 333.6 198.1C331.1 208.2 327.9 218.3 323.7 227.8C319.4 237.3 314.1 246.6 308.1 255.1C302.1 263.6 295.2 271.7 287.7 279.0C280.1 286.2 271.7 292.8 263.0 298.5C254.2 304.2 239.7 310.6 235.0 313.0L234.0 324.0L112.0 324.0L111.0 313.0C106.3 310.6 91.8 304.2 83.0 298.5C74.2 292.8 65.9 286.2 58.3 279.0C50.7 271.7 43.7 263.6 37.6 255.1C31.4 246.6 26.0 237.3 21.4 227.8C16.9 218.3 13.4 208.2 10.3 198.1C7.3 188.0 4.1 177.4 3.4 167.0C2.6 156.6 4.1 146.1 5.9 135.9C7.7 125.7 10.3 115.4 14.1 105.7C17.9 96.0 23.0 86.5 28.8 77.6C34.5 68.7 41.4 60.2 48.7 52.5C56.0 44.8 64.1 37.6 72.7 31.4C81.2 25.1 95.3 17.7 99.9 15.0Z"/><path fill="url(#lit)" d="M98.5 1.5Q173.0 -1.5 247.5 1.5L245.6 15.0C249.9 17.7 263.6 25.1 271.5 31.4C279.4 37.6 286.6 44.8 293.1 52.5C299.7 60.2 305.5 68.7 310.7 77.6C316.0 86.5 320.8 96.0 324.7 105.7C328.7 115.4 331.9 125.7 334.2 135.9C336.6 146.1 338.9 156.6 338.8 167.0C338.7 177.4 336.1 188.0 333.6 198.1C331.1 208.2 327.9 218.3 323.7 227.8C319.4 237.3 314.1 246.6 308.1 255.1C302.1 263.6 295.2 271.7 287.7 279.0C280.1 286.2 271.7 292.8 263.0 298.5C254.2 304.2 239.7 310.6 235.0 313.0L234.0 324.0L112.0 324.0L111.0 313.0C106.3 310.6 91.8 304.2 83.0 298.5C74.2 292.8 65.9 286.2 58.3 279.0C50.7 271.7 43.7 263.6 37.6 255.1C31.4 246.6 26.0 237.3 21.4 227.8C16.9 218.3 13.4 208.2 10.3 198.1C7.3 188.0 4.1 177.4 3.4 167.0C2.6 156.6 4.1 146.1 5.9 135.9C7.7 125.7 10.3 115.4 14.1 105.7C17.9 96.0 23.0 86.5 28.8 77.6C34.5 68.7 41.4 60.2 48.7 52.5C56.0 44.8 64.1 37.6 72.7 31.4C81.2 25.1 95.3 17.7 99.9 15.0Z"/><path class="seam" d="M21 161q152 17 304 0"/></svg>
+            <h3>달항아리</h3>
+            <p class="size">백자, 32.4 × 33.0cm</p>
+            <p>허리에 분홍빛 불자국이 남았습니다.</p>
+            <p class="price">1,250,000원</p>
+            <p class="state">팔렸습니다</p>
+          </li>
+          <li style="--w:32.8">
+            <svg viewBox="0 0 328 276" role="img" aria-label="주저앉은 달의 실루엣, 높이 27.6cm"><path class="moon" d="M92.5 1.5Q164.0 -1.5 235.5 1.5L230.8 15.0C234.1 17.3 244.1 23.5 250.5 28.7C256.9 33.9 262.7 39.8 269.4 46.2C276.1 52.6 284.2 59.6 290.6 67.0C297.1 74.3 303.6 82.2 308.1 90.2C312.6 98.3 315.4 106.7 317.6 115.2C319.9 123.6 321.8 132.3 321.6 141.0C321.4 149.6 318.8 158.5 316.5 167.0C314.1 175.5 311.4 184.0 307.6 192.0C303.8 200.0 299.0 207.8 293.6 215.0C288.2 222.3 281.9 229.2 275.1 235.4C268.2 241.5 260.6 247.3 252.6 252.2C244.6 257.1 231.3 262.9 227.0 265.0L226.0 276.0L102.0 276.0L100.9 265.0C96.6 262.9 83.2 257.1 75.0 252.2C66.9 247.3 59.0 241.5 51.8 235.4C44.6 229.2 37.7 222.3 31.7 215.0C25.6 207.8 20.0 200.0 15.5 192.0C11.1 184.0 7.5 175.5 4.9 167.0C2.2 158.5 -0.4 149.6 -0.5 141.0C-0.5 132.3 2.2 123.6 4.7 115.2C7.2 106.7 10.4 98.3 14.5 90.2C18.5 82.2 23.4 74.3 28.9 67.0C34.3 59.6 40.5 52.6 47.2 46.2C53.9 39.8 61.2 33.9 69.0 28.7C76.8 23.5 89.8 17.3 94.0 15.0Z"/><path fill="url(#lit)" d="M92.5 1.5Q164.0 -1.5 235.5 1.5L230.8 15.0C234.1 17.3 244.1 23.5 250.5 28.7C256.9 33.9 262.7 39.8 269.4 46.2C276.1 52.6 284.2 59.6 290.6 67.0C297.1 74.3 303.6 82.2 308.1 90.2C312.6 98.3 315.4 106.7 317.6 115.2C319.9 123.6 321.8 132.3 321.6 141.0C321.4 149.6 318.8 158.5 316.5 167.0C314.1 175.5 311.4 184.0 307.6 192.0C303.8 200.0 299.0 207.8 293.6 215.0C288.2 222.3 281.9 229.2 275.1 235.4C268.2 241.5 260.6 247.3 252.6 252.2C244.6 257.1 231.3 262.9 227.0 265.0L226.0 276.0L102.0 276.0L100.9 265.0C96.6 262.9 83.2 257.1 75.0 252.2C66.9 247.3 59.0 241.5 51.8 235.4C44.6 229.2 37.7 222.3 31.7 215.0C25.6 207.8 20.0 200.0 15.5 192.0C11.1 184.0 7.5 175.5 4.9 167.0C2.2 158.5 -0.4 149.6 -0.5 141.0C-0.5 132.3 2.2 123.6 4.7 115.2C7.2 106.7 10.4 98.3 14.5 90.2C18.5 82.2 23.4 74.3 28.9 67.0C34.3 59.6 40.5 52.6 47.2 46.2C53.9 39.8 61.2 33.9 69.0 28.7C76.8 23.5 89.8 17.3 94.0 15.0Z"/><path class="seam" d="M20 138q144 16 289 0"/></svg>
+            <h3>주저앉은 달</h3>
+            <p class="size">백자, 27.6 × 31.2cm</p>
+            <p>오른쪽 어깨가 손가락 한 마디만큼 내려왔습니다.</p>
+            <p class="price">780,000원</p>
+            <a class="gy-btn" data-size="sm" href="tel:031-000-0000">전화로 맡아 두기</a>
+          </li>
+          <li style="--w:23.6">
+            <svg viewBox="0 0 236 218" role="img" aria-label="푸른 달의 실루엣, 높이 21.8cm"><path class="cel" d="M69.5 1.5Q118.0 -1.5 166.5 1.5L165.0 15.0C168.1 16.7 177.5 21.3 183.3 25.2C189.1 29.1 194.6 33.6 199.6 38.4C204.7 43.3 209.5 48.7 213.5 54.3C217.5 59.9 221.1 65.9 223.8 72.1C226.4 78.3 227.9 84.8 229.1 91.3C230.4 97.8 231.8 104.5 231.3 111.2C230.8 117.9 228.1 124.8 226.1 131.4C224.2 138.0 222.2 144.6 219.3 150.8C216.5 157.0 213.1 163.1 209.1 168.7C205.2 174.3 200.7 179.6 195.7 184.4C190.8 189.1 185.3 193.5 179.5 197.3C173.7 201.1 164.1 205.4 161.0 207.0L160.0 218.0L76.0 218.0L75.0 207.0C71.9 205.4 62.3 201.1 56.5 197.3C50.7 193.5 45.2 189.1 40.3 184.4C35.3 179.6 30.8 174.3 26.9 168.7C23.0 163.1 19.6 157.0 16.8 150.8C14.1 144.6 12.3 138.0 10.6 131.4C9.0 124.8 6.9 117.9 7.0 111.2C7.0 104.5 9.3 97.8 11.0 91.3C12.7 84.8 14.6 78.3 17.2 72.1C19.7 65.9 22.7 59.9 26.2 54.3C29.7 48.7 33.7 43.3 38.2 38.4C42.7 33.6 47.8 29.1 53.3 25.2C58.7 21.3 68.1 16.7 71.1 15.0Z"/><path fill="url(#lit)" d="M69.5 1.5Q118.0 -1.5 166.5 1.5L165.0 15.0C168.1 16.7 177.5 21.3 183.3 25.2C189.1 29.1 194.6 33.6 199.6 38.4C204.7 43.3 209.5 48.7 213.5 54.3C217.5 59.9 221.1 65.9 223.8 72.1C226.4 78.3 227.9 84.8 229.1 91.3C230.4 97.8 231.8 104.5 231.3 111.2C230.8 117.9 228.1 124.8 226.1 131.4C224.2 138.0 222.2 144.6 219.3 150.8C216.5 157.0 213.1 163.1 209.1 168.7C205.2 174.3 200.7 179.6 195.7 184.4C190.8 189.1 185.3 193.5 179.5 197.3C173.7 201.1 164.1 205.4 161.0 207.0L160.0 218.0L76.0 218.0L75.0 207.0C71.9 205.4 62.3 201.1 56.5 197.3C50.7 193.5 45.2 189.1 40.3 184.4C35.3 179.6 30.8 174.3 26.9 168.7C23.0 163.1 19.6 157.0 16.8 150.8C14.1 144.6 12.3 138.0 10.6 131.4C9.0 124.8 6.9 117.9 7.0 111.2C7.0 104.5 9.3 97.8 11.0 91.3C12.7 84.8 14.6 78.3 17.2 72.1C19.7 65.9 22.7 59.9 26.2 54.3C29.7 48.7 33.7 43.3 38.2 38.4C42.7 33.6 47.8 29.1 53.3 25.2C58.7 21.3 68.1 16.7 71.1 15.0Z"/><path class="seam" d="M14 109q104 12 208 0"/></svg>
+            <h3>푸른 달</h3>
+            <p class="size">청자, 21.8 × 22.0cm</p>
+            <p>잔금이 고르게 가서 오래 볼수록 푸릅니다.</p>
+            <p class="price">440,000원</p>
+            <a class="gy-btn" data-size="sm" href="tel:031-000-0000">전화로 맡아 두기</a>
+          </li>
+          <li style="--w:19.8">
+            <svg viewBox="0 0 198 176" role="img" aria-label="그믐달의 실루엣, 높이 17.6cm"><path class="iron" d="M57.5 1.5Q99.0 -1.5 140.5 1.5L138.4 15.0C140.7 16.3 147.9 20.0 152.1 23.1C156.3 26.1 160.1 29.7 163.7 33.5C167.3 37.3 170.6 41.4 173.7 45.8C176.8 50.2 179.7 54.9 182.1 59.7C184.4 64.5 186.2 69.5 187.8 74.6C189.3 79.6 191.4 84.8 191.4 90.0C191.5 95.2 189.4 100.6 188.0 105.7C186.6 110.9 185.1 116.0 182.9 120.8C180.8 125.6 178.0 130.4 174.9 134.7C171.7 139.1 168.1 143.3 164.1 147.0C160.1 150.8 155.6 154.2 151.0 157.2C146.3 160.2 138.5 163.7 136.0 165.0L135.0 176.0L63.0 176.0L62.0 165.0C59.5 163.7 51.7 160.2 47.0 157.2C42.3 154.2 37.8 150.8 33.7 147.0C29.7 143.3 25.9 139.1 22.6 134.7C19.3 130.4 16.4 125.6 14.0 120.8C11.6 116.0 9.9 110.9 8.3 105.7C6.6 100.6 4.4 95.2 4.3 90.0C4.2 84.8 6.1 79.6 7.5 74.6C8.9 69.5 10.4 64.5 12.6 59.7C14.8 54.9 17.6 50.2 20.8 45.8C23.9 41.4 27.5 37.3 31.4 33.5C35.4 29.7 39.7 26.1 44.3 23.1C48.9 20.0 56.5 16.3 59.0 15.0Z"/><path fill="url(#lit)" d="M57.5 1.5Q99.0 -1.5 140.5 1.5L138.4 15.0C140.7 16.3 147.9 20.0 152.1 23.1C156.3 26.1 160.1 29.7 163.7 33.5C167.3 37.3 170.6 41.4 173.7 45.8C176.8 50.2 179.7 54.9 182.1 59.7C184.4 64.5 186.2 69.5 187.8 74.6C189.3 79.6 191.4 84.8 191.4 90.0C191.5 95.2 189.4 100.6 188.0 105.7C186.6 110.9 185.1 116.0 182.9 120.8C180.8 125.6 178.0 130.4 174.9 134.7C171.7 139.1 168.1 143.3 164.1 147.0C160.1 150.8 155.6 154.2 151.0 157.2C146.3 160.2 138.5 163.7 136.0 165.0L135.0 176.0L63.0 176.0L62.0 165.0C59.5 163.7 51.7 160.2 47.0 157.2C42.3 154.2 37.8 150.8 33.7 147.0C29.7 143.3 25.9 139.1 22.6 134.7C19.3 130.4 16.4 125.6 14.0 120.8C11.6 116.0 9.9 110.9 8.3 105.7C6.6 100.6 4.4 95.2 4.3 90.0C4.2 84.8 6.1 79.6 7.5 74.6C8.9 69.5 10.4 64.5 12.6 59.7C14.8 54.9 17.6 50.2 20.8 45.8C23.9 41.4 27.5 37.3 31.4 33.5C35.4 29.7 39.7 26.1 44.3 23.1C48.9 20.0 56.5 16.3 59.0 15.0Z"/><path class="seam" d="M12 89q87 10 174 0"/></svg>
+            <h3>그믐달</h3>
+            <p class="size">흑유, 17.6 × 18.2cm</p>
+            <p>볕에 두면 가장자리가 갈색으로 비칩니다.</p>
+            <p class="price">320,000원</p>
+            <p class="state">맡아 두었습니다</p>
+          </li>
+          <li style="--w:22.2">
+            <svg viewBox="0 0 222 96" role="img" aria-label="반달 사발의 실루엣, 높이 9.6cm"><path class="moon" d="M8.0 1.0Q111.0 -2.0 214.0 1.0C213.8 3.3 213.7 10.2 213.0 14.7C212.3 19.3 211.3 23.8 209.9 28.2C208.5 32.6 206.8 36.9 204.8 41.0C202.8 45.2 200.5 49.2 197.8 53.0C195.2 56.8 192.3 60.4 189.0 63.8C185.8 67.1 182.3 70.3 178.5 73.2C174.8 76.0 170.7 78.7 166.5 81.0C162.2 83.3 155.2 86.0 153.0 87.0L148.0 96.0L74.0 96.0L69.0 87.0C66.8 86.0 59.8 83.3 55.5 81.0C51.3 78.7 47.2 76.0 43.5 73.2C39.7 70.3 36.2 67.1 33.0 63.8C29.7 60.4 26.8 56.8 24.2 53.0C21.5 49.2 19.2 45.2 17.2 41.0C15.2 36.9 13.5 32.6 12.1 28.2C10.7 23.8 9.7 19.3 9.0 14.7C8.3 10.2 8.2 3.3 8.0 1.0Z"/><path fill="url(#lit)" d="M8.0 1.0Q111.0 -2.0 214.0 1.0C213.8 3.3 213.7 10.2 213.0 14.7C212.3 19.3 211.3 23.8 209.9 28.2C208.5 32.6 206.8 36.9 204.8 41.0C202.8 45.2 200.5 49.2 197.8 53.0C195.2 56.8 192.3 60.4 189.0 63.8C185.8 67.1 182.3 70.3 178.5 73.2C174.8 76.0 170.7 78.7 166.5 81.0C162.2 83.3 155.2 86.0 153.0 87.0L148.0 96.0L74.0 96.0L69.0 87.0C66.8 86.0 59.8 83.3 55.5 81.0C51.3 78.7 47.2 76.0 43.5 73.2C39.7 70.3 36.2 67.1 33.0 63.8C29.7 60.4 26.8 56.8 24.2 53.0C21.5 49.2 19.2 45.2 17.2 41.0C15.2 36.9 13.5 32.6 12.1 28.2C10.7 23.8 9.7 19.3 9.0 14.7C8.3 10.2 8.2 3.3 8.0 1.0Z"/></svg>
+            <h3>반달 사발</h3>
+            <p class="size">백자, 9.6 × 20.6cm</p>
+            <p>맞붙이기 전의 반쪽입니다. 국수 한 그릇이 들어갑니다.</p>
+            <p class="price">90,000원</p>
+            <a class="gy-btn" data-size="sm" href="tel:031-000-0000">전화로 맡아 두기</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gy-process" id="days">
+      <h2>흙에서 달까지 서른두 날, 그중 스무하루는 기다립니다</h2>
+      <ol class="gy-process-list">
+        <li style="--start:0;--span:2"><span class="gy-process-time">1~2일</span><h3>사발 두 개</h3><p>같은 날 같은 흙으로 위아래를 빚습니다.</p></li>
+        <li style="--start:2;--span:1"><span class="gy-process-time">3일</span><h3>맞붙이기</h3><p>입을 맞대고 안쪽에서 손으로 문지릅니다.</p></li>
+        <li style="--start:3;--span:21"><span class="gy-process-time">4~24일</span><h3>그늘에서 말리기</h3><p>빨리 마르면 이음매가 갈라집니다. 북쪽 방에 두고 이틀에 한 번 돌려 놓습니다.</p></li>
+        <li style="--start:24;--span:2"><span class="gy-process-time">25~26일</span><h3>초벌</h3><p>850도로 구워 흙을 단단하게 합니다.</p></li>
+        <li style="--start:26;--span:1"><span class="gy-process-time">27일</span><h3>유약</h3><p>재와 돌가루를 물에 풀어 한 번에 붓습니다.</p></li>
+        <li style="--start:27;--span:5"><span class="gy-process-time">28~32일</span><h3>장작불, 그리고 식히기</h3><p>서른 시간 때고 사흘을 식힙니다. 닷새째 아침에 문을 엽니다.</p></li>
+      </ol>
+    </section>
+
+    <section class="maker" aria-label="도공의 말">
+      <figure><img src="../../dist/media/still.webp" alt="창살 그림자가 드리운 작업실 탁자 위의 청자 병과 감 한 접시" width="1600" height="1000" loading="lazy"></figure>
+      <blockquote>
+        <p>똑바로 세우려 들면 무너져요. 기우는 쪽을 가만히 받쳐&nbsp;주면, 흙이 거기서 섭니다.</p>
+        <footer>임도식, 보름가마에서 물레를 잡은 지 스물일곱 해</footer>
+      </blockquote>
+    </section>
+
+    <section class="gy-section" id="reserve">
+      <div class="gy-container gy-split book">
+        <div>
+          <h2>물레 앞자리는 한 번에 여섯</h2>
+          <p class="gy-muted" style="margin-top:var(--gy-sp-4)">월요일과 화요일은 쉽니다. 신청하시면 그날 저녁 여섯 시까지 전화로 확인해 드리고, 수업료는 오셔서 내시면 됩니다.</p>
+          <div class="slip">
+            <h3>예약표</h3>
+            <dl class="gy-desc-list" data-variant="receipt" aria-live="polite">
+              <div><dt>수업</dt><dd id="s-what">반달 사발</dd></div>
+              <div><dt>날짜</dt><dd id="s-when">날짜를 골라 주세요</dd></div>
+              <div><dt>인원</dt><dd id="s-who">2명</dd></div>
+              <div data-total><dt>오셔서 낼 돈</dt><dd id="s-sum">96,000원</dd></div>
+            </dl>
+          </div>
+        </div>
+        <form class="gy-stack" style="--gy-gap:var(--gy-sp-8)" id="book" action="#reserve">
+          <gy-form-summary></gy-form-summary>
+          <fieldset class="gy-field">
+            <legend class="gy-field-label" style="margin-bottom:.5rem">무엇을 해 볼까요</legend>
+            <div class="gy-grid" style="--gy-min:12rem;--gy-gap:var(--gy-sp-3)">
+              <label class="gy-choice-card"><input type="radio" name="course" value="bowl" data-price="48000" data-title="반달 사발" checked><strong>반달 사발</strong><small>두 시간 동안 사발 하나를 빚습니다. 흙을 처음 만지는 분께 권합니다.</small><span data-meta>48,000원</span></label>
+              <label class="gy-choice-card"><input type="radio" name="course" value="moon" data-price="160000" data-title="작은 달"><strong>작은 달</strong><small>한 주 간격으로 두 번 옵니다. 사발 둘을 맞붙여 한 뼘짜리 항아리를 만듭니다.</small><span data-meta>160,000원</span></label>
+              <label class="gy-choice-card"><input type="radio" name="course" value="kiln" data-price="15000" data-title="가마 여는 날"><strong>가마 여는 날</strong><small>매달 둘째 토요일 아침. 식은 가마를 함께 열고 유약 갈라지는 소리를 듣습니다.</small><span data-meta>15,000원</span></label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <div class="gy-field">
+              <label class="gy-field-label" for="b-day">오실 날</label>
+              <gy-date-picker disabled-days="1,2" holidays="2027-01-01 새해 첫날, 2027-02-06 설 연휴, 2027-02-07 설날, 2027-03-01 삼일절">
+                <input type="date" id="b-day" name="day" min="2027-01-02" max="2027-03-31" required data-msg="오실 날을 골라 주세요" aria-describedby="b-day-h">
+              </gy-date-picker>
+              <p class="gy-field-help" id="b-day-h">2027/1/16처럼 적어도 됩니다.</p>
+              <p class="gy-field-error"></p>
+            </div>
+            <div class="gy-field">
+              <label class="gy-field-label" for="b-n">인원</label>
+              <gy-number-input unit="명"><input type="number" id="b-n" name="people" min="1" max="6" value="2" required></gy-number-input>
+              <p class="gy-field-help">일곱 명부터는 전화로 물어봐 주세요.</p>
+            </div>
+          </div>
+          <div class="pair">
+            <div class="gy-field">
+              <label class="gy-field-label" for="b-name">이름</label>
+              <input class="gy-input" id="b-name" name="name" autocomplete="name" required>
+              <p class="gy-field-error"></p>
+            </div>
+            <div class="gy-field">
+              <label class="gy-field-label" for="b-tel">휴대폰 번호</label>
+              <input class="gy-input" id="b-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9\-]{9,13}" required>
+              <p class="gy-field-error"></p>
+            </div>
+          </div>
+          <div class="gy-row"><button type="submit" class="gy-btn" data-variant="primary" data-size="lg">이대로 예약 신청하기</button></div>
+          <div class="gy-alert" data-tone="success" id="done" role="status" tabindex="-1" hidden><gy-icon name="circle-check"></gy-icon><div><strong id="done-t"></strong><p>저녁 여섯 시까지 전화드리겠습니다. 손톱은 짧게 깎고 오시면 편합니다.</p></div></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="gy-section" id="visit" style="padding-top:0">
+      <div class="gy-container gy-split visit">
+        <div>
+          <h2>강을 따라 들어오세요</h2>
+          <ul class="days">
+            <li><strong>1월 9일 토요일</strong><span>가마 여는 날, 아침 9시</span></li>
+            <li><strong>2월 13일 토요일</strong><span>가마 여는 날, 아침 9시</span></li>
+            <li><strong>3월 13일 토요일</strong><span>가마 여는 날, 아침 9시</span></li>
+          </ul>
+          <dl class="gy-desc-list" data-variant="plain" style="--gy-term:5rem">
+            <div><dt>주소</dt><dd>경기 여주시 강천면 강천리 가마골길 0</dd></div>
+            <div><dt>여는 시간</dt><dd>수요일부터 일요일, 10시부터 17시</dd></div>
+            <div><dt>전화</dt><dd><a href="tel:031-000-0000">031-000-0000</a></dd></div>
+          </dl>
+        </div>
+        <figure class="gy-contact-map">
+          <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="강천면 버스 정류장에서 남한강 둑길을 따라 공방까지 가는 약도">
+            <path class="park" d="M270-10h230v150q-70 40-130 0T270-10z"/>
+            <path class="water" style="stroke-width:58" d="M-30 250Q90 190 190 236T400 262 520 210"/>
+            <path class="road" d="M-10 110 110 140 236 156 330 176 500 130M110 140 70-10M236 156 262-10"/>
+            <path class="route" d="M110 140 236 156 330 176 352 128"/>
+            <circle class="stop" cx="110" cy="140" r="9"/><circle class="pin" cx="352" cy="124" r="13"/>
+            <text x="64" y="176">강천면 정류장</text><text x="374" y="120" class="strong">보름가마</text><text x="64" y="222">남한강</text>
+          </svg>
+          <figcaption>여주역에서 버스로 25분, 정류장에서 둑길로 걸어서 12분. 마당에 차 여섯 대를 세울 수 있습니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gy-faq" data-layout="columns" style="background:var(--gy-surface-2)">
+      <div class="gy-faq-head"><h2>오시기 전에</h2></div>
+      <div class="gy-faq-list">
+        <details><summary>만든 그릇은 언제 받나요?</summary><p>다음 가마에 함께 넣습니다. 보통 다섯 주 뒤에 찾으러 오시거나 택배로 받습니다. 택배비는 6,000원입니다.</p></details>
+        <details><summary>굽다가 깨지면 어떻게 하나요?</summary><p>열에 하나는 갈라집니다. 그때는 전화드리고 다시 빚을 날을 잡아 드립니다. 수업료는 더 받지 않습니다.</p></details>
+        <details><summary>아이도 할 수 있나요?</summary><p>반달 사발은 여덟 살부터 됩니다. 가마 여는 날은 어른 손을 잡고 있으면 나이를 묻지 않습니다.</p></details>
+        <details><summary>항아리만 보러 가도 되나요?</summary><p>여는 시간이면 언제든 됩니다. 대문이 닫혀 있으면 물레 소리 때문에 못 들은 것이니 전화해 주세요.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gy-footer" data-layout="wordmark" style="--gy-fit:.9">
+    <div class="gy-footer-in">
+      <div class="gy-footer-lead"><p>다음 가마는 1월&nbsp;9일 아침에 엽니다.</p></div>
+      <nav class="gy-footer-nav" aria-label="바닥글"><ul><li><a href="#works">이번 가마</a></li><li><a href="#reserve">자리 예약</a></li><li><a href="#visit">오시는 길</a></li><li><a href="tel:031-000-0000">031-000-0000</a></li></ul></nav>
+      <div class="gy-footer-legal"><p>보름가마, 대표 임도식, 사업자등록번호 000-00-00000</p><ul><li><a href="#terms">이용약관</a></li><li><a href="#privacy"><b>개인정보처리방침</b></a></li></ul></div>
+    </div>
+    <p class="gy-footer-word" style="--n:4" aria-hidden="true">보름가마</p>
+  </footer>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id), form = $('book'), day = $('b-day'), picker = form.querySelector('gy-date-picker');
+      $('glaze').hidden = false;
+      $('glaze').addEventListener('change', (e) => $('jar').setAttribute('glaze', e.target.value));
+
+      const secondSat = (iso) => { const d = new Date(iso + 'T00:00'); return d.getDay() === 6 && d.getDate() > 7 && d.getDate() < 15; };
+      const won = (n) => n.toLocaleString('ko-KR') + '원';
+      const slip = () => {
+        const c = form.elements.course, pick = [...c].find((r) => r.checked), n = +form.elements.people.value || 1;
+        const when = day.value && new Date(day.value + 'T00:00').toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
+        $('s-what').textContent = pick.dataset.title; $('s-who').textContent = n + '명'; $('s-sum').textContent = won(n * pick.dataset.price);
+        $('s-when').textContent = when || '날짜를 골라 주세요';
+        return { title: pick.dataset.title, when, n };
+      };
+      form.addEventListener('change', (e) => {
+        if (e.target.name === 'course') {
+          const kiln = e.target.value === 'kiln';
+          picker.isDisabled = (iso) => kiln && !secondSat(iso);
+          $('b-day-h').textContent = kiln ? '둘째 토요일에만 엽니다. 1월 9일, 2월 13일, 3월 13일.' : '2027/1/16처럼 적어도 됩니다.';
+          if (kiln && day.value && !secondSat(day.value)) picker.value = '';
+        }
+        slip();
+      });
+      form.addEventListener('gy-change', slip);
+      form.addEventListener('submit', (e) => {
+        if (e.defaultPrevented) return;
+        e.preventDefault();
+        const s = slip(); $('done-t').textContent = `${s.when}, ${s.title} ${s.n}명으로 신청했습니다`;
+        $('done').hidden = false; $('done').focus();
+      });
+    })();
+  </script>
+</body>
+</html>

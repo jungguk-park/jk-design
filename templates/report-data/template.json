@@ -1,0 +1,7 @@
+{
+  "title": "데이터 보고서",
+  "summary": "도시 공공자전거의 1년을 결론부터 읽는 연간 보고서. 기억에 남는 한 장면은 언덕에서 강가까지 도시를 옆에서 자른 그림으로, 스크롤하면 자전거 1,200대가 시각에 따라 아래로 흘러내린다. 인쇄와 PDF 저장까지 맞춰 두었다. 도시와 수치, 발언은 모두 예시 내용.",
+  "theme": "paper",
+  "tags": ["report", "data", "chart", "scrolly", "print", "보고서", "통계", "연간 보고"],
+  "uses": ["report-cover", "takeaway", "toc", "scrolly", "heatmap", "scatter", "histogram", "slope", "pictogram", "line", "figure", "quote", "footnote", "table", "marker", "print"]
+}

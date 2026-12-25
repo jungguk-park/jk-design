@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "검색 화면",
+  "summary": "모바일 전체 화면 검색. 비어 있을 때는 최근 찾은 말과 순위를, 글자를 넣으면 결과를 JS 없이 바꿔 보여준다.",
+  "use": ["검색이 중요한 앱에서 돋보기를 눌렀을 때", "화면 안에 section으로, 또는 dialog로 전체 화면에"],
+  "avoid": ["항목이 20개 이하면 목록 위 필터로 충분하다", "순위를 실제 근거 없이 꾸며 넣지 않는다"],
+  "tags": ["search", "recent", "autocomplete", "fullscreen", "dialog"],
+  "classes": {
+    "gy-search-screen": "section이나 dialog에 붙인다. 첫 자식은 form role=search",
+    "gy-search-screen-field": "아이콘과 input type=search. placeholder가 있어야 상태가 바뀐다",
+    "data-when": "직계 자식에 empty(비었을 때) 또는 typed(글자가 있을 때)",
+    "gy-search-screen-part": "묶음. header와 ul",
+    "gy-search-screen-recent": "최근 찾은 말. 링크와 지우기 버튼",
+    "gy-search-screen-rank": "두 줄 순위. --gy-rows로 한 줄 개수",
+    "mark": "찾은 글자 강조"
+  },
+  "a11y": "input에 aria-label. dialog에서는 input에 autofocus를 준다. 결과가 바뀌면 개수를 aria-live로 알리는 것이 좋다. 지우기 버튼에는 무엇을 지우는지 적는다.",
+  "touch": "16px 이상이라 iOS에서 화면이 확대되지 않는다. enterkeyhint=search로 키보드 버튼이 검색이 된다."
+}

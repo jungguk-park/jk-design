@@ -1,0 +1,25 @@
+{
+  "kind": "element",
+  "title": "손끝으로 넘기는 영상",
+  "summary": "스크롤이나 드래그로 영상을 앞뒤로 넘긴다. 연속 사진 묶음도 된다.",
+  "use": ["제품이나 과정을 한 장면씩 설명할 때", "하루, 계절, 제작 과정처럼 시간이 흐르는 이야기"],
+  "avoid": ["소리가 중요한 영상", "키프레임 간격이 긴 영상(끊긴다). ffmpeg -g 6 정도로 다시 만든다"],
+  "tags": ["video", "scroll", "scrub", "drag", "sequence", "story"],
+  "attrs": {
+    "mode": "scroll(기본) | drag",
+    "length": "scroll일 때 화면 몇 개 높이만큼 스크롤할지. 기본 3",
+    "label": "drag일 때 조절 막대의 이름",
+    "frames": "연속 사진 주소. {i}가 번호로 바뀐다. 예: shot-{i}.webp",
+    "count": "연속 사진 장수",
+    "data-at": "설명이 보이는 구간. \"0 0.3\"처럼 시작과 끝(0~1)"
+  },
+  "events": {
+    "gy-scrub": "위치가 바뀔 때. detail.progress 0~1"
+  },
+  "methods": {
+    "seek(p)": "0~1 위치로 옮긴다(drag)"
+  },
+  "a11y": "drag는 네이티브 range로 키보드 조작이 된다. scroll의 설명글은 모두 문서에 남아 스크린리더가 순서대로 읽는다.",
+  "touch": "가로로 밀거나 스크롤한다.",
+  "reduced": "scroll은 한 화면 높이로 줄고 설명이 모두 펼쳐지며, 막대로 직접 넘긴다."
+}

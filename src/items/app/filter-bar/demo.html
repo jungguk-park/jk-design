@@ -1,0 +1,14 @@
+<!-- @example 매물 조건 -->
+<form class="gy-filter-bar" role="search" aria-label="작업실 찾기" action="#list">
+  <label class="gy-filter-bar-search"><span class="gy-sr">검색어</span><gy-icon name="search"></gy-icon><input type="search" name="q" placeholder="동네나 역 이름" value="성북"></label>
+  <label class="gy-filter-bar-field" data-active><span>용도</span><select name="use"><option>전체</option><option selected>공방</option><option>사무실</option><option>창고</option></select></label>
+  <label class="gy-filter-bar-field"><span>월세</span><select name="rent"><option>전체</option><option>50만원 이하</option><option>100만원 이하</option></select></label>
+  <label class="gy-filter-bar-field"><span>입주일</span><input type="date" name="from"></label>
+  <div class="gy-filter-bar-end"><button type="submit" class="gy-btn" data-variant="primary">찾기</button></div>
+  <div class="gy-filter-bar-result">
+    <span role="status"><strong>38곳</strong> 찾음</span>
+    <span class="gy-chip" data-size="sm">성북<button type="button" class="gy-chip-x" aria-label="검색어 성북 지우기" onclick="this.form.q.value = ''; this.form.requestSubmit()"></button></span>
+    <span class="gy-chip" data-size="sm">공방<button type="button" class="gy-chip-x" aria-label="용도 공방 지우기" onclick="this.form.use.selectedIndex = 0; this.form.requestSubmit()"></button></span>
+    <a href="#list">조건 모두 지우기</a>
+  </div>
+</form>

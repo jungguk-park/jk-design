@@ -1,0 +1,26 @@
+{
+  "kind": "css",
+  "title": "유기적 모양",
+  "summary": "조약돌, 달항아리, 나뭇잎, 먹 번짐처럼 손맛 있는 곡선 모양 13가지로 사진이나 색면을 오려 낸다.",
+  "use": [
+    "소개 페이지의 사진 한두 장에 표정을 줄 때",
+    "글자나 제품 뒤에 까는 색 조각"
+  ],
+  "avoid": [
+    "인물 얼굴이 잘리는 구도",
+    "그림자가 필요한 카드 (마스크가 그림자까지 자른다. 부모에 filter: drop-shadow를 쓴다)"
+  ],
+  "tags": [
+    "blob",
+    "mask",
+    "organic",
+    "image",
+    "shape"
+  ],
+  "classes": {
+    "gy-blobs": "필수. 상자 크기에 맞춰 늘어난다",
+    "data-variant": "jogak | muldong | dalhang | namunnip | mulbang | gureum | kong | kkot | padak | amoeba | beoseot | dolda | sum"
+  },
+  "a11y": "img에는 alt를 쓴다. 색면으로만 쓰면 읽히지 않는다.",
+  "reduced": "숨 쉬는 원(sum)이 멈춘다."
+}

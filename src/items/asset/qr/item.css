@@ -1,0 +1,7 @@
+/* always dark on light, in both modes: inverted codes fail in many scanners */
+gy-qr { --_ink: light-dark(var(--gy-text), oklch(from var(--gy-bg) min(l, 0.24) c h)); --_paper: light-dark(oklch(from var(--gy-overlay) max(l, 0.96) c h), oklch(from var(--gy-text) max(l, 0.94) c h)); display: inline-grid; justify-items: center; gap: var(--gy-sp-3); width: min(100%, var(--gy-qr-size, 11rem)); font-size: var(--gy-fs-sm); text-align: center; }
+gy-qr:not([ready]) { width: auto; }
+gy-qr > svg { width: 100%; height: auto; }
+gy-qr .gy-qr-bg { fill: var(--gy-qr-paper, var(--_paper)); }
+gy-qr .gy-qr-ink { fill: var(--gy-qr-ink, var(--_ink)); }
+gy-qr .gy-qr-eye { fill: var(--gy-qr-eye, oklch(from var(--gy-primary) min(l, 0.45) c h)); }

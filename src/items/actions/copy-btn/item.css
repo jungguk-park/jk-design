@@ -1,0 +1,13 @@
+gy-copy-btn { display: inline-block; vertical-align: middle; }
+gy-copy-btn > button { width: 100%; }
+/* both faces share one grid cell, so the width never jumps */
+.gy-copy-btn-faces { display: inline-grid; align-items: center; justify-items: center; }
+.gy-copy-btn-faces > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.5em; transition: opacity var(--gy-dur-1), translate var(--gy-dur-2) var(--gy-ease); }
+.gy-copy-btn-faces > span:last-child { opacity: 0; translate: 0 0.5em; }
+gy-copy-btn[data-state] .gy-copy-btn-faces > span:first-child { opacity: 0; translate: 0 -0.5em; }
+gy-copy-btn[data-state] .gy-copy-btn-faces > span:last-child { opacity: 1; translate: 0; }
+gy-copy-btn[data-state="done"] .gy-copy-btn-faces > span:last-child > svg { color: var(--gy-success-text); }
+gy-copy-btn > :is([data-variant="primary"], [data-variant="accent"], [data-variant="danger"]) .gy-copy-btn-faces > span:last-child > svg { color: inherit !important; }
+.gy-copy-btn-faces svg { width: 1.25em; height: 1.25em; flex: none; }
+.gy-copy-btn-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.35rem 0.35rem 1rem; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-control); background: var(--gy-surface-2); font-size: var(--gy-fs-sm); }
+.gy-copy-btn-line > :first-child { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }

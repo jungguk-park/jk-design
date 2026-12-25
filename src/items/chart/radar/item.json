@@ -1,0 +1,13 @@
+{
+  "kind": "chart",
+  "title": "레이더 차트",
+  "summary": "같은 척도의 항목 5~8개로 모양을 비교한다. 세 계열까지.",
+  "use": [ "역량, 맛, 만족도 같은 균형 비교" ],
+  "avoid": [ "척도가 다른 항목", "정확한 값 비교는 bar 또는 slope mode=\"dumbbell\"" ],
+  "tags": [ "radar", "spider", "profile", "skills" ],
+  "params": {
+    "max": { "type": "number", "default": 0, "desc": "바깥 선의 값. 0이면 최댓값" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "항목 열", "y": "계열 열(앞 세 개만)" },
+  "a11y": "방향키로 꼭짓점을 옮기며 모든 계열 값을 읽는다."
+}

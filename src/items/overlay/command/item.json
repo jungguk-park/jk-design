@@ -1,0 +1,25 @@
+{
+  "kind": "element",
+  "title": "명령 팔레트",
+  "summary": "⌘K나 Ctrl K로 열어 이동과 동작을 한곳에서 찾는다. 초성(ㅇㅇ), 입력 중인 글자, 영어 키워드로 모두 찾을 수 있다.",
+  "use": ["메뉴와 화면이 많은 업무 앱에서 빠른 이동을 줄 때", "자주 쓰는 동작을 키보드로 실행하게 할 때"],
+  "avoid": ["메뉴가 열 개도 안 되는 사이트", "서버 검색 결과를 보여 주는 통합 검색"],
+  "tags": ["command", "palette", "search", "cmdk", "choseong", "keyboard", "shortcut"],
+  "attrs": {
+    "hotkey": "⌘/Ctrl과 함께 누를 글자. 기본 k, 빈 값이면 끈다",
+    "placeholder": "검색칸 안내 문구",
+    "recent": "최근 고른 항목 다섯 개를 기억할 저장 이름. 없으면 기억하지 않는다",
+    "label": "대화상자 이름. 기본 '빠른 실행'"
+  },
+  "classes": {
+    "section[aria-label]": "묶음 하나. aria-label이 제목으로 보인다",
+    "a / button": "항목. 고르면 원래 링크나 버튼이 그대로 눌린다",
+    "data-keywords": "제목에 없는 검색어(영어 이름, 다른 표현)",
+    "kbd": "오른쪽에 보여 줄 단축키"
+  },
+  "events": { "gy-select": "{ value, item } 항목을 골랐을 때. value는 data-value 또는 글자" },
+  "methods": { "open()": "연다", "close()": "닫는다" },
+  "a11y": "버튼에 commandfor와 command=\"--open\"을 쓰면 열린다. 입력칸은 combobox, 목록은 listbox로 읽히고 결과 수를 알려 준다. JS가 없으면 묶음과 링크가 페이지에 그대로 보인다.",
+  "touch": "화면 위쪽에 붙어 키보드에 가리지 않는다. 버튼으로 열 수 있어야 한다.",
+  "reduced": "움직임 없이 바로 나타난다."
+}

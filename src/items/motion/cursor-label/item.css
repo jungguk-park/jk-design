@@ -1,0 +1,3 @@
+.gy-cursor-label { position: fixed; inset: 0 auto auto 0; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; transform: translate(calc(var(--_x) + 16px), calc(var(--_y) + 14px)); }
+.gy-cursor-label > b { display: block; padding: 0.5em 0.9em; border-radius: var(--gy-r-full); background: var(--gy-text); color: var(--gy-bg); font: var(--gy-fw-medium) var(--gy-fs-sm)/1.2 var(--gy-font-body); white-space: nowrap; scale: 0.4; opacity: 0; transform-origin: 0 0; transition: scale var(--gy-dur-2) var(--gy-ease), opacity var(--gy-dur-1); }
+.gy-cursor-label.is-on > b { scale: 1; opacity: 1; transition: scale var(--gy-dur-3) var(--gy-spring), opacity var(--gy-dur-1); }

@@ -1,0 +1,14 @@
+{
+  "kind": "element",
+  "title": "짝 맞추기",
+  "summary": "양쪽 항목을 선으로 이어 짝을 찾는다. 끌어서 잇거나 차례로 눌러 잇는다.",
+  "use": ["용어와 뜻, 그림과 이름 연결", "짝은 세 개에서 여섯 개"],
+  "avoid": ["한쪽 글이 두 줄을 넘는 경우", "하나에 여러 개가 이어지는 관계"],
+  "tags": ["matching", "connect", "drag", "lines", "exercise"],
+  "classes": { "dl > div > dt + dd": "맞는 짝끼리 쓴다. 오른쪽 순서는 자동으로 섞인다" },
+  "attrs": { "label": "문제 이름" },
+  "events": { "gy-change": "이은 짝이 바뀜. detail: { pairs }", "gy-complete": "확인을 누름. detail: { score, total }" },
+  "methods": { "reset()": "다시 섞고 처음부터" },
+  "a11y": "왼쪽을 Enter로 고르면 초점이 오른쪽으로 넘어가고, 위아래 방향키로 골라 Enter로 잇는다. Esc는 고르기 취소. 이어진 짝은 버튼 이름에 함께 읽힌다.",
+  "touch": "누르기와 옆으로 끌기 모두 된다. 위아래로 밀면 화면이 움직인다."
+}

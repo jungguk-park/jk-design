@@ -1,0 +1,15 @@
+<!-- @example 씨앗에서 열매까지 -->
+<svg data-gy-morph="view" viewBox="0 0 240 240" role="img" aria-label="씨앗이 새싹, 꽃, 복숭아로 자라는 그림" style="width:min(100%,20rem);height:auto">
+  <path fill="var(--gy-fx-4)" d="M120 72C150 92 164 122 156 150 149 173 134 184 120 184S91 173 84 150C76 122 90 92 120 72Z"/>
+  <path fill="var(--gy-fx-1)" d="M114 212C112 176 110 158 104 140 70 146 34 126 26 74 68 62 104 78 114 116 120 70 152 38 210 40 214 96 180 136 128 136 124 160 126 186 126 212Z"/>
+  <path fill="var(--gy-fx-3)" d="M120 34C146 18 172 44 160 74 192 66 214 96 196 122 224 140 206 176 174 172 178 206 140 220 120 194 100 220 62 206 66 172 34 176 16 140 44 122 26 96 48 66 80 74 68 44 94 18 120 34Z"/>
+  <path fill="var(--gy-accent)" d="M122 62C134 40 156 28 182 32 176 52 160 62 142 64 190 60 214 94 210 134 205 184 162 212 120 212S35 184 30 134C26 88 60 56 122 62Z"/>
+</svg>
+<!-- @example 버튼 안의 아이콘 -->
+<div class="gy-row">
+  <button type="button" class="gy-btn" data-size="lg" aria-pressed="false" onclick="this.ariaPressed = this.ariaPressed !== 'true'; this.lastElementChild.textContent = this.ariaPressed === 'true' ? '낭독 멈추기' : '낭독 듣기'">
+    <svg data-gy-morph="on: click; duration: 320" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 4L13 8.2V15.8L6 20ZM12.9 8.1L19.5 12 19.5 12 12.9 15.9Z"/><path d="M6 4L10 4V20L6 20ZM14 4L18 4 18 20 14 20Z"/></svg>
+    <span>낭독 듣기</span>
+  </button>
+  <button type="button" class="gy-btn" data-icon data-size="lg" aria-label="전시 담아두기"><svg data-gy-morph="on: hover; duration: 420" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="var(--gy-text-2)" d="M12 4L20 4V20L12 15 4 20V4Z"/><path fill="var(--gy-accent)" d="M12 7C14 3 21 3.500 21 9.500 21 14 16 18 12 20.500 8 18 3 14 3 9.500 3 3.500 10 3 12 7Z"/></svg></button>
+</div>

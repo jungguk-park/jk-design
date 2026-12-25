@@ -1,0 +1,42 @@
+{
+  "kind": "behavior",
+  "title": "꽉 차게 펼치기",
+  "summary": "카드 크기의 사진이나 영상이 스크롤에 따라 화면 전체로 펼쳐지고 글이 떠오른다.",
+  "use": [
+    "첫 화면과 본문을 잇는 대표 장면 한 번"
+  ],
+  "avoid": [
+    "한 페이지에 두 번 이상",
+    "세로 사진"
+  ],
+  "tags": [
+    "scroll",
+    "media",
+    "hero",
+    "fullbleed",
+    "video"
+  ],
+  "params": {
+    "from": {
+      "type": "number",
+      "default": 46,
+      "min": 20,
+      "max": 90,
+      "step": 1,
+      "desc": "처음 너비(무대 너비의 %)"
+    },
+    "length": {
+      "type": "number",
+      "default": 1.1,
+      "min": 0.4,
+      "max": 3,
+      "step": 0.1,
+      "desc": "펼치는 데 쓰는 스크롤 길이(화면 높이의 배수)"
+    }
+  },
+  "attrs": {
+    "구조": "속성을 준 요소 > 무대(div) 하나 > img, video, gy-fx, gy-media 중 하나 + 글"
+  },
+  "reduced": "처음부터 펼쳐진 사진과 글로 보인다.",
+  "a11y": "글 안의 링크에 키보드 초점이 가면 다 펼쳐진 위치로 스크롤한다. 반복 영상에는 멈춤 버튼을 둔다."
+}

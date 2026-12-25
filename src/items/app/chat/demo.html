@@ -1,0 +1,48 @@
+<!-- @example 답변이 흐르는 상담 -->
+<gy-chat id="studio-chat" label="공방 상담" variant="flat" placeholder="수업이나 예약을 물어보세요" style="height:30rem;max-width:40rem">
+  <ol>
+    <li data-from="system">6월 3일 수요일</li>
+    <li data-from="me">이번 주말에 초보자가 들을 만한 수업 있나요?</li>
+    <li data-from="them">토요일 14시에 ‘물레로 빚는 첫 찻잔’이 있습니다. 두 시간 수업이고 지금 두 자리가 남아 있어요.</li>
+  </ol>
+</gy-chat>
+<script>
+customElements.whenDefined('gy-chat').then(() => {
+  const chat = document.getElementById('studio-chat'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const answer = '아이와 함께라면 일요일 11시 가족반을 권합니다.\n앞치마는 공방에 준비되어 있고, 만 5세부터 참여할 수 있어요. 구운 작품은 4주 뒤에 받아 보십니다.';
+  let busy = false, stop = false;
+  chat.suggest(['아이와 함께 갈 수 있나요?', '주차할 곳이 있나요?', '환불 규정 알려 주세요']);
+  chat.addEventListener('gy-stop', () => (stop = true));
+  chat.addEventListener('gy-send', async (e) => {
+    if (busy) return e.preventDefault(); // 답하는 중이면 보내지 않고 입력을 남겨 둔다
+    busy = true; stop = false; chat.typing(true); await wait(700);
+    const msg = chat.stream();
+    for (let i = 0; i < answer.length && !stop; i += 2) { msg.append(answer.slice(i, i + 2)); await wait(28); }
+    msg.done(); busy = false;
+  });
+});
+</script>
+<!-- @example 표와 목록이 든 답, 파일 붙이기 -->
+<gy-chat label="배관 자재 도우미" variant="flat" attach=".pdf,image/*" placeholder="도면이나 견적서를 붙이고 물어보세요" style="height:34rem;max-width:40rem">
+  <ol>
+    <li data-from="me">2층 욕실 배관에 필요한 자재만 뽑아 주세요</li>
+    <li data-from="them">
+      <p>도면 기준으로 세 가지입니다. 절단 손실 5%를 더했습니다.</p>
+      <div class="gy-table-wrap"><table class="gy-table" data-density="compact">
+        <thead><tr><th scope="col">자재</th><th scope="col">규격</th><th scope="col" data-num>수량</th></tr></thead>
+        <tbody><tr><th scope="row">PPR 관</th><td>20mm</td><td data-num>13m</td></tr><tr><th scope="row">엘보</th><td>20mm, 90도</td><td data-num>9개</td></tr><tr><th scope="row">볼 밸브</th><td>20mm</td><td data-num>2개</td></tr></tbody>
+      </table></div>
+      <p>주문 전에 확인할 점입니다.</p>
+      <ul><li>온수 관은 보온재 두께가 도면에 없습니다.</li><li>샤워기 높이가 1층과 다릅니다.</li></ul>
+    </li>
+  </ol>
+</gy-chat>
+<!-- @example 여럿이 하는 대화 -->
+<gy-chat label="마포 2조 기사 대화방" readonly style="max-width:30rem">
+  <ol>
+    <li data-from="them" data-name="윤재호" data-time="13:02">합정동 쪽 공사로 한 차선만 열려 있어요</li>
+    <li data-from="them" data-name="윤재호" data-time="13:02">망원로로 돌아가는 게 빠릅니다</li>
+    <li data-from="them" data-name="박말순" data-time="13:05">확인했습니다. 저는 성산대교로 갈게요</li>
+    <li data-from="me" data-time="13:06">두 분 도착 시간 10분씩 늦춰 두었습니다</li>
+  </ol>
+</gy-chat>

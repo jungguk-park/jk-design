@@ -1,0 +1,48 @@
+.gy-process { container-type: inline-size; padding: var(--gy-section) var(--gy-gutter); }
+.gy-process > * { max-width: var(--gy-container); margin-inline: auto; }
+.gy-process > h2 { margin-bottom: var(--gy-sp-10); }
+.gy-process-list { list-style: none; padding: 0; }
+.gy-process-list > li { --_c: color-mix(in oklab, var(--gy-primary) 38%, var(--gy-surface-3)); min-width: 0; }
+.gy-process-list > li[aria-current="step"] { --_c: var(--gy-primary); }
+.gy-process-time { font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); color: var(--gy-primary-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gy-process-list > li[aria-current="step"] > .gy-process-time::after { content: "지금"; margin-left: 0.6em; padding: 0.1em 0.5em; border-radius: var(--gy-r-xs); background: var(--gy-primary); color: var(--gy-on-primary); font-size: var(--gy-fs-xs); }
+.gy-process-list h3 { margin-top: var(--gy-sp-1); }
+.gy-process-list p { margin-top: var(--gy-sp-2); max-width: 26em; font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+/* track: li steps aside so every bar sits on one shared grid. One implicit column is one unit of time, so lengths are exact */
+.gy-process:not([data-layout="stair"]) {
+  --_all: min(100cqi, var(--gy-container));
+  & ol { display: grid; grid-auto-columns: minmax(0, 1fr); }
+  /* explicit rows: a bar that starts late must not slide up beside the text before it */
+  & li { display: contents; --_r: 1; }
+  & li:nth-child(2) { --_r: 3; } & li:nth-child(3) { --_r: 5; } & li:nth-child(4) { --_r: 7; } & li:nth-child(5) { --_r: 9; } & li:nth-child(6) { --_r: 11; } & li:nth-child(7) { --_r: 13; } & li:nth-child(8) { --_r: 15; }
+  & li > * { grid-area: calc(var(--_r) * 2 + 1) / 1; width: var(--_all); }
+  & li > .gy-process-time { grid-row: calc(var(--_r) * 2); } & li > p { grid-row: calc(var(--_r) * 2 + 2); }
+  & li::before { content: ""; grid-row: calc(var(--_r) * 2 - 1); grid-column: calc(var(--start, 0) + 1) / span var(--span, 1); height: 0.75rem; margin-bottom: var(--gy-sp-3); background: var(--_c); border-radius: var(--gy-r-xs); }
+  & li + li::before { margin-top: var(--gy-sp-8); }
+}
+.gy-process[data-layout="stair"] li { position: relative; padding: 0 0 var(--gy-sp-8) var(--gy-sp-6); }
+.gy-process[data-layout="stair"] li::before { content: ""; position: absolute; left: 0; top: 0.35rem; bottom: -0.35rem; width: max(2px, var(--gy-border)); background: var(--gy-text); }
+.gy-process[data-layout="stair"] li:last-child::before { bottom: var(--gy-sp-8); }
+@container (min-width: 56rem) {
+  .gy-process:not([data-layout="stair"]) {
+    & > h2 { margin-bottom: var(--gy-sp-8); }
+    & ol { grid-template-columns: 10rem 38%; }
+    & li > * { width: auto; grid-column: 2; }
+    & li > .gy-process-time { grid-area: var(--_r) / 1; position: relative; padding-top: calc(var(--gy-sp-5) + 0.2rem); }
+    & li > .gy-process-time::before { content: ""; position: absolute; inset: 0 auto auto 0; width: var(--_all); border-top: var(--gy-border) solid var(--gy-line); }
+    & li > h3 { grid-row: var(--_r); margin: 0; padding-top: var(--gy-sp-5); }
+    & li > p { grid-row: calc(var(--_r) + 1); padding-bottom: var(--gy-sp-5); }
+    & li::before { grid-row: var(--_r) / span 2; grid-column-start: calc(var(--start, 0) + 3); height: 1.75rem; margin: var(--gy-sp-5) 0; }
+    & li + li::before { margin-top: var(--gy-sp-5); }
+  }
+  .gy-process[data-layout="stair"] {
+    & > h2 { margin-bottom: var(--gy-sp-8); }
+    & ol { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+    & li { --_step: 0; padding: var(--gy-sp-4) var(--gy-sp-6) 0 0; margin-top: calc(var(--_step) * 6.5rem); border-top: max(2px, var(--gy-border)) solid var(--gy-text); }
+    & li::before { inset: 0 auto auto 0; width: max(2px, var(--gy-border)); height: 6.5rem; top: -6.5rem; border-radius: 0; background: var(--gy-text); }
+    & li:last-child::before { bottom: auto; } & li:nth-child(1)::before { content: none; }
+    & li:nth-child(1) { padding-top: var(--gy-sp-4); --_step: 0; }
+    & li:nth-child(2) { --_step: 1; padding-left: var(--gy-sp-4); } & li:nth-child(3) { --_step: 2; padding-left: var(--gy-sp-4); } & li:nth-child(4) { --_step: 3; padding-left: var(--gy-sp-4); }
+    & h3 { font-size: var(--gy-fs-2xl); }
+  }
+}

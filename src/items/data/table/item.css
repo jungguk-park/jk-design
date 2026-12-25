@@ -1,0 +1,39 @@
+.gy-table-wrap {
+  container-type: inline-size; max-height: var(--gy-table-h, none); overflow: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
+  border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface);
+}
+.gy-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--gy-fs-sm); line-height: 1.5; }
+.gy-table caption { padding: calc(1rem * var(--gy-density)) var(--gy-sp-4) calc(0.75rem * var(--gy-density)); text-align: start; font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); }
+.gy-table :is(th, td) { padding: calc(0.75rem * var(--gy-density)) var(--gy-sp-4); text-align: start; vertical-align: middle; border-bottom: 1px solid var(--gy-line); }
+.gy-table[data-density="compact"] :is(th, td) { padding-block: 0.375rem; }
+.gy-table thead th { position: sticky; top: 0; z-index: 1; font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); color: var(--gy-text-2); white-space: nowrap; border-bottom-width: var(--gy-border); background: linear-gradient(var(--gy-surface-2), var(--gy-surface-2)), var(--gy-bg); }
+.gy-table caption ~ thead th { border-top: 1px solid var(--gy-line); }
+.gy-table tbody th { font-weight: var(--gy-fw-medium); }
+.gy-table [data-num] { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gy-table tbody tr:last-child > * { border-bottom: 0; }
+.gy-table tfoot > tr > * { border-block: var(--gy-border) solid var(--gy-line); border-bottom: 0; font-weight: var(--gy-fw-bold); }
+.gy-table[data-zebra] tbody tr:nth-child(even) { background: color-mix(in oklab, var(--gy-surface-2) 60%, transparent); }
+.gy-table[data-zebra] tbody > tr > * { border-bottom-color: transparent; }
+@media (hover: hover) { .gy-table tbody tr:hover { background: color-mix(in oklab, var(--gy-text) 4%, transparent); } }
+.gy-table tbody tr[aria-selected="true"] { background: var(--gy-primary-soft); }
+@container (max-width: 34rem) {
+  .gy-table-wrap[data-stack] .gy-table, .gy-table-wrap[data-stack] .gy-table :is(tbody, tfoot, caption) { display: block; }
+  .gy-table-wrap[data-stack] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gy-table-wrap[data-stack] tr { display: block; padding: var(--gy-sp-3) var(--gy-sp-4); border-bottom: 1px solid var(--gy-line); }
+  .gy-table-wrap[data-stack] tbody:last-child > tr:last-child, .gy-table-wrap[data-stack] tfoot > tr { border-bottom: 0; }
+  .gy-table-wrap[data-stack] caption { border-bottom: 1px solid var(--gy-line); }
+  .gy-table-wrap[data-stack] .gy-table tr > :is(th, td) { display: flex; justify-content: space-between; gap: var(--gy-sp-4); padding: var(--gy-sp-1) 0; border: 0; text-align: end; white-space: normal; }
+  .gy-table-wrap[data-stack] .gy-table tbody th { font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); text-align: start; }
+  .gy-table-wrap[data-stack] td::before { content: attr(data-label); color: var(--gy-text-3); font-weight: var(--gy-fw-body); white-space: nowrap; }
+  .gy-table-wrap[data-stack] .gy-table td:empty { display: none; }
+}
+/* paper cannot scroll: cells tighten and wrap by the number of columns instead */
+@media print {
+  .gy-table-wrap { max-height: none; overflow: visible; border-radius: 0; }
+  .gy-table thead th { position: static; white-space: normal; }
+  .gy-table :is(th, td) { padding: 0.35rem 0.5rem; overflow-wrap: anywhere; }
+  .gy-table:has(tr > :nth-child(8)) { font-size: 8pt; }
+  .gy-table:has(tr > :nth-child(8)) :is(th, td) { padding: 0.25rem 0.3rem; font-size: inherit; }
+  .gy-table:has(tr > :nth-child(13)) { font-size: 6.5pt; }
+  .gy-table:has(tr > :nth-child(13)) :is(th, td) { padding: 0.2rem 0.15rem; white-space: normal; }
+}

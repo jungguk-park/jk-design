@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "나뭇결",
+  "summary": "원목 판의 무늬결과 그루터기 나이테. 하나의 입체 나무를 톱으로 켠 단면을 계산해 이음새가 없다.",
+  "use": ["목공, 가구, 식당, 숲 이야기", "따뜻한 바탕이 필요한 보고서 표지"],
+  "avoid": ["진짜 목재 사진을 대신하는 제품 이미지로 쓰지 않는다"],
+  "tags": ["background", "wood", "tree-rings", "signature", "warm", "material"],
+  "params": {
+    "speed": {"type": "number", "default": 0.5, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "cut": {"type": "enum", "default": "plank", "options": ["plank", "ring"], "desc": "plank 켠 판, ring 나이테 단면"},
+    "scale": {"type": "number", "default": 1, "min": 0.4, "max": 3, "step": 0.05, "desc": "결의 촘촘함"},
+    "contrast": {"type": "number", "default": 0.6, "min": 0.1, "max": 1.2, "step": 0.05, "desc": "결의 진하기"},
+    "pore": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "가는 물관과 섬유"},
+    "sheen": {"type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "보는 각도에 따라 움직이는 광택"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

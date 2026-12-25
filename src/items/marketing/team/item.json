@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "사람들",
+  "summary": "이름이 큰 명부, 또는 한 사람을 크게 세운 사진 배치로 함께하는 사람을 소개한다.",
+  "use": ["구성원, 강사, 필자 소개"],
+  "avoid": ["스무 명이 넘으면 검색되는 목록이 낫다"],
+  "tags": ["team", "people", "profile", "portrait", "about"],
+  "classes": {
+    "gy-team": "바깥 section",
+    "gy-team-list": "ul. li 하나가 한 사람",
+    "li의 자식": "img, h3(이름), p(하는 일), small(짧은 소개), a(연락)",
+    "data-layout": "roster(기본, 이름 명부) | portrait(첫 사람을 크게 세운 사진)"
+  },
+  "a11y": "얼굴 사진 옆에 이름이 있으면 alt는 비운다. 연락 링크에는 이름을 함께 적는다."
+}

@@ -1,0 +1,26 @@
+gy-hours { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gy-sp-4); max-width: 28rem; font-variant-numeric: tabular-nums; }
+gy-hours > dl { font-size: var(--gy-fs-sm); }
+gy-hours > dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 var(--gy-sp-4); align-items: baseline; padding-block: 0.6rem; border-top: var(--gy-border) solid var(--gy-line); line-height: 1.5; }
+gy-hours > dl > div:last-child { border-bottom: var(--gy-border) solid var(--gy-line); }
+gy-hours dt { color: var(--gy-text-2); }
+gy-hours dd { margin: 0; }
+gy-hours dd > small { display: block; font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+gy-hours > dl > div[data-off] > dd { color: var(--gy-text-2); }
+gy-hours > dl > [aria-current] > :is(dt, dd) { color: var(--gy-text); font-weight: var(--gy-fw-bold); }
+gy-hours > dl > [aria-current] small { font-weight: var(--gy-fw-body); }
+gy-hours > dl > [aria-current] > dt::after { content: "오늘"; margin-inline-start: 0.5em; font-size: var(--gy-fs-xs); color: var(--gy-primary-text); }
+/* open is a filled mark, closed an empty one, a break half of it: the shape says it without the colour */
+.gy-hours-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6em; padding-inline-start: 1.35rem; position: relative; }
+.gy-hours-now::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.75rem; height: 0.75rem; border: 2px solid var(--_c); border-radius: 50%; background: linear-gradient(to right, var(--_c) var(--_f, 0%), transparent 0); }
+.gy-hours-now > strong { font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-bold); color: var(--_t, inherit); }
+.gy-hours-now > span { color: var(--gy-text-2); font-size: var(--gy-fs-sm); }
+gy-hours { --_c: var(--gy-text-3); }
+gy-hours[state="open"] { --_c: var(--gy-success); --_t: var(--gy-success-text); --_f: 100%; }
+gy-hours[state="soon"] { --_c: var(--gy-warning); --_t: var(--gy-warning-text); --_f: 100%; }
+gy-hours[state="break"] { --_c: var(--gy-warning); --_t: var(--gy-warning-text); --_f: 50%; }
+.gy-hours-notes { padding: 0; list-style: none; font-size: var(--gy-fs-sm); line-height: 1.6; color: var(--gy-text-2); }
+.gy-hours-notes time { color: var(--gy-text); font-weight: var(--gy-fw-medium); }
+@media print { .gy-hours-now { display: none; } }
+/* today is an exception: the usual hours step back, the notice leads */
+gy-hours > dl > [data-holiday] > dd { color: var(--gy-text-3); font-weight: var(--gy-fw-body); text-decoration: line-through; }
+gy-hours dd > [data-part] { display: inline-block; margin-inline-start: 0.6em; color: var(--gy-text); font-weight: var(--gy-fw-bold); text-decoration: none; }

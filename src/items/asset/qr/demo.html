@@ -1,0 +1,14 @@
+<!-- @example 링크를 코드로 -->
+<gy-qr><a href="https://booking.example.kr/pottery?d=1108">물레 체험 예약하기</a></gy-qr>
+<!-- @example 점 모양 네 가지 -->
+<div class="gy-row" style="--gy-gap:var(--gy-sp-8);align-items:flex-start">
+  <gy-qr value="https://example.kr/menu/14" shape="round">14번 자리 차림표</gy-qr>
+  <gy-qr value="https://example.kr/menu/14" shape="gyeol">결</gy-qr>
+  <gy-qr value="https://example.kr/menu/14" shape="dot">점</gy-qr>
+  <gy-qr value="https://example.kr/menu/14" shape="square">네모, 인쇄용</gy-qr>
+</div>
+<!-- @example 와이파이와 안내판 -->
+<div class="gy-surface" style="display:flex;flex-wrap:wrap;gap:var(--gy-sp-6);align-items:center;max-width:34rem;padding:var(--gy-pad-card);border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-card)">
+  <gy-qr value="WIFI:T:WPA;S:결도서관-손님;P:readmore2026;;" shape="gyeol" label="결도서관 손님용 와이파이 연결" style="--gy-qr-size:9rem;--gy-qr-eye:var(--_ink)"></gy-qr>
+  <div style="flex:1 1 14rem"><h3>손님용 와이파이</h3><p class="gy-muted" style="margin-top:var(--gy-sp-2)">카메라로 비추면 바로 연결됩니다. 이름은 결도서관-손님, 비밀번호는 readmore2026입니다.</p></div>
+</div>

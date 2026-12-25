@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "파일 구조",
+  "summary": "폴더와 파일 구조를 들여쓰기와 안내선으로 보여 준다. 폴더는 접고 펼 수 있다.",
+  "use": ["설치 안내, 작업 보고에서 어디에 무엇이 있는지 설명할 때", "바뀐 파일 목록"],
+  "avoid": ["파일을 고르고 옮기는 탐색기 화면", "깊이가 다섯 단계를 넘는 전체 목록"],
+  "tags": ["files", "folder", "tree", "structure", "docs"],
+  "classes": {
+    "gy-file-tree": "필수 기본 클래스(ul). gy-mono와 함께 써서 고정폭 글꼴을 불러온다. 폴더는 li > details > summary + ul",
+    "small": "이름 오른쪽의 짧은 설명",
+    "data-state": "li에 쓴다. add(추가) | edit(수정) | del(삭제) | on(지금 볼 파일)"
+  },
+  "a11y": "네이티브 details라 Enter와 Space로 접고 편다. 추가, 수정, 삭제는 글자 표시가 함께 붙는다."
+}

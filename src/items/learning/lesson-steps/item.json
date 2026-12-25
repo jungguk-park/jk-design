@@ -1,0 +1,17 @@
+{
+  "kind": "element",
+  "title": "단계별 학습",
+  "summary": "글을 한 덩어리씩 펼쳐 보인다. 이해한 만큼 다음을 연다.",
+  "use": ["처음 배우는 내용을 짧은 단계로 나눌 때", "중간에 quiz를 풀어야 다음이 열리게 할 때"],
+  "avoid": ["찾아보는 용도의 문서", "단계가 열을 넘으면 단원을 나눈다"],
+  "tags": ["lesson", "tutorial", "reveal", "stepper", "progress"],
+  "attrs": {
+    "mode": "stack(기본, 아래로 이어서 펼침) | single(한 단계만 보임)",
+    "section[data-wait]": "이 이벤트가 단계 안에서 일어나야 다음이 열린다. 예: gy-complete",
+    "section[data-next]": "다음 버튼 글. 기본 계속"
+  },
+  "events": { "gy-change": "새 단계가 열림. detail: { index }", "gy-complete": "마지막 단계까지 마침" },
+  "methods": { "go(i)": "i번째 단계까지 연다" },
+  "a11y": "새 단계가 열리면 초점이 그 단계로 옮겨 가 이어서 읽힌다. JS가 없으면 모든 단계가 보인다.",
+  "reduced": "나타나는 움직임 없이 바로 보인다."
+}

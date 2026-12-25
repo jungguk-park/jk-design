@@ -1,0 +1,786 @@
+{
+ "techniques": {
+  "findings": [
+   {
+    "topic": "What award winners are now",
+    "detail": "Awwwards Site of the Year: Igloo Inc (2024, also Developer SOTY) and Lando Norris by OFF+BRAND (2025; badge seen on listing pages). Sites of the Month in 2026: Bruno Simon portfolio (Jan), Shopify Renaissance Edition (Feb), GQ & AP Extraordinary Lab / Immersive Garden (Mar), Oryzo AI / Lusion (Apr), Floema (May), Son Daven (Jun), Lama Lama (Jul), ERA Residence (Aug), Why Zero (Sep), Santioni Spirits / Active Theory (Oct), Grids / Obys (Nov). Suggested reading, my judgement: distinctive winners build on one strong idea, not many stacked effects.",
+    "source": "https://www.awwwards.com/inspiration_search/sites_of_the_month/ ; https://www.awwwards.com/annual-awards-2024/site-of-the-year"
+   },
+   {
+    "topic": "Igloo Inc techniques",
+    "detail": "Procedural ice blocks; compressed volume data driving particles that morph into shapes and shift colour with speed; WebGL glitch and SDF-offset text scramble that avoids DOM style recalculation; transitions combining chromatic aberration, tech displacement and frost; real-time intro instead of video; staged texture loading and background shader compilation.",
+    "source": "https://awwwards.com/igloo-inc-case-study.html"
+   },
+   {
+    "topic": "Emotion Agency techniques (Dec 2026)",
+    "detail": "One renderer and one canvas; 280x280 GPU particles at fixed 60 Hz with extrapolation; single-pass cursor wake replacing a roughly 10-pass fluid sim; DOM cards that become bending 3D surfaces; next world revealed behind the footer; real text kept in DOM. Performance: device presets, frame governor that cuts pixel ratio first, offscreen pausing, warm-up compile with the correct render target bound (1,555 ms to 1.5 ms stall), textures released on exit, no sin-based hashes, explicit highp.",
+    "source": "https://tympanus.net/codrops/2026/12/18/emotion-agency/"
+   },
+   {
+    "topic": "Lando Norris techniques",
+    "detail": "Layered helmet mask using multiple render targets; transitions between 24 track shapes of 490 points each; WebGL scenes synced to DOM elements, with render-loop priorities reordered. General advice from the same developer: fake costly materials with textures or math, and consider ogl over Three.js for smaller bundles.",
+    "source": "https://tympanus.net/codrops/?p=105045"
+   },
+   {
+    "topic": "Scene and page transition patterns",
+    "detail": "Shader.se: render only active scenes, last to first, each receiving the next scene's texture; sample it in screen space on any mesh; push the camera into a monitor mesh for a portal; one final compose pass. Persistent-canvas tutorial: fixed plane pool, each plane copying the rect of an empty figure slot; detach tracking and tween bounds on navigation; lock against overlapping navigations.",
+    "source": "https://tympanus.net/codrops/2026/05/19/80s-business-tech-seamless-scene-transitions-inside-shader-ses-scroll-driven-webgpu-pipeline/ ; https://tympanus.net/codrops/2026/06/30/building-persistent-page-transitions-with-webgpu-and-vanilla-javascript/"
+   },
+   {
+    "topic": "Stripe and Linear direction",
+    "detail": "Secondary sources: Stripe relaunched its homepage around January 2026 with a bento product grid, deliberately restrained motion, and a reworked wave (one write-up calls it an animated WebGL ribbon). Linear reportedly restructured its homepage around embedded live product widgets. Implication: live product UI is the premium B2B hero, with ambient shader second.",
+    "source": "https://summify.io/discover/how-stripe-built-their-new-website-ypzNhw/ ; https://webtrends.pages.dev/news/2026-05-01-stripe-2025-brand-refresh ; https://departmentofproduct.substack.com/p/deep-homepage-ux-explored"
+   },
+   {
+    "topic": "Effect library coverage to benchmark against",
+    "detail": "React Bits free: text 34, animations 40, components 46, micro 50, backgrounds 70. Magic UI: about 80 items. Aceternity: large set including dither, cloud and raindrop shaders and liquid glass. Paper Shaders: 7 image filters (paper texture, fluted glass, water, dithering, halftone dots, halftone CMYK, lens distortion), 3 logo effects (heatmap, liquid metal, gem smoke), 20 effects (mesh gradient, grain gradient, god rays, metaballs, voronoi, neuro noise, smoke ring etc.). Current direction visible across these: dither, halftone, ASCII, fluted glass, liquid metal, print texture.",
+    "source": "https://reactbits.dev/llms.txt ; https://magicui.design/llms.txt ; https://ui.aceternity.com/components ; https://shaders.paper.design/"
+   },
+   {
+    "topic": "Licensing",
+    "detail": "React Bits is MIT + Commons Clause: usable in products, but components may not be sold, sublicensed or redistributed, so do not port its code into Gyeol. Paper Shaders README states Apache 2.0; redistribution must keep LICENSE and NOTICE. Unicorn Studio free plan reportedly prohibits commercial use. Safest: write original shaders and borrow ideas only.",
+    "source": "https://raw.githubusercontent.com/DavidHDev/react-bits/main/LICENSE.md ; https://raw.githubusercontent.com/paper-design/shaders/main/README.md"
+   },
+   {
+    "topic": "Native platform support",
+    "detail": "Scroll-driven animations are Baseline newly available: Chrome/Edge 115, Safari 26, Firefox 159 (27 Oct 2026). Put animation-timeline after the animation shorthand; Firefox needs a non-zero duration. Same-document view transitions are Baseline since Firefox 144. Cross-document: Chrome/Edge 126, Safari 18.2; caniuse shows Firefox partial from 144 and full only from 162, which appears to be a future release, and no Samsung Internet. Samsung matters in Korea, so ship every one as progressive enhancement.",
+    "source": "https://infoq.com/news/2026/12/firefox-159-scroll-animations ; https://caniuse.com/cross-document-view-transitions ; https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available.md"
+   },
+   {
+    "topic": "Liquid glass support",
+    "detail": "backdrop-filter: url(#svg) refraction is Chromium only; Safari and Firefox get plain blur. Aave instead applies feDisplacementMap to the content element itself and claims all modern browsers, with Safari caveats: filter-ID caching, size ceiling, no live video filtering.",
+    "source": "https://aave.com/design/building-glass-for-the-web ; https://ivoyt.github.io/liqvued/guide/browser-compatibility"
+   },
+   {
+    "topic": "Scroll-scrubbed video",
+    "detail": "Seeking currentTime stutters unless keyframes are very dense, which inflates files. Alternatives: WebCodecs decode to canvas, or preloaded image frames (memory heavy). Use currentTime only as fallback.",
+    "source": "https://www.npmjs.com/package/scrolly-video ; https://codeberg.org/LucianoNeryDev/scrollfilm"
+   },
+   {
+    "topic": "Tired cliches: avoid as defaults",
+    "detail": "Sourced: purple-to-blue gradients; rainbow gradient headlines; glass on every panel and liquid glass out of context; glow on every card; animated conic rainbow borders; identical radius everywhere; centred hero plus three icon cards; emoji as icons; generic 3D blobs; uniform bento grids; Inter by default; shallow Y2K nostalgia; polished AI imagery; motion without meaning.",
+    "source": "https://www.creativeboom.com/insight/10-trends-creatives-are-so-over-in-2026/ ; https://raw.githubusercontent.com/wiki/Laith0003/ux-skill/Anti-AI-slop-ban-list.md ; https://dev.to/alanwest/how-to-fix-the-ai-generated-look-in-your-frontend-1ahh"
+   },
+   {
+    "topic": "More cliches: my judgement, not sourced",
+    "detail": "Aurora behind a dark hero; meteors, sparkles and starfields; particle-network lines; Matrix scramble on every heading; fade-up on every section; typewriter hero; blob cursors that hide the native pointer; tilt on every card; scroll hijacking; logo marquee as filler; fake terminals; pulsing CTAs; long percentage preloaders; count-up on every number. Keep some as opt-in items, none in default templates."
+   },
+   {
+    "topic": "System rules implied by the survey (my synthesis)",
+    "detail": "One hero effect per view. Every item needs: a static poster or CSS fallback, a prefers-reduced-motion state, pause when offscreen or tab hidden, pixel-ratio cap about 1.5, touch alternative, theme-token colours, a visible pause control for long loops, and destroy() that frees GPU resources. Share one WebGL canvas or a small context pool, since browsers limit live contexts."
+   },
+   {
+    "topic": "Korean text rules (engineering knowledge, not web-verified here)",
+    "detail": "Split with Intl.Segmenter by grapheme or word, never by code unit, and normalise to NFC. Default to word or line reveals with word-break: keep-all; per-syllable stagger only for short headings. Scramble from Hangul syllables or jamo of equal width. Avoid italic skew and tight tracking. Variable-weight effects need a Korean variable font (such as Pretendard Variable), subset by unicode-range. Keep the original string as accessible text and hide split spans from assistive tech."
+   }
+  ],
+  "recommendations": [
+   {
+    "name": "01 Text: masked line reveal",
+    "priority": "must",
+    "why": "The most durable premium headline entrance; suits Korean.",
+    "how": "Split into measured lines after fonts load, wrap each in overflow:clip, translateY 110% to 0. Params: stagger, duration, direction, trigger. Re-split on resize."
+   },
+   {
+    "name": "02 Text: scroll-read highlight",
+    "priority": "must",
+    "why": "Turns a manifesto paragraph into paced reading.",
+    "how": "Word spans go from 20% to full opacity on a view() timeline with staggered animation-range; JS progress fallback. Params: dim level, unit, range."
+   },
+   {
+    "name": "03 Text: blur-to-sharp reveal",
+    "priority": "should",
+    "why": "Soft entrance used by React Bits and Magic UI.",
+    "how": "Animate opacity, small blur and translate per word. Params: blur, stagger. Cap the number of units because blur is costly."
+   },
+   {
+    "name": "04 Text: decode scramble (Hangul-aware)",
+    "priority": "should",
+    "why": "Igloo-style technical accent for labels and numbers.",
+    "how": "Swap graphemes at about 20 fps from a same-width pool, resolving left to right, with width locked. Params: charset (hangul, jamo, latin, digits), speed, trigger."
+   },
+   {
+    "name": "05 Text: variable-weight proximity",
+    "priority": "nice",
+    "why": "Tactile typography without WebGL.",
+    "how": "Map pointer distance to font-variation-settings wght per glyph in one rAF. Params: radius, min, max. Touch gets a slow wave; needs a variable font."
+   },
+   {
+    "name": "06 Text: split-flap and rolling digits",
+    "priority": "must",
+    "why": "Serves dashboards as well as heroes.",
+    "how": "Digit columns translated by transform with tabular-nums and Intl.NumberFormat, including Korean units. Params: value, format, duration. Expose only the final value to screen readers."
+   },
+   {
+    "name": "07 Text: media-filled type",
+    "priority": "should",
+    "why": "Big type as a window onto video or shader.",
+    "how": "background-clip:text for images; mix-blend-mode or SVG mask for video and canvas. Params: source, fit, scroll zoom."
+   },
+   {
+    "name": "08 Text: velocity marquee",
+    "priority": "should",
+    "why": "Kinetic band that answers scrolling.",
+    "how": "CSS translate loop with duplicated aria-hidden content; JS adjusts playbackRate and skew from scroll velocity. Params: speed, direction, skew. Include pause."
+   },
+   {
+    "name": "09 Text: hand-drawn marker and underline",
+    "priority": "must",
+    "why": "Human emphasis for reports and learning content.",
+    "how": "SVG path with stroke-dashoffset or background-size sweep, box-decoration-break:clone for multi-line. Params: style, colour, roughness, trigger."
+   },
+   {
+    "name": "10 Text: shader-distorted headline",
+    "priority": "nice",
+    "why": "Signature hero moment.",
+    "how": "Rasterise the DOM text to a canvas texture, displace by pointer wake in a fragment shader, keep real text in the DOM. Params: strength, radius, chroma."
+   },
+   {
+    "name": "11 Scroll: section reveal set",
+    "priority": "must",
+    "why": "Everyday baseline motion with near zero JS.",
+    "how": "CSS view() timelines plus IntersectionObserver fallback; variants rise, clip, scale, blur, none. Content must be visible if scripts fail."
+   },
+   {
+    "name": "12 Scroll: pinned step story",
+    "priority": "must",
+    "why": "Core of product narratives and scrollytelling reports.",
+    "how": "position:sticky visual beside step blocks; an observer sets data-step and progress, which can drive charts, shaders or 3D. Stack on mobile."
+   },
+   {
+    "name": "13 Scroll: stacking cards",
+    "priority": "must",
+    "why": "Compact, readable replacement for feature grids.",
+    "how": "Sticky cards with incremental top offset; view timeline scales and dims covered cards. Params: gap, scale, dim."
+   },
+   {
+    "name": "14 Scroll: horizontal track",
+    "priority": "should",
+    "why": "Galleries and timelines inside vertical flow.",
+    "how": "Tall wrapper, sticky viewport, translateX driven by a view timeline. On touch and reduced motion, use native overflow-x with scroll snap."
+   },
+   {
+    "name": "15 Scroll: expand-to-full media",
+    "priority": "must",
+    "why": "Clean cinematic bridge from hero to content.",
+    "how": "Animate clip-path inset and radius of a sticky figure from card to full bleed. Params: start inset, radius, overlay fade."
+   },
+   {
+    "name": "16 Scroll: layered parallax",
+    "priority": "should",
+    "why": "Depth for editorial pages at little cost.",
+    "how": "Per-layer data-depth mapped to translate on a view timeline, limited to small offsets; off for reduced motion."
+   },
+   {
+    "name": "17 Scroll: SVG path draw and trace",
+    "priority": "should",
+    "why": "Process diagrams and connections.",
+    "how": "pathLength=1 with dashoffset bound to scroll, optional marker on offset-path. Params: path, range, head."
+   },
+   {
+    "name": "18 Scroll: chapter progress rail",
+    "priority": "must",
+    "why": "Orientation in long reports.",
+    "how": "scroll(root) scales a bar; an observer sets aria-current on chapter links. Params: position, labels, compact mobile mode."
+   },
+   {
+    "name": "19 Scroll: reveal next page behind footer",
+    "priority": "nice",
+    "why": "Emotion Agency-style continuity into the next page.",
+    "how": "Sticky footer uncovers a preview layer; click or explicit pull past a threshold navigates. Never navigate on scroll alone."
+   },
+   {
+    "name": "20 Pointer: magnetic target",
+    "priority": "should",
+    "why": "Small tactile reward on primary actions.",
+    "how": "Spring translate towards the pointer within a radius, only for hover:hover and pointer:fine. Params: strength, radius, stiffness."
+   },
+   {
+    "name": "21 Pointer: spotlight edge card",
+    "priority": "must",
+    "why": "Subtle, cheap depth for card groups.",
+    "how": "Set --x and --y at group level; radial-gradient masks light the border and surface. Neutral light by default, not neon."
+   },
+   {
+    "name": "22 Pointer: tilt with specular or foil",
+    "priority": "should",
+    "why": "Good for collectibles, passes and product cards.",
+    "how": "rotateX/rotateY from pointer plus gradient sheen blend layers. Params: max angle, foil type, glare. Use on one feature card, not all."
+   },
+   {
+    "name": "23 Pointer: contextual cursor label",
+    "priority": "should",
+    "why": "Clarifies drag, play or view on galleries.",
+    "how": "A spring-following label element beside the native cursor, which stays visible. Read text from data-cursor; hidden on touch."
+   },
+   {
+    "name": "24 Pointer: image trail and hover preview",
+    "priority": "should",
+    "why": "Makes text lists of projects visual.",
+    "how": "Pool of reused img nodes placed by distance travelled, or one preview swapped by clip-path. On touch show inline thumbnails."
+   },
+   {
+    "name": "25 Pointer: direction-aware highlight",
+    "priority": "must",
+    "why": "High polish for nav, tabs and tables.",
+    "how": "One shared pill moves by transform or anchor positioning between items; also follows focus. Params: spring, shape."
+   },
+   {
+    "name": "26 Shader: grain mesh gradient",
+    "priority": "must",
+    "why": "Flexible ambient background when tied to brand tokens.",
+    "how": "Domain-warped colour points plus blue-noise grain at half resolution. Params: 4-6 colours, warp, grain, speed, seed. Static CSS poster first."
+   },
+   {
+    "name": "27 Shader: flowing ribbon or silk",
+    "priority": "should",
+    "why": "Stripe-like directional energy without copying it.",
+    "how": "Displaced plane strips or 2D folded noise with light term. Params: colours, amplitude, twist, angle, softness."
+   },
+   {
+    "name": "28 Shader: ordered dither field",
+    "priority": "must",
+    "why": "Current look with strong identity and few colours.",
+    "how": "8x8 Bayer threshold over noise, image or video luminance. Params: pixel size, palette, pattern, pointer ripple. Snap to device pixels."
+   },
+   {
+    "name": "29 Shader: halftone and CMYK print",
+    "priority": "should",
+    "why": "Editorial character for covers and photos.",
+    "how": "Rotated cell grids with dot radius from luminance per channel. Params: cell, angles, ink colours, misregistration, paper."
+   },
+   {
+    "name": "30 Shader: ASCII or glyph matrix",
+    "priority": "should",
+    "why": "Technical tone that also works on live media.",
+    "how": "Glyph atlas texture indexed by cell luminance; allow Hangul jamo set. Params: cell, charset, colour mode."
+   },
+   {
+    "name": "31 Shader: topographic and line field",
+    "priority": "should",
+    "why": "Quiet backdrop for reports and data pages.",
+    "how": "Contours from fract of noise with fwidth anti-aliasing. Params: spacing, line width, drift, pointer bump."
+   },
+   {
+    "name": "32 Shader: light shafts and caustics",
+    "priority": "nice",
+    "why": "Atmosphere for product heroes.",
+    "how": "Angular noise rays or layered caustic noise, additive over the theme surface. Params: origin, spread, intensity, tint; light-theme variant needed."
+   },
+   {
+    "name": "33 Shader: liquid metal logo",
+    "priority": "nice",
+    "why": "Turns any single-colour SVG into a brand moment.",
+    "how": "Build an edge-distance texture from the logo, bend stripe reflections by it. Params: metal tint, stripe count, flow, chroma. Precompute the distance map."
+   },
+   {
+    "name": "34 3D: product viewer with scroll camera",
+    "priority": "must",
+    "why": "Most useful commercial 3D pattern.",
+    "how": "Lazy Three.js, compressed GLB, named camera keyframes interpolated by section progress plus optional drag orbit. Poster until ready; free resources on destroy."
+   },
+   {
+    "name": "35 3D: morphing particle cloud",
+    "priority": "should",
+    "why": "Igloo and Lando-style shape storytelling.",
+    "how": "Sample N points per shape into textures or attributes, mix in the vertex shader with noise and pointer force. Params: count tier, shapes, size, turbulence."
+   },
+   {
+    "name": "36 3D: glass or crystal object",
+    "priority": "should",
+    "why": "Hero sculpture from a primitive or extruded logo.",
+    "how": "Matcap plus screen-space refraction of a background texture instead of full transmission. Params: geometry, ior, frost, dispersion, tint."
+   },
+   {
+    "name": "37 3D: data globe with arcs",
+    "priority": "should",
+    "why": "Bridges landing pages and dashboards.",
+    "how": "Instanced dots from a land mask, arcs as tubes with dash uniform. Params: points, arcs, focus, dot size. Provide a table or list alternative."
+   },
+   {
+    "name": "38 3D: curved or ring gallery",
+    "priority": "should",
+    "why": "Memorable portfolio and product browsing.",
+    "how": "DOM-tracked planes bent in the vertex shader, driven by drag and scroll inertia; CSS 3D version as light tier. Params: radius, bend, gap. Keyboard and real links required."
+   },
+   {
+    "name": "39 Image: displacement hover swap",
+    "priority": "must",
+    "why": "Strong, reusable two-image interaction.",
+    "how": "Mix two textures through a noise or directional map by eased progress. Params: map, intensity, angle. Fallback is a cross-fade."
+   },
+   {
+    "name": "40 Image: shader reveal on enter",
+    "priority": "must",
+    "why": "One effect applied consistently gives a page a signature.",
+    "how": "One fragment shader with modes: pixel, dither, halftone, ink, slats; progress from the observer. Fallback clip-path wipe; img stays in the DOM."
+   },
+   {
+    "name": "41 Image: fluted glass and lens",
+    "priority": "should",
+    "why": "Fresher material than frosted blur; hides placeholders elegantly.",
+    "how": "Refract UV by repeated cylinder profile or lens SDF. Params: rib width, angle, distortion, blur. Use a WebGL texture rather than backdrop-filter url()."
+   },
+   {
+    "name": "42 Image: depth-map parallax",
+    "priority": "should",
+    "why": "Makes a still feel dimensional from one extra small image.",
+    "how": "Offset UV by depth times pointer, scroll or tilt; optional scanning line. Params: depth src, strength, focus. Ask orientation permission on iOS only on user action."
+   },
+   {
+    "name": "43 Video: scroll-scrub sequence",
+    "priority": "should",
+    "why": "Apple-like product storytelling.",
+    "how": "Tiered: WebCodecs to canvas, image sequence with sliding decode window, then dense-keyframe video. Params: src, frames, range, poster. Smaller set on mobile, still on save-data."
+   },
+   {
+    "name": "44 Video: ambient hero with treatment",
+    "priority": "must",
+    "why": "Video fits any theme without re-encoding.",
+    "how": "Muted inline loop with poster, loaded near viewport; optional duotone, dither or ASCII pass updated through requestVideoFrameCallback. Visible pause button."
+   },
+   {
+    "name": "45 Transition: page and theme transition set",
+    "priority": "must",
+    "why": "App-like continuity across static pages with almost no script.",
+    "how": "@view-transition navigation:auto with shared-element names, plus variants fade, slide, clip-circle and theme wipe through startViewTransition. Unsupported browsers navigate normally; optional shader wipe only inside a persistent-canvas router."
+   }
+  ],
+  "unverified": [
+   "I read written sources only and did not view or inspect any live site, so visual descriptions come from case studies and library listings.",
+   "No usable technical source was found for Lusion's Oryzo AI, Active Theory's Santioni Spirits, Vercel's homepage or Apple's product pages; 'Apple-like' scroll scrubbing is general knowledge.",
+   "FWA and Godly winners were not surveyed.",
+   "Stripe and Linear details come from secondary summaries; Stripe's wave internals are unconfirmed.",
+   "The Lando Norris SOTY badge was read from interleaved listing text; use of Rive or GSAP on that site was not confirmed.",
+   "caniuse lists full Firefox cross-document view transitions at version 162; I did not confirm that version's release date or what 'partial' excludes from 144.",
+   "Samsung Internet support for scroll-driven animations was not checked.",
+   "Aave's claim that its glass technique works in every modern browser was not tested.",
+   "Magic UI and Aceternity licences were not checked; Paper Shaders' licence was read from the README, not the LICENSE file. The Unicorn Studio commercial restriction comes from a third-party guide.",
+   "The 'must/should/nice' ranks, parameter lists, performance caps and Korean text guidance are engineering judgement, not measured results."
+  ]
+ },
+ "coverage": {
+  "findings": [
+   {
+    "topic": "(a) Shared core inventory (nearly every system; build first)",
+    "detail": "Actions: button, icon-button, button-group, split-button, toggle, toggle-group/segmented, copy-button, link. Inputs: field wrapper (label/help/error), input, input-group, textarea, number-stepper, native select, combobox, multi-select/tag-input, checkbox (+indeterminate, group), radio-group, switch, slider/range, OTP, search, date/date-range/time picker, color picker, file upload, rating. Overlays: dialog, alert-dialog, drawer/sheet, popover, hover-card, tooltip, menu, context-menu, command palette. Feedback: alert/callout, banner, toast, progress bar/ring, spinner, skeleton, empty, result. Display: badge, tag/chip, avatar(+group), card, item/list-row, table, accordion/details, tabs, separator, kbd, icon, typography, aspect-ratio, scroll-area. Nav: breadcrumb, pagination, stepper, navigation-menu, sidebar. This is a synthesis of the fetched lists: shadcn (66 entries), Web Awesome (99 tags incl. children), Ant (about 70 + Pro), TDS mobile, and Compose Material 3.",
+    "source": "https://ui.shadcn.com/docs/components ; https://webawesome.com/docs/components/ ; https://ant.design/components/overview/ ; https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary"
+   },
+   {
+    "topic": "(a) Landing-specific",
+    "detail": "Seen in the systems: carousel, image comparison, animated image, animation wrapper, number ticker/counter, marquee/scroller, lightbox, QR code, video + playlist (Web Awesome); BorderBeam, Masonry, FloatButton, Affix, Anchor (Ant). Absent or only available as blocks, so our opportunity (own judgement): header/mega-menu, multiple hero archetypes (split, editorial, full-bleed media, product-demo, type-only), bento, logo wall, feature story (sticky scroll), pricing table with period switch, plan comparison, testimonials, FAQ, CTA band, newsletter form, footer, cookie/consent, announcement bar, shader background, scroll reveal, text effects, device frame, before/after, video hero with poster and pause.",
+    "source": "https://webawesome.com/docs/components/ ; https://ant.design/components/overview/"
+   },
+   {
+    "topic": "(a) App / dashboard-specific",
+    "detail": "App shell + collapsible sidebar, toolbar, data table (sort, filter, select, sticky header/column, column visibility, density, inline edit), tree, tree-select, cascader, transfer, mentions, descriptions (key-value), statistic/KPI tile with delta + sparkline, filter bar, date-range presets, popconfirm, notification centre, tour, splitter/resizable, timeline, calendar, command palette, watermark, form layout, wizard, empty/error/no-permission states, bulk-action bar. Agent-era UI now in shadcn: Message, Bubble, Message Scroller, Attachment, Questionnaire, Trace, Code Block, plus 21 AI Elements patterns (Oct 2026). A chat/agent set is therefore becoming baseline.",
+    "source": "https://ui.shadcn.com/docs/changelog ; https://ant.design/components/overview/"
+   },
+   {
+    "topic": "(a) Mobile-specific (Toss TDS + M3 Expressive)",
+    "detail": "TDS mobile nav: Top, BottomCTA (Single/Double/FixedBottomCTA), BottomSheet, BottomInfo, ListRow, ListHeader/ListFooter, BoardRow, TableRow, GridList, Agreement (terms consent, V3/V4), Keypad (number, alphabet, full secure), SplitTextField, NumericSpinner, ProgressStepper, SegmentedControl, AlertDialog/ConfirmDialog, Result, Highlight, Post, Bubble, Asset, Bar Chart. M3 Expressive adds button groups, split button, FAB menu, floating toolbars, loading indicator (five new at I/O 2025), plus wavy progress, short nav bar, wide rail, flexible app bars, a spring-token motion system and 35 morphing shapes. Also needed: tab bar with safe-area, pull-to-refresh, swipe actions, snackbar, chips row, full-screen search, wheel picker. Agreement, secure keypad and fixed bottom CTA do not appear in the Western component lists I read.",
+    "source": "https://tossmini-docs.toss.im/tds-mobile/ ; https://proandroiddev.com/material-3-expressive-design-a-new-era-9ea77959a262"
+   },
+   {
+    "topic": "(a) Content / learning / report-specific",
+    "detail": "Seen: Typography (and shadcn/typeset), code block, markdown, timeline, relative-time/format-number, zoomable frame, lightbox, tree, callout. Thin or missing in component lists, so our opportunity (own judgement): prose scope tuned for Korean, TOC with scroll-spy, reading progress, footnote/sidenote, figure + caption + source, pull quote, definition/glossary popover, key-takeaway box, quiz (single/multi/fill) with feedback, flashcard, step-by-step lesson, progress map, scrollytelling, annotated image/hotspots, compare table, print/PDF styles, citation list, chart with caption and data table.",
+    "source": "https://ui.shadcn.com/docs/components ; https://webawesome.com/docs/components/"
+   },
+   {
+    "topic": "(a) Chart inventory",
+    "detail": "Carbon: area, stacked area, bar (simple/grouped/stacked/floating), boxplot, bubble, bullet, combo, donut, gauge, histogram, line, lollipop, meter, proportional meter, pie, radar, scatter, sparkline, step, treemap, wordcloud, alluvial, network, tree, circle pack; choropleth, connection, proportional-symbol maps and parallel coordinates are design-only. ECharts: 23 series, adding candlestick, chord, funnel, heatmap, sankey, sunburst, themeRiver, parallel, pictorialBar, effectScatter, lines, plus 10 GL series; components include dataZoom, brush, visualMap, aria, toolbox. Plot: composable marks (area, bar, box, cell, contour, density, difference, dot, geo, hexgrid, line, link, linear regression, raster, rect, rule, tip, tree, vector, voronoi, waffle, crosshair) plus transforms (bin, group, stack, window, normalize, dodge, hexbin). Suggested tiers: T1 no-D3 SVG/CSS: sparkline, bar, line/area, donut, meter/bullet, progress ring, waffle, calendar heatmap. T2 D3: grouped/stacked bar, combo, scatter/bubble, histogram, box, slope/dumbbell/lollipop, heatmap, waterfall, funnel, radar, candlestick, small multiples. T3 specialist: sankey, treemap, sunburst, force network, chord, choropleth, stream, beeswarm, ridgeline, gantt.",
+    "source": "https://carbondesignsystem.com/data-visualization/chart-types/ ; https://echarts.apache.org/en/llms.txt ; https://raw.githubusercontent.com/observablehq/plot/main/src/index.js"
+   },
+   {
+    "topic": "Token architecture comparison",
+    "detail": "shadcn: flat semantic pairs (primary / primary-foreground), OKLCH defaults, one --radius with calc multipliers (0.6 to 2.6x), chart-1..5; very easy for LLMs, but the documented theming tokens include no spacing, motion, elevation, status or density. Ant: Seed -> Map -> Alias -> Component, with default/dark/compact algorithms that combine; powerful, computed in JS (v6 adds zeroRuntime and static CSS). Carbon: role tokens that never change across 4 themes, plus layer sets 01-03 and contextual tokens ($layer, $field) so a component adapts to nesting depth. M3 Expressive: token-driven spring motion and shape. DTCG 2025.10: first stable version, with $type/$value/$description/$deprecated/$extends, {alias} syntax, .tokens.json and a Resolver module for theming; it is a Community Group report, not a W3C Standard. Best hybrid: Ant's seeds computed in pure CSS, shadcn's pairs, Carbon's contextual layers, M3's motion tokens.",
+    "source": "https://ui.shadcn.com/docs/theming ; https://ant.design/docs/react/customize-theme ; https://carbondesignsystem.com/elements/color/usage/ ; https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/"
+   },
+   {
+    "topic": "(b) Weaknesses: agent-facing",
+    "detail": "shadcn has the strongest agent tooling I found (skill, shadcn info --json, docs/search commands, MCP), but registry-item.json has no field for when-to-use, accessibility, anti-patterns or byte cost, only free-text description/docs/meta. Its Dialog page has no when-to-use, a11y or size section. Web Awesome ships an Agent Skill of progressively loaded markdown plus a single llms.txt; its Dialog page says when to use but not when not to, and gives no size. Ant has llms.txt, llms-full.txt, per-component .md, semantic.md, design.md, MCP and CLI. Polaris pages are the best guidance model: use cases, best practices, limitations, and a .md version. The TDS docs landing page and the Apps-in-Toss component page show no agent resources or usage timing.",
+    "source": "https://ui.shadcn.com/docs/registry/registry-item-json ; https://ui.shadcn.com/docs/skills ; https://webawesome.com/docs/ai ; https://ant.design/docs/react/llms ; https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/page.md"
+   },
+   {
+    "topic": "(b) Weaknesses: platform and lifecycle",
+    "detail": "shadcn needs a CLI/React/Tailwind project, and its default base moved from Radix to Base UI in July 2026 (Radix still supported), so agents must detect the base. Polaris React is deprecated; its web components target Shopify app surfaces. Material Web is in maintenance mode pending new maintainers. Web Awesome puts 18 components behind Pro, including combobox, data grid, date picker, file input, video and all charts. Zero-build, free, stable markup with charts included is a real gap.",
+    "source": "https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default ; https://raw.githubusercontent.com/Shopify/polaris-react/main/README.md ; https://raw.githubusercontent.com/material-components/material-web/main/README.md ; https://webawesome.com/docs/components/"
+   },
+   {
+    "topic": "(b) Generic output: concrete tells to block",
+    "detail": "A study of 500 Show HN sites, reported April 2026, measured: heavy gradients 28%, unmodified shadcn 23.5%, centred title 23.5%, always-dark 20.3%, identical icon-card grid 20.1%, glass panels 17.1%, fashionable display fonts (Space Grotesk, Geist) 15.8%, coloured stripe on card edge 13%, stats banner 12.2%, purple CTA 10.7%, all-caps section labels 10.5%, numbered steps 9.4%, pill badge above title 4.7%, vivid shadows 4.3%, emoji nav 3.8%. The report cautions these do not prove AI authorship. Anthropic separately names Inter, purple gradients on white and minimal animation as the convergence default. A light-purple house style is thus a risky default for Gyeol; make it one theme among several.",
+    "source": "https://gigazine.net/gsc_news/en/20260423-design-slop ; https://claude.com/blog/improving-frontend-design-through-skills"
+   },
+   {
+    "topic": "(b) Liquid Glass lessons",
+    "detail": "Apple's own HIG limits glass to the floating control/navigation layer, says not to use it in the content layer and to use it sparingly; the clear variant is only for rich media, with a 35% dark dimming layer when content is bright. NN/g (10 Oct 2025) criticised iOS 26 for poor legibility over busy backgrounds, gratuitous motion, crowded targets and controls that shift unpredictably. Encode the HIG limits as rules and always supply an opaque fallback.",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/materials ; https://www.nngroup.com/articles/liquid-glass/"
+   },
+   {
+    "topic": "(c) Most frequent measured failures",
+    "detail": "WebAIM Million, Feb 2026: 95.9% of home pages had detected WCAG failures: low contrast 83.9%, missing alt 53.1%, missing input labels 51%, empty links 46.3%, empty buttons 30.6%, missing lang 13.5%. ARIA pages averaged 59.1 errors versus 42 without (correlation, may reflect complexity). 22% of role=menu uses introduced barriers. Only 19% of tables had valid data-table markup.",
+    "source": "https://webaim.org/projects/million/"
+   },
+   {
+    "topic": "(c) Behaviours to get right, per component",
+    "detail": "Dialog: must have a name; focus the least destructive action for irreversible choices, or a tabindex=-1 heading for long content; return focus to the opener, or a logical fallback if it is gone; visible close button; skip aria-describedby for structured content. Combobox: DOM focus stays in the input, options via aria-activedescendant, aria-expanded kept current, Escape closes, popup outside Tab order. Tooltip: opens on focus and hover, stays while the pointer is over it, Escape dismisses, never holds interactive content (use popover); APG marks this pattern as lacking consensus. Toast: live region must exist before the message; no short auto-dismiss for important or actionable content; must be keyboard reachable. Carousel: stop/start button first in Tab order, rotation stops on focus and stays stopped, aria-live off while rotating and polite when not.",
+    "source": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ ; https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ ; https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/ ; https://adrianroselli.com/2020/01/defining-toast-messages.html ; https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+   },
+   {
+    "topic": "(c) Further common errors (professional knowledge, not sourced this session)",
+    "detail": "role=menu on site navigation (use nav + list + disclosure buttons). Tabs lacking roving tabindex or arrow keys, or used for page links. Errors shown by colour only, not tied via aria-describedby/aria-invalid. Switch without on/off semantics. Icon buttons without names. Sort headers without a real button and aria-sort. Focus hidden behind sticky headers or bottom CTAs (WCAG 2.2 SC 2.4.11) and targets under 24px (2.5.8). Drag with no alternative (2.5.7). Motion over 5s without pause (2.2.2), including shaders and marquees. Split-text animations read letter by letter. Canvas charts with no text or table equivalent. Custom keypad blocking screen-reader or paste. Handling Enter during Hangul IME composition (check isComposing). maximum-scale=1 blocking zoom in webviews."
+   }
+  ],
+  "recommendations": [
+   {
+    "name": "Single machine-readable registry",
+    "priority": "must",
+    "why": "No registry schema reviewed carries usage, a11y, anti-pattern or byte-cost fields, which are what an agent needs to choose correctly.",
+    "how": "One registry.json entry per item: id, kind, group, surfaces[landing|app|mobile|content], summary, useWhen[], avoidWhen[], insteadUse, snippet, attributes, events, slots, tokens, deps, bytesGzip (measured by script), a11y{keyboard, authorMust}, motion{reducedFallback}, pairsWith. Generate docs, gallery and skill references from it so they cannot drift."
+   },
+   {
+    "name": "Progressive skill structure",
+    "priority": "must",
+    "why": "Web Awesome recommends progressively loaded markdown over one large file; it saves agent context.",
+    "how": "Short SKILL.md with workflow, decision table and hard rules, then a compact index (id + one-line use), then per-group reference files. Add a small search script that returns only matching registry entries and snippets."
+   },
+   {
+    "name": "Complete copyable snippets",
+    "priority": "must",
+    "why": "Zero-build only pays off if a paste works the first time.",
+    "how": "Every snippet is full valid HTML with labels and realistic Korean content, no placeholders. Test each automatically in a browser for console errors and a11y violations."
+   },
+   {
+    "name": "Seed-to-role tokens with contextual layers",
+    "priority": "must",
+    "why": "Combines Ant's few-knob theming, shadcn's simple pairs and Carbon's nesting-safe surfaces without JS.",
+    "how": "Seeds (brand hue/chroma, neutral tint, radius, density, type scale, motion energy) feed OKLCH/color-mix/calc CSS roles such as surface/on-surface, brand/on-brand, status and data-viz. A [data-layer] wrapper reassigns --surface, --field and --border. Keep component overrides as optional --gy-button-* variables."
+   },
+   {
+    "name": "Motion, elevation, density and chart tokens as first class",
+    "priority": "must",
+    "why": "shadcn's documented theming tokens omit them, so results differ mainly by colour and radius.",
+    "how": "Define duration, easing and linear()-based spring tokens, elevation, density multiplier, and categorical/sequential/diverging chart palettes per theme. Themes should change type, shape, density and motion together."
+   },
+   {
+    "name": "Anti-generic guardrails plus lint",
+    "priority": "must",
+    "why": "The measured patterns are specific enough to detect and discourage.",
+    "how": "Provide 5+ hero archetypes and several section layouts; require the agent to choose theme, hero archetype and one signature effect with a reason before coding. A lint script warns on combined tells: centred hero + pill badge + three identical icon cards + purple gradient, edge stripes, emoji icons, invented statistics."
+   },
+   {
+    "name": "Native-first behaviour",
+    "priority": "must",
+    "why": "Heavier ARIA use correlates with more errors, and native elements reduce both risk and JS.",
+    "how": "Use dialog, popover, details/summary with name, native select, input types and button. Custom elements enhance existing light-DOM markup so content works before JS. Reserve ARIA widgets for tabs, combobox, menu, tree and grid."
+   },
+   {
+    "name": "Accessibility contract and automated audit",
+    "priority": "must",
+    "why": "95.9% of home pages fail automated checks, mostly on basics we can enforce.",
+    "how": "Check contrast of every on-* pair in every theme and mode, names, labels, lang, alt and heading order. Script keyboard tests for dialog focus return, tabs, combobox and carousel. Warn in the console on missing names during development."
+   },
+   {
+    "name": "Effect safety wrapper",
+    "priority": "must",
+    "why": "Shader, 3D and marquee effects bring motion, legibility and battery costs.",
+    "how": "A shared base lazy-loads on visibility, pauses offscreen and when hidden, caps DPR, provides a pause control, renders a static CSS/poster fallback for reduced motion, save-data or no WebGL, marks decoration aria-hidden, and adds a scrim behind text."
+   },
+   {
+    "name": "Tiered charts with built-in text equivalent",
+    "priority": "must",
+    "why": "Most dashboards need basic charts; loading D3 for all wastes bytes, and Web Awesome charges for charts.",
+    "how": "T1 uses inline SVG/CSS with no library, T2/T3 lazily load local D3. Every chart accepts data from a light-DOM table or JSON, exposes a summary and table toggle, uses direct labels, and avoids colour-only encoding. Registry includes a question-to-chart table (compare, trend, part-to-whole, distribution, relation, flow, geo)."
+   },
+   {
+    "name": "Korean mobile kit",
+    "priority": "should",
+    "why": "Toss patterns are absent from the Western lists and matter for the target webviews.",
+    "how": "Build top, list-row, fixed bottom CTA (single/double), bottom sheet, agreement, number keypad, split field, result and segmented control. Handle safe-area insets, visualViewport keyboard changes, overscroll and scroll lock; an iOS webview BottomSheet background-shift bug is reported by TDS users, so test it."
+   },
+   {
+    "name": "Korean typography and input rules",
+    "priority": "must",
+    "why": "Leading systems reviewed offer little on this.",
+    "how": "Use word-break: keep-all with overflow-wrap: anywhere, looser line-height, mild negative tracking on large Hangul, no italics or all-caps labels for Korean, a system-font fallback stack with optional subset font, and isComposing guards in search, combobox and tag inputs."
+   },
+   {
+    "name": "Content and learning set",
+    "priority": "should",
+    "why": "This is the thinnest area across the systems reviewed.",
+    "how": "Ship prose scope, scroll-spy TOC, figure/source, sidenote, glossary popover, quiz, flashcard, scrollytelling step, reading progress and print CSS, with report and lesson templates."
+   },
+   {
+    "name": "Restricted glass material",
+    "priority": "should",
+    "why": "Apple itself limits it and NN/g documents legibility failures.",
+    "how": "Offer glass only for floating nav, toolbars and media controls; include regular/clear variants, a scrim, and an opaque fallback under prefers-reduced-transparency, prefers-contrast and missing backdrop-filter. Lint glass on content cards."
+   },
+   {
+    "name": "DTCG export and extension recipe",
+    "priority": "should",
+    "why": "Stable format gives interoperability with design tools and a clear way to extend.",
+    "how": "Generate gyeol.tokens.json (2025.10 format) from the same source as CSS. Document a one-file add-a-component and add-a-theme recipe with a validator that checks required registry fields."
+   },
+   {
+    "name": "Agent/chat UI set",
+    "priority": "nice",
+    "why": "shadcn added a full family in 2026, so it is becoming expected.",
+    "how": "Message, bubble, composer, attachment, streaming scroller, trace steps and code block; announce completed messages through a polite live region rather than each token."
+   }
+  ],
+  "unverified": [
+   "Apple HIG: only the eight component categories were readable; the individual component list was not verified.",
+   "Radix: the primitives list could not be read and was not enumerated.",
+   "Polaris web components: only components named on the s-page doc were seen; the full list and the Polaris React end-of-support date were not found.",
+   "Material 3: m3.material.io did not render. Names come from Compose docs (partly read); which are officially Expressive is partly inferred. Web availability is not implied.",
+   "TDS: names come from docs navigation; individual usage guidance pages were not read. Absence of agent resources was judged only from the landing page and search, so they may exist elsewhere.",
+   "Observable Plot marks come from the source exports; ECharts series from its llms.txt titles. Neither was tested.",
+   "Claims of 'missing in other systems' refer only to component index pages reviewed, not to blocks, Pro packages or third-party registries.",
+   "The design-slop percentages were read from the Gigazine report, not the original study.",
+   "The iOS BottomSheet webview issue is a single user forum report.",
+   "Ant MCP and CLI are listed in its navigation; details were not read.",
+   "The 'Further common errors' finding and the WCAG 2.2 criterion mappings in it are from prior knowledge, not checked this session. The Korean typography advice is likewise professional judgement.",
+   "No library bundle sizes were measured or verified."
+  ]
+ },
+ "platform": {
+  "findings": [
+   {
+    "topic": "Method and current browser versions",
+    "detail": "Support numbers below were read from @mdn/browser-compat-data 8.1.14 (published 2026-12-17) and web-features 3.51.0 (2026-12-18). Current stable: Chrome 159 (Dec 8), Edge 159 (Dec 10), Safari and iOS 27.3 (Dec 14), Firefox 162 (Dec 8). Samsung Internet 31 is on Blink 148, so features needing Chrome 149+ are missing there. C/S/F = first Chrome/Safari/Firefox version; Safari and iOS match unless stated. 'Widely' and 'newly' are Baseline statuses with their dates.",
+    "source": "npm @mdn/browser-compat-data 8.1.14; npm web-features 3.51.0"
+   },
+   {
+    "topic": "SAFE AS BASELINE (Baseline widely available)",
+    "detail": "light-dark() for colours: C123 S17.5 F120. linear() easing: C113 S17.2 F112. OffscreenCanvas: C69 S16.4 F105, but its WebGL/WebGL2 contexts need Safari 17. Also widely available: size container queries, :has(), nesting, subgrid, color-mix(), oklch/oklab, <dialog>, text-wrap: balance, WebGL2 (C56 S15 F51), trig functions.",
+    "source": "web-features 3.51.0; BCD 8.1.14"
+   },
+   {
+    "topic": "SAFE AS BASELINE (newly available, but 18+ months in all engines)",
+    "detail": "popover: C116 S17 (iOS 18.3) F125, Jan 2025. @property: C85 S16.4 F128, Jul 2024. @starting-style: C117 S17.5 F129, Aug 2024. transition-behavior allow-discrete: C117 S17.4 F129. Relative color syntax: C125 S18 F128, Sep 2024. Without @property or @starting-style only the animation is lost. Relative color loses the colour itself, so precede it with a static fallback or ship precomputed tokens.",
+    "source": "web-features 3.51.0"
+   },
+   {
+    "topic": "Popover sub-features",
+    "detail": "popover=hint: C151 S27.3 F153. Dialog closedby: C134 S27.3 F141. Both became Baseline newly available only on 2026-12-14, so treat them as enhancement: use popover=auto/manual, and a small backdrop-click handler for dialogs.",
+    "source": "web-features 3.51.0"
+   },
+   {
+    "topic": "Invoker commands (command/commandfor)",
+    "detail": "C135 S26.2 F144; newly available 2025-12-12. Usable now with a small JS fallback: if commandForElement is not in HTMLButtonElement.prototype, delegate clicks to showModal/close/togglePopover. Custom --commands suit custom elements.",
+    "source": "web-features 3.51.0; BCD"
+   },
+   {
+    "topic": "Same-document view transitions",
+    "detail": "C111 S18 F144; newly available 2025-10-14. Progressive enhancement: if document.startViewTransition is missing, run the DOM update directly. Element-scoped transitions are Chromium only (C147).",
+    "source": "web-features 3.51.0"
+   },
+   {
+    "topic": "Cross-document view transitions",
+    "detail": "C126 S18.2 F162; newly available only since 2026-12-08. MDN's Firefox 162 notes confirm @view-transition, types, pageswap and pagereveal. Caniuse lists 89.89% global (88.36 full + 1.53 partial). Pure progressive enhancement: unsupported browsers navigate normally. Same-origin navigations only.",
+    "source": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162 ; https://caniuse.com/cross-document-view-transitions"
+   },
+   {
+    "topic": "Scroll-driven animations",
+    "detail": "C115 S26 F159; newly available 2026-10-27. MDN's Firefox 159 notes confirm on by default. Progressive enhancement: content must be visible without it. Gate with @supports (animation-timeline: view()) plus prefers-reduced-motion; fall back to IntersectionObserver class toggles or static. The animation shorthand resets animation-timeline, so declare the timeline after it.",
+    "source": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/159 ; BCD"
+   },
+   {
+    "topic": "Anchor positioning",
+    "detail": "Core (anchor-name, position-area, @position-try) works from C129, S26, F147. The whole feature became Baseline only on 2026-12-08 (C157 S27 F162), the late items including position-visibility values; position-anchor: normal needs C151 S27 F151. Early versions (C129-143, F147) let a box with a single-keyword or span-all position-area overflow the viewport; BCD's workaround is place-self: anchor-center. Safari 27.2 notes list a fix for anchored elements inside a modal dialog landing offscreen when the page is scrolled. Progressive enhancement with a small JS fallback.",
+    "source": "BCD 8.1.14; https://developer.apple.com/documentation/safari-release-notes/safari-27_2-release-notes.md"
+   },
+   {
+    "topic": "interestfor",
+    "detail": "Chromium only: BCD says C142, web-features says C149 because :interest-button arrived then. No Safari or Firefox. Do not depend on it. Fallback: one shared hover/focus script with a delay that shows the popover; essential content must also be reachable by click or tap.",
+    "source": "BCD; web-features 3.51.0"
+   },
+   {
+    "topic": "Customizable select (appearance: base-select)",
+    "detail": "C135 S27; Firefox behind a flag since 149. Progressive enhancement with an ideal fallback: the same markup renders as a native select. Safari 27.2 and 27.3 notes still list picker and behaviour fixes.",
+    "source": "BCD; Apple Safari 27.2 and 27.3 release notes"
+   },
+   {
+    "topic": "interpolate-size / calc-size()",
+    "detail": "C129 only. BCD lists interpolate-size as 'preview' in desktop Safari, not iOS; calc-size() is absent from Safari; Firefox has neither. Progressive enhancement: the accordion snaps open. For animation everywhere, use the grid-template-rows 0fr to 1fr wrapper.",
+    "source": "BCD 8.1.14"
+   },
+   {
+    "topic": "Scroll-state container queries",
+    "detail": "Chromium only: C133 per BCD, C144 for the full feature per web-features. Cosmetic only (stuck header shadow, snapped-slide emphasis). Fallback: IntersectionObserver sentinel toggling a data attribute, or none.",
+    "source": "BCD; web-features 3.51.0"
+   },
+   {
+    "topic": "sibling-index() / sibling-count()",
+    "detail": "C138 S26.2 F154; newly available 2026-08-18. Progressive enhancement for stagger: put it behind @supports and fall back to an inline --i or a few :nth-child rules.",
+    "source": "web-features 3.51.0"
+   },
+   {
+    "topic": "CSS if() and @function",
+    "detail": "if(): C137 S27.3. @function: C139 S27.3. Neither is in Firefox. Apple's 27.3 notes confirm both were added. Avoid in core. Use light-dark(), attribute selectors, or custom-property style queries (C111 S18 F151, newly available May 2026) instead.",
+    "source": "BCD; https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes.md"
+   },
+   {
+    "topic": "corner-shape",
+    "detail": "C139 S27.3; Firefox preview only. Apple's 27.3 notes confirm it. Harmless enhancement: it modifies border-radius, so unsupported browsers show ordinary rounded corners. Set a larger radius for squircles only inside @supports.",
+    "source": "BCD; Apple Safari 27.3 release notes"
+   },
+   {
+    "topic": "text-box trim",
+    "detail": "C133 S18.2 F154; newly available 2026-08-18. Enhancement: without it, slightly more space above and below text. Test metrics with the chosen Korean font: cap/alphabetic edges are Latin metrics and Hangul glyphs extend beyond them.",
+    "source": "web-features 3.51.0 (support); Hangul advice is my judgement"
+   },
+   {
+    "topic": "field-sizing",
+    "detail": "C123 S26.2 F152; newly available 2026-06-16. Enhancement for auto-growing textareas; fallback is rows/min-height plus resize, or a short scrollHeight script.",
+    "source": "web-features 3.51.0"
+   },
+   {
+    "topic": "Masonry / grid-lanes",
+    "detail": "The syntax is display: grid-lanes; Firefox 159 removed the old grid-template-rows: masonry value. Shipped only in Safari (display value 26.4; web-features says 27.2 because flow-tolerance was renamed fit-tolerance). Firefox preview, Chrome none. Fallback: normal grid, or CSS columns where reading order down the columns is acceptable.",
+    "source": "BCD; MDN Firefox 159 notes; Apple Safari 27.2 notes"
+   },
+   {
+    "topic": "WebGPU",
+    "detail": "Not Baseline. Desktop Chrome 113 on ChromeOS/macOS/Windows, listed complete from 144; Chrome Android 121; Safari/iOS 26. Firefox is partial: Windows from 141, Apple-silicon macOS 26 from 145 and older macOS from 147; not Linux, Intel Mac or Android. Use WebGL2 as the default, WebGPU opt-in.",
+    "source": "BCD 8.1.14 api.GPU notes"
+   },
+   {
+    "topic": "text-wrap: pretty and Korean line breaking",
+    "detail": "text-wrap: pretty: C117 S26, not Firefox (harmless). word-break: auto-phrase: C119, Safari preview, no Firefox. For Korean, use the long-supported word-break: keep-all with overflow-wrap: anywhere.",
+    "source": "BCD 8.1.14; keep-all advice from general knowledge"
+   },
+   {
+    "topic": "three 0.188.0",
+    "detail": "MIT. Bundled with esbuild 0.28.2 to a minified IIFE: whole 'three' = 761 KB min, 193 KB gzip, 159 KB brotli. A typical named subset (WebGLRenderer, Mesh, ShaderMaterial, Points, a PBR material) = 138 KB gzip, so tree-shaking saves only about 30%. 'three/webgpu' = 315 KB gzip. The package has no .min.js or classic global build, so vendoring for classic scripts needs our own IIFE bundle.",
+    "source": "npm view + local esbuild measurement"
+   },
+   {
+    "topic": "d3 7.9.2 and submodules",
+    "detail": "ISC (d3-ease and d3-sankey BSD-3-Clause). Most submodules had patch releases in Nov 2026. Whole d3 = 95 KB gzip. A core set (array, scale, shape, axis, selection, format, time-format, interpolate) = 37 KB. Standalone gzip KB, dependencies included so not additive: array 6.2, axis 1.4, brush 19.0, chord 2.6, color 4.3, delaunay 7.2, drag 6.2, ease 1.2, force 6.1, format 2.5, geo 14.8, hierarchy 6.1, interpolate 7.3, path 1.3, scale 19.9, scale-chromatic 13.2, selection 4.5, shape 8.8, time 3.3, time-format 5.8, timer 1.0, transition 14.9, zoom 18.4, sankey (0.12.3) 3.1.",
+    "source": "npm view + local esbuild measurement"
+   },
+   {
+    "topic": "d3 submodule versions",
+    "detail": "array 3.2.5, axis 3.0.1, brush 3.0.1, chord 3.0.2, color 3.1.1, delaunay 6.0.6, drag 3.0.1, ease 3.0.2, force 3.0.1, format 3.1.3, geo 3.1.2, hierarchy 3.1.3, interpolate 3.0.2, path 3.1.1, scale 4.0.3, scale-chromatic 3.1.1, selection 3.0.1, shape 3.2.1, time 3.1.1, time-format 4.1.1, timer 3.0.2, transition 3.0.2, zoom 3.0.1.",
+    "source": "npm view"
+   },
+   {
+    "topic": "topojson-client 3.1.0 / world-atlas 2.0.2",
+    "detail": "Both ISC, no npm metadata change since 2022. topojson-client: 2.9 KB gzip whole, 1.6 KB for feature + mesh. world-atlas gzip: land-110m 21 KB, countries-110m 38 KB, countries-50m 230 KB, countries-10m 921 KB.",
+    "source": "npm view + gzip -9"
+   },
+   {
+    "topic": "lucide-static 1.96.0",
+    "detail": "ISC, plus an MIT notice for Feather-derived icons: ship both. 2,537 SVGs averaging 484 bytes raw. Full sprite.svg is 651 KB raw / 106 KB gzip and the icon font 340 KB woff2, so do not ship either whole. A name search for github, instagram, youtube, facebook and twitter found no icons, so social logos need another source.",
+    "source": "npm pack inspection"
+   },
+   {
+    "topic": "pretendard 1.3.9 (dynamic subset)",
+    "detail": "OFL-1.1 with Reserved Font Name 'Pretendard'; no npm metadata change since Nov 2023. Variable dynamic subset: 92 woff2, 2.96 MB total, 8-44 KB each; CSS 56 KB raw / 13 KB gzip; family 'Pretendard Variable', weights 45-920, font-display swap. A sample landing-page Korean paragraph touched 10 subsets, 259 KB. The full variable file is 2.06 MB.",
+    "source": "npm pack inspection + unicode-range script"
+   },
+   {
+    "topic": "wanted-sans 1.0.3",
+    "detail": "OFL-1.1, no reserved name seen in the copyright line; no npm metadata change since Mar 2024. Variable split: 92 woff2, 2.28 MB total; CSS 12.5 KB gzip; family 'Wanted Sans Variable', weights 400-1000 (no light weights). Same sample: 11 subsets, 297 KB.",
+    "source": "npm pack inspection"
+   },
+   {
+    "topic": "@fontsource-variable/hahmlet 5.3.1 and geist-mono 5.3.1",
+    "detail": "Both OFL-1.1. Hahmlet: 92 woff2, 1.85 MB total, CSS 13 KB gzip, weights 100-900; same sample 11 subsets, 495 KB, the heaviest of the three, so limit it to display headings. Geist Mono: latin upright 23 KB woff2, CSS 0.6 KB gzip, weights 100-900; its file subsets do not include Korean.",
+    "source": "npm pack inspection"
+   },
+   {
+    "topic": "esbuild 0.28.2 / lightningcss 1.33.0",
+    "detail": "esbuild MIT, lightningcss MPL-2.0. Build-time only, zero runtime cost; Linux x64 binaries are 11.4 MB and 10.0 MB. Consumers need neither if dist files are committed.",
+    "source": "npm view + local install"
+   }
+  ],
+  "recommendations": [
+   {
+    "name": "Set a written support floor",
+    "priority": "must",
+    "why": "Many headline features became cross-browser only in late 2026; older iOS webviews matter for the mobile use case.",
+    "how": "Suggested floor: Chrome 125, Safari/iOS 18.3, Firefox 129. That covers popover, @property, @starting-style, relative color and light-dark(). Everything newer goes behind @supports or a JS feature check."
+   },
+   {
+    "name": "Content visible by default, motion added",
+    "priority": "must",
+    "why": "Scroll-driven animation and view transitions are missing in browsers only a few months old.",
+    "how": "Put opacity:0 start states only inside keyframes within @supports (animation-timeline: view()) and prefers-reduced-motion: no-preference. Use an IntersectionObserver fallback for key reveals."
+   },
+   {
+    "name": "One overlay primitive on popover/dialog",
+    "priority": "must",
+    "why": "Gives top layer, Escape and light dismiss natively with very little JS.",
+    "how": "popover/dialog plus command/commandfor, a small delegated polyfill, and anchor positioning with a getBoundingClientRect fallback. Add place-self: anchor-center where single-keyword position-area is used. Do not rely on interestfor or popover=hint."
+   },
+   {
+    "name": "Vendor prebuilt IIFE bundles, loaded on demand",
+    "priority": "must",
+    "why": "three has no classic-script build, and 138-193 KB gzip must never be in the initial load.",
+    "how": "Use esbuild --format=iife --global-name to build a three bundle, a d3 core bundle (about 37 KB) and separate geo/force/hierarchy/sankey bundles. Inject the script tag when the element nears the viewport."
+   },
+   {
+    "name": "Raw WebGL2 for shader backgrounds",
+    "priority": "must",
+    "why": "A full-screen shader does not need Three.js, so it avoids at least 138 KB gzip.",
+    "how": "Write a small WebGL2 runner with a CSS gradient behind it as fallback. Pause when offscreen or hidden, cap DPR, and render one frame for reduced motion. OffscreenCanvas in a worker is optional and needs Safari 17+."
+   },
+   {
+    "name": "System font first, Korean webfont as opt-in",
+    "priority": "must",
+    "why": "Even subsetted, a short Korean page pulled roughly 260-500 KB of fonts plus 13 KB of gzip CSS.",
+    "how": "Keep font CSS in a separate file per family with the unicode-range subsets and font-display: swap. Core falls back to Apple SD Gothic Neo, Malgun Gothic and Noto Sans KR. Default to Pretendard Variable."
+   },
+   {
+    "name": "Curated icon sprite",
+    "priority": "should",
+    "why": "The whole Lucide sprite is 106 KB gzip.",
+    "how": "Build a sprite of the icons in use from lucide-static/icons, with a script to add more. Source brand logos separately."
+   },
+   {
+    "name": "Safe use of new cosmetic CSS",
+    "priority": "should",
+    "why": "corner-shape, text-box, field-sizing, base-select and text-wrap: pretty fail harmlessly.",
+    "how": "Add them as extra declarations or inside @supports. Keep the native select and ordinary radius as the base."
+   },
+   {
+    "name": "Keep if(), @function, calc-size() and grid-lanes out of core",
+    "priority": "should",
+    "why": "Each lacks at least one engine, and a layout or token depending on them would break.",
+    "how": "Use attribute selectors and style queries for theming, grid-template-rows 0fr/1fr for accordions, and a grid or columns fallback for masonry."
+   },
+   {
+    "name": "Third-party notices file",
+    "priority": "must",
+    "why": "ISC, MIT, BSD and OFL all require the notice to travel with copies.",
+    "how": "Ship THIRD_PARTY_LICENSES with each vendored version. Do not modify or re-subset Pretendard under its own name, since it is a Reserved Font Name; copy the published subset files unchanged."
+   },
+   {
+    "name": "Cross-document view transitions in page templates",
+    "priority": "nice",
+    "why": "All three engines now support it and it needs no JS.",
+    "how": "@view-transition { navigation: auto } inside prefers-reduced-motion: no-preference, with view-transition-name on the header and hero."
+   },
+   {
+    "name": "WebGPU as an opt-in only",
+    "priority": "nice",
+    "why": "It is missing on Firefox Linux/Android/Intel Mac, and three/webgpu is 315 KB gzip.",
+    "how": "Leave an extension point that checks navigator.gpu and requestAdapter(), and always keep the WebGL2 path."
+   }
+  ],
+  "unverified": [
+   "Nothing was tested in real browsers; support comes from datasets and release notes. Only the Firefox 159/162 and Safari 27.x items cited were cross-checked against vendor or MDN notes.",
+   "Global usage share was fetched only for cross-document view transitions. The share of users on iOS older than 26, or in Korean in-app webviews such as KakaoTalk and Naver, was not checked, so the suggested support floor is a judgement.",
+   "Whether cross-document view transitions, fonts and SVG sprite <use> references work from file:// URLs was not checked.",
+   "When Chrome or Firefox will ship grid-lanes, or Firefox will ship corner-shape, if(), @function or base-select, was not researched.",
+   "Bundle sizes come from my own esbuild runs with whole-module exports; real bundles will differ. The three subset excludes addons such as OrbitControls, GLTFLoader and post-processing.",
+   "Font byte counts are for one short sample paragraph; other text will touch different subsets.",
+   "Font glyph coverage and rendering quality, including Hangul with text-box trim, were not inspected.",
+   "world-atlas disputed borders and place naming were not reviewed; check before using the maps in Korean-facing products.",
+   "OFL Reserved Font Name advice is my reading of the licence, not legal advice."
+  ]
+ }
+}

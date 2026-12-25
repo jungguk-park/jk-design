@@ -1,0 +1,59 @@
+<!-- @example 물류 업무 앱 | wide -->
+<div class="gy-app-shell" data-fixed style="--gy-app-shell-h:38rem">
+  <nav class="gy-app-shell-side" id="shell-side" popover aria-label="주 메뉴">
+    <a class="gy-app-shell-brand" href="#home"><gy-icon name="truck"></gy-icon><span>한길물류</span></a>
+    <a class="gy-app-shell-link" href="#dispatch" aria-current="page"><gy-icon name="route"></gy-icon><span>배차</span></a>
+    <a class="gy-app-shell-link" href="#orders"><gy-icon name="package"></gy-icon><span>주문</span><em>12</em></a>
+    <a class="gy-app-shell-link" href="#stock"><gy-icon name="warehouse"></gy-icon><span>창고</span></a>
+    <a class="gy-app-shell-link" href="#drivers"><gy-icon name="users"></gy-icon><span>기사</span></a>
+    <h2>자주 보는 지역</h2>
+    <a class="gy-app-shell-link" href="#mapo"><gy-icon name="map-pin"></gy-icon><span>마포, 은평</span></a>
+    <a class="gy-app-shell-link" href="#icheon"><gy-icon name="map-pin"></gy-icon><span>이천 물류센터</span></a>
+    <a class="gy-app-shell-link" data-end href="#settings"><gy-icon name="settings"></gy-icon><span>설정</span></a>
+  </nav>
+  <header class="gy-app-shell-head">
+    <button type="button" class="gy-app-shell-toggle" popovertarget="shell-side" aria-label="메뉴 열기"><gy-icon name="menu"></gy-icon></button>
+    <strong>배차</strong>
+    <button type="button" class="gy-btn" data-variant="ghost" data-icon aria-label="알림 3개"><gy-icon name="bell"></gy-icon></button>
+    <button type="button" class="gy-btn" data-variant="primary">새 배차</button>
+  </header>
+  <main class="gy-app-shell-main" tabindex="0">
+    <div class="gy-stack">
+      <h1 style="font-size:var(--gy-fs-2xl)">6월 3일 오후 배차</h1>
+      <div class="gy-stats">
+        <div class="gy-stat"><span class="gy-stat-label">출발</span><span class="gy-stat-value">11<small>대</small></span></div>
+        <div class="gy-stat"><span class="gy-stat-label">상차 대기</span><span class="gy-stat-value">3<small>대</small></span></div>
+      </div>
+      <div class="gy-table-wrap" data-stack><table class="gy-table">
+        <thead><tr><th scope="col">차량</th><th scope="col">기사</th><th scope="col">구역</th><th scope="col" data-num>적재</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">서울 83바 2714</th><td data-label="기사">윤재호</td><td data-label="구역">마포, 은평</td><td data-label="적재" data-num>78%</td></tr>
+          <tr><th scope="row">경기 91사 4402</th><td data-label="기사">박말순</td><td data-label="구역">고양, 파주</td><td data-label="적재" data-num>64%</td></tr>
+          <tr><th scope="row">서울 80자 1185</th><td data-label="기사">이도현</td><td data-label="구역">성북, 강북</td><td data-label="적재" data-num>91%</td></tr>
+          <tr><th scope="row">인천 85아 9037</th><td data-label="기사">정하늘</td><td data-label="구역">부평, 계양</td><td data-label="적재" data-num>55%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </main>
+  <aside class="gy-app-shell-aside" aria-label="선택한 차량">
+    <h2 style="font-size:var(--gy-fs-lg)">서울 83바 2714</h2>
+    <dl class="gy-desc-list"><div><dt>기사</dt><dd>윤재호</dd></div><div><dt>다음 도착</dt><dd>합정동, 14:20</dd></div><div><dt>냉장 온도</dt><dd>2.1℃</dd></div></dl>
+  </aside>
+  <nav class="gy-app-shell-tabs" aria-label="빠른 이동">
+    <a href="#dispatch" aria-current="page"><gy-icon name="route"></gy-icon>배차</a>
+    <a href="#orders"><gy-icon name="package"></gy-icon>주문</a>
+    <a href="#stock"><gy-icon name="warehouse"></gy-icon>창고</a>
+    <a href="#settings"><gy-icon name="settings"></gy-icon>설정</a>
+  </nav>
+</div>
+<!-- @example 아이콘 메뉴 | wide -->
+<div class="gy-app-shell" data-fixed data-rail style="--gy-app-shell-h:22rem">
+  <nav class="gy-app-shell-side" id="shell-rail" popover aria-label="도서관 메뉴">
+    <a class="gy-app-shell-link" href="#loan" aria-current="page"><gy-icon name="book-open"></gy-icon><span>대출</span></a>
+    <a class="gy-app-shell-link" href="#return"><gy-icon name="undo-2"></gy-icon><span>반납</span></a>
+    <a class="gy-app-shell-link" href="#rooms"><gy-icon name="calendar"></gy-icon><span>모임방</span></a>
+    <a class="gy-app-shell-link" data-end href="#help"><gy-icon name="info"></gy-icon><span>도움말</span></a>
+  </nav>
+  <header class="gy-app-shell-head"><button type="button" class="gy-app-shell-toggle" popovertarget="shell-rail" aria-label="메뉴 열기"><gy-icon name="menu"></gy-icon></button><strong>대출 처리</strong></header>
+  <main class="gy-app-shell-main" tabindex="0"><p class="gy-muted">회원증 바코드를 읽으면 이 자리에 대출 내역이 나타납니다.</p></main>
+</div>

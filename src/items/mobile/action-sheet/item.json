@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "액션시트",
+  "summary": "한 대상에 할 수 있는 동작을 아래에서 고르게 한다. JS 없이 dialog와 form만으로 동작한다.",
+  "use": ["더보기 버튼을 눌렀을 때의 동작 2~6개", "사진 찍기와 고르기처럼 방법을 묻는 경우"],
+  "avoid": ["입력이나 긴 설명이 필요하면 bottom-sheet", "데스크톱 위주 화면은 드롭다운 메뉴"],
+  "tags": ["sheet", "menu", "dialog", "actions", "ios"],
+  "classes": {
+    "gy-action-sheet": "dialog에 붙인다. closedby=any면 바깥을 눌러 닫힌다(미지원 브라우저는 닫기 버튼과 Esc)",
+    "gy-action-sheet-group": "둥근 묶음. 닫기는 따로 묶는다",
+    "gy-action-sheet-head": "대상 이름과 설명",
+    "gy-action-sheet-item": "버튼. data-tone=danger, data-cancel(가운데 정렬)"
+  },
+  "a11y": "여는 버튼은 command=show-modal과 commandfor. 결과는 dialog의 close 이벤트에서 returnValue로 받는다. 지우기는 고른 뒤 한 번 더 확인하거나 되돌리기를 준다.",
+  "reduced": "바로 나타난다."
+}

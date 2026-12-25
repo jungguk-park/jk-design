@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "자리 표시",
+  "summary": "내용이 오기 전에 같은 모양의 자리를 먼저 그린다. 옅은 빛이 위에서 아래 순서로 물결처럼 지나간다.",
+  "use": ["목록, 카드처럼 올 내용의 모양을 아는 불러오기"],
+  "avoid": ["0.3초 안에 오는 내용", "모양을 모르면 spinner"],
+  "tags": ["skeleton", "placeholder", "loading", "shimmer", "wave"],
+  "classes": {
+    "gy-skeleton": "자리 하나에 붙이는 필수 클래스",
+    "data-shape": "text(기본, 한 줄) | title | circle | media(16:10) | button",
+    "style=width": "글줄 길이. 마지막 줄을 짧게 하면 자연스럽다"
+  },
+  "a11y": "감싸는 요소에 aria-busy=\"true\"와 gy-sr 안내 글을 두고, 자리들은 aria-hidden=\"true\"로 묶는다.",
+  "reduced": "빛이 지나가지 않는다."
+}

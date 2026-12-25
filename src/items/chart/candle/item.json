@@ -1,0 +1,13 @@
+{
+  "kind": "chart",
+  "title": "캔들 차트",
+  "summary": "시가, 고가, 저가, 종가와 거래량. 한국 관례대로 오르면 빨강, 내리면 파랑이다.",
+  "use": [ "주가, 환율, 원자재 가격" ],
+  "avoid": [ "하루 한 값이면 line" ],
+  "tags": [ "candlestick", "ohlc", "stock", "finance", "volume" ],
+  "params": {
+    "ma": { "type": "string", "default": "5,20", "desc": "이동평균 기간, 쉼표로 세 개까지. 비우면 없음" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "\"상승색,하락색\"", "x": "날짜 열(기본 첫 열)", "y": "\"시가,고가,저가,종가,거래량\" 열 이름(기본 순서대로)" },
+  "a11y": "포커스 후 좌우 방향키로 날짜를 옮기며 값을 읽는다. 전일 대비는 삼각형 기호로도 표시한다."
+}

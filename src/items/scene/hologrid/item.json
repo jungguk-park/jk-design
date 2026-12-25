@@ -1,0 +1,26 @@
+{
+  "kind": "fx",
+  "title": "점으로 띄운 자료",
+  "summary": "숫자 표를 수천 개의 점으로 된 산과 골짜기로 띄운다. 자식 요소가 봉우리에 꽂히는 이름표가 되고, 빛의 띠가 천천히 훑고 지나간다.",
+  "use": ["기온, 유동 인구, 전력 사용량처럼 두 축으로 된 자료의 인상을 보여 줄 때", "자료를 다루는 서비스의 첫 화면"],
+  "avoid": ["값을 읽고 비교해야 하면 chart의 heatmap을 쓴다", "값이 열 개도 안 될 때"],
+  "tags": ["3d", "three", "data", "points", "hologram", "surface", "grid", "labels", "hero"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "빛의 띠와 회전의 속도" },
+    "data": { "type": "string", "default": "", "desc": "쉼표로 나눈 값. 왼쪽 위부터 한 줄씩. 비우면 만들어 낸 지형을 쓴다" },
+    "cols": { "type": "number", "default": 12, "min": 2, "max": 60, "step": 1, "desc": "data 한 줄의 값 개수" },
+    "height": { "type": "number", "default": 1, "min": 0.2, "max": 2, "step": 0.1, "desc": "솟는 높이" },
+    "density": { "type": "number", "default": 1, "min": 0.4, "max": 1.6, "step": 0.1, "desc": "점의 촘촘함" },
+    "dot": { "type": "number", "default": 1, "min": 0.5, "max": 2, "step": 0.1, "desc": "점의 굵기" },
+    "scan": { "type": "bool", "default": true, "desc": "훑고 지나가는 빛의 띠" },
+    "zoom": { "type": "number", "default": 1, "min": 0.6, "max": 2, "step": 0.1, "desc": "크기" },
+    "seed": { "type": "number", "default": 4, "min": 0, "max": 99, "step": 1, "desc": "data가 없을 때의 지형" }
+  },
+  "attrs": {
+    "자식의 data-at": "\"가로,세로\" 위치 0~1. 0,0이 첫 줄 첫 값, 1,1이 마지막 값. 높이는 자료를 따라 정해진다",
+    "role, aria-label, tabindex": "자료라면 role=\"group\"과 요점을 적은 aria-label을, 방향키로 돌리게 하려면 tabindex=\"0\"을 준다"
+  },
+  "a11y": "이름표는 실제 글자다. 전체 값이 필요하면 옆에 표를 둔다.",
+  "touch": "좌우로 끌면 돈다. 세로 스크롤은 막지 않는다.",
+  "reduced": "빛의 띠와 회전 없이 멈춘 모습으로 보인다."
+}

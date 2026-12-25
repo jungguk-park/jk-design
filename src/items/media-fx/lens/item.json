@@ -1,0 +1,16 @@
+{
+  "kind": "media",
+  "title": "돋보기",
+  "summary": "포인터를 따라 두꺼운 유리 렌즈가 움직이며 세부를 확대한다.",
+  "use": ["지도, 작품, 원단처럼 세부를 살피는 이미지"],
+  "avoid": ["해상도가 낮은 이미지", "확대가 꼭 필요한 정보라면 별도 확대 화면도 함께 준다"],
+  "tags": ["hover", "magnifier", "glass", "refraction", "zoom"],
+  "touch": "렌즈가 가운데에 놓이고 손가락을 따라 움직인다.",
+  "reduced": "원본으로 보이고, rest를 켜면 가운데에 고정된다.",
+  "params": {
+    "radius": { "type": "number", "default": 110, "min": 40, "max": 240, "step": 5, "desc": "렌즈 반지름(px)" },
+    "zoom": { "type": "number", "default": 1.9, "min": 1.1, "max": 4, "step": 0.1, "desc": "확대 배율" },
+    "chroma": { "type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "가장자리 색 번짐" },
+    "rest": { "type": "bool", "default": false, "desc": "포인터가 없을 때 가운데에 놓아둔다" }
+  }
+}

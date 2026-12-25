@@ -1,0 +1,90 @@
+gy-data-table { container-type: inline-size; display: block; min-width: 0; font-size: var(--gy-fs-sm); line-height: 1.5; }
+gy-data-table:not([ready]) { overflow-x: auto; }
+gy-data-table:not([ready]) > [data-bulk] { display: none; }
+gy-data-table table { width: 100%; min-width: max-content; border-collapse: separate; border-spacing: 0; }
+gy-data-table :is(th, td) { padding: calc(0.7rem * var(--gy-density)) var(--gy-sp-4); text-align: start; border-bottom: 1px solid var(--gy-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+gy-data-table thead th { position: relative; padding-block: 0; height: calc(2.5rem * var(--gy-density)); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); color: var(--gy-text-2); border-bottom-width: var(--gy-border); background: linear-gradient(var(--gy-surface-2) 0 0), var(--gy-bg); }
+gy-data-table tbody tr:last-child > td { border-bottom: 0; }
+gy-data-table :is(th, td)[data-num] { text-align: end; font-variant-numeric: tabular-nums; }
+gy-data-table tbody > tr { --_row: var(--gy-surface); background: var(--_row); }
+@media (hover: hover) { gy-data-table tbody > tr:not(.gy-data-table-empty, [data-picked]):hover { --_row: color-mix(in oklab, var(--gy-surface) 95%, var(--gy-text)); } }
+gy-data-table tbody > tr[data-picked] { --_row: var(--gy-primary-soft); }
+gy-data-table tbody > tr[data-reveal] { scroll-margin-block: 6rem; animation: gy-data-table-reveal 2.4s var(--gy-ease-in); }
+@keyframes gy-data-table-reveal { from, 40% { background: var(--gy-primary-soft); } }
+
+.gy-data-table-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); }
+.gy-data-table-sort { display: inline-flex; align-items: center; gap: 0.35rem; min-height: calc(2.5rem * var(--gy-density)); margin-inline: -0.5rem; padding: 0 0.5rem; border: 0; background: none; color: inherit; font-weight: inherit; }
+.gy-data-table-sort:hover { color: var(--gy-text); }
+.gy-data-table-sort:focus-visible { outline-offset: -3px; border-radius: var(--gy-r-sm); }
+.gy-data-table-sort > i { position: relative; width: 0.55rem; height: 0.75rem; }
+.gy-data-table-sort > i::before, .gy-data-table-sort > i::after { content: ""; position: absolute; left: 0; width: 100%; height: 0.3rem; background: currentColor; opacity: 0.35; }
+.gy-data-table-sort > i::before { top: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.gy-data-table-sort > i::after { bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+gy-data-table th[aria-sort="ascending"], gy-data-table th[aria-sort="descending"] { color: var(--gy-primary-text); }
+gy-data-table [aria-sort="ascending"] i::before, gy-data-table [aria-sort="descending"] i::after { opacity: 1; }
+gy-data-table [aria-sort="ascending"] i::after, gy-data-table [aria-sort="descending"] i::before { opacity: 0; }
+gy-data-table th[data-num] .gy-data-table-sort { flex-direction: row-reverse; }
+
+.gy-data-table-grip { position: absolute; inset: 0 0 0 auto; width: 0.75rem; cursor: col-resize; touch-action: none; }
+.gy-data-table-grip::after { content: ""; position: absolute; inset: 28% 0 28% auto; width: 1px; background: var(--gy-line-2); opacity: 0.55; transition: inset var(--gy-dur-1); }
+.gy-data-table-grip:is(:hover, :focus-visible, [data-active])::after { inset: 0 0 0 auto; width: 3px; background: var(--gy-primary); opacity: 1; }
+.gy-data-table-grip:focus-visible { outline: none; }
+/* the sticky column already draws its own edge */
+gy-data-table[sticky-first] th:is(.gy-data-table-pick + *, :first-child) > .gy-data-table-grip:not(:hover, :focus-visible, [data-active])::after { background: none; }
+
+gy-data-table .gy-data-table-pick { width: 3rem; padding: 0; }
+.gy-data-table-pick > label { display: grid; place-items: center; min-height: calc(2.5rem * var(--gy-density)); cursor: pointer; }
+gy-data-table input[type="checkbox"] { appearance: none; position: relative; flex: none; width: 1.1rem; height: 1.1rem; margin: 0; border: max(1.5px, var(--gy-border)) solid var(--gy-line-2); border-radius: var(--gy-r-xs); background: var(--gy-surface); cursor: inherit; }
+gy-data-table input[type="checkbox"]:is(:checked, :indeterminate) { border-color: var(--gy-primary); background: var(--gy-primary); }
+gy-data-table input[type="checkbox"]:is(:checked, :indeterminate)::after { content: ""; position: absolute; inset: 0.08rem; background: var(--gy-on-primary); clip-path: polygon(8% 48%, 22% 34%, 40% 56%, 80% 8%, 95% 21%, 42% 86%); }
+gy-data-table input[type="checkbox"]:indeterminate::after { clip-path: inset(42% 14%); }
+gy-data-table input[type="checkbox"]:disabled { opacity: 0.45; }
+gy-data-table[sticky-first] tr > :is(.gy-data-table-pick, :first-child, .gy-data-table-pick + *) { position: sticky; z-index: 2; left: 0; }
+gy-data-table[sticky-first] tr > .gy-data-table-pick + * { left: 3rem; }
+gy-data-table[sticky-first] tbody tr > :is(.gy-data-table-pick, :first-child, .gy-data-table-pick + *) { background: linear-gradient(var(--_row) 0 0), var(--gy-bg); }
+gy-data-table[sticky-first] tr > :is(.gy-data-table-pick + *, :first-child:not(.gy-data-table-pick)) { border-inline-end: 1px solid var(--gy-line); }
+
+.gy-data-table-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--gy-sp-2); margin-bottom: var(--gy-sp-3); }
+.gy-data-table-gap { flex: 1; }
+.gy-data-table-bar :is(input[type="search"], select), .gy-data-table-btn { min-height: var(--gy-control-md); border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background-color: var(--gy-surface); font-size: var(--gy-fs-sm); }
+.gy-data-table-search { position: relative; flex: 0 1 15rem; min-width: 9rem; }
+.gy-data-table-search > svg { position: absolute; left: 0.75rem; top: 50%; width: 1rem; height: 1rem; translate: 0 -50%; color: var(--gy-text-3); pointer-events: none; }
+.gy-data-table-search > input { width: 100%; padding: 0 0.6rem 0 2.2rem; }
+.gy-data-table-search > input::placeholder { color: var(--gy-text-3); opacity: 1; }
+.gy-data-table-bar > select { max-width: 11rem; text-overflow: ellipsis; appearance: none; padding: 0 1.9rem 0 0.8rem; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-position: right 1.05rem center, right 0.75rem center; background-size: 0.3rem 0.3rem; background-repeat: no-repeat; }
+.gy-data-table-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0 0.85rem; font-weight: var(--gy-fw-medium); white-space: nowrap; }
+.gy-data-table-btn svg { width: 0.95rem; height: 0.95rem; }
+.gy-data-table-btn:hover { background: color-mix(in oklab, var(--gy-text) 6%, var(--gy-surface)); }
+.gy-data-table-menu { position: fixed; inset: auto; margin: 0; min-width: 11rem; max-height: 60dvh; overflow: auto; padding: var(--gy-sp-2); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-md); background: var(--gy-overlay); color: var(--gy-text); backdrop-filter: blur(var(--gy-blur, 0)); box-shadow: var(--gy-shadow-3); }
+.gy-data-table-menu > label { display: flex; align-items: center; gap: var(--gy-sp-3); min-height: 2.5rem; padding: 0 var(--gy-sp-3); border-radius: var(--gy-r-sm); cursor: pointer; }
+.gy-data-table-menu > label:hover { background: color-mix(in oklab, var(--gy-text) 6%, transparent); }
+/* the bulk bar covers the filters, so rows never jump when a selection starts */
+.gy-data-table-bulk { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; gap: var(--gy-sp-2); padding-inline: var(--gy-sp-4) var(--gy-sp-2); border-radius: var(--gy-r-control); background: linear-gradient(var(--gy-primary-soft) 0 0), var(--gy-bg); overflow-x: auto; scrollbar-width: none; animation: gy-data-table-in var(--gy-dur-2) var(--gy-ease); }
+@keyframes gy-data-table-in { from { opacity: 0; translate: 0 4px; } }
+.gy-data-table-bulk > strong { margin-inline-end: var(--gy-sp-2); color: var(--gy-primary-text); font-weight: var(--gy-fw-bold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gy-data-table-bulk > [data-bulk] { display: flex; gap: var(--gy-sp-2); }
+.gy-data-table-btn[data-quiet]:last-child { margin-inline-start: auto; }
+/* what the bulk bar covers must not take keyboard focus */
+.gy-data-table-bar:has(> .gy-data-table-bulk:not([hidden])) > :not(.gy-data-table-bulk) { visibility: hidden; }
+.gy-data-table-btn[data-quiet] { min-height: var(--gy-control-sm); border-color: transparent; background: none; }
+
+.gy-data-table-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gy-sp-2) var(--gy-sp-4); min-height: 2.5rem; margin-top: var(--gy-sp-3); color: var(--gy-text-2); font-variant-numeric: tabular-nums; }
+.gy-data-table-pages { display: flex; align-items: center; gap: 0.125rem; }
+.gy-data-table-pages > button { min-width: 2.25rem; height: 2.25rem; padding: 0 0.4rem; border: 0; border-radius: var(--gy-r-sm); background: none; display: grid; place-items: center; }
+.gy-data-table-pages > button:hover { background: color-mix(in oklab, var(--gy-text) 7%, transparent); }
+.gy-data-table-pages > button[aria-current] { background: var(--gy-primary); color: var(--gy-on-primary); font-weight: var(--gy-fw-bold); }
+.gy-data-table-pages > button:disabled { opacity: 0.35; pointer-events: none; }
+.gy-data-table-pages svg { width: 1.1rem; height: 1.1rem; }
+.gy-data-table-pages > span { padding-inline: 0.25rem; }
+gy-data-table .gy-data-table-empty > td { padding: var(--gy-sp-10) var(--gy-sp-4); text-align: center; color: var(--gy-text-2); position: static !important; border: 0 !important; }
+@container (max-width: 34rem) {
+  .gy-data-table-search { flex: 1 1 100%; }
+  .gy-data-table-bar > select { flex: 1 1 7rem; max-width: none; min-width: 0; }
+  .gy-data-table-gap { display: none; }
+  .gy-data-table-bar > .gy-data-table-btn { flex: 1 1 auto; justify-content: center; }
+  .gy-data-table-bulk { inset: 0 0 auto; min-height: var(--gy-control-md); padding-inline-end: 0; }
+  .gy-data-table-bulk > .gy-data-table-btn:last-child { position: sticky; right: 0; align-self: stretch; border-radius: 0 var(--gy-r-control) var(--gy-r-control) 0; background: linear-gradient(var(--gy-primary-soft) 0 0), var(--gy-bg); }
+  .gy-data-table-bar:has(> .gy-data-table-bulk:not([hidden])) > :not(.gy-data-table-bulk, .gy-data-table-search) { visibility: visible; }
+  .gy-data-table-pages > button { min-width: 2.5rem; height: 2.75rem; }
+  .gy-data-table-foot { justify-content: center; }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "chart",
+  "title": "퍼널 차트",
+  "summary": "단계마다 얼마나 남는지와 이탈률이 가장 높은 단계를 보여 준다.",
+  "use": [ "가입, 결제, 예약 같은 순서 있는 절차" ],
+  "avoid": [ "순서가 없는 항목은 bar" ],
+  "tags": [ "funnel", "conversion", "drop-off" ],
+  "params": {
+    "worst": { "type": "bool", "default": true, "desc": "앞 단계 대비 남는 비율이 가장 낮은 단계를 글자로 짚는다" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "height": "높이(px). 생략하면 행 수에 맞춘다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "단계 열", "y": "인원 열" },
+  "a11y": "방향키로 단계를 옮기며 앞 단계 대비와 처음 대비 비율을 읽는다."
+}

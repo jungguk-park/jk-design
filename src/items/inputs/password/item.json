@@ -1,0 +1,11 @@
+{
+  "kind": "element",
+  "title": "비밀번호 입력",
+  "summary": "글자 보기 버튼, Caps Lock 알림, 안전도 안내가 붙은 비밀번호 입력칸.",
+  "use": ["로그인", "가입과 비밀번호 변경은 strength를 켠다"],
+  "avoid": ["안전도를 서버 검사 대신 쓰지 않는다", "특수문자 필수 같은 규칙을 강요하기보다 길이를 권한다"],
+  "tags": ["form", "auth", "reveal", "strength", "caps-lock"],
+  "attrs": { "data-size": "sm | md(기본) | lg. 옆에 놓는 gy-input, gy-btn과 같은 값을 준다", "strength": "안전도 막대와 다음에 고칠 점을 보여준다" },
+  "events": { "gy-strength": "입력할 때마다. detail.level 0~4" },
+  "a11y": "보기 버튼은 aria-pressed로 상태를 알린다. 안전도는 입력을 멈추면 한 번 읽힌다. autocomplete를 current-password나 new-password로 준다."
+}

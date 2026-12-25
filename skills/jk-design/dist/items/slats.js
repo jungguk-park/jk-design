@@ -1,0 +1,12 @@
+(()=>{var T=Object.create;var l=Object.defineProperty;var k=Object.getOwnPropertyDescriptor;var w=Object.getOwnPropertyNames;var R=Object.getPrototypeOf,F=Object.prototype.hasOwnProperty;var p=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(o){throw e=0,o}};var M=(t,e,o,a)=>{if(e&&typeof e=="object"||typeof e=="function")for(let r of w(e))!F.call(t,r)&&r!==o&&l(t,r,{get:()=>e[r],enumerable:!(a=k(e,r))||a.enumerable});return t};var i=(t,e,o)=>(o=t!=null?T(R(t)):{},M(e||!t||!t.__esModule?l(o,"default",{value:t,enumerable:!0}):o,t));var c=p((O,m)=>{m.exports=window.Gyeol});var x=p((U,d)=>{d.exports=window.Gyeol.lib.gl});var b=i(c());var y=i(c(),1);var g=i(c(),1),s=i(x(),1);var h=(t,e,o)=>a=>{let r=(0,s.filter)(t,e,o)(a),u=a.sources[0],E=r.destroy;if(u.localName!=="video"||a.reduced)return r;let v,_="requestVideoFrameCallback"in u,n=()=>{u.paused||a.redraw(),v=_?u.requestVideoFrameCallback(n):setTimeout(n,40)};return n(),r.destroy=()=>{_?u.cancelVideoFrameCallback(v):clearTimeout(v),E()},r};var f={count:{type:"number",default:12,min:3,max:40,step:1,desc:"판의 수"},axis:{type:"enum",default:"vertical",options:["vertical","horizontal"],desc:"판의 방향"},stagger:{type:"number",default:.6,min:0,max:.9,step:.05,desc:"차례로 도는 정도"},back:{type:"color",default:"surface-3",desc:"판의 옆면 색"}};y.default.media("slats",{params:f,reveal:!0,still:!0,setup:h(f,`
+vec4 effect(vec2 uv){
+  if(u_progress>=1.) return src(uv);
+  bool v=u_axis<.5; float s=v?uv.x:1.-uv.y, o=v?uv.y-.5:uv.x-.5; float i=floor(s*u_count), f=fract(s*u_count)-.5; float asp=(v?u_res.y/u_res.x:u_res.x/u_res.y)*u_count;
+  float t=clamp((u_progress-(i/max(1.,u_count-1.))*u_stagger*.72)/(1.-u_stagger*.72),0.,1.); t=1.-pow(1.-t,3.); float an=(1.-t)*1.62; float c=cos(an), sn=sin(an);
+  /* ray against a turned slat: depth in units of slat width */
+  float D=4.2; float x=f*D/(D*c-f*sn+1e-5); float z=x*sn; float w=D/(D+z); if(abs(x)>.5||c<=.003) return vec4(0.);
+  float y=o/w; if(abs(y)>.5) return vec4(0.); float g=(i+.5+x)/u_count; vec2 q=v?vec2(g,y+.5):vec2(y+.5,1.-g);
+  float px=fwidth(x)*1.2; float al=t>=.999?1.:smoothstep(.5,.5-px,abs(x)); vec3 col=src(q).rgb;
+  float sh=mix(.30,1.,pow(c,1.3)); col*=sh; float gl=exp(-pow((an-.72-x*.5)*3.6,2.)); col+=gl*.34; col=mix(col,u_back*mix(.55,1.,c),smoothstep(.30,.0,c)*.85); col=mix(col,vec3(1.),.35*(1.-t)*smoothstep(.5-px*2.5,.5-px,abs(x)));
+  return vec4(col,al*smoothstep(.0,.05,t));
+}`)});b.default.css("slats","gy-media[fx=slats].is-live>:is(img,video){opacity:0}");})();

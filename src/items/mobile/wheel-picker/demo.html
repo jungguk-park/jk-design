@@ -1,0 +1,22 @@
+<!-- @example 시간 고르기 | wide -->
+<div style="max-width: 390px; margin-inline: auto; padding: 0.5rem 1.25rem">
+  <gy-wheel-picker>
+    <label>오전 오후<select name="ampm"><option>오전</option><option selected>오후</option></select></label>
+    <label>시<select name="hour"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+    <label>분<select name="minute"><option>00</option><option>10</option><option>20</option><option selected>30</option><option>40</option><option>50</option></select></label>
+  </gy-wheel-picker>
+</div>
+<!-- @example 시트 안에서 날짜 고르기 -->
+<button type="button" class="gy-btn" command="show-modal" commandfor="sheet-date">1월 9일 토요일 바꾸기</button>
+<gy-bottom-sheet>
+  <dialog id="sheet-date" aria-labelledby="sheet-date-title">
+    <header><h2 id="sheet-date-title">수업 날짜 고르기</h2></header>
+    <div class="gy-bottom-sheet-body"><form method="dialog" id="sheet-date-form">
+      <gy-wheel-picker>
+        <label style="--gy-wheel-w: 2">날짜<select name="day"><option>1월 7일 목요일</option><option>1월 8일 금요일</option><option selected>1월 9일 토요일</option><option>1월 12일 화요일</option><option>1월 13일 수요일</option><option>1월 14일 목요일</option></select></label>
+        <label>시간<select name="time"><option>오전 11시</option><option selected>오후 2시</option><option>오후 7시</option></select></label>
+      </gy-wheel-picker>
+    </form></div>
+    <footer><button class="gy-btn" data-variant="primary" form="sheet-date-form" value="ok">이 시간으로 바꾸기</button></footer>
+  </dialog>
+</gy-bottom-sheet>

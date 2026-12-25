@@ -1,0 +1,20 @@
+{
+  "kind": "element",
+  "title": "오른쪽 클릭 메뉴",
+  "summary": "영역을 오른쪽 클릭하거나 길게 누르면 그 자리에 뜨는 동작 목록. 키보드의 메뉴 키로도 열린다.",
+  "use": ["파일, 표의 행, 캔버스처럼 한 대상에 동작이 많은 업무 화면"],
+  "avoid": ["여기에만 있는 동작을 두지 않는다. 같은 동작을 버튼이나 menu로도 제공한다", "본문 글처럼 브라우저 기본 메뉴가 필요한 곳"],
+  "tags": ["context-menu", "right-click", "long-press", "actions"],
+  "classes": {
+    "data-value": "gy-select로 전달할 값",
+    "data-tone=danger": "지우기 같은 위험한 항목",
+    "role=menuitemcheckbox | menuitemradio": "menu와 같은 방식"
+  },
+  "events": {
+    "gy-open": "{ target } 열리기 직전. target은 오른쪽 클릭한 요소. preventDefault()하면 열리지 않는다",
+    "gy-select": "{ value, checked, item, target } 항목을 골랐을 때"
+  },
+  "a11y": "첫 자식은 대상 영역, 둘째 자식은 popover=\"manual\" 패널이다. 영역 안에 초점을 받을 수 있는 요소가 있어야 메뉴 키나 Shift+F10으로 열 수 있다. 닫히면 초점이 원래 자리로 돌아간다.",
+  "touch": "0.5초 길게 누르면 열린다.",
+  "reduced": "움직임 없이 바로 나타난다."
+}

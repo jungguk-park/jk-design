@@ -1,0 +1,13 @@
+gy-banner { --_bg: var(--gy-text); --_fg: var(--gy-bg); display: flex; align-items: center; gap: 0.5rem; overflow: hidden; min-height: 2.875rem; padding: 0.25rem 0.5rem 0.25rem var(--gy-gutter); background: var(--_bg); color: var(--_fg); font-size: var(--gy-fs-sm); line-height: 1.5; }
+gy-banner[tone="primary"] { --_bg: var(--gy-primary); --_fg: var(--gy-on-primary); }
+gy-banner[tone="accent"] { --_bg: var(--gy-accent); --_fg: var(--gy-on-accent); }
+gy-banner[tone="warning"] { --_bg: var(--gy-warning-soft); --_fg: var(--gy-text); }
+gy-banner > p { flex: 1; min-width: 0; padding-block: 0.375rem; font-weight: var(--gy-fw-medium); }
+gy-banner a { font-weight: var(--gy-fw-bold); white-space: nowrap; }
+gy-banner > button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--gy-r-sm); background: none; color: inherit; }
+gy-banner > button:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
+gy-banner > button > svg { width: 1.125rem; height: 1.125rem; }
+gy-banner :focus-visible { outline-color: currentColor; outline-offset: -3px; }
+/* a remembered banner may already be dismissed: wait for the check instead of flashing it */
+.gy-js gy-banner[remember]:not([ready]) { visibility: hidden; animation: gy-banner-show 0s 2s forwards; }
+@keyframes gy-banner-show { to { visibility: visible; } }

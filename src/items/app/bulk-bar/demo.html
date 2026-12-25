@@ -1,0 +1,16 @@
+<!-- @example 사진 고르기 -->
+<form class="gy-bulk-scope">
+  <div class="gy-grid" style="--gy-min:9rem;--gy-gap:var(--gy-sp-3)">
+    <label class="gy-bulk-tile"><input type="checkbox" data-pick aria-label="가마 앞 사진 고르기" checked><img src="{{media}}/still.webp" alt="선반 위의 그릇"></label>
+    <label class="gy-bulk-tile"><input type="checkbox" data-pick aria-label="바다 사진 고르기" checked><img src="{{media}}/sea.webp" alt="새벽 바다"></label>
+    <label class="gy-bulk-tile"><input type="checkbox" data-pick aria-label="꽃 사진 고르기"><img src="{{media}}/bloom.webp" alt="활짝 핀 꽃"></label>
+    <label class="gy-bulk-tile"><input type="checkbox" data-pick aria-label="숲 사진 고르기"><img src="{{media}}/forest.webp" alt="빛이 드는 숲"></label>
+  </div>
+  <div class="gy-bulk-bar" role="group" aria-label="고른 사진 처리">
+    <span class="gy-bulk-bar-count"></span>
+    <button type="button"><gy-icon name="folder-input"></gy-icon>앨범에 넣기</button>
+    <button type="button"><gy-icon name="download"></gy-icon>내려받기</button>
+    <button type="button" data-tone="danger"><gy-icon name="trash-2"></gy-icon>지우기</button>
+    <button type="button" aria-label="선택 해제" onclick="this.form.querySelectorAll('[data-pick]').forEach((i) => (i.checked = false))"><gy-icon name="x"></gy-icon></button>
+  </div>
+</form>

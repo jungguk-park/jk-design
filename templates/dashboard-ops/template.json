@@ -1,0 +1,7 @@
+{
+  "title": "새벽 배송 관제",
+  "summary": "전국 여섯 거점에서 나간 새벽 배송 차량을 한 화면에서 지켜보는 운영 현황판. 밤 11시부터 아침까지를 한 줄로 편 '밤 띠'가 주연이다. 띠를 끌면 그 시각으로 모든 차트와 표가 되감기고, 해 뜨는 시각에 바탕이 낮으로 바뀐다. 나머지는 조용한 업무 화면이다. 조건은 차트와 표 전체에 함께 걸리고, 차량을 누르면 상세 서랍에서 지원 차량을 보낼 수 있다. 회사, 사람, 수치는 모두 예시 내용이다.",
+  "theme": "studio",
+  "tags": ["dashboard", "operations", "logistics", "realtime", "filter", "chart", "대시보드", "관제", "물류", "현황판"],
+  "uses": ["app-shell", "page-header", "filter-bar", "stat", "card", "line", "korea-tiles", "bar", "heatmap", "table", "badge", "drawer", "timeline", "desc-list", "toast"]
+}

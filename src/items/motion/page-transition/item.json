@@ -1,0 +1,40 @@
+{
+  "kind": "behavior",
+  "title": "페이지 전환",
+  "summary": "페이지를 옮길 때 화면이 이어진다. body에 붙이면 문서 사이, 일반 요소에 붙이면 안쪽 화면끼리 전환한다.",
+  "use": [
+    "여러 HTML로 된 소개 사이트",
+    "목록에서 상세로 가는 앱 화면"
+  ],
+  "avoid": [
+    "검색 결과처럼 빠르게 오가는 화면에 긴 전환"
+  ],
+  "tags": [
+    "navigation",
+    "view-transition",
+    "page",
+    "route"
+  ],
+  "params": {
+    "variant": {
+      "type": "enum",
+      "options": [
+        "fade",
+        "slide",
+        "wipe"
+      ],
+      "default": "fade",
+      "desc": "fade: 겹쳐 바뀜, slide: 옆으로, wipe: 새 화면이 아래에서 덮음"
+    }
+  },
+  "attrs": {
+    "문서 사이": "두 페이지 모두 <body data-gy-page-transition=\"wipe\">로 쓰고 head에 <style>@view-transition{navigation:auto}</style>를 넣는다",
+    "data-page": "한 문서 안에서 바뀔 화면. id가 있어야 하고 a href=\"#id\"로 이동한다. 보이지 않는 화면은 hidden으로 시작한다. 주소의 #id로 바로 열린다",
+    "단추로 옮기기": "a 링크만 전환한다. 저장 후 이동처럼 조건이 있으면 링크의 click()을 부른다"
+  },
+  "events": {
+    "gy-page": "안쪽 화면이 바뀐 뒤. detail.id"
+  },
+  "reduced": "전환 없이 바로 바뀐다.",
+  "a11y": "화면이 바뀌면 새 화면으로 초점이 옮겨간다. 뒤로 가기는 앞 화면으로 돌아간다."
+}

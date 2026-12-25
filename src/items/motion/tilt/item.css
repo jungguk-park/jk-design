@@ -1,0 +1,3 @@
+.gy-tilt { position: relative; transform: perspective(900px) rotateX(var(--_rx, 0deg)) rotateY(var(--_ry, 0deg)); transform-style: preserve-3d; will-change: transform; }
+.gy-tilt-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--gy-dur-2); background: radial-gradient(circle at var(--_x, 50%) var(--_y, 50%), oklch(1 0 0 / var(--_g)), transparent 55%); mix-blend-mode: soft-light; }
+.gy-tilt:hover > .gy-tilt-glare { opacity: 1; }

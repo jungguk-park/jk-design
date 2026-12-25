@@ -1,0 +1,14 @@
+<!-- @example 사진 위에서 오른쪽 클릭 -->
+<gy-context-menu style="width:min(100%,26rem)">
+  <figure tabindex="0" aria-label="구름 바다 사진. 메뉴 키로 동작을 엽니다" style="position:relative;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/sea.webp" alt="구름이 낮게 깔린 바다" loading="lazy" style="border-radius:inherit;aspect-ratio:16/10;object-fit:cover;width:100%">
+    <figcaption class="gy-small gy-muted" style="margin-top:.5rem">사진을 오른쪽 클릭하거나 길게 누르세요</figcaption>
+  </figure>
+  <div popover="manual" aria-label="사진 동작">
+    <button type="button" data-value="open"><gy-icon name="eye"></gy-icon><span>크게 보기</span><kbd>Enter</kbd></button>
+    <button type="button" data-value="copy"><gy-icon name="copy"></gy-icon><span>사진 복사</span><kbd>Ctrl C</kbd></button>
+    <button type="button" data-value="cover"><gy-icon name="star"></gy-icon><span>대표 사진으로 지정</span></button>
+    <hr>
+    <button type="button" data-value="delete" data-tone="danger"><gy-icon name="trash-2"></gy-icon><span>앨범에서 빼기</span></button>
+  </div>
+</gy-context-menu>

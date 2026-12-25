@@ -1,0 +1,32 @@
+/* mono: instrument panel. Monospaced, square, dense, phosphor signal colour. */
+@layer gy.themes {
+  [data-theme="mono"] {
+    --gy-primary: light-dark(oklch(0.42 0.09 150), oklch(0.86 0.17 145));
+    --gy-accent: light-dark(oklch(0.55 0.16 50), oklch(0.82 0.15 75));
+    --gy-bg: light-dark(oklch(0.945 0.004 130), oklch(0.16 0.006 150));
+    --gy-surface: light-dark(oklch(0.975 0.003 130), oklch(0.19 0.007 150));
+    --gy-surface-2: light-dark(oklch(0.915 0.006 130), oklch(0.23 0.009 150));
+    --gy-surface-3: light-dark(oklch(0.875 0.008 130), oklch(0.28 0.012 150));
+    --gy-overlay: light-dark(oklch(0.985 0.002 130), oklch(0.215 0.008 150));
+    --gy-text: light-dark(oklch(0.22 0.012 150), oklch(0.93 0.015 140));
+    --gy-text-2: light-dark(oklch(0.39 0.014 150), oklch(0.77 0.016 140));
+    --gy-text-3: light-dark(oklch(0.475 0.014 150), oklch(0.68 0.016 145));
+    --gy-line: light-dark(oklch(0.81 0.009 140), oklch(0.34 0.014 150));
+    --gy-line-2: light-dark(oklch(0.52 0.013 150), oklch(0.56 0.018 148));
+    /* data colours: checked for CVD separation and 3:1 contrast in this order, in both modes */
+    --gy-c1: light-dark(#2d9533, #3abb50); --gy-c2: light-dark(#7b4200, #a06104); --gy-c3: light-dark(#006397, #1b8bb7); --gy-c4: light-dark(#aa2f41, #d65053);
+    --gy-c5: light-dark(#0d9693, #0eb3b1); --gy-c6: light-dark(#862e8f, #9551b7); --gy-c7: light-dark(#938330, #b1922e); --gy-c8: light-dark(#5c78e6, #888bf4);
+    --gy-fx-bg: light-dark(oklch(0.93 0.006 130), oklch(0.15 0.007 150));
+    --gy-fx-1: light-dark(oklch(0.6 0.13 148), oklch(0.8 0.17 145));
+    --gy-fx-2: light-dark(oklch(0.35 0.05 155), oklch(0.36 0.07 155));
+    --gy-fx-3: light-dark(oklch(0.66 0.15 55), oklch(0.8 0.15 75));
+    --gy-fx-4: light-dark(oklch(0.85 0.05 140), oklch(0.93 0.05 135));
+    --gy-font-body: "Geist Mono Variable", "Pretendard Variable", "SFMono-Regular", Consolas, "D2Coding", "Noto Sans KR", monospace;
+    --gy-font-display: var(--gy-font-body);
+    --gy-fw-display: 600;
+    --gy-tracking-display: -0.05em;
+    --gy-radius: 0;
+    --gy-density: 0.9;
+    --gy-shadow-1: none; --gy-shadow-2: 0 0 0 1px var(--gy-line-2); --gy-shadow-3: 0 0 0 1px var(--gy-line-2);
+  }
+}

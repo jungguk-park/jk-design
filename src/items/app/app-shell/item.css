@@ -1,0 +1,48 @@
+.gy-app-shell { --_side: 15rem; --_head: 3.75rem; position: relative; display: grid; grid-template: auto 1fr auto auto / minmax(0, 1fr); grid-template-areas: "head" "main" "aside" "tabs"; min-height: var(--gy-app-shell-h, 100dvh); background: var(--gy-bg); }
+.gy-app-shell[data-fixed] { height: var(--gy-app-shell-h, 100dvh); min-height: 0; overflow: clip; }
+.gy-app-shell-head { grid-area: head; position: sticky; top: 0; z-index: var(--gy-z-sticky); display: flex; align-items: center; gap: var(--gy-sp-2); min-height: var(--_head); padding: var(--gy-sp-2) var(--gy-gutter); border-bottom: var(--gy-border) solid var(--gy-line); background: linear-gradient(var(--gy-surface) 0 0), var(--gy-bg); }
+.gy-app-shell-head > strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--gy-fw-bold); }
+.gy-app-shell-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-inline-start: -0.75rem; padding: 0; border: 0; border-radius: var(--gy-r-control); background: none; }
+.gy-app-shell-main { grid-area: main; min-width: 0; padding: var(--gy-gutter); }
+.gy-app-shell-aside { grid-area: aside; min-width: 0; padding: var(--gy-gutter); border-top: var(--gy-border) solid var(--gy-line); }
+.gy-app-shell[data-fixed] > .gy-app-shell-main { overflow: auto; scrollbar-width: thin; }
+
+.gy-app-shell-main:focus-visible { outline-offset: -3px; }
+
+/* side: a native popover drawer when narrow, a normal column when wide */
+.gy-app-shell-side { flex-direction: column; gap: 0.125rem; padding: var(--gy-sp-4) var(--gy-sp-3); background: var(--gy-overlay); color: var(--gy-text); font-size: var(--gy-fs-sm); overflow-y: auto; scrollbar-width: thin; }
+.gy-app-shell-side[popover] { position: fixed; inset: 0 auto 0 0; width: min(18rem, 84vw); height: 100dvh; max-height: none; margin: 0; border: 0; border-inline-end: var(--gy-border) solid var(--gy-line); backdrop-filter: blur(var(--gy-blur, 0)); box-shadow: var(--gy-shadow-3); translate: -100% 0; transition: translate var(--gy-dur-3) var(--gy-ease), display var(--gy-dur-3) allow-discrete, overlay var(--gy-dur-3) allow-discrete; }
+.gy-app-shell-side:popover-open { display: flex; translate: 0 0; }
+@starting-style { .gy-app-shell-side:popover-open { translate: -100% 0; } }
+.gy-app-shell-side::backdrop { background: var(--gy-scrim); }
+.gy-app-shell-side > h2 { margin: var(--gy-sp-5) var(--gy-sp-3) var(--gy-sp-1); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); letter-spacing: 0; color: var(--gy-text-3); }
+.gy-app-shell-brand { display: flex; align-items: center; gap: var(--gy-sp-3); min-height: 2.75rem; padding: 0 var(--gy-sp-3); margin-bottom: var(--gy-sp-3); font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); text-decoration: none; }
+.gy-app-shell-brand > gy-icon { color: var(--gy-primary-text); }
+.gy-app-shell-link { display: flex; align-items: center; gap: var(--gy-sp-3); min-height: 2.75rem; padding: 0 var(--gy-sp-3); border-radius: var(--gy-r-control); color: var(--gy-text-2); font-weight: var(--gy-fw-medium); text-decoration: none; transition: background-color var(--gy-dur-1), color var(--gy-dur-1); }
+.gy-app-shell-link > em { margin-inline-start: auto; font-style: normal; font-size: var(--gy-fs-xs); font-variant-numeric: tabular-nums; color: var(--gy-text-3); }
+.gy-app-shell-link:hover { background: color-mix(in oklab, var(--gy-text) 6%, transparent); color: var(--gy-text); }
+.gy-app-shell-link[aria-current="page"] { background: var(--gy-primary-soft); color: var(--gy-primary-text); font-weight: var(--gy-fw-bold); }
+.gy-app-shell-link[data-end] { margin-top: auto; }
+
+.gy-app-shell-tabs { grid-area: tabs; position: sticky; bottom: 0; z-index: var(--gy-z-sticky); display: flex; padding-bottom: env(safe-area-inset-bottom); border-top: var(--gy-border) solid var(--gy-line); background: linear-gradient(var(--gy-surface) 0 0), var(--gy-bg); }
+.gy-app-shell-tabs > a { flex: 1; display: grid; justify-items: center; align-content: center; gap: 0.15rem; min-height: 3.5rem; font-size: var(--gy-fs-2xs); font-weight: var(--gy-fw-medium); color: var(--gy-text-3); text-decoration: none; }
+.gy-app-shell-tabs > a[aria-current="page"] { color: var(--gy-primary-text); font-weight: var(--gy-fw-bold); }
+.gy-app-shell-tabs > a > gy-icon { width: 1.35rem; height: 1.35rem; }
+.gy-app-shell-tabs > a:focus-visible { outline-offset: -3px; }
+@container (max-width: 51.99rem) { .gy-app-shell[data-fixed]:has(> .gy-app-shell-aside) { grid-template-rows: auto 1fr 0 auto; } .gy-app-shell[data-fixed] > .gy-app-shell-aside { display: none; } }
+
+@container (min-width: 52rem) {
+  .gy-app-shell { grid-template: auto 1fr auto / var(--_side) minmax(0, 1fr); grid-template-areas: "side head" "side main" "side aside"; }
+  .gy-app-shell-side[popover] { grid-area: side; position: sticky; top: 0; display: flex; width: auto; height: var(--gy-app-shell-h, 100dvh); translate: none; transition: none; box-shadow: none; background: linear-gradient(var(--gy-surface) 0 0), var(--gy-bg); backdrop-filter: none; }
+  .gy-app-shell-link { min-height: calc(2.5rem * var(--gy-density)); }
+  .gy-app-shell-toggle, .gy-app-shell-tabs { display: none; }
+  .gy-app-shell[data-rail] { --_side: 5.25rem; }
+  .gy-app-shell[data-rail] .gy-app-shell-link { flex-direction: column; justify-content: center; gap: 0.2rem; min-height: 3.5rem; padding: 0; font-size: var(--gy-fs-2xs); }
+  .gy-app-shell[data-rail] .gy-app-shell-side > h2 { display: none; }
+}
+@container (min-width: 70rem) {
+  .gy-app-shell:has(> .gy-app-shell-aside) { grid-template: auto 1fr / var(--_side) minmax(0, 1fr) 19rem; grid-template-areas: "side head head" "side main aside"; }
+  .gy-app-shell-aside { border-top: 0; border-inline-start: var(--gy-border) solid var(--gy-line); }
+  .gy-app-shell[data-fixed] > .gy-app-shell-aside { overflow: auto; }
+}
+.gy-app-shell[data-fixed] > :is(.gy-app-shell-head, .gy-app-shell-tabs) { position: relative; }

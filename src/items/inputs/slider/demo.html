@@ -1,0 +1,22 @@
+<!-- @example 값 말풍선 -->
+<div class="gy-field" style="max-width:28rem">
+  <label class="gy-field-label" for="sl-time">수업 시간</label>
+  <gy-slider unit="분" data-bubble="always">
+    <input type="range" id="sl-time" name="minutes" min="30" max="180" step="10" value="90">
+  </gy-slider>
+</div>
+<!-- @example 이름 붙은 눈금 -->
+<div class="gy-field" style="max-width:28rem">
+  <label class="gy-field-label" for="sl-roast">볶음 정도</label>
+  <gy-slider>
+    <input type="range" id="sl-roast" name="roast" min="1" max="5" step="1" value="3" list="sl-roast-l">
+    <datalist id="sl-roast-l"><option value="1" label="약하게"></option><option value="2"></option><option value="3" label="중간"></option><option value="4"></option><option value="5" label="강하게"></option></datalist>
+  </gy-slider>
+</div>
+<!-- @example 값을 라벨 옆에 -->
+<div class="gy-field" style="max-width:28rem">
+  <div class="gy-row gy-between"><label class="gy-field-label" for="sl-temp">창고 온도</label><output id="sl-temp-o" for="sl-temp" class="gy-num gy-small">-4도</output></div>
+  <gy-slider unit="도" output="#sl-temp-o" ticks="6"><input type="range" id="sl-temp" name="temp" min="-20" max="5" value="-4"></gy-slider>
+</div>
+<!-- @example 사용할 수 없음 -->
+<gy-slider style="max-width:28rem"><input type="range" aria-label="음량" value="40" disabled></gy-slider>

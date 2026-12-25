@@ -1,0 +1,7 @@
+{
+  "title": "업무용 서비스 소개",
+  "summary": "소규모 물류팀의 배차 앱 '한짐'. 기억에 남을 장면은 첫 화면의 배차표로, 화물을 고르고 빈 시간을 누르면 옆의 기사 휴대폰에 바로 뜨고 세 건을 마치면 걸린 시간을 알려 준다. 단톡방 비교, 하루 이야기, 요금과 비교표가 이어진다. 이름, 요금, 수치, 후기는 모두 예시 내용.",
+  "theme": "studio",
+  "tags": ["landing", "saas", "product", "logistics", "pricing", "서비스", "배차", "요금제", "업무", "소개"],
+  "uses": ["site-header", "hero-product", "device-frame", "timeline", "chat", "feature-story", "table", "line", "pricing", "plan-compare", "faq", "cta-band", "footer"]
+}

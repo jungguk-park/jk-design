@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "서랍",
+  "summary": "화면 가장자리에서 밀려 나오는 네이티브 dialog 패널. 네 방향을 지원하고, 아래쪽은 모바일 시트처럼 보인다.",
+  "use": ["목록을 그대로 둔 채 한 항목의 상세를 볼 때", "필터, 장바구니처럼 보조 작업을 펼칠 때", "모바일에서 선택지를 아래에서 올릴 때(data-side=\"bottom\")"],
+  "avoid": ["짧은 확인 질문은 dialog", "항상 보여야 하는 메뉴는 sidebar"],
+  "tags": ["drawer", "sheet", "panel", "side", "bottom-sheet", "native"],
+  "classes": {
+    "gy-drawer": "dialog 요소에 붙이는 필수 클래스",
+    "gy-drawer-head": "제목 줄",
+    "gy-drawer-body": "본문. 이 부분만 스크롤된다",
+    "gy-drawer-foot": "아래에 붙어 있는 버튼 줄",
+    "data-side": "end(기본) | start | bottom | top",
+    "--gy-drawer-size": "너비(좌우) 또는 최대 높이(상하). 기본 26rem / 85dvh"
+  },
+  "a11y": "command=\"show-modal\"로 열면 포커스가 안에 머물고 Esc로 닫힌다. aria-labelledby로 제목을 잇는다.",
+  "touch": "아래쪽 서랍은 홈 막대 여백(safe-area)을 비운다. 끌어서 닫는 동작은 없다.",
+  "reduced": "밀려 나오지 않고 바로 나타난다."
+}

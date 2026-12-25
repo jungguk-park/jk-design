@@ -1,0 +1,20 @@
+{
+  "kind": "css",
+  "title": "벤토 격자",
+  "summary": "칸 수(3~8개)에 맞춰 준비된 크기 배치가 자동으로 골라져 빈칸이 생기지 않는 불규칙 격자.",
+  "use": ["서로 다른 종류의 내용(사진, 목록, 수치)을 한 화면에 모을 때", "중요도가 다른 기능을 크기로 구분할 때"],
+  "avoid": ["모든 칸이 같은 모양의 글이면 feature-index나 표가 낫다", "9칸 이상은 배치가 준비되어 있지 않다"],
+  "tags": ["bento", "grid", "features", "layout", "mosaic"],
+  "classes": {
+    "gy-bento": "격자. 직계 자식 3~8개가 순서대로 a, b, c… 칸에 들어간다",
+    "gy-bento-cell": "칸 하나. 안의 글과 매체를 세로로 놓는다",
+    "gy-bento-media": "칸의 남은 자리를 끝까지 채우는 그림. 글보다 앞에 두면 위, 뒤에 두면 아래로 간다",
+    "gy-bento-figure": "큰 수치 한 줄",
+    "gy-bento-list": "이름과 값이 짝을 이루는 dl",
+    "data-tone": "칸의 색: primary | accent | soft | plain",
+    "data-layout": "lead(기본, 첫 칸이 2x2) | banner(첫 칸이 가로로 긴 띠)",
+    "크기 (lead)": "4칸 a=2x2 b=2x1 / 5칸 b,d=세로 2 e=가로 3 / 6칸 d=세로 2 / 7칸 b=세로 2 / 8칸 e,g=세로 2",
+    "--gy-row": "한 줄의 최소 높이. 기본 13rem"
+  },
+  "a11y": "읽는 순서는 HTML 순서와 같다. 칸 제목은 같은 수준의 heading으로 쓴다."
+}

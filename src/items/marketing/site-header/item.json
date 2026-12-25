@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "사이트 머리글",
+  "summary": "이름, 메뉴, 주요 버튼 하나를 담는 고정 머리글. 좁아지면 같은 메뉴가 popover로 접힌다.",
+  "use": ["소개 사이트와 콘텐츠 사이트의 맨 위"],
+  "avoid": ["메뉴가 일곱 개를 넘으면 묶어서 줄인다", "업무 앱의 왼쪽 메뉴 자리"],
+  "tags": ["header", "navigation", "navbar", "sticky", "popover", "responsive"],
+  "classes": {
+    "gy-site-header": "header에 붙인다. 화면 위에 고정된다",
+    "gy-site-header-in": "안쪽 줄(필수)",
+    "gy-site-header-brand": "이름 또는 로고 링크",
+    "gy-site-header-nav": "nav. id와 popover 속성을 함께 준다",
+    "gy-site-header-actions": "오른쪽 버튼 묶음. 마지막에 gy-site-header-toggle을 둔다",
+    "gy-site-header-toggle": "좁은 화면의 메뉴 버튼. popovertarget으로 nav를 연다",
+    "--gy-site-header-bg": "머리글 바탕색. 바깥 header에 background를 주면 안쪽 줄에 가려지므로 이것을 쓴다. 88%로 깔려 뒤가 살짝 비친다. 글자까지 뒤집으려면 header에 data-mode=\"dark\"를 함께 준다",
+    "data-layout": "bar(기본) | center(이름이 가운데) | float(떠 있는 판)"
+  },
+  "a11y": "지금 페이지의 링크에 aria-current=\"page\"를 준다. 접힌 메뉴는 Esc와 바깥 누르기로 닫힌다. 스크립트가 없어도 메뉴와 메뉴 아이콘이 동작한다."
+}

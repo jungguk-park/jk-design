@@ -1,0 +1,22 @@
+<!-- @example 기본 -->
+<div class="gy-stack" style="--gy-gap:.25rem;align-items:flex-start">
+  <label class="gy-checkbox"><input type="checkbox" name="cold" checked><span>냉장 포장으로 받기</span></label>
+  <label class="gy-checkbox"><input type="checkbox" name="gift"><span>보내는 사람 이름을 상자에 적기<small>가격이 적힌 거래 명세서는 넣지 않습니다.</small></span></label>
+  <label class="gy-checkbox"><input type="checkbox" name="sat" disabled><span>토요일 배송 (이 지역은 받을 수 없습니다)</span></label>
+</div>
+<!-- @example 전체 선택과 일부 선택 -->
+<fieldset style="border:0;margin:0;padding:0" onchange="const [a,...k]=this.querySelectorAll('input');if(event.target===a)k.forEach(i=>i.checked=a.checked);const n=k.filter(i=>i.checked).length;a.checked=n===k.length;a.indeterminate=n>0&&n<k.length">
+  <legend class="gy-sr">알림 받을 소식</legend>
+  <label class="gy-checkbox"><input type="checkbox" id="cb-all"><span><b>소식 모두 받기</b></span></label>
+  <div class="gy-checkbox-group">
+    <label class="gy-checkbox"><input type="checkbox" name="news" value="kiln" checked><span>가마 여는 날</span></label>
+    <label class="gy-checkbox"><input type="checkbox" name="news" value="class"><span>새 수업 열림</span></label>
+    <label class="gy-checkbox"><input type="checkbox" name="news" value="seat"><span>빈자리 알림</span></label>
+  </div>
+</fieldset>
+<script>document.getElementById('cb-all').indeterminate = true;</script>
+<!-- @example 오류 -->
+<div class="gy-field">
+  <label class="gy-checkbox"><input type="checkbox" name="agree" required aria-invalid="true" aria-describedby="cb-agree-e" aria-errormessage="cb-agree-e"><span>가마 안전 수칙을 읽었습니다</span></label>
+  <p class="gy-field-error" id="cb-agree-e">수칙을 읽고 표시해야 예약할 수 있습니다.</p>
+</div>

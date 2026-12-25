@@ -1,0 +1,1 @@
+@layer gy.components{@media(prefers-reduced-motion:no-preference){.gy-js gy-media[fx=pixelate]:not(.is-live,.is-fallback,[trigger=manual])>:is(img,video){animation:gy-pixelate-wait 1ms 2.5s both}}@keyframes gy-pixelate-wait{0%{opacity:0}}}

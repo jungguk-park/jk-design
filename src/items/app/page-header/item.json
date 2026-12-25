@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "화면 머리글",
+  "summary": "업무 화면 맨 위의 경로, 제목, 상태, 동작 버튼과 하위 탭을 한 덩어리로 놓는다.",
+  "use": ["목록이나 상세 화면의 시작 부분", "제목 옆에 상태와 저장 버튼이 필요할 때"],
+  "avoid": ["소개 페이지의 첫 화면(히어로)"],
+  "tags": ["title", "breadcrumb", "actions", "tabs", "toolbar"],
+  "classes": {
+    "gy-page-header": "header에 붙이는 필수 클래스. data-sticky로 위에 붙인다",
+    "gy-page-header-path": "상위 경로. nav 안에 ol",
+    "gy-page-header-title": "h1과 배지 등을 담는 줄",
+    "gy-page-header-meta": "제목 아래 보조 정보",
+    "gy-page-header-actions": "동작 버튼. 좁으면 제목 아래로 내려간다",
+    "gy-page-header-tabs": "하위 화면 이동 nav. aria-current=page"
+  },
+  "a11y": "경로 nav에는 aria-label=경로, 마지막 항목에 aria-current=page를 준다. 하위 탭은 링크이므로 role=tab을 쓰지 않는다."
+}

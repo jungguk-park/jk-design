@@ -1,0 +1,39 @@
+{
+  "kind": "behavior",
+  "title": "자석",
+  "summary": "포인터가 가까이 오면 버튼이 살짝 끌려오고 떠나면 탄력 있게 돌아간다.",
+  "use": [
+    "화면의 대표 버튼 하나",
+    "둥근 아이콘 버튼"
+  ],
+  "avoid": [
+    "촘촘하게 붙은 버튼들",
+    "입력 폼 안"
+  ],
+  "tags": [
+    "hover",
+    "pointer",
+    "button",
+    "spring"
+  ],
+  "params": {
+    "strength": {
+      "type": "number",
+      "default": 0.32,
+      "min": 0.05,
+      "max": 1,
+      "step": 0.01,
+      "desc": "끌려오는 정도"
+    },
+    "radius": {
+      "type": "number",
+      "default": 70,
+      "min": 0,
+      "max": 240,
+      "step": 5,
+      "desc": "가장자리에서 반응하는 거리(px)"
+    }
+  },
+  "touch": "동작하지 않는다.",
+  "reduced": "움직이지 않는다."
+}

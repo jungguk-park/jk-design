@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "인용",
+  "summary": "글에서 골라낸 한 문장이나 다른 사람의 말을 크게 보여 준다.",
+  "use": ["긴 글의 호흡을 바꾸는 발췌문", "실제로 말한 사람과 상황이 분명한 후기"],
+  "avoid": ["한 글에 세 번 넘게 쓰지 않는다", "본문 중간의 짧은 인용은 prose의 blockquote로 충분하다"],
+  "tags": ["pullquote", "testimonial", "blockquote", "editorial"],
+  "classes": {
+    "gy-quote": "필수 기본 클래스(figure). 안에 blockquote와 figcaption",
+    "data-variant": "rule(기본, 위아래 선) | mark(큰 따옴표) | portrait(인물 사진) | marker(형광펜)",
+    "data-align=side": "넓은 화면에서 본문 오른쪽에 끼워 넣기",
+    "gy-quote-role": "말한 사람의 직함이나 맥락"
+  },
+  "a11y": "사진 옆에 이름이 있으면 사진 alt는 비운다."
+}

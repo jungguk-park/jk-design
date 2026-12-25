@@ -1,0 +1,27 @@
+<!-- @example 오류 모아 보기 -->
+<form class="gy-stack" style="max-width:30rem;--gy-gap:var(--gy-sp-5)" action="#sent">
+  <gy-form-summary></gy-form-summary>
+  <div class="gy-field">
+    <label class="gy-field-label" for="fs-name">예약자 이름</label>
+    <input class="gy-input" id="fs-name" name="name" autocomplete="name" required>
+    <p class="gy-field-error"></p>
+  </div>
+  <div class="gy-field">
+    <label class="gy-field-label" for="fs-mail">이메일</label>
+    <input class="gy-input" id="fs-mail" name="email" type="email" autocomplete="email" value="haneul@" required>
+    <p class="gy-field-error"></p>
+  </div>
+  <fieldset class="gy-field" data-required>
+    <legend class="gy-field-label" style="margin-bottom:.2rem">수업 시간대</legend>
+    <div class="gy-radio-group" data-orient="horizontal">
+      <label class="gy-radio"><input type="radio" name="slot" value="am" required><span>오전 10시</span></label>
+      <label class="gy-radio"><input type="radio" name="slot" value="pm" required><span>오후 2시</span></label>
+    </div>
+    <p class="gy-field-error"></p>
+  </fieldset>
+  <div class="gy-field">
+    <label class="gy-checkbox"><input type="checkbox" name="rule" required data-msg="가마 안전 수칙을 읽고 표시해 주세요"><span>가마 안전 수칙을 읽었습니다</span></label>
+    <p class="gy-field-error"></p>
+  </div>
+  <div class="gy-row"><button type="submit" class="gy-btn" data-variant="primary">예약 신청하기</button></div>
+</form>

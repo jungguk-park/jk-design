@@ -1,0 +1,44 @@
+{
+  "kind": "behavior",
+  "title": "막",
+  "summary": "구획이 화면에 들어올 때 세로 막이 걷히며 내용이 드러난다.",
+  "use": [
+    "분위기가 바뀌는 장 사이 한 번"
+  ],
+  "avoid": [
+    "연속된 구획마다",
+    "첫 화면"
+  ],
+  "tags": [
+    "scroll",
+    "section",
+    "transition",
+    "panels",
+    "wipe"
+  ],
+  "params": {
+    "panels": {
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 16,
+      "step": 1,
+      "desc": "막의 수"
+    },
+    "color": {
+      "type": "color",
+      "default": "primary",
+      "desc": "막의 색 토큰 이름"
+    },
+    "on": {
+      "type": "enum",
+      "options": [
+        "scroll",
+        "view"
+      ],
+      "default": "scroll",
+      "desc": "scroll: 스크롤한 만큼 걷힘, view: 보이면 한 번에 걷힘"
+    }
+  },
+  "reduced": "막이 나타나지 않는다."
+}

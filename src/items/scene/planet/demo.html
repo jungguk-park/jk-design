@@ -1,0 +1,18 @@
+<!-- @example 첫 화면 | wide -->
+<section class="gy-stage" style="min-height:min(44rem,90svh);display:grid;align-items:end">
+  <gy-fx name="planet" body="gas" ring="true" x="0.42" data-back></gy-fx>
+  <div class="gy-container" style="padding-block:4rem">
+    <h2 class="gy-display" style="max-width:7em">토성이 가장 가까운 밤</h2>
+    <p class="gy-lead" style="margin-top:1.25rem;max-width:22em">9월 21일 저녁 여덟 시, 시민천문대 주망원경을 엽니다.</p>
+    <a class="gy-btn" data-variant="primary" href="#reserve" style="margin-top:2rem">관측 자리 예약하기</a>
+  </div>
+</section>
+<!-- @example 다섯 가지 천체 -->
+<div class="gy-grid" style="--gy-min:16rem;--gy-gap:var(--gy-sp-4)">
+  <gy-fx name="planet" body="sun" role="img" aria-label="태양" style="height:18rem;border-radius:var(--gy-r-card)"></gy-fx>
+  <gy-fx name="planet" body="rocky" role="img" aria-label="바위 행성" style="height:18rem;border-radius:var(--gy-r-card)"></gy-fx>
+  <gy-fx name="planet" body="ocean" seed="5" role="img" aria-label="바다가 있는 행성" style="height:18rem;border-radius:var(--gy-r-card)"></gy-fx>
+  <gy-fx name="planet" body="moon" light="-70" role="img" aria-label="반달" style="height:18rem;border-radius:var(--gy-r-card)"></gy-fx>
+</div>
+<!-- @example 화면을 넘는 크기 | wide -->
+<gy-fx name="planet" body="moon" zoom="2.6" y="-1.35" light="-60" tilt="8" style="height:30rem"></gy-fx>

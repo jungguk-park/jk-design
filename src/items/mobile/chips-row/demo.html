@@ -1,0 +1,31 @@
+<!-- @example 하나만 고르기 | wide -->
+<div style="max-width: 390px; margin-inline: auto">
+  <div class="gy-chips-row" role="radiogroup" aria-label="과일 종류">
+    <label class="gy-chips-row-chip"><input type="radio" name="fruit" value="all" checked>전체</label>
+    <label class="gy-chips-row-chip"><input type="radio" name="fruit" value="citrus">감귤류</label>
+    <label class="gy-chips-row-chip"><input type="radio" name="fruit" value="berry">딸기</label>
+    <label class="gy-chips-row-chip"><input type="radio" name="fruit" value="apple">사과와 배</label>
+    <label class="gy-chips-row-chip"><input type="radio" name="fruit" value="dried">말린 과일</label>
+    <label class="gy-chips-row-chip"><input type="radio" name="fruit" value="jam">잼과 청</label>
+  </div>
+</div>
+<!-- @example 여러 개 고르기 | wide -->
+<div style="max-width: 390px; margin-inline: auto">
+  <div class="gy-chips-row" role="group" aria-label="배차 조건">
+    <button type="button" class="gy-chips-row-chip" aria-haspopup="dialog"><gy-icon name="sliders-horizontal"></gy-icon>조건 <span class="gy-chips-row-count">2<span class="gy-sr">개 적용됨</span></span></button>
+    <label class="gy-chips-row-chip"><input type="checkbox" checked>냉장 차량</label>
+    <label class="gy-chips-row-chip"><input type="checkbox" checked>오늘 출발</label>
+    <label class="gy-chips-row-chip"><input type="checkbox">1톤 이하</label>
+    <label class="gy-chips-row-chip"><input type="checkbox">혼자 하차 가능</label>
+  </div>
+</div>
+<!-- @example 줄바꿈 | wide -->
+<div style="max-width: 390px; margin-inline: auto">
+  <div class="gy-chips-row" data-wrap role="group" aria-label="관심 수업">
+    <button type="button" class="gy-chips-row-chip" aria-pressed="true">물레</button>
+    <button type="button" class="gy-chips-row-chip" aria-pressed="false">핸드빌딩</button>
+    <button type="button" class="gy-chips-row-chip" aria-pressed="false">유약</button>
+    <button type="button" class="gy-chips-row-chip" aria-pressed="false">어린이 흙놀이</button>
+    <button type="button" class="gy-chips-row-chip" aria-pressed="false">평일 저녁 반</button>
+  </div>
+</div>

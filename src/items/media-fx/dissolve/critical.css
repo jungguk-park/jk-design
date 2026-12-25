@@ -1,0 +1,5 @@
+/* no flash of the finished picture before the effect is ready; gives up after 2.5 s */
+@media (prefers-reduced-motion: no-preference) {
+  .gy-js gy-media[fx="dissolve"]:not(.is-live, .is-fallback, [trigger="manual"]) > :is(img, video) { animation: gy-dissolve-wait 1ms 2.5s both; }
+}
+@keyframes gy-dissolve-wait { from { opacity: 0; } }

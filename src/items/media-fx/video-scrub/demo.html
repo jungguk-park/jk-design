@@ -1,0 +1,15 @@
+<!-- @example 끌어서 하루를 넘기기 -->
+<gy-video-scrub mode="drag" label="시간 옮기기" style="max-width:52rem">
+  <div class="gy-video-scrub-view" style="aspect-ratio:16/9">
+    <video src="{{media}}/loop.mp4" poster="{{media}}/loop.webp" muted playsinline preload="metadata" aria-label="창가의 청자 위로 아침부터 밤까지 빛이 옮겨 가는 모습"></video>
+  </div>
+</gy-video-scrub>
+<!-- @example 스크롤로 이야기하기 | wide -->
+<gy-video-scrub length="3.5">
+  <div class="gy-video-scrub-view">
+    <video src="{{media}}/loop.mp4" poster="{{media}}/loop.webp" muted playsinline preload="metadata" aria-label="창가의 청자 위로 하루의 빛이 지나가는 모습"></video>
+    <div data-at="0 0.3"><h3>오전 10시, 창을 연다</h3><p>동쪽 창으로 든 빛이 유약의 푸른 기를 가장 또렷하게 보여 줍니다.</p></div>
+    <div data-at="0.34 0.58"><h3>오후 4시, 그림자가 눕는다</h3><p>해가 낮아지면 어깨선의 굴곡이 드러납니다. 형태를 살피기 좋은 때입니다.</p></div>
+    <div data-at="0.62 1"><h3>밤, 달빛만 남는다</h3><p>전시실은 밤 9시까지 불을 켜지 않고 둡니다.</p></div>
+  </div>
+</gy-video-scrub>

@@ -1,0 +1,11 @@
+{
+  "kind": "chart",
+  "title": "코드 다이어그램",
+  "summary": "여러 집단이 서로 주고받는 양을 둥글게 보여 준다.",
+  "use": [ "지역 간 이동, 부서 간 이관처럼 오가는 흐름", "집단 3~8개" ],
+  "avoid": [ "한 방향 단계 흐름은 sankey", "집단이 8개를 넘으면 heatmap" ],
+  "tags": [ "chord", "flow", "migration", "circular" ],
+  "params": {},
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "source": "출발 열(기본 첫 열)", "target": "도착 열(기본 둘째 열)", "value": "양 열" },
+  "a11y": "방향키로 집단과 띠를 옮기면 나감, 들어옴, 차이를 읽는다."
+}

@@ -1,0 +1,28 @@
+<!-- @example 목록 아래 -->
+<nav class="gy-pagination" aria-label="대출 기록 쪽">
+  <ul>
+    <li><a href="?p=2" rel="prev"><gy-icon name="chevron-left"></gy-icon>이전</a></li>
+    <li><a href="?p=1">1</a></li>
+    <li><a href="?p=2">2</a></li>
+    <li><a href="?p=3" aria-current="page" data-total="12">3</a></li>
+    <li><a href="?p=4">4</a></li>
+    <li><a href="?p=5">5</a></li>
+    <li data-gap aria-hidden="true">…</li>
+    <li><a href="?p=12">12</a></li>
+    <li><a href="?p=4" rel="next">다음<gy-icon name="chevron-right"></gy-icon></a></li>
+  </ul>
+</nav>
+<!-- @example 첫 쪽, 좁은 자리 -->
+<div style="width:min(100%,20rem)">
+  <nav class="gy-pagination" aria-label="사진 쪽">
+    <ul>
+      <li><a rel="prev" aria-disabled="true"><gy-icon name="chevron-left"></gy-icon>이전</a></li>
+      <li><a href="?p=1" aria-current="page" data-total="8">1</a></li>
+      <li><a href="?p=2">2</a></li>
+      <li><a href="?p=3">3</a></li>
+      <li data-gap aria-hidden="true">…</li>
+      <li><a href="?p=8">8</a></li>
+      <li><a href="?p=2" rel="next">다음<gy-icon name="chevron-right"></gy-icon></a></li>
+    </ul>
+  </nav>
+</div>

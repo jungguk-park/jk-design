@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko" data-theme="gyeol">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jk-design 디자인 시스템</title>
+<meta name="description" content="버튼부터 셰이더와 3D까지, 빌드 없이 HTML에 바로 쓰는 범용 디자인 소스 모음">
+<script>try{const s=JSON.parse(localStorage.gyeolSite||'{}');for(const k in s)if(s[k])document.documentElement.dataset[k]=s[k]}catch{}</script>
+<link rel="stylesheet" href="../dist/gyeol.css">
+<link rel="stylesheet" href="site.css">
+<script src="../dist/gyeol.js" defer></script>
+<script src="registry.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <a class="mark" href="#/"><b>jk-design</b><span>디자인 시스템</span></a>
+  <label class="find"><gy-icon name="search"></gy-icon><span class="gy-sr">항목 찾기</span><input type="search" id="q" placeholder="무엇을 만드나요? 예: 가격표, 파도, 표 정렬" autocomplete="off"><kbd>/</kbd></label>
+  <div class="tools">
+    <label class="pick"><span class="gy-sr">테마</span><select id="theme"></select></label>
+    <button type="button" class="gy-btn" data-variant="ghost" data-icon id="mode" aria-label="밝게 또는 어둡게"><gy-icon name="moon"></gy-icon></button>
+    <button type="button" class="gy-btn" data-variant="ghost" data-icon id="nav" aria-label="목차 열기" aria-expanded="false" aria-controls="rail"><gy-icon name="menu"></gy-icon></button>
+  </div>
+</header>
+<div class="frame">
+  <nav class="rail" id="rail" aria-label="분류"></nav>
+  <main id="main" tabindex="-1"><noscript>이 카탈로그는 자바스크립트가 필요합니다. 항목 목록은 dist/registry.json에 있습니다.</noscript></main>
+</div>
+</body>
+</html>

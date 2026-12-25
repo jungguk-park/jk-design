@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "요금제 비교표",
+  "summary": "좁은 화면에서는 항목 이름이 줄 위로 올라가 옆으로 밀지 않고도 비교되는 표.",
+  "use": ["요금제나 모델 2~4개의 차이를 자세히 보여 줄 때"],
+  "avoid": ["차이가 세 줄 이하면 pricing만으로 충분하다", "정렬이나 거르기가 필요한 데이터 표"],
+  "tags": ["comparison", "table", "plans", "features", "responsive"],
+  "classes": {
+    "gy-plan-compare": "table에 붙인다",
+    "tbody th[colspan]": "항목 묶음 제목. scope=\"colgroup\"을 쓴다",
+    "data-pick": "강조할 열 번호(1~4)",
+    "data-no": "없는 기능의 td. 옅게 보인다"
+  },
+  "a11y": "caption과 scope를 반드시 쓴다. 있음과 없음은 아이콘과 함께 gy-sr 글자로 적는다."
+}

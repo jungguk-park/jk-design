@@ -1,0 +1,36 @@
+<!-- @example 도표를 단계로 설명하기 -->
+<gy-scrolly>
+  <div class="gy-scrolly-stage">
+    <svg viewBox="0 0 520 380" role="img" aria-label="초벌 온도 곡선. 두 시간 동안 120도, 일곱 시간째 600도, 아홉 시간째 800도에 이른 뒤 열두 시간에 걸쳐 식는다" style="width:100%;height:100%;font-size:17px">
+      <g stroke="var(--gy-line)"><path d="M56 320H500M56 230H500M56 140H500M56 50H500"/></g>
+      <g fill="var(--gy-text-3)" text-anchor="end"><text x="46" y="325">0도</text><text x="46" y="235">300</text><text x="46" y="145">600</text><text x="46" y="55">900</text></g>
+      <path d="M56 314L96 284L196 140L236 80L256 80C320 200 400 280 500 306" fill="none" stroke="var(--gy-surface-3)" stroke-width="4" stroke-linejoin="round"/>
+      <g fill="none" stroke="var(--gy-c2)" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"><path data-at="0" d="M56 314L96 284" pathLength="100" stroke-dasharray="100" style="transition:none;stroke-dashoffset:calc(100 - var(--progress) * 100)"/><path data-at="1-3" d="M56 314L96 284" style="transition:none"/><path data-at="1" d="M96 284L196 140" pathLength="100" stroke-dasharray="100" style="transition:none;stroke-dashoffset:calc(100 - var(--progress) * 100)"/><path data-at="2-3" d="M96 284L196 140" style="transition:none"/><path data-at="2" d="M196 140L236 80L256 80" pathLength="100" stroke-dasharray="100" style="transition:none;stroke-dashoffset:calc(100 - var(--progress) * 100)"/><path data-at="3-3" d="M196 140L236 80L256 80" style="transition:none"/><path data-at="3" d="M256 80C320 200 400 280 500 306" pathLength="100" stroke-dasharray="100" style="transition:none;stroke-dashoffset:calc(100 - var(--progress) * 100)"/></g>
+      <g fill="var(--gy-text)" font-weight="650">
+        <g data-at="0"><circle cx="96" cy="284" r="7" fill="var(--gy-c2)"/><text x="112" y="300">120도, 물기 빼기</text></g>
+        <g data-at="1"><circle cx="196" cy="140" r="7" fill="var(--gy-c2)"/><text x="182" y="130" text-anchor="end">600도, 천천히</text></g>
+        <g data-at="2"><circle cx="246" cy="80" r="7" fill="var(--gy-c2)"/><text x="262" y="72">800도에서 15분</text></g>
+        <g data-at="3"><circle cx="500" cy="306" r="7" fill="var(--gy-c2)"/><text x="502" y="240" text-anchor="end">100도, 문 열기</text></g>
+      </g>
+    </svg>
+  </div>
+  <div class="gy-scrolly-steps">
+    <section><h3>처음 두 시간은 말리기</h3><p>120도까지는 배기구를 완전히 열어 둡니다. 남은 물기가 김이 되어 나갑니다. 여기서 서두르면 그릇이 터집니다.</p></section>
+    <section><h3>600도까지는 시간당 100도</h3><p>흙 속 결정수가 빠져나가는 구간입니다. 전체 소성에서 가장 오래 걸리고, 가장 조심해야 합니다.</p></section>
+    <section><h3>800도에서 잠깐 머물기</h3><p>가마 안쪽과 바깥쪽의 온도를 맞추려고 15분을 유지합니다. 이제 그릇은 물에 풀리지 않습니다.</p></section>
+    <section><h3>식히는 시간이 절반</h3><p>전원을 끄고 열두 시간을 기다립니다. 문은 다음 날 오전, 100도 아래로 내려간 것을 보고 엽니다.</p></section>
+  </div>
+</gy-scrolly>
+<!-- @example 사진 위로 지나가는 글 | wide -->
+<gy-scrolly layout="over">
+  <div class="gy-scrolly-stage">
+    <img src="{{media}}/ridge.webp" alt="새벽 능선" data-at="0">
+    <img src="{{media}}/forest.webp" alt="숲길" data-at="1">
+    <img src="{{media}}/sea.webp" alt="바다" data-at="2">
+  </div>
+  <div class="gy-scrolly-steps">
+    <section><h3>오전 5시, 능선</h3><p>해가 뜨기 전에 관측소에 도착합니다. 밤사이 쌓인 기록을 옮겨 적습니다.</p></section>
+    <section><h3>오전 9시, 숲</h3><p>계곡 세 곳에서 물 높이를 재고 물병에 시료를 담습니다.</p></section>
+    <section><h3>오후 2시, 바다</h3><p>강이 바다와 만나는 곳에서 염분을 재면 하루 조사가 끝납니다.</p></section>
+  </div>
+</gy-scrolly>

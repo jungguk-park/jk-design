@@ -1,0 +1,11 @@
+{
+  "kind": "chart",
+  "title": "마리메코 차트",
+  "summary": "열 너비로 규모를, 열 안의 높이로 구성비를 함께 보여 준다.",
+  "use": [ "시장 규모와 점유율을 한 장에", "열 3~6개, 계열 2~5개" ],
+  "avoid": [ "추이는 area", "정확한 값 비교는 bar stack" ],
+  "tags": [ "marimekko", "mosaic", "market share", "composition" ],
+  "params": {},
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "palette": "seq면 나이대, 만족도처럼 순서가 있는 계열을 브랜드 색 한 가지의 옅고 짙은 단계로 칠한다(6단계까지 권장). 이름만 다른 계열에는 쓰지 않는다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "열 이름", "y": "계열 열들" },
+  "a11y": "열 이름이 너비에 들어가지 않으면 모든 열에 번호를 붙이고 위에 번호와 이름을 적는다. 방향키로 칸을 옮기며 열 안 비율과 전체 비율을 읽는다."
+}

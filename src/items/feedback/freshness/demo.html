@@ -1,0 +1,16 @@
+<!-- @example 5초마다 받는 현황 -->
+<div class="gy-row gy-between" style="max-width:34rem">
+  <h2 class="gy-title" style="font-size:var(--gy-fs-xl)">2공장 세척 라인</h2>
+  <gy-freshness id="line-fresh" every="5">방금 받은 자료</gy-freshness>
+</div>
+<script>
+customElements.whenDefined('gy-freshness').then(() => {
+  const el = document.getElementById('line-fresh');
+  const timer = setInterval(() => (el.isConnected ? el.update() : clearInterval(timer)), 5000); // 자료를 받을 때마다 부른다
+});
+</script>
+<!-- @example 늦을 때와 끊겼을 때 -->
+<div class="gy-stack">
+  <gy-freshness at="2026-12-24T09:00:00+09:00">12월 24일 9시 자료</gy-freshness>
+  <gy-freshness at="2026-12-24T09:00:00+09:00" offline>12월 24일 9시 자료</gy-freshness>
+</div>

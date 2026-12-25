@@ -1,0 +1,17 @@
+{
+  "kind": "element",
+  "title": "약관 동의",
+  "summary": "전체 동의, 필수와 선택 항목, 전문 보기, 수신 방법까지 갖춘 한국형 약관 동의 묶음.",
+  "use": ["회원 가입, 결제, 개인정보 제공 동의", "마케팅 수신처럼 하위 방법을 함께 고르는 경우"],
+  "avoid": ["선택 항목을 미리 체크해 두지 않는다", "선택 항목을 필수처럼 보이게 하지 않는다", "동의가 하나뿐이면 일반 체크박스"],
+  "tags": ["consent", "terms", "checkbox", "signup", "korean"],
+  "attrs": { "submit": "필수 항목을 모두 동의해야 켜지는 버튼의 id", "data-valid": "필수 동의가 끝난 상태(자동)" },
+  "classes": {
+    "gy-agreement-all": "전체 동의 label. 생략할 수 있다",
+    "small[data-required]": "필수 표시. 선택은 small만 쓴다",
+    "gy-agreement-view": "전문 보기 링크나 버튼. aria-label 필수",
+    "li > ul": "하위 수신 방법"
+  },
+  "events": { "gy-change": "{valid, all, values}. values는 name별 동의 여부" },
+  "a11y": "fieldset과 legend로 묶는다. 일부만 동의하면 전체 동의가 부분 선택 상태로 읽힌다. 서버에서도 필수 동의를 다시 확인한다."
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "안내 상자",
+  "summary": "화면 안에 그대로 머무는 안내. 정보, 완료, 주의, 오류 네 가지 톤이 있고 버튼을 붙일 수 있다.",
+  "use": ["폼 위에서 무엇이 잘못됐는지 모아 알릴 때", "이 화면을 쓰는 동안 계속 알아야 하는 조건"],
+  "avoid": ["잠깐 알리고 사라질 내용은 toast", "사이트 전체 공지는 banner", "한 화면에 여러 개를 쌓지 않는다"],
+  "tags": ["alert", "message", "notice", "callout", "status", "inline"],
+  "classes": {
+    "gy-alert": "필수 클래스. 첫 자식 gy-icon, 둘째 자식 내용 div, 셋째 자식 버튼(선택). 글만 넣어도 되고(안에 b나 a가 있어도 한 문단), 버튼을 붙이려면 글을 div로 감싼다",
+    "data-tone": "info(기본) | success | warning | danger",
+    "data-variant": "soft(기본) | plain(배경 없이 테두리만)"
+  },
+  "a11y": "화면이 뜬 뒤 나타나는 오류에는 role=\"alert\", 그 밖에는 role=\"status\"를 쓴다. 처음부터 있는 안내에는 역할이 필요 없다. 톤은 아이콘과 문장으로도 알 수 있게 쓴다."
+}

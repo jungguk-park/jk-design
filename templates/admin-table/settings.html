@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko" data-theme="gyeol">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>대출 규칙 | 하늬도서관 사서실</title>
+  <meta name="description" content="대출 권수와 기간, 알림, 쉬는 날을 정합니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    .skip:not(:focus) { position: absolute; clip-path: inset(50%); }
+    @media (scripting: none) { .needs-js { display: none !important; } }
+    .rules { display: grid; gap: var(--gy-sp-8); max-width: 72rem; }
+    .rules > * { min-width: 0; }
+    .rules .gy-page-header { border: 0; padding-bottom: 0; }
+    .rules section { scroll-margin-top: 5rem; }
+    .result { align-self: start; }
+    .result p { font-size: var(--gy-fs-2xl); line-height: 1.55; letter-spacing: -.02em; color: var(--gy-text-2); }
+    .result p b { font-weight: var(--gy-fw-bold); color: var(--gy-primary-text); }
+    .sms { margin: var(--gy-sp-6) 0 0; padding-top: var(--gy-sp-5); border-top: 1px solid var(--gy-line); font-size: var(--gy-fs-sm); line-height: 1.7; }
+    .sms[data-off] blockquote { color: var(--gy-text-3); }
+    .sms blockquote { margin-top: var(--gy-sp-2); padding: var(--gy-sp-3) var(--gy-sp-4); border-radius: var(--gy-r-lg) var(--gy-r-lg) var(--gy-r-lg) var(--gy-r-xs); background: var(--gy-surface-3); width: fit-content; }
+    .gy-settings gy-number-input { width: 9.5rem; }
+    .week { display: flex; gap: var(--gy-sp-1); margin: 0; padding: 0; border: 0; }
+    .week label { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); font-weight: var(--gy-fw-medium); cursor: pointer; }
+    .week input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+    .week label:has(:checked) { background: var(--gy-primary); border-color: var(--gy-primary); color: var(--gy-on-primary); }
+    .week label:has(:focus-visible) { outline: 2px solid var(--gy-focus); outline-offset: 2px; }
+    @container (max-width: 26rem) { .week { width: 100%; } .week label { flex: 1; width: auto; } }
+    @container (min-width: 68rem) {
+      .rules { grid-template-columns: minmax(0, 1fr) 21rem; column-gap: var(--gy-sp-12); }
+      .rules > header { grid-column: 1 / -1; }
+      .rules > .result { grid-area: 2 / 2; position: sticky; top: 6rem; }
+    }
+  </style>
+</head>
+<body>
+<a class="gy-btn skip" href="#main">본문 바로가기</a>
+<div class="gy-app-shell">
+  <nav class="gy-app-shell-side" id="side" popover aria-label="주 메뉴">
+    <a class="gy-app-shell-brand" href="index.html"><gy-icon name="library"></gy-icon><span>하늬도서관 사서실</span></a>
+    <a class="gy-app-shell-link" href="index.html"><gy-icon name="users"></gy-icon><span>회원과 대출</span></a>
+    <a class="gy-app-shell-link" href="settings.html" aria-current="page"><gy-icon name="settings"></gy-icon><span>대출 규칙</span></a>
+    <h2>이 화면에서</h2>
+    <a class="gy-app-shell-link" href="#loan"><gy-icon name="book-open"></gy-icon><span>권수와 기간</span></a>
+    <a class="gy-app-shell-link" href="#notice"><gy-icon name="message-square"></gy-icon><span>알림</span></a>
+    <a class="gy-app-shell-link" href="#open"><gy-icon name="calendar"></gy-icon><span>쉬는 날</span></a>
+  </nav>
+  <header class="gy-app-shell-head">
+    <button type="button" class="gy-app-shell-toggle" popovertarget="side" aria-label="메뉴 열기"><gy-icon name="menu"></gy-icon></button>
+    <strong>대출 규칙</strong>
+    <gy-save-state id="save" class="gy-small gy-muted needs-js">바꾸면 저장됩니다</gy-save-state>
+    <button type="button" class="gy-btn needs-js" data-variant="ghost" data-size="sm" data-icon id="mode" aria-label="밝기 바꾸기"><gy-icon name="sun-moon"></gy-icon></button>
+  </header>
+
+  <main class="gy-app-shell-main" id="main">
+    <div class="rules">
+      <header class="gy-page-header">
+        <div class="gy-page-header-title"><h1>대출 규칙</h1></div>
+        <p class="gy-page-header-meta">세 도서관에 함께 적용됩니다. 이미 빌려 간 책의 반납일은 바뀌지 않습니다.</p>
+      </header>
+
+      <aside class="result" aria-label="지금 규칙으로 빌리면">
+        <p>오늘 <b id="r-n">다섯 권</b>을 빌리면 <b id="r-due">6월 24일 수요일</b>까지 돌려주면 됩니다.</p>
+        <div class="sms" id="sms"><span class="gy-muted" id="sms-when">6월 22일 오전 10시에 나갈 문자</span>
+          <blockquote>[하늬도서관] 안서연 님, 빌린 책 <span id="sms-n">5</span>권의 반납일은 <span id="sms-due">6월 24일</span>입니다.</blockquote></div>
+      </aside>
+
+      <form id="form" class="gy-stack" style="--gy-gap:var(--gy-sp-8)">
+        <section class="gy-settings" id="loan" aria-labelledby="loan-t">
+          <h2 id="loan-t">권수와 기간</h2>
+          <div class="gy-settings-row"><span class="gy-settings-text"><strong id="l-max">한 사람이 빌릴 수 있는 책</strong><span>어린이와 청소년도 같습니다.</span></span><gy-number-input unit="권"><input type="number" name="max" min="1" max="20" value="5" aria-labelledby="l-max"></gy-number-input></div>
+          <div class="gy-settings-row"><span class="gy-settings-text"><strong id="l-days">빌려 주는 기간</strong><span>반납일이 쉬는 날이면 다음에 문 여는 날로 미룹니다.</span></span><select name="days" aria-labelledby="l-days"><option value="7">일주일</option><option value="14" selected>두 주</option><option value="21">세 주</option></select></div>
+          <label class="gy-settings-row"><span class="gy-settings-text"><strong>한 번 늘려 주기</strong><span>예약한 사람이 없을 때 회원이 직접 사흘을 늘릴 수 있습니다.</span></span><input type="checkbox" role="switch" class="gy-settings-switch" name="extend" checked></label>
+          <label class="gy-settings-row"><span class="gy-settings-text"><strong>늦은 날만큼 대출 쉬기</strong><span>사흘 늦으면 사흘 동안 새로 빌릴 수 없습니다. 연체료는 받지 않습니다.</span></span><input type="checkbox" role="switch" class="gy-settings-switch" name="pause" checked></label>
+        </section>
+        <section class="gy-settings" id="notice" aria-labelledby="notice-t">
+          <h2 id="notice-t">알림</h2>
+          <label class="gy-settings-row"><span class="gy-settings-text"><strong>반납일 미리 알리기</strong><span>빌린 책을 한 통에 모아 문자로 보냅니다.</span></span><input type="checkbox" role="switch" class="gy-settings-switch" name="remind" checked></label>
+          <div class="gy-settings-row"><span class="gy-settings-text"><strong id="l-ahead">언제 보낼까요</strong><span>쉬는 날에도 보냅니다.</span></span><select name="ahead" aria-labelledby="l-ahead"><option value="1">하루 전 오전 10시</option><option value="2" selected>이틀 전 오전 10시</option><option value="3">사흘 전 오전 10시</option></select></div>
+          <label class="gy-settings-row"><span class="gy-settings-text"><strong>기한이 지나면 사흘마다 알리기</strong><span>세 번까지 보내고, 그 뒤에는 사서가 직접 연락합니다.</span></span><input type="checkbox" role="switch" class="gy-settings-switch" name="late"></label>
+        </section>
+        <section class="gy-settings" id="open" aria-labelledby="open-t">
+          <h2 id="open-t">쉬는 날</h2>
+          <div class="gy-settings-row"><span class="gy-settings-text"><strong id="l-week">매주 쉬는 요일</strong><span id="week-note">월요일에 쉽니다.</span></span>
+            <fieldset class="week" aria-labelledby="l-week"><label><input type="checkbox" name="off" value="1" checked aria-label="월요일">월</label><label><input type="checkbox" name="off" value="2" aria-label="화요일">화</label><label><input type="checkbox" name="off" value="3" aria-label="수요일">수</label><label><input type="checkbox" name="off" value="4" aria-label="목요일">목</label><label><input type="checkbox" name="off" value="5" aria-label="금요일">금</label><label><input type="checkbox" name="off" value="6" aria-label="토요일">토</label><label><input type="checkbox" name="off" value="0" aria-label="일요일">일</label></fieldset></div>
+        </section>
+        <section class="gy-settings" data-tone="danger" aria-labelledby="reset-t">
+          <h2 id="reset-t">처음 규칙으로</h2>
+          <div class="gy-settings-row"><span class="gy-settings-text"><strong>모든 규칙 되돌리기</strong><span>다섯 권, 두 주, 월요일 휴관으로 돌아갑니다.</span></span><button type="reset" class="gy-btn needs-js" data-variant="danger">처음 규칙으로 되돌리기</button></div>
+        </section>
+      </form>
+    </div>
+  </main>
+</div>
+<gy-toast position="top"></gy-toast>
+
+<script>
+const DAY = 864e5, TODAY = Date.UTC(2026, 5, 10), W = '일월화수목금토', KEY = 'haneui-rules'; // the sample day
+const $ = (id) => document.getElementById(id), form = $('form');
+const COUNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+const read = () => { const d = new FormData(form); return { ...Object.fromEntries(d), off: d.getAll('off') }; };
+const write = (v) => { for (const el of form.elements) { if (!el.name) continue; if (el.type === 'checkbox') el.checked = el.name === 'off' ? v.off.includes(el.value) : v[el.name] === 'on'; else if (v[el.name] != null) { const box = el.closest('gy-number-input'); el.value = v[el.name]; if (box) customElements.whenDefined('gy-number-input').then(() => { box.value = +v[el.name]; }); } } };
+const say = (d, week) => { const x = new Date(d); return `${x.getUTCMonth() + 1}월 ${x.getUTCDate()}일${week ? ` ${W[x.getUTCDay()]}요일` : ''}`; };
+function paint() {
+  const v = read(), n = parseInt(v.max, 10) || 1; let due = TODAY + v.days * DAY;
+  if (v.off.length < 7) while (v.off.includes(String(new Date(due).getUTCDay()))) due += DAY;
+  $('r-n').textContent = `${COUNT[n] || n} 권`.replace(/^(\d+) /, '$1'); $('r-due').textContent = say(due, true);
+  $('sms-n').textContent = n; $('sms-due').textContent = say(due); $('sms').toggleAttribute('data-off', !v.remind);
+  $('sms-when').textContent = v.remind ? `${say(due - v.ahead * DAY)} 오전 10시에 나갈 문자` : '알림을 꺼서 이 문자는 나가지 않습니다';
+  $('week-note').textContent = !v.off.length ? '쉬는 요일이 없습니다.' : v.off.length === 7 ? '모든 요일을 쉬는 날로 골랐습니다. 하루는 남겨 주세요.' : `${v.off.map((d) => W[d] + '요일').join(', ')}에 쉽니다.`;
+}
+/* saving: replace this promise with a request to your server */
+let timer; const save = () => { paint(); clearTimeout(timer); timer = setTimeout(() => $('save').track(new Promise((ok) => setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch {} ok(); }, 500))), 400); };
+form.addEventListener('input', save); form.addEventListener('change', save); form.addEventListener('gy-change', save); form.addEventListener('submit', (e) => e.preventDefault());
+form.addEventListener('reset', () => { const old = read(); setTimeout(() => { write({ max: 5, days: 14, ahead: 2, extend: 'on', pause: 'on', remind: 'on', off: ['1'] }); save(); Gyeol.toast('처음 규칙으로 되돌렸습니다', { type: 'success', action: { label: '되돌리기 취소', onClick() { write(old); save(); } } }); }); });
+$('mode').addEventListener('click', () => Gyeol.theme({ mode: Gyeol.isDark() ? 'light' : 'dark', animate: true }));
+try { const kept = JSON.parse(localStorage.getItem(KEY)); if (kept) write(kept); } catch {}
+paint();
+</script>
+</body>
+</html>

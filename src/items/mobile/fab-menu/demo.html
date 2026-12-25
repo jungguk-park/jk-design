@@ -1,0 +1,27 @@
+<!-- @example 펼쳐지는 작성 버튼 | wide -->
+<div class="gy-device-frame" data-device="plain" style="--gy-device-h: 440px"><div class="gy-device-frame-screen">
+  <div style="padding: 1.25rem 1.25rem 6rem" class="gy-stack">
+    <h3>공방 일지</h3>
+    <img src="{{media}}/paper.webp" alt="종이를 접어 만든 둥근 장식들" style="border-radius: var(--gy-r-lg); aspect-ratio: 16/9; object-fit: cover">
+    <p class="gy-muted">12월 24일. 백자 흙이 생각보다 빨리 말라서 사발 두 개에 금이 갔다. 다음에는 젖은 천을 덮고 하룻밤 더 두기.</p>
+  </div>
+  <gy-fab-menu>
+    <button type="button" aria-label="새로 남기기"><gy-icon name="plus"></gy-icon></button>
+    <ul>
+      <li><button type="button"><gy-icon name="camera"></gy-icon>사진으로 남기기</button></li>
+      <li><button type="button"><gy-icon name="mic"></gy-icon>말로 남기기</button></li>
+      <li><button type="button"><gy-icon name="pencil"></gy-icon>글로 쓰기</button></li>
+    </ul>
+  </gy-fab-menu>
+</div></div>
+<!-- @example 이름이 있는 버튼 | wide -->
+<div class="gy-device-frame" data-device="plain" style="--gy-device-h: 260px"><div class="gy-device-frame-screen">
+  <p class="gy-muted" style="padding: 1.25rem">아직 등록한 배차가 없어요. 오른쪽 아래 버튼으로 첫 배차를 만들어 보세요.</p>
+  <gy-fab-menu>
+    <button type="button"><gy-icon name="plus"></gy-icon>배차 만들기</button>
+    <ul>
+      <li><a href="#copy"><gy-icon name="copy"></gy-icon>어제 배차 복사하기</a></li>
+      <li><a href="#new"><gy-icon name="truck"></gy-icon>빈 배차로 시작하기</a></li>
+    </ul>
+  </gy-fab-menu>
+</div></div>

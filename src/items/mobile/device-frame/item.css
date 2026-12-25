@@ -1,0 +1,32 @@
+.gy-device-frame {
+  --_w: var(--gy-device-w, 390px); --_h: var(--gy-device-h, 720px); --_bz: 0px; --_body: light-dark(var(--gy-text), var(--gy-surface-3));
+  position: relative; display: flex; flex-direction: column; width: min(100%, var(--_w) + 2 * var(--_bz)); height: calc(var(--_h) + 2 * var(--_bz)); margin: 0 auto; flex: none;
+  /* contain makes this box the containing block for position: fixed inside the screen */
+  contain: layout; container-type: inline-size; overflow: hidden; isolation: isolate; zoom: var(--gy-device-zoom, 1);
+  background: var(--gy-bg); color: var(--gy-text); border: var(--_bz) solid var(--_body); border-radius: var(--_r, 0);
+}
+.gy-device-frame-screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.gy-device-frame-screen > * { flex: none; }
+.gy-device-frame-screen > :where(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.gy-device-frame[data-device="plain"] { border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-xl); }
+
+.gy-device-frame[data-device="phone"] { --_bz: 10px; --_r: 54px; --gy-safe-b: 26px; box-shadow: inset 0 0 0 1px var(--gy-line), 0 0 0 1px color-mix(in oklab, var(--_body) 70%, var(--gy-text-3)), var(--gy-shadow-3); }
+.gy-device-frame-status { flex: none; display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 6px min(30px, 8cqi) 0 min(38px, 10cqi); font-size: clamp(11px, 4.4cqi, 15px); font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }
+/* signal and battery */
+.gy-device-frame-status::after { content: ""; width: min(48px, 15cqi); height: 12px; background: currentColor;
+  --_i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 12'%3E%3Cpath d='M0 8h3v4H0zM4.5 5.5h3V12h-3zM9 3h3v9H9zM13.500 0h3v12h-3z'/%3E%3Crect x='22.500' y='.5' width='21' height='11' rx='3.200' fill='none' stroke='%23000' opacity='.5'/%3E%3Crect x='24' y='2' width='15' height='8' rx='1.800'/%3E%3Cpath d='M45 4v4c1-.3 1.700-1 1.700-2S46 4.300 45 4z' opacity='.5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--_i) center / contain no-repeat; mask: var(--_i) center / contain no-repeat; }
+.gy-device-frame[data-device="phone"]::before { content: ""; position: absolute; z-index: 5; top: 11px; left: 50%; width: min(104px, 28cqi); height: min(30px, 9cqi); translate: -50%; border-radius: 99px; background: oklch(0 0 0); pointer-events: none; }
+.gy-device-frame[data-device="phone"]::after { content: ""; position: absolute; z-index: 50; bottom: 8px; left: 50%; width: 128px; height: 5px; translate: -50%; border-radius: 9px; background: var(--gy-text); pointer-events: none; }
+
+.gy-device-frame[data-device="tablet"] { --_w: var(--gy-device-w, 720px); --_h: var(--gy-device-h, 520px); --_bz: 16px; --_r: 30px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--_body) 70%, var(--gy-text-3)), var(--gy-shadow-3); }
+
+.gy-device-frame[data-device="browser"] { --_w: var(--gy-device-w, 60rem); --_h: var(--gy-device-h, 440px); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-lg); box-shadow: var(--gy-shadow-3); }
+.gy-device-frame-bar { flex: none; display: flex; align-items: center; justify-content: center; position: relative; height: 44px; padding-inline: 76px 16px; background: var(--gy-surface-2); border-bottom: var(--gy-border) solid var(--gy-line); }
+.gy-device-frame-bar::before { content: ""; position: absolute; left: 18px; width: 46px; height: 10px; background: radial-gradient(circle at 5px 5px, var(--gy-text-3) 4.500px, transparent 5px) 0 0 / 18px 10px; opacity: 0.45; }
+.gy-device-frame-url { width: 100%; max-width: 24rem; padding: 0.3rem 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: var(--gy-fs-xs); color: var(--gy-text-2); background: var(--gy-surface); border-radius: var(--gy-r-sm); }
+
+/* the strap and crown are shrunken shadows, so overflow: hidden does not clip them */
+.gy-device-frame[data-device="watch"] { --_w: 184px; --_h: 224px; --_bz: 10px; --_r: 52px; margin-block: 68px; --_strap: color-mix(in oklab, var(--_body) 62%, var(--gy-text-3));
+  box-shadow: 99px -30px 0 -94px var(--_body), 0 0 0 1px color-mix(in oklab, var(--_body) 60%, var(--gy-text-3)), 0 -86px 0 -24px var(--_strap), 0 86px 0 -24px var(--_strap); }
+.gy-device-frame[data-device="watch"] .gy-device-frame-screen { padding: 22px 18px; }

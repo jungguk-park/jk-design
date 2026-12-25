@@ -1,0 +1,26 @@
+<!-- @example 끌어다 놓기 -->
+<gy-file-drop max-size="10MB" max="5" style="max-width:34rem">
+  <label class="gy-file-drop-zone">
+    <gy-icon name="upload"></gy-icon>
+    <strong>작품 사진을 여기로 끌어다 놓으세요</strong>
+    <small>JPG, PNG, WebP. 한 장에 10MB, 다섯 장까지</small>
+    <span aria-hidden="true">파일 고르기</span>
+    <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple>
+  </label>
+</gy-file-drop>
+<!-- @example 올리는 과정 보여주기 -->
+<gy-file-drop id="fdrop-up" style="max-width:34rem">
+  <label class="gy-file-drop-zone">
+    <gy-icon name="file-up"></gy-icon>
+    <strong>사업자등록증을 올려 주세요</strong>
+    <small>PDF 또는 사진 파일 하나</small>
+    <span aria-hidden="true">파일 고르기</span>
+    <input type="file" name="license" accept=".pdf,image/*">
+  </label>
+</gy-file-drop>
+<script>
+  // 실제로는 XMLHttpRequest의 upload.onprogress에서 progress(file, 0~1)를 부른다.
+  document.getElementById('fdrop-up').addEventListener('gy-change', (e) => {
+    for (const file of e.detail.files) { let p = 0; const t = setInterval(() => { p += 0.08; p < 1 ? e.target.progress(file, p) : (clearInterval(t), e.target.done(file)); }, 120); }
+  });
+</script>

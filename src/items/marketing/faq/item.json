@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "자주 묻는 질문",
+  "summary": "네이티브 details로 여닫는 질문 목록. 제목이 옆에 고정되는 배치와 두 줄 배치.",
+  "use": ["망설이는 이유를 풀어 주는 질문 4~10개"],
+  "avoid": ["꼭 읽어야 하는 조건이나 요금을 접어 두지 않는다"],
+  "tags": ["faq", "accordion", "details", "support"],
+  "classes": {
+    "gy-faq": "바깥 section",
+    "gy-faq-head": "제목과 문의처(선택)",
+    "gy-faq-list": "details 묶음. 하나만 열려면 details에 같은 name을 준다",
+    "data-layout": "split(기본) | columns(두 줄로 나눔)"
+  },
+  "a11y": "summary가 버튼 역할을 하며 Enter와 Space로 연다. 브라우저의 페이지 찾기로 닫힌 답도 찾아진다(크롬)."
+}

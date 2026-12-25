@@ -1,0 +1,12 @@
+.gy-marker { position: relative; z-index: 0; background: none; color: inherit; }
+.gy-marker-sheet { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; pointer-events: none; max-width: none; }
+.gy-marker[data-marker="highlight"] > .gy-marker-sheet { opacity: 0.8; }
+.gy-marker[data-marker="strike"] > .gy-marker-sheet { z-index: 1; }
+/* lines break elsewhere on paper, so the drawn sheet gives way to plain CSS marks */
+@media print {
+  .gy-marker-sheet { display: none; }
+  .gy-marker { text-decoration: underline 0.1em var(--_ink); text-underline-offset: 0.2em; }
+  .gy-marker[data-marker="strike"] { text-decoration: line-through 0.1em var(--_ink) !important; }
+  .gy-marker[data-marker="highlight"] { text-decoration: none; background: color-mix(in oklab, var(--_ink) 60%, transparent); print-color-adjust: exact; }
+  .gy-marker:is([data-marker="circle"], [data-marker="box"]) { text-decoration: none; outline: 0.08em solid var(--_ink); outline-offset: 0.1em; border-radius: 0.2em; }
+}

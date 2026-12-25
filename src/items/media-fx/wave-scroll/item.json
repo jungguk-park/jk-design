@@ -1,0 +1,15 @@
+{
+  "kind": "media",
+  "title": "천처럼 휘는 스크롤",
+  "summary": "스크롤 속도에 따라 사진이 매달린 천처럼 휘고 주름에 빛이 스친다.",
+  "use": ["세로로 이어지는 큰 이미지 목록"],
+  "avoid": ["짧은 화면에서 이미지가 하나뿐일 때는 효과가 드러나지 않는다"],
+  "tags": ["scroll", "velocity", "cloth", "bend", "gallery"],
+  "touch": "스크롤에 그대로 반응한다.",
+  "reduced": "평평한 원본으로 정지한다.",
+  "params": {
+    "bend": { "type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "휘는 정도" },
+    "fold": { "type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "주름의 깊이" },
+    "waves": { "type": "number", "default": 2, "min": 1, "max": 6, "step": 0.5, "desc": "주름 수" }
+  }
+}

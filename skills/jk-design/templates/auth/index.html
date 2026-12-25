@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko" data-theme="gyeol">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>로그인 | 느린우체통</title>
+  <meta name="description" content="오늘 쓴 편지를 1년 동안 맡아 두었다가 보내 드립니다. 로그인하거나 새로 가입하세요.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/mobile.css">
+  <link rel="stylesheet" href="../../dist/packs/asset.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    .post { display: grid; min-height: 100dvh; grid-template-rows: auto 1fr; }
+    .wall { --ink: light-dark(var(--gy-on-primary), var(--gy-text)); display: grid; align-content: center; justify-items: center; gap: var(--gy-sp-5); padding: var(--gy-sp-6) var(--gy-gutter) var(--gy-sp-8); background: light-dark(var(--gy-primary), color-mix(in oklab, var(--gy-primary) 22%, var(--gy-bg))); color: var(--ink); overflow: clip; }
+    .wall h1 { width: min(100%, 40rem); font-size: clamp(1.45rem, 1rem + 2.2cqi, 2.9rem); line-height: 1.3; }
+    .wall > p { width: min(100%, 40rem); font-size: var(--gy-fs-sm); line-height: 1.7; }
+
+    /* the envelope: sizes follow its own width */
+    .slot { container-type: inline-size; width: min(100%, 40rem); }
+    .envelope { position: relative; aspect-ratio: 1.62; border-radius: 3px; background: var(--gy-surface); color: var(--gy-text); font-family: var(--gy-font-serif); font-size: clamp(.75rem, 2.5cqi, 1rem); line-height: 1.6; box-shadow: var(--gy-shadow-3); rotate: -2.5deg; transition: rotate var(--gy-dur-4) var(--gy-spring); }
+    .envelope[data-sent] { rotate: 1deg; }
+    .envelope::after { content: ""; position: absolute; inset: auto 0 0; height: 2.2%; background: repeating-linear-gradient(115deg, var(--gy-accent) 0 1.4em, transparent 1.4em 2.4em, var(--gy-primary) 2.4em 3.8em, transparent 3.8em 4.8em); border-radius: 0 0 3px 3px; }
+    .envelope small { display: block; font-family: var(--gy-font-body); font-size: .8em; color: var(--gy-text-3); }
+    .envelope b { display: block; font-size: 1.5em; font-weight: 600; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .envelope b:empty::before { content: ""; display: block; width: 5em; height: 1.4em; border-bottom: 1px dashed var(--gy-line-2); }
+    .from { position: absolute; left: 6%; top: 8%; width: 50%; }
+    .from span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gy-text-2); }
+    .to { position: absolute; right: 6%; bottom: 11%; width: 56%; }
+    .to b { font-size: 1.9em; }
+    .zip { display: flex; gap: .35em; margin-top: .6em; font: 600 1.35em/1 var(--gy-font-mono); }
+    .zip i { display: grid; place-items: center; width: 1.5em; height: 1.85em; border: 1.5px solid var(--gy-accent); font-style: normal; }
+    .zip i:nth-child(4) { margin-inline-start: .45em; }
+    .stamp { position: absolute; right: 5%; top: 7%; width: 19%; filter: drop-shadow(0 1px 1px var(--gy-line-2)); }
+    .stamp .gy-frames { width: 100%; padding: .55em; }
+    .stamp img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .mark { position: absolute; right: 16%; top: 12%; --gy-seal-size: clamp(5rem, 21cqi, 7.4rem); --gy-seal-color: var(--gy-text); --gy-seal-tilt: -14deg; font-family: var(--gy-font-body); }
+
+    .desk { display: grid; grid-template-rows: auto 1fr auto; gap: var(--gy-sp-8); padding: var(--gy-sp-6) var(--gy-gutter) var(--gy-sp-8); }
+    .brand { display: flex; align-items: center; gap: var(--gy-sp-2); font-weight: var(--gy-fw-bold); text-decoration: none; }
+    .brand gy-icon { color: var(--gy-accent-text); }
+    .steps { display: grid; align-content: center; width: min(100%, 26rem); margin-inline: auto; }
+    .steps > section { display: grid; gap: var(--gy-sp-6); }
+    .steps > section[hidden] { display: none; }
+    .steps > section > div > h2 { font-size: var(--gy-fs-2xl); }
+    .steps > section > div > h2:focus { outline: none; }
+    .steps .lead { margin-top: var(--gy-sp-2); color: var(--gy-text-2); }
+    .link { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--gy-primary-text); font-weight: var(--gy-fw-medium); text-decoration: underline; text-underline-offset: .25em; }
+    @media (scripting: none) { .steps { gap: var(--gy-sp-16); } .steps > :is([data-step="code"], [data-step="done"], [data-step="find"]) { display: none; } .needs-js { display: none; } }
+    @container (max-width: 59.99rem) { .wall > p { display: none; } }
+    @container (min-width: 60rem) {
+      .post { grid-template: 1fr / minmax(28rem, 5fr) 7fr; }
+      .wall { order: 2; gap: var(--gy-sp-8); padding: var(--gy-sp-12); position: sticky; top: 0; height: 100dvh; }
+    }
+  </style>
+</head>
+<body>
+<main class="post">
+  <section class="wall" aria-labelledby="wall-t">
+    <h1 id="wall-t">오늘 쓴 편지는<br>1년 뒤에 닿습니다</h1>
+    <div class="slot" aria-hidden="true">
+      <div class="envelope gy-serif" id="env" data-mode="light">
+        <div class="from"><small>보내는 사람</small><b id="e-name"></b><span id="e-mail"></span></div>
+        <div class="stamp"><div class="gy-frames" data-variant="stamp"><img src="../../dist/media/ridge.webp" alt=""></div></div>
+        <div class="to"><small>받는 사람</small><b id="e-to">1년 뒤의 나</b><div class="zip" id="zip"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="mark" id="mark"></div>
+      </div>
+    </div>
+    <p>원주 신림면의 옛 우체국 건물에서 편지를 맡아 둡니다. 봉투는 열어 보지 않고, 받을 주소는 보내기 한 달 전까지 바꿀 수 있습니다.</p>
+  </section>
+
+  <div class="desk">
+    <div class="gy-row gy-between"><a class="brand" href="index.html"><gy-icon name="mail"></gy-icon>느린우체통</a>
+      <button type="button" class="gy-btn needs-js" data-variant="ghost" data-size="sm" data-icon id="mode" aria-label="밝기 바꾸기"><gy-icon name="sun-moon"></gy-icon></button></div>
+    <div class="steps">
+      <section data-step="login" id="login" aria-labelledby="h-login">
+        <div><h2 id="h-login" tabindex="-1">맡겨 둔 편지 보러 가기</h2><p class="lead">가입할 때 적은 이메일로 로그인합니다.</p></div>
+        <form class="gy-stack" id="f-login" style="--gy-gap:var(--gy-sp-5)">
+          <div class="gy-alert" data-tone="danger" role="alert" id="login-err" hidden><gy-icon name="circle-alert"></gy-icon><div><strong>이메일이나 비밀번호가 맞지 않습니다</strong><p>비밀번호는 여덟 자 이상입니다. 대문자와 소문자를 구분합니다.</p></div></div>
+          <div class="gy-field"><label class="gy-field-label" for="l-mail">이메일</label><input class="gy-input" id="l-mail" name="mail" type="email" autocomplete="username" required aria-errormessage="l-mail-e"><p class="gy-field-error" id="l-mail-e">name@example.com처럼 적어 주세요.</p></div>
+          <div class="gy-field"><label class="gy-field-label" for="l-pw">비밀번호</label><gy-password><input type="password" id="l-pw" name="pw" autocomplete="current-password" required></gy-password><p class="gy-field-error">비밀번호를 적어 주세요.</p></div>
+          <div class="gy-row gy-between"><label class="gy-checkbox"><input type="checkbox" name="keep"><span>이 기기에서 로그인 유지</span></label><button type="button" class="link gy-small needs-js" data-to="find">비밀번호 찾기</button></div>
+          <button type="submit" class="gy-btn gy-full" data-variant="primary" data-size="lg">로그인</button>
+        </form>
+        <p class="gy-muted">처음 오셨나요? <a class="link" href="#join">편지 맡기러 가입하기</a></p>
+      </section>
+
+      <section data-step="join" id="join" aria-labelledby="h-join">
+        <div><h2 id="h-join" tabindex="-1">봉투에 이름부터 적어 주세요</h2><p class="lead">다음 화면에서 이메일을 확인하면 가입이 끝납니다.</p></div>
+        <form class="gy-stack" id="f-join" style="--gy-gap:var(--gy-sp-5)">
+          <gy-form-summary></gy-form-summary>
+          <div class="gy-field"><label class="gy-field-label" for="j-name">이름</label><input class="gy-input" id="j-name" name="name" autocomplete="name" maxlength="20" required><p class="gy-field-error"></p></div>
+          <div class="gy-field"><label class="gy-field-label" for="j-mail">이메일</label><input class="gy-input" id="j-mail" name="mail" type="email" autocomplete="username" required aria-describedby="j-mail-h"><p class="gy-field-help" id="j-mail-h">인증번호와 편지가 떠나는 날 소식을 보냅니다.</p><p class="gy-field-error"></p></div>
+          <div class="gy-field"><label class="gy-field-label" for="j-pw">비밀번호</label><gy-password strength><input type="password" id="j-pw" name="pw" autocomplete="new-password" minlength="8" required></gy-password><p class="gy-field-error"></p></div>
+          <gy-agreement>
+            <fieldset>
+              <legend>약관 동의</legend>
+              <label class="gy-agreement-all"><input type="checkbox"><span>모두 동의하기<span>선택 항목도 함께 동의합니다</span></span></label>
+              <ul>
+                <li><label><input type="checkbox" name="terms" required><small data-required>필수</small><span>이용 약관</span></label><button type="button" class="gy-agreement-view" data-doc="terms" aria-label="이용 약관 전문 보기"></button></li>
+                <li><label><input type="checkbox" name="privacy" required><small data-required>필수</small><span>개인정보 수집과 이용</span></label><button type="button" class="gy-agreement-view" data-doc="privacy" aria-label="개인정보 수집과 이용 전문 보기"></button></li>
+                <li><label><input type="checkbox" name="age" required><small data-required>필수</small><span>만 14세 이상입니다</span></label></li>
+                <li><label><input type="checkbox" name="news"><small>선택</small><span>편지 쓰기 모임 소식 받기</span></label><button type="button" class="gy-agreement-view" data-doc="news" aria-label="편지 쓰기 모임 소식 받기 전문 보기"></button></li>
+              </ul>
+            </fieldset>
+          </gy-agreement>
+          <button type="submit" class="gy-btn gy-full" data-variant="primary" data-size="lg">이메일로 인증번호 받기</button>
+        </form>
+        <p class="gy-muted">이미 가입하셨나요? <a class="link" href="#login">로그인하기</a></p>
+      </section>
+
+      <section data-step="code" aria-labelledby="h-code">
+        <div><h2 id="h-code" tabindex="-1">우편번호 칸을 채워 주세요</h2><p class="lead"><b id="c-mail">이메일</b>로 보낸 여섯 자리 인증번호입니다.</p></div>
+        <form class="gy-stack" id="f-code" style="--gy-gap:var(--gy-sp-5)">
+          <div class="gy-field"><label class="gy-field-label" for="c-code">인증번호 6자리</label>
+            <gy-otp group="3" id="otp"><input id="c-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required aria-errormessage="c-err" aria-describedby="c-help"></gy-otp>
+            <p class="gy-field-help gy-num" id="c-help">남은 시간 <span id="c-left">3:00</span></p>
+            <p class="gy-field-error" id="c-err">번호가 맞지 않습니다. 메일에 적힌 여섯 자리를 다시 봐 주세요.</p></div>
+          <button type="submit" class="gy-btn gy-full" data-variant="primary" data-size="lg" id="c-go">확인하고 가입 마치기</button>
+        </form>
+        <div class="gy-row gy-between"><button type="button" class="link" id="c-again">번호 다시 받기</button><button type="button" class="link" data-to="join">이메일 고치기</button></div>
+        <p class="gy-caption">예시 화면에서는 482913을 넣으면 넘어갑니다.</p>
+      </section>
+
+      <section data-step="find" aria-labelledby="h-find">
+        <div><h2 id="h-find" tabindex="-1">비밀번호 다시 정하기</h2><p class="lead">가입한 이메일로 새 비밀번호를 정할 주소를 보내 드립니다. 주소는 30분 동안 열립니다.</p></div>
+        <form class="gy-stack" id="f-find" style="--gy-gap:var(--gy-sp-5)">
+          <div class="gy-field"><label class="gy-field-label" for="r-mail">이메일</label><input class="gy-input" id="r-mail" name="mail" type="email" autocomplete="username" required aria-errormessage="r-mail-e"><p class="gy-field-error" id="r-mail-e">name@example.com처럼 적어 주세요.</p></div>
+          <button type="submit" class="gy-btn gy-full" data-variant="primary" data-size="lg">주소 보내기</button>
+        </form>
+        <p><button type="button" class="link" data-to="login">로그인으로 돌아가기</button></p>
+      </section>
+
+      <section data-step="done" aria-labelledby="h-done">
+        <div><h2 id="h-done" tabindex="-1">소인을 찍었습니다</h2><p class="lead" id="d-lead"></p></div>
+        <dl class="gy-desc-list" id="d-list"></dl>
+        <div class="gy-row"><a class="gy-btn" data-variant="primary" data-size="lg" href="#write" id="d-go">첫 편지 쓰기</a><button type="button" class="gy-btn" data-size="lg" data-to="login">로그아웃</button></div>
+      </section>
+    </div>
+    <p class="gy-caption">느린우체통, 강원 원주시 신림면. 문의 전화는 평일 10시부터 5시까지 받습니다.</p>
+  </div>
+</main>
+
+<dialog class="gy-dialog" id="doc" aria-labelledby="doc-t" closedby="any">
+  <header class="gy-dialog-head"><h2 id="doc-t">약관</h2><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="닫기" commandfor="doc" command="close"><gy-icon name="x"></gy-icon></button></header>
+  <div class="gy-dialog-body gy-stack" id="doc-b"></div>
+  <footer class="gy-dialog-foot"><button type="button" class="gy-btn" commandfor="doc" command="close">닫기</button><button type="button" class="gy-btn" data-variant="primary" id="doc-ok">동의하고 닫기</button></footer>
+</dialog>
+<gy-toast position="top"></gy-toast>
+
+<script>
+const $ = (id) => document.getElementById(id), steps = [...document.querySelectorAll('[data-step]')], blank = () => ({ name: '', mail: '', code: '' });
+const CODE = '482913'; // sample only. Send and check the real code on your server.
+let me = blank(), left = 180, timer, docFor;
+const kst = (add = 0) => { const d = new Date(); d.setFullYear(d.getFullYear() + add); return `${d.getFullYear()}년 ${d.getMonth() + 1}월\u00a0${d.getDate()}일`; };
+const TITLE = { login: '로그인', join: '가입', code: '이메일 확인', find: '비밀번호 찾기', done: '환영합니다' };
+
+/* the envelope copies whatever has been written so far */
+function envelope() {
+  $('e-name').textContent = me.name; $('e-mail').textContent = me.mail; $('e-to').textContent = me.name ? `1년 뒤의 ${me.name}` : '1년 뒤의 나';
+  [...$('zip').children].forEach((c, i) => { c.textContent = me.code[i] || ''; });
+}
+function postmark(on) {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  $('mark').innerHTML = on ? `<span class="gy-badges-seal" data-variant="geomsu" data-press><span>느린우체통<time>${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}</time>접수</span></span>` : '';
+  $('env').toggleAttribute('data-sent', on);
+}
+function go(name, focus = true) {
+  clearInterval(timer); steps.forEach((s) => { s.hidden = s.dataset.step !== name; }); document.title = `${TITLE[name]} | 느린우체통`;
+  if (name !== 'done') postmark(false);
+  if (focus && (name === 'login' || name === 'join')) history.replaceState(null, '', '#' + name);
+  if (name === 'code') { $('c-mail').textContent = me.mail; $('otp').value = me.code = ''; $('c-code').removeAttribute('aria-invalid'); start(); }
+  if (name === 'login') { me = blank(); me.mail = $('l-mail').value; $('login-err').hidden = true; }
+  if (name === 'join') { me = { name: $('j-name').value, mail: $('j-mail').value, code: '' }; }
+  envelope();
+  if (focus) { name === 'code' ? $('c-code').focus() : steps.find((s) => !s.hidden).querySelector('h2').focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+function start() {
+  left = 180; const draw = () => { $('c-left').textContent = left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '끝났습니다. 번호를 다시 받아 주세요'; $('c-go').disabled = left <= 0; };
+  clearInterval(timer); draw(); timer = setInterval(() => { left--; draw(); if (left <= 0) clearInterval(timer); }, 1000);
+}
+function done(back) {
+  $('h-done').textContent = back ? '다시 오셨네요' : '소인을 찍었습니다'; $('d-go').textContent = back ? '새 편지 쓰기' : '첫 편지 쓰기';
+  $('d-lead').textContent = back ? '맡겨 둔 편지 두 통이 서랍에 잘 있습니다.' : `${me.name} 님의 우체통이 생겼습니다. 오늘 쓰면 ${kst(1)}에 닿습니다.`;
+  $('d-list').replaceChildren(...(back ? [['맡겨 둔 편지', '두 통'], ['받을 이메일', me.mail]] : [['이름', me.name], ['이메일', me.mail], ['맡아 두는 기간', '1년']]).map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; }));
+  go('done'); postmark(true);
+}
+
+/* ---------- forms ---------- */
+const wait = (b, fn) => { b.setAttribute('aria-busy', 'true'); b.disabled = true; setTimeout(() => { b.removeAttribute('aria-busy'); b.disabled = false; fn(); }, 700); }; // stands in for the server
+$('l-mail').addEventListener('input', (e) => { me.mail = e.target.value; envelope(); });
+$('j-name').addEventListener('input', (e) => { me.name = e.target.value.trim(); envelope(); });
+$('j-mail').addEventListener('input', (e) => { me.mail = e.target.value; envelope(); });
+$('c-code').addEventListener('input', (e) => { me.code = e.target.value.replace(/\D/g, ''); envelope(); });
+$('f-login').addEventListener('submit', (e) => { e.preventDefault(); $('login-err').hidden = true; wait(e.submitter, () => { if ($('l-pw').value.length < 8) { $('login-err').hidden = false; $('l-pw').focus(); return; } me.mail = $('l-mail').value; done(true); }); });
+$('f-join').addEventListener('submit', (e) => { e.preventDefault(); wait(e.submitter, () => { go('code'); Gyeol.toast('인증번호를 보냈습니다'); }); });
+$('f-find').addEventListener('submit', (e) => { e.preventDefault(); wait(e.submitter, () => { go('login'); Gyeol.toast('가입한 이메일이라면 곧 주소가 도착합니다', { type: 'success' }); }); });
+const verify = () => { if ($('c-go').disabled) return; wait($('c-go'), () => { if ($('otp').value === CODE) done(); else { $('otp').fail(); me.code = ''; envelope(); } }); };
+$('otp').addEventListener('gy-complete', verify);
+$('f-code').addEventListener('submit', (e) => { e.preventDefault(); verify(); });
+$('c-again').addEventListener('click', () => { go('code'); Gyeol.toast('새 인증번호를 보냈습니다'); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) go(b.dataset.to); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'login' || h === 'join') go(h); });
+$('d-go').addEventListener('click', (e) => { e.preventDefault(); Gyeol.toast('편지 쓰기 화면을 이곳에 연결하세요'); });
+
+/* ---------- full texts ---------- */
+const DOCS = {
+  terms: ['이용 약관', ['편지는 접수한 날부터 1년 동안 맡아 두었다가, 적어 주신 이메일이나 주소로 보냅니다.', '보내기 한 달 전까지는 언제든 편지를 되찾거나 받을 곳을 바꿀 수 있습니다.', '우편으로 받는 편지는 한 통에 1,500원입니다. 이메일로 받는 편지는 돈을 받지 않습니다.', '서비스를 닫게 되면 석 달 전에 알리고 맡은 편지를 모두 돌려 드립니다.']],
+  privacy: ['개인정보 수집과 이용', ['모으는 정보: 이름, 이메일, 비밀번호(암호로 바꾸어 저장).', '쓰는 곳: 본인 확인, 편지 배달, 배달 전 안내.', '갖고 있는 기간: 탈퇴할 때까지. 탈퇴하면 5일 안에 지웁니다.', '동의하지 않을 수 있으며, 그 경우 가입할 수 없습니다.']],
+  news: ['편지 쓰기 모임 소식 받기', ['한 달에 한 번, 원주에서 여는 편지 쓰기 모임 날짜를 이메일로 보냅니다.', '받지 않아도 편지를 맡기는 데 아무 차이가 없습니다. 언제든 메일 아래 주소에서 끊을 수 있습니다.']],
+};
+document.querySelectorAll('[data-doc]').forEach((b) => b.addEventListener('click', () => { docFor = b.dataset.doc; const [t, ps] = DOCS[docFor]; $('doc-t').textContent = t; $('doc-b').replaceChildren(...ps.map((x) => Object.assign(document.createElement('p'), { textContent: x }))); $('doc').showModal(); }));
+$('doc-ok').addEventListener('click', () => { const c = document.querySelector(`gy-agreement [name="${docFor}"]`); if (!c.checked) c.click(); $('doc').close(); });
+$('mode').addEventListener('click', () => Gyeol.theme({ mode: Gyeol.isDark() ? 'light' : 'dark', animate: true }));
+go(location.hash === '#join' ? 'join' : 'login', false);
+</script>
+</body>
+</html>

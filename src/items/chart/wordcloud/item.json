@@ -1,0 +1,14 @@
+{
+  "kind": "chart",
+  "title": "낱말 구름",
+  "summary": "자주 나온 말을 크기와 진하기로 보여 준다. 읽기 쉽게 모두 가로로 놓는다.",
+  "use": [ "후기, 설문 주관식의 첫인상" ],
+  "avoid": [ "횟수 비교는 bar orient=\"h\"" ],
+  "tags": [ "word cloud", "text", "survey" ],
+  "params": {
+    "max": { "type": "number", "default": 76, "min": 20, "max": 140, "step": 2, "desc": "가장 큰 글자 크기(px)" },
+    "highlight": { "type": "string", "default": "", "desc": "강조할 낱말, 쉼표로" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "x": "낱말 열", "y": "횟수 열" },
+  "a11y": "방향키로 낱말을 옮기며 횟수를 읽는다."
+}

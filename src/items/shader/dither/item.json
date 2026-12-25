@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "점 산수",
+  "summary": "안개 낀 능선을 8x8 순서 디더링으로 찍는다. 물결과 구름 무늬로도 바뀐다.",
+  "use": ["개성이 강한 첫 화면", "적은 색으로 분위기를 만들 때"],
+  "avoid": ["작은 글자를 점 위에 바로 올리지 않는다. 하늘 쪽에 둔다"],
+  "tags": ["background", "dither", "pixel", "landscape", "retro"],
+  "params": {
+    "speed": {"type": "number", "default": 0.6, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "pattern": {"type": "enum", "default": "ridge", "options": ["ridge", "cloud", "wave"], "desc": "ridge 능선, cloud 구름, wave 물결"},
+    "size": {"type": "number", "default": 3, "min": 1, "max": 10, "step": 1, "desc": "점 하나의 크기(px)"},
+    "mist": {"type": "number", "default": 0.7, "min": 0, "max": 1, "step": 0.05, "desc": "안개의 짙기"},
+    "height": {"type": "number", "default": 0.5, "min": 0.1, "max": 1, "step": 0.05, "desc": "능선이 차지하는 높이"},
+    "sun": {"type": "bool", "default": true, "desc": "해 또는 달"},
+    "quiet": {"type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

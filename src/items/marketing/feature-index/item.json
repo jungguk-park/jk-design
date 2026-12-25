@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "색인 목록",
+  "summary": "큰 제목 목록에서 한 줄을 가리키거나 초점을 두면 그 줄의 그림이 나타난다.",
+  "use": ["작업물, 지점, 강좌처럼 이름이 먼저인 목록", "항목이 4~8개일 때"],
+  "avoid": ["그림이 꼭 함께 보여야 고를 수 있는 상품 목록"],
+  "tags": ["index", "list", "hover", "reveal", "portfolio"],
+  "classes": {
+    "gy-feature-index": "바깥 section",
+    "gy-feature-index-list": "ul. li 안에 a와 figure를 차례로 둔다",
+    "gy-feature-index-meta": "줄 끝의 짧은 정보",
+    "data-layout": "side(기본, 오른쪽 자리에 그림) | peek(줄 사이로 그림이 벌어짐)"
+  },
+  "a11y": "줄 전체가 링크다. 그림은 보조이므로 alt를 비운다. 마지막으로 가리킨 줄이 없으면 첫 그림을 보인다.",
+  "touch": "가리키기 없이 줄마다 작은 그림이 늘 보인다."
+}

@@ -1,0 +1,26 @@
+.gy-drawer {
+  --_from: 100% 0; --_r: var(--gy-r-card);
+  position: fixed; inset: 0 0 0 auto; width: min(var(--gy-drawer-size, 26rem), 100vw - 2.5rem); height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden;
+  flex-direction: column; border: 0 solid var(--gy-line); border-left-width: var(--gy-border); border-radius: var(--_r) 0 0 var(--_r);
+  background: var(--gy-overlay); color: var(--gy-text); box-shadow: var(--gy-shadow-3); backdrop-filter: blur(var(--gy-blur, 0));
+  translate: var(--_from);
+  transition: translate var(--gy-dur-2) var(--gy-ease-in), display var(--gy-dur-2) allow-discrete, overlay var(--gy-dur-2) allow-discrete;
+}
+.gy-drawer[open] { display: flex; translate: 0 0; transition-duration: var(--gy-dur-3); transition-timing-function: var(--gy-ease); }
+.gy-drawer::backdrop { background: var(--gy-scrim); opacity: 0; transition: opacity var(--gy-dur-2), display var(--gy-dur-2) allow-discrete, overlay var(--gy-dur-2) allow-discrete; }
+.gy-drawer[open]::backdrop { opacity: 1; }
+.gy-drawer[data-side="start"] { --_from: -100% 0; inset: 0 auto 0 0; border-width: 0 var(--gy-border) 0 0; border-radius: 0 var(--_r) var(--_r) 0; }
+.gy-drawer:is([data-side="bottom"], [data-side="top"]) { width: min(100vw, 46rem); height: auto; max-height: var(--gy-drawer-size, 85dvh); margin-inline: auto; }
+.gy-drawer[data-side="bottom"] { --_from: 0 100%; inset: auto 0 0; border-width: var(--gy-border) var(--gy-border) 0; border-radius: var(--_r) var(--_r) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+.gy-drawer[data-side="top"] { --_from: 0 -100%; inset: 0 0 auto; border-width: 0 var(--gy-border) var(--gy-border); border-radius: 0 0 var(--_r) var(--_r); }
+@starting-style {
+  .gy-drawer[open] { translate: var(--_from); }
+  .gy-drawer[open]::backdrop { opacity: 0; }
+}
+/* touch scrollbars take no space, so locking the page there causes no jump */
+@media (pointer: coarse) { :root:has(.gy-drawer:modal) { overflow: hidden; } }
+.gy-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: none; padding: 1.25rem 1.125rem 1rem 1.5rem; }
+.gy-drawer-head :is(h1, h2, h3) { font-size: var(--gy-fs-xl); line-height: var(--gy-lh-snug); letter-spacing: -0.018em; }
+.gy-drawer-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.25rem 1.5rem 1.5rem; }
+.gy-drawer-foot { display: flex; gap: 0.625rem; flex: none; padding: 1rem 1.5rem max(1rem, env(safe-area-inset-bottom)); border-top: var(--gy-border) solid var(--gy-line); }
+.gy-drawer-foot > * { flex: 1 1 0; min-width: 0; }

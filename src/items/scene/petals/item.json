@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "흩날리는 꽃잎",
+  "summary": "벚꽃잎이나 은행잎이 바람을 타고 뒤집히며 떨어진다. 가까운 잎은 크고 흐리게, 먼 잎은 작게 보여 깊이가 난다.",
+  "use": ["계절 행사, 초대장, 관광 안내의 배경", "축하 화면"],
+  "avoid": ["본문을 오래 읽는 화면 위", "계절과 상관없는 업무 화면"],
+  "tags": ["3d", "three", "petals", "leaves", "season", "wind", "instanced", "background", "celebration"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "떨어지는 속도" },
+    "kind": { "type": "enum", "default": "blossom", "options": ["blossom", "ginkgo"], "desc": "벚꽃잎 또는 은행잎" },
+    "count": { "type": "number", "default": 320, "min": 10, "max": 900, "step": 10, "desc": "잎의 수" },
+    "wind": { "type": "number", "default": 0.6, "min": -2, "max": 2, "step": 0.1, "desc": "가로 바람. 음수면 왼쪽으로" },
+    "size": { "type": "number", "default": 1, "min": 0.4, "max": 2.5, "step": 0.1, "desc": "잎 크기" },
+    "clear": { "type": "number", "default": 0, "min": 0, "max": 1, "step": 0.05, "desc": "가운데를 비워 글자 자리를 만드는 정도" }
+  },
+  "touch": "손가락을 움직이면 그쪽으로 바람이 분다.",
+  "reduced": "공중에 멈춘 한 장면으로 보인다."
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "chart",
+  "title": "산키 다이어그램",
+  "summary": "여러 단계를 거치는 양의 흐름을 띠 두께로 보여 준다.",
+  "use": [ "예산 출처와 쓰임", "유입 경로에서 결과까지" ],
+  "avoid": [ "순환하는 흐름은 chord나 network", "단계가 하나면 bar stack" ],
+  "tags": [ "sankey", "flow", "alluvial", "budget" ],
+  "params": {},
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "source": "출발 열(기본 첫 열)", "target": "도착 열(기본 둘째 열)", "value": "양 열" },
+  "a11y": "방향키로 흐름과 지점을 옮기면 이어진 경로가 강조된다."
+}

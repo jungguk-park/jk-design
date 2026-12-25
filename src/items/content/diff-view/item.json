@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "바뀐 내용 비교",
+  "summary": "고치기 전과 후를 두 칸으로 나란히 보여 주고 달라진 곳을 표시한다.",
+  "use": ["문서, 규정, 문구를 고친 내역", "짧은 코드 변경"],
+  "avoid": ["100줄이 넘는 코드 비교", "이미지 비교는 before-after를 쓴다"],
+  "tags": ["diff", "compare", "revision", "code", "before-after"],
+  "classes": {
+    "gy-diff-view": "필수 기본 클래스. 자식 section 두 개(전, 후)",
+    "gy-diff-view-title": "칸 제목",
+    "ins, del": "문장 안에서 바뀐 부분",
+    "gy-diff-view-code": "코드용 pre. 한 줄을 span으로 감싸고 data-line=add|del|gap. 좁으면 가로로 넘치므로 tabindex=0을 준다",
+    "data-stack": "두 칸을 위아래로"
+  },
+  "a11y": "추가와 삭제는 색 말고도 밑줄, 취소선, +/- 기호로 구분된다."
+}

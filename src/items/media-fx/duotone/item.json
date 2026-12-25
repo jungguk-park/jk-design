@@ -1,0 +1,17 @@
+{
+  "kind": "media",
+  "title": "두 색 인쇄",
+  "summary": "사진의 명암을 테마 색 두 가지로 다시 칠한다. 포인터를 올리면 원래 색이 번져 나온다.",
+  "use": ["출처가 다른 사진을 한 가지 인상으로 묶을 때", "제목이 올라가는 사진의 색을 가라앉힐 때"],
+  "avoid": ["음식, 옷처럼 색이 곧 정보인 사진"],
+  "tags": ["duotone", "colour", "print", "hover", "video"],
+  "touch": "항상 두 색으로 보인다. active 속성을 주면 원래 색이 나온다.",
+  "reduced": "두 색 상태로 정지한다.",
+  "params": {
+    "shadow": { "type": "color", "default": "fx-2", "desc": "어두운 쪽 색" },
+    "light": { "type": "color", "default": "fx-4", "desc": "밝은 쪽 색" },
+    "contrast": { "type": "number", "default": 1.15, "min": 0.6, "max": 2, "step": 0.05, "desc": "명암 대비" },
+    "grain": { "type": "number", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "desc": "인쇄 입자" },
+    "shift": { "type": "number", "default": 0, "min": -0.4, "max": 0.4, "step": 0.02, "desc": "두 색의 경계 위치" }
+  }
+}

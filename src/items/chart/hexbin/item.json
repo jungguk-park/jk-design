@@ -1,0 +1,13 @@
+{
+  "kind": "chart",
+  "title": "육각 밀도",
+  "summary": "점이 아주 많은 산점도를 육각형 칸의 진하기로 바꿔 몰린 곳을 보여 준다.",
+  "use": [ "점 500개 이상의 관계", "시간과 양의 몰림" ],
+  "avoid": [ "점이 적으면 scatter" ],
+  "tags": [ "hexbin", "density", "heatmap", "scatter" ],
+  "params": {
+    "radius": { "type": "number", "default": 0, "min": 0, "max": 40, "step": 1, "desc": "육각형 반지름(px). 0이면 자동" }
+  },
+  "attrs": { "data": "[[x, y], ...] 또는 행 배열", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "x": "가로 이름 또는 열", "y": "세로 이름 또는 열" },
+  "a11y": "색 단계는 --gy-seq-0(옅음), --gy-seq-1(진함)을 따른다. 방향키로 칸을 옮기며 개수와 위치를 읽는다."
+}

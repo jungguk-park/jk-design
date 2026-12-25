@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "진행 막대",
+  "summary": "네이티브 progress에 입히는 막대. 양을 모를 때의 흐르는 모양과, 살아 있는 느낌을 주는 물결 모양이 있다.",
+  "use": ["파일 올리기, 가져오기처럼 2초 넘게 걸리는 일", "과정의 몇 퍼센트를 마쳤는지"],
+  "avoid": ["1초 안에 끝나는 일", "단계 이름이 중요한 절차는 steps"],
+  "tags": ["progress", "bar", "loading", "indeterminate", "wavy", "upload"],
+  "classes": {
+    "gy-progress": "progress에 붙이는 필수 클래스. value가 없으면 흐르는 모양",
+    "data-variant": "bar(기본) | wavy",
+    "data-size": "sm | md(기본) | lg",
+    "data-tone": "primary(기본) | success | danger",
+    "gy-progress-field": "label, output, progress를 묶는 틀"
+  },
+  "a11y": "label의 for로 이름을 잇고 output에 숫자를 글로 쓴다.",
+  "reduced": "흐르는 막대는 천천히 밝아졌다 어두워지고, 물결은 멈춘다."
+}

@@ -1,0 +1,13 @@
+<!-- @example 버스 출발 안내판 -->
+<style>
+  .board { --fs: clamp(0.82rem, 3.1cqi, 1.9rem); display: inline-grid; gap: 0.55em; padding: 1.1em; border-radius: var(--gy-r-card); background: light-dark(oklch(from var(--gy-text) calc(l - 0.04) c h), var(--gy-surface)); color: light-dark(var(--gy-bg), var(--gy-text)); font-size: var(--fs); max-width: 100%; }
+  .board > div { display: flex; gap: 0.7em; }
+</style>
+<div class="board" role="list" aria-label="출발 안내">
+  <div role="listitem"><gy-flap value="14:05" length="5">14:05</gy-flap><gy-flap class="to" value="강릉" length="4">강릉</gy-flap><gy-flap value="7" length="2" align="right">7</gy-flap><gy-flap value="탑승 중" length="4">탑승 중</gy-flap></div>
+  <div role="listitem"><gy-flap value="14:20" length="5">14:20</gy-flap><gy-flap class="to" value="속초" length="4">속초</gy-flap><gy-flap value="12" length="2" align="right">12</gy-flap><gy-flap value="정시" length="4">정시</gy-flap></div>
+  <div role="listitem"><gy-flap value="14:35" length="5">14:35</gy-flap><gy-flap class="to" value="안동" length="4">안동</gy-flap><gy-flap value="3" length="2" align="right">3</gy-flap><gy-flap value="지연" length="4">지연</gy-flap></div>
+</div>
+<p style="margin-top:1rem"><button type="button" class="gy-btn" onclick="const s=[['15:10','포항','9','정시'],['15:25','동서울','1','정시'],['15:40','영월','4','매진']];document.querySelectorAll('.board > div').forEach((r,i)=>[...r.children].forEach((f,j)=>f.setAttribute('value',s[i][j])))">다음 세 편 보기</button></p>
+<!-- @example 대기 번호 -->
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;font-size:var(--gy-fs-xl)">지금 부르는 번호 <gy-flap id="turn" value="038" style="font-size:2.6rem">038</gy-flap> <button type="button" class="gy-btn" onclick="const t=document.getElementById('turn');t.setAttribute('value',String(+t.getAttribute('value')+1).padStart(3,'0'))">다음 분</button></p>

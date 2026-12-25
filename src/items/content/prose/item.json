@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "긴 글 본문",
+  "summary": "클래스 없는 HTML이나 마크다운 출력을 한글에 맞는 간격과 크기로 정리한다.",
+  "use": ["글, 도움말, 보고서 본문을 통째로 감쌀 때", "마크다운 변환 결과처럼 태그에 클래스를 붙일 수 없을 때"],
+  "avoid": ["버튼과 카드가 섞인 화면 전체를 감싸지 않는다", "안에 넣은 요소에 class가 있으면 링크, 목록, 표 규칙이 적용되지 않는다"],
+  "tags": ["article", "markdown", "typography", "longform", "table", "code", "footnotes"],
+  "classes": {
+    "gy-prose": "필수 기본 클래스. 본문 폭은 --gy-measure",
+    "data-size": "sm | md(기본) | lg",
+    "data-font=serif": "본문과 제목을 명조로",
+    "data-lead": "첫 문단을 도입문으로 크게"
+  },
+  "a11y": "제목 단계는 건너뛰지 않는다. 표에는 thead와 th를 쓴다. 좁은 폭에서 네 칸 이상인 표와 pre는 자체적으로 가로로 넘기므로 tabindex=0을 주어 키보드로도 넘기게 한다."
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "element",
+  "title": "범위 슬라이더",
+  "summary": "손잡이 두 개로 최소와 최대를 함께 정한다.",
+  "use": ["가격대, 나이, 거리 같은 검색 조건"],
+  "avoid": ["값 하나만 고르면 gy-slider", "날짜 기간은 gy-date-picker의 range"],
+  "tags": ["form", "range", "price", "filter", "min-max"],
+  "attrs": {
+    "unit": "값 뒤에 붙는 단위",
+    "gap": "두 값 사이의 최소 간격",
+    "open": "위쪽 끝에 닿았을 때 덧붙일 말. 예: 이상"
+  },
+  "events": { "gy-input": "끄는 동안. detail.min, detail.max", "gy-change": "놓았을 때. detail.min, detail.max" },
+  "methods": { "value": "[최소, 최대]를 읽거나 바꾼다", "format": "값을 글로 바꾸는 함수" },
+  "a11y": "range input 두 개라 Tab으로 오가고 방향키로 조절한다. 각각 aria-label이 필요하다. JS가 없으면 슬라이더 두 줄로 보인다.",
+  "touch": "막대를 누르면 가까운 손잡이가 따라온다. 누르는 높이 44px."
+}

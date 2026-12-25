@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "아바타",
+  "summary": "사람이나 팀을 나타내는 작은 얼굴. 사진이 없거나 깨지면 이름 글자가 보인다.",
+  "use": ["댓글, 담당자, 참여자 표시", "겹쳐 놓은 참여자 묶음"],
+  "avoid": ["이름 없이 아바타만으로 사람을 구분하게 하지 않는다"],
+  "tags": ["user", "profile", "initials", "presence", "group"],
+  "classes": {
+    "gy-avatar": "필수 기본 클래스. 글자를 넣고 그 위에 img를 겹친다",
+    "data-size": "xs | sm | md(기본) | lg | xl",
+    "data-shape=square": "팀이나 매장처럼 사람이 아닐 때",
+    "data-status": "online | busy | away | offline. 모양도 서로 다르다",
+    "data-color": "1~8. 사진이 없을 때의 바탕색",
+    "gy-avatar-group": "겹쳐 놓은 묶음"
+  },
+  "a11y": "이름이 옆에 글로 있으면 aria-hidden=true, 단독이면 role=img와 aria-label에 이름과 상태를 적는다. img의 alt는 비운다."
+}

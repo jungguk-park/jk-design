@@ -1,0 +1,50 @@
+{
+  "kind": "behavior",
+  "title": "굵기 반응",
+  "summary": "포인터가 가까운 글자일수록 굵어진다. 글자 자리는 움직이지 않는다.",
+  "use": [
+    "짧고 큰 제목 하나"
+  ],
+  "avoid": [
+    "본문",
+    "굵기가 하나뿐인 글꼴"
+  ],
+  "tags": [
+    "variable-font",
+    "pointer",
+    "hover",
+    "heading"
+  ],
+  "params": {
+    "min": {
+      "type": "number",
+      "default": 250,
+      "min": 100,
+      "max": 900,
+      "step": 10,
+      "desc": "멀 때 굵기"
+    },
+    "max": {
+      "type": "number",
+      "default": 880,
+      "min": 100,
+      "max": 900,
+      "step": 10,
+      "desc": "가까울 때 굵기"
+    },
+    "radius": {
+      "type": "number",
+      "default": 260,
+      "min": 60,
+      "max": 800,
+      "step": 10,
+      "desc": "반응하는 거리(px)"
+    }
+  },
+  "touch": "보일 때 굵기 물결이 한 번 지나간다.",
+  "reduced": "원래 굵기로 멈춰 있다.",
+  "a11y": "원문은 스크린리더에 한 번만 읽힌다.",
+  "attrs": {
+    "내용": "글과 strong, em, br 같은 인라인 태그. 줄바꿈은 원래 글과 같다"
+  }
+}

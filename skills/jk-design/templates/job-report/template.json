@@ -1,0 +1,7 @@
+{
+  "title": "작업 요약 한 장",
+  "summary": "작업이 끝날 때마다 채워서 메신저로 보내는 한 장짜리 요약. 한 줄 결론 옆에 찍히는 확인 도장이 기억에 남는 한 장면이고, 바뀐 것, 전후 화면, 확인한 것, 남은 일, 파일 목록 순서로 이어진다. 채울 자리는 주석으로 표시했고 inline하면 사진을 빼고 150KB보다 작다. 담긴 작업은 예시 내용.",
+  "theme": "gyeol",
+  "tags": ["job", "summary", "changelog", "telegram", "작업 요약", "개발 보고", "한 파일"],
+  "uses": ["badges-seal", "before-after", "meter-list", "code-block", "list", "file-tree", "badge", "desc-list", "copy-btn"]
+}

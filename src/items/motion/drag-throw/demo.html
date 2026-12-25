@@ -1,0 +1,11 @@
+<!-- @example 책상 위의 인화지 -->
+<style>
+  .desk { position: relative; height: 30rem; overflow: clip; border-radius: var(--gy-r-xl); background: var(--gy-surface-3); isolation: isolate; }
+  .desk figure { position: absolute; margin: 0; padding: 0.6rem 0.6rem 0.9rem; width: min(42cqi, 14rem); background: var(--gy-surface); box-shadow: var(--gy-shadow-2); font-size: var(--gy-fs-sm); }
+  .desk img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 0.6rem; pointer-events: none; }
+</style>
+<div class="desk">
+  <figure data-gy-drag-throw aria-label="사진, 첫째 날 아침" style="left:6%;top:9%;rotate:-5deg"><img src="{{media}}/ridge.webp" alt="" width="1600" height="1000">첫째 날 아침, 능선</figure>
+  <figure data-gy-drag-throw aria-label="사진, 포구 앞 바다" style="left:34%;top:30%;rotate:3deg"><img src="{{media}}/sea.webp" alt="" width="1600" height="1000">포구 앞에서</figure>
+  <figure data-gy-drag-throw aria-label="사진, 마당의 꽃" style="left:52%;top:6%;rotate:7deg"><img src="{{media}}/bloom.webp" alt="" width="1600" height="1000">할머니 마당</figure>
+</div>

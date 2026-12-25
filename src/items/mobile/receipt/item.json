@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "영수증",
+  "summary": "위아래가 톱니로 뜯긴 종이 영수증. 품목 표, 내역, 합계, 도장까지 한 장에 담는다.",
+  "use": ["결제 완료, 주문 상세, 환불 확인", "공유하거나 저장할 수 있는 거래 기록"],
+  "avoid": ["결제 전 장바구니 요약에는 list-section을 쓴다", "세금 계산서 같은 법정 양식을 대신하지 않는다"],
+  "tags": ["receipt", "invoice", "payment", "order", "paper"],
+  "classes": {
+    "gy-receipt": "바깥",
+    "gy-receipt-paper": "필수. 톱니로 오려낸 면",
+    "header, table, dl, footer": "가게 정보, 품목, 내역, 안내",
+    "gy-receipt-total": "합계 줄. 금액은 strong",
+    "gy-receipt-stamp": "header 안의 도장",
+    "data-minus": "빼는 금액 색. 빼기 기호도 함께 적는다"
+  },
+  "a11y": "품목은 실제 table과 th scope로 만든다. 금액에는 원을 붙이거나 표 제목으로 알린다.",
+  "reduced": "도장이 찍히는 움직임이 없다."
+}

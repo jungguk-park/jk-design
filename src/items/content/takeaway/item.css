@@ -1,0 +1,14 @@
+.gy-takeaway { break-inside: avoid; --_dot: var(--gy-accent-text); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; max-width: 52rem; padding-block: 1.25rem 1.5rem; border-block: 3px solid var(--gy-text); border-block-end: var(--gy-border) solid var(--gy-line-2); }
+.gy-takeaway-title { margin: 0; font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-display); line-height: 1.45; letter-spacing: -0.02em; }
+.gy-takeaway > :where(ul, ol) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; padding: 0; margin: 0; list-style: none; counter-reset: gy-tk; }
+.gy-takeaway > :where(ul, ol) > li { position: relative; padding-inline-start: 1.5rem; line-height: 1.65; }
+.gy-takeaway > ul > li::before { content: ""; position: absolute; inset: 0.62em auto auto 0; width: 0.7rem; height: 2px; background: var(--_dot); }
+.gy-takeaway > ol > li::before { counter-increment: gy-tk; content: counter(gy-tk); position: absolute; inset: 0 auto auto 0; font-weight: var(--gy-fw-bold); font-variant-numeric: tabular-nums; color: var(--_dot); }
+.gy-takeaway :where(strong) { font-weight: var(--gy-fw-bold); }
+.gy-takeaway > p { line-height: 1.7; }
+.gy-takeaway[data-variant="fill"] { --_dot: currentColor; padding: clamp(1.25rem, 4cqi, 2.25rem); border: 0; border-radius: var(--gy-r-card); background: var(--gy-primary); color: var(--gy-on-primary); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.gy-takeaway[data-variant="quiet"] { padding: 1.4rem 1.6rem; border: 0; border-radius: var(--gy-r-card); background: var(--gy-surface-2); }
+@container (min-width: 44rem) {
+  .gy-takeaway:not([data-variant="quiet"]) { grid-template-columns: 11rem minmax(0, 1fr); }
+  .gy-takeaway:not([data-variant="quiet"]) > :not(.gy-takeaway-title) { grid-column: 2; }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "한 줄 입력",
+  "summary": "텍스트, 이메일, 검색 등 한 줄 입력칸과 앞뒤 단위, 버튼을 붙이는 묶음.",
+  "use": ["이름, 연락처, 검색어처럼 짧은 글", "단위(kg, 원)나 주소 앞부분을 붙일 때 gy-input-group"],
+  "avoid": ["수량 입력은 gy-number-input", "비밀번호는 gy-password, 인증번호는 gy-otp", "여러 줄은 gy-textarea"],
+  "tags": ["form", "text", "search", "prefix", "suffix", "clear"],
+  "classes": {
+    "gy-input": "input에 직접 붙인다",
+    "gy-input-group": "앞뒤에 요소를 붙일 때의 바깥 틀",
+    "gy-input-affix": "단위나 아이콘. data-fill을 주면 바탕이 칠해진 칸",
+    "gy-input-btn": "안쪽 버튼. data-clear를 주면 값이 있을 때만 보인다(input에 placeholder 필수)",
+    "data-size": "sm | md(기본) | lg. group을 쓸 때는 group에 준다"
+  },
+  "a11y": "label을 반드시 잇는다. 오류는 aria-invalid=true.",
+  "touch": "터치 기기에서는 높이 44px, 글자 16px 이상으로 커져 iOS가 화면을 확대하지 않는다."
+}

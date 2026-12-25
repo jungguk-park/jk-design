@@ -1,0 +1,18 @@
+{
+  "kind": "element",
+  "title": "별점",
+  "summary": "별을 누르거나 끌어 점수를 매기고, 평균 점수를 소수점까지 그려 보여준다.",
+  "use": ["후기 작성", "목록과 상세의 평균 별점 표시(readonly)"],
+  "avoid": ["좋아요/싫어요면 버튼 두 개로 충분하다", "실제 후기가 없는데 점수를 꾸며 넣지 않는다"],
+  "tags": ["form", "review", "stars", "score"],
+  "attrs": {
+    "words": "점수마다 보일 말. 쉼표로 나누며 1점부터 순서대로",
+    "empty": "0점일 때의 안내(기본 '별을 눌러 주세요')",
+    "readonly + value": "보여주기만 할 때. 안에 숫자와 후기 수를 글로 적는다",
+    "data-size": "sm | md(기본) | lg"
+  },
+  "events": { "gy-change": "점수가 정해짐. detail.value" },
+  "methods": { "value": "점수를 읽거나 바꾼다" },
+  "a11y": "안쪽 range input이 방향키, Home/End를 받고 '5점 만점에 4점'으로 읽힌다. step=0.5면 반 개씩.",
+  "touch": "별 하나가 36px로 커지고 손가락으로 끌어 고를 수 있다."
+}

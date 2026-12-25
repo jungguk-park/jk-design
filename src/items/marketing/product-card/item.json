@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "상품 카드",
+  "summary": "값, 할인, 배송, 품절까지 실제 판매에 필요한 정보를 담은 상품 카드.",
+  "use": ["상품 목록과 추천 상품", "장바구니나 주문 내역의 한 줄(row)"],
+  "avoid": ["살 수 없는 소개용 카드", "값을 따로 물어봐야 하는 상품"],
+  "tags": ["commerce", "product", "card", "price", "shop"],
+  "classes": {
+    "gy-product-card": "article에 붙인다",
+    "gy-product-card-media": "사진 틀. 찜 단추를 함께 둔다",
+    "gy-product-card-wish": "찜 label. 안에 checkbox와 아이콘",
+    "gy-product-card-price": "strong(지금 값), del(원래 값), em(할인율)",
+    "gy-product-card-options": "색이나 크기 radio 묶음. label의 style로 --c 색을 준다",
+    "gy-product-card-note": "배송이나 원산지 한 줄",
+    "data-soldout": "품절",
+    "data-layout": "tall(기본) | row(가로) | cover(사진 위에 글)"
+  },
+  "a11y": "카드 전체를 누르면 이름의 링크로 간다. 찜과 담기는 따로 초점을 받는다. 원래 값에는 gy-sr로 '원래 값'을 적는다."
+}

@@ -1,0 +1,29 @@
+/* noir: cinematic. Warm graphite, bone type, one tungsten light. Made for immersive pages. */
+@layer gy.themes {
+  [data-theme="noir"] {
+    --gy-primary: light-dark(oklch(0.24 0.008 60), oklch(0.93 0.02 85));
+    --gy-accent: light-dark(oklch(0.6 0.15 55), oklch(0.78 0.145 62));
+    --gy-bg: light-dark(oklch(0.93 0.004 70), oklch(0.145 0.004 60));
+    --gy-surface: light-dark(oklch(0.965 0.003 70), oklch(0.185 0.005 60));
+    --gy-surface-2: light-dark(oklch(0.905 0.005 70), oklch(0.225 0.006 60));
+    --gy-surface-3: light-dark(oklch(0.87 0.006 70), oklch(0.275 0.007 60));
+    --gy-overlay: light-dark(oklch(0.975 0.003 70), oklch(0.21 0.006 60));
+    --gy-text: light-dark(oklch(0.2 0.006 60), oklch(0.945 0.012 85));
+    --gy-text-2: light-dark(oklch(0.39 0.008 60), oklch(0.76 0.012 80));
+    --gy-text-3: light-dark(oklch(0.475 0.008 60), oklch(0.66 0.012 75));
+    --gy-line: light-dark(oklch(0.84 0.006 70), oklch(0.29 0.007 60));
+    --gy-line-2: light-dark(oklch(0.58 0.008 60), oklch(0.52 0.01 65));
+    /* data colours: checked for CVD separation and 3:1 contrast in this order, in both modes */
+    --gy-c1: light-dark(#bf6713, #dd8633); --gy-c2: light-dark(#256499, #347cad); --gy-c3: light-dark(#9a3028, #bc5044); --gy-c4: light-dark(#088f7b, #19b09d);
+    --gy-c5: light-dark(#822f76, #9f4e99); --gy-c6: light-dark(#7c710d, #978924); --gy-c7: light-dark(#7279bb, #8b93db); --gy-c8: light-dark(#056b32, #328743);
+    --gy-fx-bg: light-dark(oklch(0.9 0.005 70), oklch(0.13 0.004 60));
+    --gy-fx-1: light-dark(oklch(0.72 0.1 60), oklch(0.72 0.14 58));
+    --gy-fx-2: light-dark(oklch(0.5 0.03 250), oklch(0.36 0.045 250));
+    --gy-fx-3: light-dark(oklch(0.62 0.15 40), oklch(0.58 0.17 38));
+    --gy-fx-4: light-dark(oklch(0.96 0.02 85), oklch(0.94 0.035 85));
+    --gy-radius: 0.3;
+    --gy-r-full: 999px;
+    --gy-fw-display: 560;
+    --gy-tracking-display: -0.045em;
+  }
+}

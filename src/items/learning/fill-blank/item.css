@@ -1,0 +1,20 @@
+gy-fill-blank { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; max-width: 40rem; }
+gy-fill-blank p { font-size: var(--gy-fs-lg); line-height: 2.5; }
+gy-fill-blank input { width: calc(var(--_w, 4) * 1em + 1.6em); max-width: 100%; height: 2.3em; margin-inline: 0.15em; padding: 0 0.4em; border: 0; border-block-end: 2px solid var(--gy-line-2); border-radius: var(--gy-r-sm) var(--gy-r-sm) 0 0; background: var(--gy-surface-2); color: var(--gy-text); font-size: 0.95em; font-weight: var(--gy-fw-medium); text-align: center; vertical-align: baseline; transition: background-color var(--gy-dur-1), border-color var(--gy-dur-1); }
+gy-fill-blank input:focus { outline: 0; border-color: var(--gy-primary-text); background: var(--gy-primary-soft); }
+gy-fill-blank input:focus-visible { outline: 2px solid var(--gy-focus); outline-offset: 2px; }
+gy-fill-blank input[data-target] { border-color: var(--gy-primary-text); background: var(--gy-primary-soft); }
+gy-fill-blank input[data-ok="true"] { border-color: var(--gy-success); background: var(--gy-success-soft); color: var(--gy-success-text); }
+gy-fill-blank input[data-ok="false"] { border-color: var(--gy-danger); background: var(--gy-danger-soft); color: var(--gy-danger-text); text-decoration: line-through; }
+.gy-fill-blank-fix { display: inline-flex; align-items: center; gap: 0.2em; margin-inline: 0.1em 0.2em; font-weight: var(--gy-fw-bold); color: var(--gy-success-text); white-space: nowrap; line-height: 1.4; }
+.gy-fill-blank-fix > svg { width: 1.1em; height: 1.1em; }
+.gy-fill-blank-fix:has(> svg) { vertical-align: -0.18em; }
+.gy-fill-blank-bank { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.gy-fill-blank-bank > button { max-width: 100%; min-height: 2.75rem; padding: 0 1.1rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: var(--gy-surface); color: var(--gy-text); font-weight: var(--gy-fw-medium); box-shadow: var(--gy-shadow-1); transition: opacity var(--gy-dur-2), translate var(--gy-dur-2) var(--gy-spring), background-color var(--gy-dur-1); }
+.gy-fill-blank-bank > button:hover { translate: 0 -2px; }
+.gy-fill-blank-bank > button:disabled { opacity: 0.3; translate: 0; box-shadow: none; cursor: default; }
+.gy-fill-blank-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; }
+.gy-fill-blank-foot > button { min-height: 2.75rem; padding: 0 1.3rem; border: 0; border-radius: var(--gy-r-control); background: var(--gy-primary); color: var(--gy-on-primary); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); }
+.gy-fill-blank-foot > button:hover { background: var(--gy-primary-hover); }
+.gy-fill-blank-foot > button:disabled { background: var(--gy-surface-3); color: var(--gy-text-3); cursor: default; }
+.gy-fill-blank-foot > p { font-size: var(--gy-fs-sm); line-height: 1.5; font-weight: var(--gy-fw-medium); }

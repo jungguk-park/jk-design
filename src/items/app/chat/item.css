@@ -1,0 +1,68 @@
+gy-chat:not([ready]) > [data-tools] { display: none; }
+gy-chat { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-height: 0; overflow: clip; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); backdrop-filter: blur(var(--gy-blur, 0)); font-size: var(--gy-fs-sm); line-height: 1.6; }
+gy-chat > ol { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: var(--gy-sp-4); margin: 0; padding: var(--gy-sp-5) var(--gy-sp-4); list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+gy-chat > ol:focus-visible { outline-offset: -3px; border-radius: inherit; }
+gy-chat > ol > :first-child { margin-top: auto; }
+gy-chat > ol > li { display: grid; justify-items: start; align-items: end; grid-template-columns: minmax(0, auto) 1fr; column-gap: var(--gy-sp-2); max-width: 82%; align-self: flex-start; }
+gy-chat > ol > li[data-from="me"] { align-self: flex-end; justify-items: end; grid-template-columns: 1fr minmax(0, auto); }
+gy-chat > ol > li[data-cont] { margin-top: calc(var(--gy-sp-3) * -1); }
+gy-chat > ol > li[data-new] { animation: gy-chat-in var(--gy-dur-3) var(--gy-ease); }
+@keyframes gy-chat-in { from { opacity: 0; translate: 0 8px; } }
+.gy-chat-who { grid-column: 1 / -1; margin-bottom: 0.2rem; padding-inline: 0.15rem; font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+gy-chat > ol > li:is([data-from="me"], [data-cont], :not([data-name])) > .gy-chat-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gy-chat-body { min-width: 0; padding: 0.55rem 0.85rem; border-radius: var(--gy-r-lg); border-start-start-radius: var(--gy-r-xs); background: color-mix(in oklab, var(--gy-text) 8%, var(--gy-surface)); width: var(--_w, auto); white-space: var(--_ws, pre-wrap); overflow-wrap: anywhere; }
+gy-chat > ol > li:not([data-from="me"]) > .gy-chat-body { grid-column: 1; }
+gy-chat > ol > li[data-from="me"] > .gy-chat-body { grid-column: 2; grid-row: 2; background: var(--gy-primary); color: var(--gy-on-primary); border-start-start-radius: var(--gy-r-lg); border-end-end-radius: var(--gy-r-xs); }
+gy-chat > ol > li[data-cont] > .gy-chat-body { border-start-start-radius: var(--gy-r-lg); }
+gy-chat > ol > li > time { font-size: var(--gy-fs-2xs); color: var(--gy-text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+gy-chat > ol > li[data-from="me"] > time { grid-column: 1; grid-row: 2; }
+gy-chat > ol > li[data-from="system"] { display: block; align-self: center; max-width: 90%; font-size: var(--gy-fs-xs); color: var(--gy-text-3); text-align: center; }
+gy-chat[variant="flat"] > ol > li[data-from="them"] { max-width: 100%; }
+gy-chat[variant="flat"] > ol > li[data-from="them"] > .gy-chat-body { padding: 0; background: none; border-radius: 0; font-size: var(--gy-fs-md); line-height: 1.75; }
+/* an answer with block content: normal white space, full width, even rhythm */
+gy-chat > ol > li:not([data-from="me"]):has(> .gy-chat-body > :is(p, ul, ol, dl, table, pre, figure, blockquote, div, section, h2, h3, h4, img, gy-chart, gy-code-block)) { --_ws: normal; --_w: 100%; --_caret: block; width: 100%; grid-template-columns: minmax(0, 1fr); }
+.gy-chat-body > * + :is(p, ul, ol, dl, table, pre, figure, blockquote, div, section, h2, h3, h4, gy-chart, gy-code-block):not(.gy-chat-files) { margin-top: var(--gy-sp-3); }
+.gy-chat-body > :is(ul, ol):not(.gy-chat-files) { padding-inline-start: 1.4em; }
+.gy-chat-body > ul:not(.gy-chat-files) { list-style: disc; }
+.gy-chat-body > :is(h2, h3, h4) { font-size: var(--gy-fs-md); letter-spacing: 0; }
+.gy-chat-body > * + :is(h2, h3, h4) { margin-top: var(--gy-sp-5); }
+.gy-chat-body > pre { overflow-x: auto; }
+gy-chat[data-over]::after { content: "여기에 놓으면 붙습니다"; position: absolute; z-index: 3; inset: 0.5rem; display: grid; place-items: center; border: 2px dashed var(--gy-primary-text); border-radius: calc(var(--gy-r-card) - 0.25rem); background: color-mix(in oklab, var(--gy-primary-soft) 90%, transparent); color: var(--gy-primary-text); font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); pointer-events: none; }
+.gy-chat-files { display: flex; flex-wrap: wrap; gap: var(--gy-sp-1); margin: 0.35rem 0 0.1rem; padding: 0; list-style: none; }
+.gy-chat-files > li { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; max-width: 100%; min-height: 2rem; padding-inline: 0.6rem; border-radius: var(--gy-r-sm); background: color-mix(in oklab, currentColor 12%, transparent); font-size: var(--gy-fs-xs); }
+.gy-chat-files > li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gy-chat-files gy-icon { width: 1rem; height: 1rem; }
+[data-theme="block"] gy-chat:not([variant="flat"]) .gy-chat-body, [data-theme="block"] gy-chat > ol > li[data-from="me"] > .gy-chat-body { border: var(--gy-border) solid var(--gy-line); }
+gy-chat > ol > li[data-stream] > .gy-chat-body::after { content: ""; display: var(--_caret, inline-block); width: 0.5em; height: 1.05em; margin-inline-start: 0.12em; vertical-align: -0.16em; background: var(--gy-primary); animation: gy-chat-blink 1s steps(2, jump-none) infinite; }
+@keyframes gy-chat-blink { to { opacity: 0; } }
+.gy-chat-dots { display: flex; align-items: center; gap: 0.3rem; min-height: 2.5rem; }
+.gy-chat-dots > i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--gy-text-3); animation: gy-chat-dot 1.1s var(--gy-ease-inout) infinite alternate; }
+.gy-chat-dots > i:nth-child(2) { animation-delay: 160ms; } .gy-chat-dots > i:nth-child(3) { animation-delay: 320ms; }
+@keyframes gy-chat-dot { from { opacity: 0.3; } to { opacity: 1; translate: 0 -3px; } }
+.gy-chat-dots > span { margin-inline-start: 0.3rem; font-size: var(--gy-fs-xs); color: var(--gy-text-3); }
+@media (prefers-reduced-motion: reduce) { .gy-chat-dots > i, gy-chat > ol > li[data-stream] > .gy-chat-body::after { animation: none; } }
+[data-motion="off"] :is(.gy-chat-dots > i, .gy-chat-body::after) { animation: none !important; }
+
+.gy-chat-jump { flex: none; align-self: center; position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.35rem; height: 2.25rem; margin-top: -2.75rem; margin-bottom: 0.5rem; padding: 0 0.9rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-full); background: linear-gradient(var(--gy-overlay) 0 0), var(--gy-bg); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); box-shadow: var(--gy-shadow-2); }
+.gy-chat-jump svg { width: 1rem; height: 1rem; }
+.gy-chat-tips { flex: none; display: flex; gap: var(--gy-sp-2); padding: 0 var(--gy-sp-3) var(--gy-sp-2); overflow-x: auto; scrollbar-width: none; }
+.gy-chat-tips > button { flex: none; min-height: 2.25rem; padding: 0 0.9rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-full); background: none; font-size: var(--gy-fs-sm); }
+.gy-chat-tips > button:hover { background: color-mix(in oklab, var(--gy-text) 6%, transparent); }
+.gy-chat-form { flex: none; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--gy-sp-2); margin: 0 var(--gy-sp-3) var(--gy-sp-3); padding: 0.3rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: calc(var(--gy-r-lg) + 2px); background: linear-gradient(var(--gy-surface) 0 0), var(--gy-bg); cursor: text; }
+.gy-chat-form:focus-within { outline: 2px solid var(--gy-focus); outline-offset: 1px; }
+.gy-chat-form > .gy-chat-files { flex: 1 1 100%; margin: 0.2rem 0.2rem 0; }
+.gy-chat-files button { position: relative; flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-inline-end: -0.4rem; padding: 0; border: 0; border-radius: var(--gy-r-sm); background: none; }
+.gy-chat-files button:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
+.gy-chat-files button > svg { width: 0.9rem; height: 0.9rem; }
+.gy-chat-form > [data-tools] { flex: none; display: flex; gap: 0.125rem; }
+.gy-chat-form :is([data-tools] > button, .gy-chat-attach) { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--gy-r-md); background: none; color: var(--gy-text-2); }
+.gy-chat-form :is([data-tools] > button, .gy-chat-attach):hover { background: color-mix(in oklab, var(--gy-text) 7%, transparent); color: var(--gy-text); }
+.gy-chat-form :is([data-tools], .gy-chat-attach) gy-icon { width: 1.2rem; height: 1.2rem; }
+.gy-chat-form > textarea { flex: 1 1 6rem; min-width: 0; max-height: 10rem; min-height: 2.5rem; padding: 0.55rem 0.7rem; border: 0; outline: 0; background: none; resize: none; font-size: var(--gy-fs-md); line-height: 1.5; field-sizing: content; scrollbar-width: thin; }
+.gy-chat-form > textarea::placeholder { color: var(--gy-text-3); opacity: 1; }
+.gy-chat-send { position: relative; flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--gy-r-md); background: var(--gy-primary); color: var(--gy-on-primary); transition: background-color var(--gy-dur-1), color var(--gy-dur-1); }
+.gy-chat-send::after { content: ""; position: absolute; inset: -0.2rem; }
+.gy-chat-send > svg { width: 1.2rem; height: 1.2rem; }
+.gy-chat-send > i { width: 0.8rem; height: 0.8rem; border-radius: 2px; background: currentColor; }
+.gy-chat-send:hover { background: var(--gy-primary-hover); }
+.gy-chat-send[data-empty] { background: var(--gy-surface-3); color: var(--gy-text-3); }

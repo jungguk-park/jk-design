@@ -1,0 +1,1 @@
+gy-media[fx="ink-reveal"].is-live > :is(img, video) { opacity: 0; }

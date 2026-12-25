@@ -1,0 +1,26 @@
+<!-- @example 왼쪽 아래 카드 -->
+<!-- 바깥 div는 전시용 틀이다. 실제로는 gy-consent를 body 끝에 바로 둔다 -->
+<div style="contain:layout;min-height:36rem">
+  <button type="button" class="gy-btn" onclick="this.nextElementSibling.open()">쿠키 설정 열기</button>
+  <gy-consent store="demo-consent-card">
+    <h2>쿠키를 써도 될까요?</h2>
+    <p>장바구니에는 필수 쿠키를 씁니다. 방문 통계는 허락하신 경우에만 모읍니다. <a href="#privacy">자세한 내용</a></p>
+    <details><summary>종류별로 고르기</summary>
+      <label><input type="checkbox" checked disabled><span><b>필수</b>로그인과 장바구니를 기억합니다</span></label>
+      <label><input type="checkbox" name="stats"><span><b>방문 통계</b>어떤 글을 많이 읽는지 셉니다</span></label>
+      <label><input type="checkbox" name="ads"><span><b>광고</b>다른 사이트에서 저희 소식을 보여 줍니다</span></label>
+      <button type="button" class="gy-btn" data-action="save">고른 대로 저장</button>
+    </details>
+    <div class="gy-consent-actions"><button type="button" class="gy-btn" data-action="none">필수만 쓰기</button><button type="button" class="gy-btn" data-action="all">모두 허용</button></div>
+  </gy-consent>
+</div>
+<!-- @example 아래 띠 -->
+<div style="contain:layout;min-height:20rem">
+  <button type="button" class="gy-btn" onclick="this.nextElementSibling.open()">쿠키 설정 열기</button>
+  <gy-consent store="demo-consent-bar" data-layout="bar">
+    <h2>방문 통계를 모아도 될까요?</h2>
+    <p>이름이나 연락처는 모으지 않습니다. 언제든 바닥글에서 바꿀 수 있습니다.</p>
+    <input type="checkbox" name="stats" hidden>
+    <div class="gy-consent-actions"><button type="button" class="gy-btn" data-action="none">모으지 않기</button><button type="button" class="gy-btn" data-action="all">모아도 됩니다</button></div>
+  </gy-consent>
+</div>

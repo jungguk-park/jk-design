@@ -1,0 +1,7 @@
+{
+  "title": "소비자 앱: 볕든날 세탁",
+  "summary": "동네 세탁 수거 서비스의 네 탭 앱 셸. 기억에 남을 순간은 홈의 세탁기 창 하나로, 맡긴 옷이 물속에서 구르고 수거, 세탁, 건조, 배달을 고르면 창 안이 그 단계로 바뀐다. 수거 신청, 주문 상세, 쿠폰 받기, 문 앞 정보 고치기가 실제로 동작한다. 넓은 화면에서는 휴대폰 너비의 단으로 가운데 놓인다. 가게, 주문, 금액은 예시 내용.",
+  "theme": "mallow",
+  "tags": ["모바일", "앱", "웹뷰", "소비자", "예약", "주문", "쿠폰", "mobile", "app-shell"],
+  "uses": ["app-bar", "tab-bar", "bottom-sheet", "list-row", "list-section", "pull-refresh", "coupon", "chips-row", "snap-cards", "segmented", "wheel-picker", "timeline", "receipt", "switch", "toast", "caustics"]
+}

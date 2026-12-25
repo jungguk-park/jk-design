@@ -1,0 +1,31 @@
+{
+  "kind": "element",
+  "title": "장면 그림",
+  "summary": "빈 화면, 오류, 성공, 학습, 배송, 결제 등 30가지 상황 그림. 테마 색 네 가지와 결 무늬 음영으로 그려 한 사람이 그린 것처럼 이어진다.",
+  "use": [
+    "빈 목록, 검색 결과 없음, 오류, 완료 화면의 대표 그림",
+    "첫 사용 안내와 학습 단계의 표지"
+  ],
+  "avoid": [
+    "8rem보다 작게 쓰지 않는다 (gy-icon을 쓴다)",
+    "한 화면에 셋 이상 늘어놓지 않는다"
+  ],
+  "tags": [
+    "illustration",
+    "empty state",
+    "error",
+    "onboarding",
+    "success",
+    "svg"
+  ],
+  "attrs": {
+    "name": "empty-box | no-results | not-found | error | offline | maintenance | success | celebrate | welcome | onboarding | learning | delivery | package | security | search | calendar | payment | message | mail | upload | analytics | waiting | idea | gift | growth | quiet | location | mobile | camera | break",
+    "label": "그림이 뜻을 전할 때 읽을 이름. 없으면 장식으로 숨겨진다",
+    "bare": "뒤의 바탕 모양을 뺀다"
+  },
+  "classes": {
+    "--gy-illust-size": "너비 (기본 15rem)",
+    "--gy-fx-1 ~ --gy-fx-4": "이 요소에서 다시 정하면 그림 색만 바뀐다"
+  },
+  "a11y": "옆에 제목과 설명이 있으면 그대로 둔다. 그림만 있을 때는 label을 쓴다."
+}

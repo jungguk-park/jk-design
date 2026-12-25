@@ -1,0 +1,7 @@
+{
+  "title": "도예 공방 소개",
+  "summary": "달항아리를 빚는 여주의 공방 '보름가마'. 기억에 남을 장면은 첫 화면의 3D 달항아리로, 유약을 백자, 청자, 흑유로 바꿔 입힐 수 있다. 실측 도면, 같은 축척으로 세운 작품 선반, 예약표가 이어진다. 이름, 값, 날짜는 모두 예시 내용.",
+  "theme": "gyeol",
+  "tags": ["landing", "brand", "studio", "craft", "booking", "3d", "공방", "예약", "작품", "소개"],
+  "uses": ["site-header", "moon-jar", "segmented", "path-draw", "process", "choice-card", "date-picker", "number-input", "form-summary", "desc-list", "contact", "faq", "footer"]
+}

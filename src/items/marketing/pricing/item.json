@@ -1,0 +1,24 @@
+{
+  "kind": "element",
+  "title": "요금제",
+  "summary": "월간과 연간을 바꾸면 숫자가 이어지듯 변하는 요금 비교. 추천 요금제만 면으로 도드라진다.",
+  "use": ["요금제 2~4개를 고르게 하는 구역"],
+  "avoid": ["기능이 열 가지 넘게 다르면 plan-compare를 함께 쓴다", "금액이 하나뿐인 서비스"],
+  "tags": ["pricing", "plans", "toggle", "billing", "saas"],
+  "attrs": {
+    "period": "month(기본) | year. 지금 보이는 결제 주기. 바꾸면 화면도 바뀐다",
+    "month-label": "월간 선택지 글자. 기본 '월간'",
+    "year-label": "연간 선택지 글자. 기본 '연간'",
+    "year-note": "연간 옆에 붙는 혜택 글자",
+    "data-layout": "columns(기본) | rows(한 줄에 요금제 하나)"
+  },
+  "classes": {
+    "gy-pricing-head": "제목 영역. 주기 선택이 이 안 끝에 만들어진다",
+    "gy-pricing-plans / gy-pricing-plan": "요금제 묶음과 하나. data-highlight로 하나만 강조",
+    "gy-pricing-price": "금액 줄. b에 data-month, data-year로 숫자만 적는다",
+    "data-month / data-year": "주기에 따라 바뀌는 글. 숫자면 움직이며 바뀌고 글이면 바로 바뀐다. 링크에는 data-month-href, data-year-href"
+  },
+  "events": { "gy-change": "{ period } 주기가 바뀐 뒤" },
+  "a11y": "주기 선택은 radio 두 개라 화살표 키로 바꾼다. 바뀐 내용은 한 번만 읽어 준다. JS가 없으면 HTML에 적은 월간 요금이 그대로 보인다.",
+  "reduced": "숫자가 바로 바뀐다."
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "element",
+  "title": "암기 카드",
+  "summary": "앞면을 보고 떠올린 뒤 뒤집어 확인한다. 모르는 카드만 다시 볼 수 있다.",
+  "use": ["낱말, 용어, 공식 외우기", "한 묶음은 열 장 안팎"],
+  "avoid": ["긴 설명을 읽혀야 하는 내용", "점수를 매기는 시험은 quiz를 쓴다"],
+  "tags": ["flashcard", "memorize", "deck", "flip", "swipe", "study"],
+  "attrs": { "label": "묶음 이름", "shuffle": "순서를 섞는다" },
+  "classes": { "--gy-flashcard-w": "가장 넓을 때의 폭. 기본 32rem, 놓인 칸을 다 채우려면 100%", "dl > div > dt + dd": "카드 한 장. dt가 앞면, dd가 뒷면" },
+  "events": { "gy-flip": "뒤집음. detail: { index, back }", "gy-answer": "판단함. detail: { index, known }", "gy-complete": "묶음을 마침. detail: { known, unknown }(원래 순번 배열)" },
+  "methods": { "restart(순번배열)": "처음부터 또는 고른 카드만 다시 시작" },
+  "a11y": "카드는 버튼이라 Enter와 Space로 뒤집는다. 왼쪽 방향키는 몰라요, 오른쪽 방향키는 알아요. 뒤집은 면만 읽힌다. JS가 없으면 용어 목록으로 보인다.",
+  "touch": "뒤집은 뒤 오른쪽으로 밀면 알아요, 왼쪽으로 밀면 몰라요.",
+  "reduced": "회전 없이 면이 바로 바뀐다."
+}

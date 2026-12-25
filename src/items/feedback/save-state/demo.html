@@ -1,0 +1,11 @@
+<!-- @example 자동 저장 연결 -->
+<div style="max-width:34rem;padding:1.25rem;border:var(--gy-border) solid var(--gy-line);border-radius:var(--gy-r-card);background:var(--gy-surface)">
+  <div class="gy-row gy-between"><strong>가마 일지</strong><gy-save-state id="save-diary">쓰면 저절로 저장됩니다</gy-save-state></div>
+  <textarea class="gy-textarea" aria-label="가마 일지 내용" rows="3" oninput="clearTimeout(this.t); this.t = setTimeout(() => document.getElementById('save-diary').track(new Promise((ok) => setTimeout(ok, 900))), 500)" style="margin-top:.875rem">오전 7시에 불을 넣었다. 다섯 시간 만에 900도를 넘겼다.</textarea>
+</div>
+<!-- @example 상태마다 -->
+<div class="gy-row" style="--gy-gap:2rem">
+  <gy-save-state state="saving"></gy-save-state>
+  <gy-save-state state="saved"></gy-save-state>
+  <gy-save-state state="failed"></gy-save-state>
+</div>

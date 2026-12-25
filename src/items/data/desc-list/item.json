@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "정보 목록",
+  "summary": "이름과 값을 짝지어 보여주는 dl. 좁아지면 이름이 값 위로 올라간다.",
+  "use": ["주문, 예약, 계약의 상세 정보", "제품 규격과 서류 요약"],
+  "avoid": ["항목마다 값이 여러 개면 table"],
+  "tags": ["key-value", "definition", "details", "spec", "summary"],
+  "classes": {
+    "gy-desc-list": "dl에 붙이는 필수 클래스. 안에 div로 dt, dd를 묶는다",
+    "data-variant": "lines(기본, 행 구분선) | plain | receipt(값 오른쪽 정렬) | grid(이름 위, 값 아래의 칸)",
+    "--gy-term": "이름 칸 너비 (기본 8rem)",
+    "data-total": "receipt에서 합계 행 강조 (div에 붙인다)"
+  },
+  "a11y": "dl > div > dt + dd 구조를 지키면 스크린리더가 짝을 읽는다."
+}

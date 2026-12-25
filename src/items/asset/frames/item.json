@@ -1,0 +1,32 @@
+{
+  "kind": "css",
+  "title": "틀과 테두리",
+  "summary": "표, 우표, 공책, 즉석 사진, 종이테이프, 족자, 액자처럼 물건의 가장자리를 흉내 낸 12가지 틀.",
+  "use": [
+    "예매권, 쿠폰, 수료증처럼 실제 물건을 닮아야 하는 카드",
+    "사진 한두 장에 이야기를 줄 때"
+  ],
+  "avoid": [
+    "일반 정보 카드의 기본 모양으로 쓰지 않는다",
+    "ticket, stamp, film, tag, fold는 잘려 나가므로 그림자는 부모에 filter: drop-shadow로 준다"
+  ],
+  "tags": [
+    "frame",
+    "border",
+    "ticket",
+    "stamp",
+    "polaroid",
+    "tape",
+    "scroll",
+    "certificate"
+  ],
+  "classes": {
+    "gy-frames": "필수",
+    "data-variant": "ticket | stamp | notebook | polaroid | tape | corners | gyeop | film | mat | jokja | tag | fold",
+    "--gy-frame-bg": "틀의 바탕색",
+    "--gy-frame-line": "선 색",
+    "--gy-frame-cut": "ticket의 절취선 위치 (기본 72%)",
+    "--gy-frame-tilt": "polaroid의 기울기 (기본 -1.6deg)"
+  },
+  "a11y": "사진 틀은 figure와 figcaption을 쓴다."
+}

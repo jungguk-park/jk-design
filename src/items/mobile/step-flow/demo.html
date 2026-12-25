@@ -1,0 +1,48 @@
+<!-- @example 한 화면에 질문 하나 | wide -->
+<div class="gy-device-frame" data-device="plain" style="--gy-device-h: 560px"><div class="gy-device-frame-screen">
+  <gy-step-flow style="--gy-step-h: 558px">
+    <form action="#booked" method="get">
+      <div class="gy-step-flow-step">
+        <label for="flow-name">어떤 이름으로 예약할까요?</label>
+        <p>공방에서 이 이름으로 불러 드려요.</p>
+        <input class="gy-step-flow-input" id="flow-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="예) 한지우" required data-error="이름을 적어 주세요">
+      </div>
+      <fieldset class="gy-step-flow-step" data-auto data-error="수업을 하나 골라 주세요">
+        <legend><span data-echo="name"></span>님, 무엇을 만들고 싶으세요?</legend>
+        <p>고르면 다음 질문으로 넘어가요.</p>
+        <div class="gy-step-flow-choices">
+          <label class="gy-step-flow-choice"><input type="radio" name="class" value="wheel" data-text="물레 사발" required><span>물레로 사발 두 점<small>두 시간, 55,000원</small></span></label>
+          <label class="gy-step-flow-choice"><input type="radio" name="class" value="plate" data-text="손으로 빚는 접시"><span>손으로 빚는 접시 한 점<small>한 시간 반, 38,000원</small></span></label>
+          <label class="gy-step-flow-choice"><input type="radio" name="class" value="glaze" data-text="유약 입히기"><span>초벌 그릇에 유약 입히기<small>한 시간, 24,000원</small></span></label>
+        </div>
+      </fieldset>
+      <div class="gy-step-flow-step">
+        <label for="flow-tel">연락받을 번호를 알려 주세요</label>
+        <p><span data-echo="class"></span> 수업이 바뀔 때만 문자를 보내요.</p>
+        <input class="gy-step-flow-input" id="flow-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="010-0000-0000" pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" required data-error="010으로 시작하는 번호를 적어 주세요">
+      </div>
+      <div class="gy-step-flow-foot"><button type="submit" class="gy-btn" data-variant="primary">예약 신청하기</button></div>
+    </form>
+  </gy-step-flow>
+</div></div>
+<!-- @example 한 질문에 여러 칸 | wide -->
+<div class="gy-device-frame" data-device="plain" style="--gy-device-h: 560px"><div class="gy-device-frame-screen">
+<gy-step-flow style="--gy-step-h: 558px">
+  <form action="#pickup" method="get">
+    <div class="gy-step-flow-step">
+      <h2>어디로 가지러 갈까요?</h2>
+      <p>평일 저녁 6시부터 9시 사이에 들러요.</p>
+      <div class="gy-stack" style="margin-top: 1.25rem">
+        <div class="gy-field"><label class="gy-field-label" for="flow-addr">주소</label><input class="gy-input" data-size="lg" id="flow-addr" name="address" autocomplete="street-address" required data-error="건물 번호까지 적어 주세요"></div>
+        <div class="gy-field"><label class="gy-field-label" for="flow-phone">연락처</label><gy-phone-input><input class="gy-input" data-size="lg" type="tel" id="flow-phone" name="phone" autocomplete="tel" required data-error="도착하면 전화할 번호를 적어 주세요"></gy-phone-input></div>
+      </div>
+    </div>
+    <div class="gy-step-flow-step">
+      <h2>셔츠가 몇 벌인가요?</h2>
+      <p>한 벌에 2,500원입니다.</p>
+      <gy-number-input unit="벌" data-size="lg" style="margin-top: 1.25rem"><input type="number" name="shirts" min="1" max="30" value="1" aria-label="셔츠 수"></gy-number-input>
+    </div>
+    <div class="gy-step-flow-foot"><button type="submit" class="gy-btn" data-variant="primary">수거 신청하기</button></div>
+  </form>
+</gy-step-flow>
+</div></div>

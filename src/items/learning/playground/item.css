@@ -1,0 +1,24 @@
+gy-playground { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2.5rem; padding: clamp(1.25rem, 3.5cqi, 2rem); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); }
+gy-playground > * { min-width: 0; }
+.gy-playground-controls { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; align-content: start; gap: 1.35rem; }
+.gy-playground-controls label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.15rem 1rem; font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+.gy-playground-controls label > b { font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); font-variant-numeric: tabular-nums; color: var(--gy-text); }
+.gy-playground-controls input[type="range"] { --_t: 1.35rem; grid-column: 1 / -1; width: 100%; height: 2.75rem; margin: -0.35rem 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; border-radius: var(--gy-r-sm); }
+.gy-playground-controls input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--gy-primary-text) calc(var(--_t) / 2 + (100% - var(--_t)) * var(--_p, 0)), var(--gy-surface-3) 0); }
+.gy-playground-controls input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; background: var(--gy-surface-3); }
+.gy-playground-controls input[type="range"]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--gy-primary-text); }
+.gy-playground-controls input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--_t); height: var(--_t); margin-block-start: calc((6px - var(--_t)) / 2); border: 3px solid var(--gy-primary-text); border-radius: 50%; background: linear-gradient(var(--gy-surface), var(--gy-surface)), var(--gy-bg); box-shadow: var(--gy-shadow-1); transition: scale var(--gy-dur-2) var(--gy-spring); }
+.gy-playground-controls input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: var(--_t); height: var(--_t); border: 3px solid var(--gy-primary-text); border-radius: 50%; background: var(--gy-overlay); }
+.gy-playground-controls input[type="range"]:active::-webkit-slider-thumb { scale: 1.15; }
+.gy-playground-controls input[type="range"]:focus-visible { outline: 0; }
+.gy-playground-controls input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--gy-focus); outline-offset: 3px; }
+.gy-playground-controls input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--gy-focus); outline-offset: 3px; }
+.gy-playground-controls button { justify-self: start; min-height: 2.5rem; padding: 0 1rem; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); background: transparent; font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); }
+.gy-playground-controls button:hover { background: var(--gy-surface-2); }
+.gy-playground-view { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; align-content: start; gap: 1rem; line-height: 1.7; }
+.gy-playground-view svg { width: 100%; height: auto; overflow: visible; }
+.gy-playground-view :where([data-bind]) { font-variant-numeric: tabular-nums; }
+.gy-playground-value { font-family: var(--gy-font-display); font-size: var(--gy-fs-3xl); font-weight: var(--gy-fw-display); line-height: 1.15; letter-spacing: var(--gy-tracking-display); }
+.gy-playground-value > small { font-size: 0.5em; font-weight: var(--gy-fw-medium); letter-spacing: -0.01em; color: var(--gy-text-2); }
+@container (min-width: 46rem) { gy-playground:has(.gy-playground-controls):has(.gy-playground-view) { grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.4fr); } }
+@media print { gy-playground { break-inside: avoid; } }

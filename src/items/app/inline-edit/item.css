@@ -1,0 +1,17 @@
+gy-inline-edit { display: inline-block; max-width: 100%; position: relative; margin: -0.15em -0.35em; }
+gy-inline-edit[multiline] { display: block; }
+:is(.gy-inline-edit-view, .gy-inline-edit-field, .gy-inline-edit-size) { padding: 0.15em 0.35em; border: 0; border-radius: var(--gy-r-sm); font: inherit; letter-spacing: inherit; color: inherit; text-align: start; }
+.gy-inline-edit-view { max-width: 100%; background: none; cursor: text; white-space: normal; word-break: inherit; transition: background-color var(--gy-dur-2); }
+.gy-inline-edit-view[data-empty] > span { color: var(--gy-text-3); font-weight: var(--gy-fw-body); }
+.gy-inline-edit-view > gy-icon { width: 0.85rem; height: 0.85rem; margin-inline-start: 0.45em; vertical-align: 0; color: var(--gy-text-3); opacity: 0; transition: opacity var(--gy-dur-1); }
+.gy-inline-edit-view:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--gy-text) 7%, transparent); }
+.gy-inline-edit-view:is(:hover, :focus-visible, [data-empty]) > gy-icon { opacity: 1; }
+@media (hover: none) { .gy-inline-edit-view > gy-icon { opacity: 1; } }
+.gy-inline-edit-view[aria-busy] { opacity: 0.6; }
+.gy-inline-edit-view[data-saved] { background: var(--gy-success-soft); }
+.gy-inline-edit-view[data-failed] { background: var(--gy-danger-soft); }
+.gy-inline-edit-box { display: inline-grid; max-width: 100%; }
+gy-inline-edit[multiline] .gy-inline-edit-box { display: grid; }
+.gy-inline-edit-box > * { grid-area: 1 / 1; min-width: 0; }
+.gy-inline-edit-size { visibility: hidden; min-width: 6em; padding-inline-end: 1.5em; white-space: pre; overflow: hidden; }
+.gy-inline-edit-field { width: 100%; margin: 0; resize: none; overflow: hidden; outline: none; background: linear-gradient(var(--gy-surface) 0 0), var(--gy-bg); box-shadow: 0 0 0 2px var(--gy-focus); }

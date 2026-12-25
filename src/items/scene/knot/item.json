@@ -1,0 +1,16 @@
+{
+  "kind": "fx",
+  "title": "매듭",
+  "summary": "스튜디오 조명을 받는 3D 매듭. 재질과 두께를 바꿀 수 있다.",
+  "use": ["제품 사진이 없는 소개 화면의 입체 오브제"],
+  "avoid": ["데이터가 중심인 업무 화면"],
+  "tags": ["3d", "three", "object", "hero"],
+  "params": {
+    "speed": { "type": "number", "default": 0.6, "min": 0, "max": 3, "step": 0.1, "desc": "회전 속도" },
+    "p": { "type": "number", "default": 2, "min": 1, "max": 7, "step": 1, "desc": "감김 수 (세로)" },
+    "q": { "type": "number", "default": 3, "min": 1, "max": 9, "step": 1, "desc": "감김 수 (가로)" },
+    "tube": { "type": "number", "default": 0.36, "min": 0.08, "max": 0.6, "step": 0.02, "desc": "두께" },
+    "finish": { "type": "enum", "default": "lacquer", "options": ["lacquer", "metal", "matte"], "desc": "재질" }
+  },
+  "reduced": "정지한 한 장면으로 보인다."
+}

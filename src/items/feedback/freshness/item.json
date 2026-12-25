@@ -1,0 +1,25 @@
+{
+  "kind": "element",
+  "title": "자료 갱신 상태",
+  "summary": "'5초 전 갱신'을 세어 보이고, 새 자료가 늦거나 연결이 끊기면 스스로 바뀌어 옛 숫자를 지금 값으로 믿지 않게 한다.",
+  "use": ["몇 초마다 새로 받는 관제, 공장, 매장 현황 대시보드", "여러 사람이 함께 보는 배차판, 대기 순번"],
+  "avoid": ["내가 고친 내용의 저장은 save-state", "한 번 받고 끝나는 보고서는 기준 시각을 글로 적는다"],
+  "tags": ["status", "realtime", "live", "stale", "offline", "dashboard", "updated", "polling", "monitoring"],
+  "attrs": {
+    "at": "마지막으로 받은 시각(ISO 또는 ms). 없으면 붙은 때",
+    "every": "새 자료가 오는 간격(초). 세 번 놓치면(적어도 10초) 늦은 것으로 본다",
+    "stale": "늦었다고 볼 초를 직접 정한다. every도 없으면 60",
+    "offline": "연결이 끊겼음을 직접 알린다. 기기의 인터넷이 끊긴 것은 저절로 안다",
+    "내용": "JS가 없을 때 보일 글. '14시 02분 기준'처럼 적는다"
+  },
+  "events": {
+    "gy-state": "상태가 바뀜. detail.state는 live | stale | offline. 차트를 흐리게 할 때 쓴다",
+    "gy-retry": "'다시 연결'을 누름. 자료를 다시 청하고 성공하면 update()"
+  },
+  "methods": {
+    "update(시각)": "새 자료가 왔을 때마다 부른다. 시각을 빼면 지금. offline도 풀린다. 청하기: try { draw(await load()); el.update() } catch { el.toggleAttribute('offline', true) }",
+    "state": "지금 상태(읽기)"
+  },
+  "a11y": "상태가 바뀔 때만 role=status로 읽고 흐르는 초는 읽지 않는다. 상태는 아이콘과 문장으로도 구분된다. 정확한 시각은 title에 있다.",
+  "reduced": "새 자료가 올 때 점이 번지지 않는다."
+}

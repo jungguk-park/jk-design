@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "떠도는 카드",
+  "summary": "사진 카드들이 기울어진 궤도를 따라 앞뒤로 떠다닌다. 멀어지면 흐려지고, 가리키거나 초점을 주면 앞으로 나온다.",
+  "use": ["작품, 필진, 상품을 느슨한 분위기로 소개할 때", "사진 5~10장이 있는 첫 화면"],
+  "avoid": ["순서가 중요한 목록", "빨리 찾아야 하는 목록"],
+  "tags": ["3d", "three", "cards", "images", "orbit", "float", "depth", "hero", "links"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "도는 속도" },
+    "ratio": { "type": "number", "default": 0.78, "min": 0.5, "max": 1.8, "step": 0.02, "desc": "카드의 가로/세로 비율" },
+    "tilt": { "type": "number", "default": 0.3, "min": -0.8, "max": 0.8, "step": 0.05, "desc": "궤도가 기운 정도" },
+    "size": { "type": "number", "default": 1, "min": 0.5, "max": 1.6, "step": 0.05, "desc": "카드 크기" }
+  },
+  "attrs": { "자식": "<a href><img alt><span>설명</span></a>를 카드 수만큼", "role, aria-label": "role=\"group\" aria-label=\"묶음 이름\"" },
+  "a11y": "Tab으로 옮기면 그 카드가 앞으로 나오고 궤도가 멈춘다. JS가 없으면 가로로 넘기는 사진 줄로 보인다.",
+  "touch": "좌우로 끌면 궤도가 돈다. 앞쪽 카드는 눌러서 연다.",
+  "reduced": "궤도가 멈춘 채로 보인다."
+}

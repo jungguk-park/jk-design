@@ -1,0 +1,21 @@
+{
+  "kind": "element",
+  "title": "퀴즈",
+  "summary": "하나 고르기, 여러 개 고르기, 짧은 답을 평범한 HTML로 쓰면 채점과 해설을 붙여 준다.",
+  "use": ["학습 글 중간의 확인 문제", "교육 자료 끝의 스스로 점검"],
+  "avoid": ["성적에 반영하는 시험. 정답이 HTML에 들어 있다", "설문은 일반 폼을 쓴다"],
+  "tags": ["quiz", "test", "question", "score", "feedback", "education"],
+  "attrs": {
+    "label": "문제 묶음 이름",
+    "paged": "한 번에 한 문제씩 보인다"
+  },
+  "classes": {
+    "fieldset": "문제 하나. legend가 질문",
+    "input[data-correct]": "정답 보기(radio, checkbox)",
+    "input[type=text][data-answer]": "짧은 답. 여러 정답은 |로 나눈다. 띄어쓰기와 대소문자는 무시한다",
+    "[data-explain]": "채점 뒤에 보이는 해설"
+  },
+  "events": { "gy-answer": "한 문제를 채점함. detail: { index, correct }", "gy-complete": "모든 문제를 풂. detail: { score, total }" },
+  "methods": { "reset()": "처음부터 다시" },
+  "a11y": "결과는 aria-live로 읽힌다. 정답과 오답은 아이콘과 글로도 표시한다. 한글 조합 중 Enter는 무시한다."
+}

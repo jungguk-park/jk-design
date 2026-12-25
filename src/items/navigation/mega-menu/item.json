@@ -1,0 +1,17 @@
+{
+  "kind": "element",
+  "title": "넓은 메뉴",
+  "summary": "메뉴 하나에 딸린 많은 링크를 넓은 판에 나눠 보여 준다. details로 만들어 JS 없이도 열리고, 좁은 자리에서는 접는 목록이 된다.",
+  "use": ["하위 링크가 여섯 개를 넘는 기관, 쇼핑, 자료 사이트"],
+  "avoid": ["링크가 몇 개뿐이면 navbar", "앱의 동작 목록은 menu"],
+  "tags": ["mega-menu", "navigation", "dropdown", "flyout", "disclosure"],
+  "classes": {
+    "nav > a": "바로 가는 메뉴",
+    "nav > details > summary": "판을 여는 메뉴. details의 name을 같게 준다",
+    "details > div": "넓은 판. 안의 section이 열이 된다",
+    "data-feature": "판 안에서 사진이나 안내를 넣는 칸"
+  },
+  "a11y": "사이트 이동이므로 role=menu를 쓰지 않는다. Enter로 열고 Tab으로 링크를 지나며 Esc로 닫는다. 좌우 방향키로 메뉴 사이를, 아래 방향키로 판 안으로 간다.",
+  "touch": "눌러서 연다. 마우스에서는 올리면 잠시 뒤 열린다.",
+  "reduced": "움직임 없이 바로 나타난다."
+}

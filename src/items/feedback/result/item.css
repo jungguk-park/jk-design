@@ -1,0 +1,22 @@
+.gy-result { --_c: var(--gy-success-text); --_soft: var(--gy-success-soft); display: grid; justify-items: center; padding: clamp(2.5rem, 7cqi, 5rem) 1.25rem; text-align: center; }
+.gy-result[data-state="error"] { --_c: var(--gy-danger-text); --_soft: var(--gy-danger-soft); }
+.gy-result-mark { position: relative; width: 5rem; height: 5rem; margin-bottom: 1.75rem; border-radius: 50%; background: var(--_soft); color: var(--_c); }
+.gy-result-mark > svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; rotate: 0deg; }
+.gy-result-mark :is(circle, path) { stroke-dasharray: 1 1.2; animation: gy-result-draw 640ms cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.gy-result-mark circle { transform-origin: center; rotate: -90deg; }
+.gy-result-mark path { stroke-width: 4; animation-duration: 340ms; animation-delay: 520ms; }
+.gy-result-mark path + path { animation-delay: 700ms; }
+/* two rings travel outward once, like grain in wood */
+.gy-result-mark::before, .gy-result-mark::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--_c); border-radius: 50%; opacity: 0; animation: gy-result-ring 1300ms var(--gy-ease) 700ms; }
+.gy-result-mark::after { animation-delay: 880ms; }
+.gy-result[data-state="error"] .gy-result-mark::before, .gy-result[data-state="error"] .gy-result-mark::after { animation: none; }
+@keyframes gy-result-draw { from { stroke-dashoffset: 1.1; } }
+@keyframes gy-result-ring { from { opacity: 0.5; scale: 1; } to { opacity: 0; scale: 1.9; } }
+.gy-result h2 { font-size: var(--gy-fs-2xl); outline: none; }
+.gy-result > p { max-width: 30rem; margin-top: 0.75rem; color: var(--gy-text-2); text-wrap: balance; }
+.gy-result dl { width: min(100%, 26rem); margin-top: 2rem; border-top: var(--gy-border) solid var(--gy-line); font-size: var(--gy-fs-sm); }
+.gy-result dl > div { display: flex; justify-content: space-between; gap: 1.5rem; padding-block: 0.75rem; border-bottom: var(--gy-border) solid var(--gy-line); text-align: start; }
+.gy-result dt { flex: none; color: var(--gy-text-2); }
+.gy-result dd { margin: 0; font-weight: var(--gy-fw-medium); text-align: end; }
+.gy-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { .gy-result-mark :is(circle, path), .gy-result-mark::before, .gy-result-mark::after { animation: none; } }

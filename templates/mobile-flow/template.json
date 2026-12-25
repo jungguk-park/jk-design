@@ -1,0 +1,7 @@
+{
+  "title": "단계형 신청: 한짐 이사 견적",
+  "summary": "이사 견적을 한 화면에 하나씩 묻고 예약금 영수증까지 이어지는 신청 흐름. 기억에 남을 순간은 짐차 하나로, 고른 짐이 적재함에 실제로 쌓이며 필요한 차 크기가 바뀌고, 신청을 마치면 문이 닫히고 아침 길로 출발한다. 모바일에서는 짐차가 위에 붙고 넓은 화면에서는 왼쪽 절반을 차지한다. 업체, 견적 금액, 부피는 예시 내용.",
+  "theme": "mallow",
+  "tags": ["모바일", "신청", "견적", "단계", "퍼널", "약관", "결제", "form", "funnel", "wizard"],
+  "uses": ["onboarding", "step-flow", "keypad", "amount-input", "agreement", "app-bar", "bottom-cta", "bottom-sheet", "result", "receipt", "scenes-svg"]
+}

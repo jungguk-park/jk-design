@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "보고서 머리",
+  "summary": "보고서나 요약문의 첫 화면. 제목, 한 줄 요지, 작성 정보를 세 가지 배치로 보여 준다.",
+  "use": ["업무 보고, 조사 결과, 작업 요약 문서의 첫머리", "작성일, 작성자, 대상 기간을 함께 밝힐 때"],
+  "avoid": ["제품 소개 첫 화면은 hero 계열을 쓴다", "정보가 두 개뿐이면 제목 아래 한 줄로 적는다"],
+  "tags": ["cover", "report", "title", "metadata", "summary", "document"],
+  "classes": {
+    "gy-report-cover": "필수 기본 클래스(header)",
+    "data-layout": "line(기본, 흰 문서형) | fill(브랜드 색 면) | image(오른쪽에 사진)",
+    "gy-report-cover-top": "맨 위 줄. 기관명과 문서 종류",
+    "gy-report-cover-lead": "한두 문장 요지",
+    "gy-report-cover-meta": "작성 정보 dl. div로 dt와 dd를 묶는다"
+  },
+  "a11y": "제목은 h1 하나. 사진은 뜻이 없으면 alt를 비운다."
+}

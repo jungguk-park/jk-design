@@ -1,0 +1,51 @@
+{
+  "kind": "behavior",
+  "title": "글자 물결",
+  "summary": "글자가 파도처럼 차례로 솟았다 가라앉는다.",
+  "use": [
+    "짧은 인사말, 성공 안내, 메뉴 이름"
+  ],
+  "avoid": [
+    "문장 전체",
+    "계속 반복"
+  ],
+  "tags": [
+    "wave",
+    "char",
+    "hover",
+    "playful"
+  ],
+  "params": {
+    "on": {
+      "type": "enum",
+      "options": [
+        "view",
+        "hover"
+      ],
+      "default": "view",
+      "desc": "보일 때 한 번. 두 방식 모두 포인터를 올리면 다시 움직인다"
+    },
+    "height": {
+      "type": "number",
+      "default": 0.32,
+      "min": 0.05,
+      "max": 1,
+      "step": 0.01,
+      "desc": "솟는 높이(글자 크기의 배수)"
+    },
+    "stagger": {
+      "type": "number",
+      "default": 45,
+      "min": 10,
+      "max": 200,
+      "step": 5,
+      "desc": "글자 사이 간격(ms)"
+    }
+  },
+  "touch": "누르면 움직인다.",
+  "reduced": "움직이지 않는다.",
+  "a11y": "원문은 스크린리더에 한 번만 읽힌다.",
+  "attrs": {
+    "내용": "글과 strong, em, br 같은 인라인 태그. 줄바꿈은 원래 글과 같다"
+  }
+}

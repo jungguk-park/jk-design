@@ -1,0 +1,12 @@
+{
+  "kind": "chart",
+  "title": "관계망",
+  "summary": "연결된 것들의 구조를 힘 배치로 보여 준다. 점을 끌어 옮길 수 있다.",
+  "use": [ "사람, 문서, 시스템 사이의 연결", "중심이 되는 점 찾기" ],
+  "avoid": [ "점이 150개를 넘을 때", "방향 있는 양의 흐름은 sankey" ],
+  "tags": [ "network", "graph", "force", "drag", "relationship" ],
+  "params": {},
+  "attrs": { "data": "{\"nodes\":[{\"id\",\"group\",\"value\"}],\"links\":[{\"source\",\"target\",\"value\"}]} 또는 연결 행 배열", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "source": "출발 열(기본 첫 열)", "target": "도착 열(기본 둘째 열)", "value": "양 열", "group": "툴팁에 쓸 묶음 이름" },
+  "a11y": "방향키로 점을 옮기면 이웃만 남기고 옅어진다. 끌기는 배치를 바꿀 뿐 정보에는 필요 없다.",
+  "reduced": "끌 때 다른 점이 따라 움직이지 않는다"
+}

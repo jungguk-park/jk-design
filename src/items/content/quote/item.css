@@ -1,0 +1,24 @@
+.gy-quote { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 44rem; }
+.gy-quote > blockquote { font-family: var(--gy-font-serif); font-size: var(--gy-fs-2xl); font-weight: 500; line-height: 1.52; letter-spacing: -0.03em; text-wrap: balance; }
+.gy-quote > blockquote > * + * { margin-block-start: 0.6em; }
+.gy-quote > figcaption { font-size: var(--gy-fs-sm); line-height: 1.6; color: var(--gy-text); font-weight: var(--gy-fw-medium); }
+.gy-quote-role { font-weight: var(--gy-fw-body); color: var(--gy-text-3); }
+.gy-quote-role::before { content: "\2002"; }
+.gy-quote:not([data-variant]), .gy-quote[data-variant="rule"] { padding-block: 1.6rem 1.4rem; border-block: var(--gy-border) solid var(--gy-line-2); }
+.gy-quote[data-variant="mark"] { position: relative; padding-block-start: 3.4rem; }
+.gy-quote[data-variant="mark"]::before { content: "\201C"; position: absolute; inset: 0 auto auto -0.04em; font: 700 8rem/0.82 Georgia, "Times New Roman", serif; color: var(--gy-accent-text); }
+.gy-quote[data-variant="mark"] > blockquote { font-size: var(--gy-fs-3xl); line-height: 1.38; }
+.gy-quote[data-variant="portrait"] { grid-template-columns: auto minmax(0, 1fr); column-gap: 1.6rem; grid-template-rows: auto 1fr; row-gap: 0.7rem; align-items: start; }
+.gy-quote[data-variant="portrait"] > img { grid-row: span 2; width: clamp(4.5rem, 16cqi, 9rem); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--gy-r-md); }
+.gy-quote[data-variant="portrait"] > blockquote { font-size: var(--gy-fs-xl); line-height: 1.62; text-wrap: pretty; }
+.gy-quote[data-variant="marker"] > blockquote { font-family: var(--gy-font-display); font-weight: var(--gy-fw-display); line-height: 1.75; }
+.gy-quote[data-variant="marker"] > blockquote > * { display: inline; padding: 0.12em 0.35em; margin: 0; background: color-mix(in oklab, var(--gy-accent) 24%, var(--gy-surface)); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@container (min-width: 44rem) {
+  .gy-quote[data-align="side"] { float: inline-end; width: 17rem; margin: 0.4rem 0 1.2rem 2rem; }
+  .gy-quote[data-align="side"] > blockquote { font-size: var(--gy-fs-xl); }
+}
+@container (max-width: 30rem) {
+  .gy-quote[data-variant="portrait"] > img { grid-row: 2; width: 3.25rem; aspect-ratio: 1; border-radius: var(--gy-r-full); }
+  .gy-quote[data-variant="portrait"] > blockquote { grid-column: 1 / -1; grid-row: 1; }
+  .gy-quote[data-variant="portrait"] { align-items: center; column-gap: 0.9rem; }
+}

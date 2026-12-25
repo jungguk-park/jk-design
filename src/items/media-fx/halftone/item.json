@@ -1,0 +1,16 @@
+{
+  "kind": "media",
+  "title": "망점",
+  "summary": "이미지나 영상을 인쇄물 같은 망점으로 바꾼다. 포인터를 올리면 원본이 드러난다.",
+  "use": ["사진 톤이 제각각인 목록을 한 가지 인상으로 묶을 때"],
+  "avoid": ["제품의 색이나 세부를 정확히 보여야 할 때"],
+  "tags": ["print", "duotone", "dots", "hover", "video"],
+  "params": {
+    "cell": { "type": "number", "default": 7, "min": 3, "max": 30, "step": 1, "desc": "망점 간격(px)" },
+    "angle": { "type": "number", "default": 28, "min": 0, "max": 90, "step": 1, "desc": "망점 각도" },
+    "ink": { "type": "color", "default": "fx-2", "desc": "잉크 색" },
+    "paper": { "type": "color", "default": "fx-bg", "desc": "종이 색. 잉크보다 어두우면 망점이 밝은 곳을 그린다" }
+  },
+  "touch": "항상 망점으로 보인다.",
+  "reduced": "망점 상태로 정지한다."
+}

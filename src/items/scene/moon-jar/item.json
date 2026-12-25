@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "달항아리",
+  "summary": "창살 그림자가 드리운 벽 앞의 백자 달항아리. 두 반구를 이어 붙인 자국과 살짝 이지러진 둥근 선, 유약의 얼룩까지 만든 결의 대표 오브제.",
+  "use": ["공예, 전시, 한식, 숙소처럼 고요한 분위기의 첫 화면", "제품 사진이 없는 소개 화면의 주인공"],
+  "avoid": ["정보가 많은 업무 화면", "한 화면에 다른 입체 장면과 함께 쓰지 않는다"],
+  "tags": ["3d", "three", "object", "ceramic", "korean", "signature", "hero", "calm"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "나뭇잎 그림자가 흔들리고 항아리가 도는 속도" },
+    "glaze": { "type": "enum", "default": "moon", "options": ["moon", "celadon", "iron"], "desc": "유약: 백자, 청자, 흑유" },
+    "window": { "type": "bool", "default": true, "desc": "창살 그림자" },
+    "leaves": { "type": "bool", "default": true, "desc": "나뭇잎 그림자" },
+    "x": { "type": "number", "default": 0, "min": -1, "max": 1, "step": 0.05, "desc": "항아리의 가로 위치. 글자를 옆에 둘 때 쓴다. 세로로 긴 화면에서는 가운데로 돌아온다" }
+  },
+  "touch": "좌우로 끌면 항아리가 돈다.",
+  "reduced": "그림자와 회전이 멈춘다."
+}

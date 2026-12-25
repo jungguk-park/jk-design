@@ -1,0 +1,12 @@
+<!-- @example 오늘 매출 -->
+<div style="display:grid;gap:.25rem;justify-items:start">
+  <span class="gy-muted">오늘 직판장 매출</span>
+  <gy-number id="sales" value="12845000" format="won" style="font:var(--gy-fw-display) var(--gy-fs-5xl)/1.15 var(--gy-font-display);letter-spacing:-.03em">12,845,000원</gy-number>
+  <button type="button" class="gy-btn" style="margin-top:.75rem" onclick="const n=document.getElementById('sales');n.setAttribute('value',+n.getAttribute('value')+38500)">참외 두 상자 팔림</button>
+</div>
+<!-- @example 형식 -->
+<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1.5rem 2rem;margin:0">
+  <div><dt class="gy-muted">올해 거래액</dt><dd style="margin:0;font:var(--gy-fw-bold) var(--gy-fs-2xl)/1.3 var(--gy-font-display)"><gy-number value="4128450000" format="korean" suffix="원">41억 2,845만원</gy-number></dd></div>
+  <div><dt class="gy-muted">다시 산 손님</dt><dd style="margin:0;font:var(--gy-fw-bold) var(--gy-fs-2xl)/1.3 var(--gy-font-display)"><gy-number value="0.624" format="percent" digits="1">62.4%</gy-number></dd></div>
+  <div><dt class="gy-muted">보낸 상자</dt><dd style="margin:0;font:var(--gy-fw-bold) var(--gy-fs-2xl)/1.3 var(--gy-font-display)"><gy-number value="38214" suffix="상자">38,214상자</gy-number></dd></div>
+</dl>

@@ -1,0 +1,21 @@
+gy-segmented { --_h: var(--gy-control-md); --_pad: 0.1875rem; position: relative; isolation: isolate; display: inline-flex; max-width: 100%; padding: var(--_pad); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-control); background: light-dark(var(--gy-surface-3), var(--gy-surface-2)); font-size: var(--gy-fs-sm); }
+gy-segmented > label { position: relative; flex: 1 1 auto; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+gy-segmented > label > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+gy-segmented > label > span { display: flex; align-items: center; justify-content: center; gap: 0.45em; min-height: calc(var(--_h) - 2 * var(--_pad) - 2 * var(--gy-border)); padding: 0 1em; border-radius: calc(var(--gy-r-control) - var(--_pad)); color: var(--gy-text-2); font-weight: var(--gy-fw-medium); line-height: 1.2; white-space: nowrap; transition: color var(--gy-dur-1); }
+gy-segmented:not([ready]) > label > span { transition: none; }
+gy-segmented > label:hover > span { color: var(--gy-text); }
+gy-segmented > label:has(:checked) > span { color: var(--gy-text); }
+gy-segmented:not([ready]) > label:has(:checked) > span, .gy-segmented-thumb { background: light-dark(var(--gy-overlay), color-mix(in oklab, var(--gy-surface-3), var(--gy-text) 14%)); box-shadow: var(--gy-shadow-1), 0 0 0 var(--gy-border) var(--gy-line); }
+.gy-segmented-thumb { position: absolute; z-index: -1; inset-block: var(--_pad); left: 0; width: var(--_w, 0); translate: var(--_x, 0) 0; border-radius: calc(var(--gy-r-control) - var(--_pad)); }
+.gy-segmented-thumb[data-live] { transition: translate var(--gy-dur-3) var(--gy-ease), width var(--gy-dur-3) var(--gy-ease); }
+gy-segmented > label:has(:focus-visible) > span { outline: 2px solid var(--gy-focus); outline-offset: 1px; }
+gy-segmented > label:has(:disabled) > span { color: var(--gy-text-3); opacity: 0.55; cursor: not-allowed; }
+gy-segmented[data-size="sm"] { --_h: var(--gy-control-sm); font-size: var(--gy-fs-xs); }
+gy-segmented[data-size="lg"] { --_h: var(--gy-control-lg); font-size: var(--gy-fs-md); }
+gy-segmented[data-full] { display: flex; }
+gy-segmented[data-full] > label { flex: 1 1 0; }
+gy-segmented[data-full] > label > span { padding-inline: 0.4em; }
+gy-segmented[data-variant="primary"] .gy-segmented-thumb, gy-segmented[data-variant="primary"]:not([ready]) > label:has(:checked) > span { background: var(--gy-primary); box-shadow: none; }
+gy-segmented[data-variant="primary"] > label:has(:checked) > span { color: var(--gy-on-primary); }
+@media (pointer: coarse) { gy-segmented { --_h: max(var(--gy-control-md), 2.75rem); } gy-segmented > label > input { inset: -0.375rem 0; height: calc(100% + 0.75rem); } }
+@media (forced-colors: active) { gy-segmented > label:has(:checked) > span { outline: 2px solid Highlight; outline-offset: -2px; } }

@@ -1,0 +1,22 @@
+gy-amount-input { display: block; container-type: inline-size; }
+gy-amount-input > label { display: block; font-size: 1.1875rem; font-weight: var(--gy-fw-bold); line-height: 1.4; letter-spacing: -0.02em; }
+.gy-amount-input-field { --_fs: min(2.5rem, 128cqi / max(6, var(--_n, 1))); position: relative; display: flex; align-items: center; gap: 0.125rem; min-height: 4rem; padding-inline-end: 2.75rem; font-size: var(--_fs); font-weight: var(--gy-fw-bold); letter-spacing: -0.035em; line-height: 1.2; cursor: text; }
+.gy-amount-input-field::after { content: ""; position: absolute; inset: auto 0 0; height: max(1.5px, var(--gy-border)); background: var(--gy-line-2); transition: background-color var(--gy-dur-1); }
+.gy-amount-input-field:focus-within::after { height: 2px; background: var(--gy-focus); }
+.gy-amount-input-field > input { flex: 0 1 auto; width: calc(max(1, var(--_n, 1)) * 0.62em + 0.15em); min-width: 0; max-width: 100%; height: 3.5rem; padding: 0; border: 0; outline: 0; background: none; font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; caret-color: var(--gy-primary-text); }
+@supports (field-sizing: content) { .gy-amount-input-field > input { width: auto; min-width: 0.7em; field-sizing: content; } }
+.gy-amount-input-field > input::placeholder { color: var(--gy-text-3); opacity: 1; }
+.gy-amount-input-field > span { flex: none; }
+.gy-amount-input-field:has(input:placeholder-shown) > span { color: var(--gy-text-3); }
+.gy-amount-input-clear { position: absolute; right: -0.625rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--gy-bg); -webkit-tap-highlight-color: transparent; }
+.gy-amount-input-clear::before { content: ""; position: absolute; z-index: 0; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--gy-text-3); }
+.gy-amount-input-clear > svg { position: relative; width: 0.875rem; height: 0.875rem; stroke-width: 2.75; }
+.gy-amount-input-field:has(input:placeholder-shown) .gy-amount-input-clear { display: none; }
+.gy-amount-input-hint { min-height: 1.5rem; margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.5rem; color: var(--gy-text-2); }
+gy-amount-input[data-invalid] .gy-amount-input-hint { color: var(--gy-danger-text); font-weight: var(--gy-fw-medium); }
+gy-amount-input[data-invalid] .gy-amount-input-field::after { height: 2px; background: var(--gy-danger); }
+.gy-amount-input-quick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.gy-amount-input-quick > button { position: relative; min-height: 2.375rem; padding: 0 0.875rem; border: 0; border-radius: var(--gy-r-control); background: var(--gy-surface-3); color: var(--gy-text); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: scale var(--gy-dur-2) var(--gy-spring); }
+.gy-amount-input-quick > button::after { content: ""; position: absolute; inset: -0.1875rem 0; }
+.gy-amount-input-quick > button:hover { background: color-mix(in oklab, var(--gy-surface-3) 92%, var(--gy-text)); }
+.gy-amount-input-quick > button:active { scale: 0.95; }

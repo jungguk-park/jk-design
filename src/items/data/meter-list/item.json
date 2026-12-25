@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "막대 목록",
+  "summary": "이름, 값, 가로 막대를 한 줄로 묶어 순위나 달성률을 비교한다.",
+  "use": ["항목 3~10개의 크기 비교", "목표 대비 달성률"],
+  "avoid": ["축과 눈금이 필요하면 gy-chart type=bar"],
+  "tags": ["bar", "progress", "ranking", "comparison", "meter"],
+  "classes": {
+    "gy-meter-list": "ul이나 ol에 붙이는 필수 클래스. ol이면 순위가 붙는다",
+    "gy-meter-bar": "막대. style='--v:72'처럼 0~100을 준다",
+    "--t": "목표선 위치 0~100 (gy-meter-bar에)",
+    "data-tone": "li에: warning | danger | muted",
+    "data-inline": "넓을 때 이름, 막대, 값을 한 줄에"
+  },
+  "a11y": "값은 글자로 함께 적혀 있으므로 막대에는 aria-hidden=true를 준다."
+}

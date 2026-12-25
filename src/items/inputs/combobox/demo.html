@@ -1,0 +1,47 @@
+<!-- @example 초성으로 찾기 -->
+<div class="gy-field" style="max-width:24rem">
+  <label class="gy-field-label" for="cb-city">배송 지역</label>
+  <gy-combobox placeholder="예: ㄱㄹ, 강릉">
+    <select id="cb-city" name="city" required aria-describedby="cb-city-h">
+      <option value=""></option>
+      <option value="gangneung" data-hint="내일 도착">강릉시</option>
+      <option value="gyeongju" data-hint="내일 도착">경주시</option>
+      <option value="gwangju" data-hint="내일 도착">광주광역시</option>
+      <option value="gongju" data-hint="내일 도착">공주시</option>
+      <option value="namhae" data-hint="모레 도착">남해군</option>
+      <option value="mokpo" data-hint="내일 도착">목포시</option>
+      <option value="busan" data-hint="오늘 도착">부산광역시</option>
+      <option value="seogwipo" data-hint="사흘 뒤 도착" data-keywords="제주">서귀포시</option>
+      <option value="seoul" data-hint="오늘 도착">서울특별시</option>
+      <option value="sokcho" data-hint="내일 도착">속초시</option>
+      <option value="ulleung" data-hint="배송 불가" disabled>울릉군</option>
+      <option value="jeonju" data-hint="내일 도착">전주시</option>
+      <option value="jeju" data-hint="사흘 뒤 도착">제주시</option>
+      <option value="tongyeong" data-hint="내일 도착">통영시</option>
+    </select>
+  </gy-combobox>
+  <p class="gy-field-help" id="cb-city-h">첫소리만 적어도 찾습니다.</p>
+</div>
+<!-- @example 묶음과 이미 고른 값 -->
+<div class="gy-field" style="max-width:24rem">
+  <label class="gy-field-label" for="cb-clay">흙 종류</label>
+  <gy-combobox>
+    <select id="cb-clay" name="clay">
+      <option value=""></option>
+      <optgroup label="백자"><option value="w1" selected data-hint="1250도">백자토 고운 입자</option><option value="w2" data-hint="1280도">백자토 물레용</option></optgroup>
+      <optgroup label="분청과 옹기"><option value="b1" data-hint="1230도">분청토</option><option value="o1" data-hint="1150도">옹기토 굵은 입자</option></optgroup>
+    </select>
+  </gy-combobox>
+</div>
+<!-- @example 서버에서 찾기 -->
+<div class="gy-field" style="max-width:24rem">
+  <label class="gy-field-label" for="cb-book">도서 검색</label>
+  <gy-combobox id="cb-async" placeholder="책 제목"><select id="cb-book" name="book"></select></gy-combobox>
+</div>
+<script>
+  // source(검색어, signal)은 [{value, label, hint}]를 돌려준다. 실제로는 fetch(url, {signal})을 쓴다.
+  document.getElementById('cb-async').source = async (q) => {
+    await new Promise((r) => setTimeout(r, 400));
+    return ['감자 먹는 사람들', '남쪽 바다의 물때표', '도자기 유약 노트', '마당에 심는 나무', '옹기장이의 겨울'].filter((t) => t.includes(q)).map((t, i) => ({ value: 'b' + t.length + i, label: t, hint: '대출 가능' }));
+  };
+</script>

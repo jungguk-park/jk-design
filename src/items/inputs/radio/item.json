@@ -1,0 +1,14 @@
+{
+  "kind": "css",
+  "title": "라디오",
+  "summary": "서로 겹치지 않는 몇 개 중 하나를 고른다.",
+  "use": ["2~6개 중 하나 선택", "각 선택지에 짧은 설명이 필요할 때"],
+  "avoid": ["비교할 정보가 많으면 choice-card", "화면 보기를 바꾸는 용도는 segmented", "7개가 넘으면 select"],
+  "tags": ["form", "option", "single-choice"],
+  "classes": {
+    "gy-radio": "label에 붙인다. 안에 input과 span을 둔다. span 안의 small은 보조 설명",
+    "gy-radio-group": "세로 묶음. data-orient=horizontal이면 가로"
+  },
+  "a11y": "fieldset과 legend로 묶고 name을 같게 하면 방향키로 옮겨 다닌다.",
+  "touch": "줄 높이가 44px로 커진다."
+}

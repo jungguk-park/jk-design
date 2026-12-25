@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "기다림 표시",
+  "summary": "얼마나 걸릴지 모를 때 쓰는 작은 움직임 다섯 가지. 글자 크기와 색을 그대로 따른다.",
+  "use": ["1초에서 5초쯤 걸리는 부분 불러오기", "버튼 안에는 gy-btn의 aria-busy를 쓴다"],
+  "avoid": ["화면 구조를 알면 skeleton", "양을 알면 progress"],
+  "tags": ["spinner", "loader", "loading", "wait", "busy"],
+  "classes": {
+    "gy-spinner": "필수 클래스",
+    "data-variant": "arc(기본, 꼬리 달린 원) | dots(차례로 뛰는 점) | bars(오르내리는 막대) | grain(나이테처럼 엇갈려 도는 결) | fold(접히는 네모)",
+    "font-size / color": "크기와 색. 기본은 글자색을 따른다"
+  },
+  "a11y": "role=\"status\"를 주고 안에 gy-sr 글자로 무엇을 기다리는지 쓴다.",
+  "reduced": "돌거나 뛰지 않고 천천히 밝아졌다 어두워진다."
+}

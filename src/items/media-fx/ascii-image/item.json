@@ -1,0 +1,19 @@
+{
+  "kind": "media",
+  "title": "글자 그림",
+  "summary": "사진을 글자로 다시 그린다. 윤곽은 기울기에 맞는 획으로, 면은 글자의 실제 잉크량 순서로 채운다. 한글 자모도 된다.",
+  "use": ["개발 도구, 전시, 이벤트 페이지의 대표 이미지"],
+  "avoid": ["작은 섬네일(가로 240px 미만)에서는 형태를 알아보기 어렵다"],
+  "tags": ["ascii", "type", "hangul", "retro", "hover", "video"],
+  "touch": "글자 그림으로 보인다.",
+  "reduced": "글자 그림 상태로 정지한다.",
+  "params": {
+    "cell": { "type": "number", "default": 11, "min": 6, "max": 36, "step": 1, "desc": "글자 높이(px)" },
+    "chars": { "type": "string", "default": " .,:;i+*oa#%@", "desc": "쓸 글자. 잉크량 순서로 자동 정렬된다" },
+    "color": { "type": "enum", "default": "theme", "options": ["theme", "source"], "desc": "테마 색 또는 사진 색" },
+    "ink": { "type": "color", "default": "primary", "desc": "글자 색" },
+    "paper": { "type": "color", "default": "fx-bg", "desc": "바탕 색" },
+    "edges": { "type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "윤곽 획의 양" },
+    "contrast": { "type": "number", "default": 1.25, "min": 0.6, "max": 2.4, "step": 0.05, "desc": "명암 대비" }
+  }
+}

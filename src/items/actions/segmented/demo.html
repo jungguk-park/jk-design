@@ -1,0 +1,23 @@
+<!-- @example 보기 바꾸기 -->
+<gy-segmented aria-label="배차표 보기">
+  <label><input type="radio" name="view" value="day" checked><span>하루</span></label>
+  <label><input type="radio" name="view" value="week"><span>한 주</span></label>
+  <label><input type="radio" name="view" value="month"><span>한 달 전체</span></label>
+</gy-segmented>
+<!-- @example 아이콘, 크기, 강조색 -->
+<div class="gy-row" style="--gy-gap:var(--gy-sp-5)">
+  <gy-segmented aria-label="목록 모양" data-size="sm">
+    <label><input type="radio" name="shape" value="list" checked><span><gy-icon name="list"></gy-icon>목록</span></label>
+    <label><input type="radio" name="shape" value="grid"><span><gy-icon name="layout-grid"></gy-icon>격자</span></label>
+  </gy-segmented>
+  <gy-segmented aria-label="온도" data-variant="primary">
+    <label><input type="radio" name="temp" value="room"><span>상온</span></label>
+    <label><input type="radio" name="temp" value="cold" checked><span>냉장</span></label>
+    <label><input type="radio" name="temp" value="ice" disabled><span>냉동</span></label>
+  </gy-segmented>
+</div>
+<!-- @example 폭 채우기 -->
+<gy-segmented aria-label="받는 방법" data-full style="max-width:26rem">
+  <label><input type="radio" name="how" value="home" checked><span>택배로 받기</span></label>
+  <label><input type="radio" name="how" value="farm"><span>농장에서 받기</span></label>
+</gy-segmented>

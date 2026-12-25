@@ -1,0 +1,34 @@
+{
+  "kind": "behavior",
+  "title": "고개 젓기",
+  "summary": "입력이 잘못되면 해당 칸이 짧게 좌우로 흔들린다.",
+  "use": [
+    "form에 한 번 붙이면 안쪽의 잘못된 칸이 모두 반응한다"
+  ],
+  "avoid": [
+    "흔들림만으로 오류를 알리지 않는다. 이유를 글로 적는다"
+  ],
+  "tags": [
+    "form",
+    "error",
+    "validation",
+    "feedback"
+  ],
+  "params": {
+    "distance": {
+      "type": "number",
+      "default": 7,
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "desc": "흔들리는 폭(px)"
+    }
+  },
+  "attrs": {
+    "data-shake": "입력칸 대신 함께 흔들릴 감싼 요소에 붙인다"
+  },
+  "events": {
+    "gy-shake": "이 이벤트를 요소에 보내면 직접 흔들 수 있다"
+  },
+  "reduced": "흔들리지 않는다."
+}

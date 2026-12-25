@@ -1,0 +1,25 @@
+{
+  "kind": "behavior",
+  "title": "물결 눌림",
+  "summary": "누른 지점에서 잉크처럼 번지는 눌림 표시.",
+  "use": [
+    "모바일 앱의 버튼, 목록 줄, 탭"
+  ],
+  "avoid": [
+    "누를 수 없는 요소"
+  ],
+  "tags": [
+    "press",
+    "touch",
+    "button",
+    "feedback"
+  ],
+  "params": {
+    "center": {
+      "type": "bool",
+      "default": false,
+      "desc": "누른 지점 대신 항상 가운데에서 번진다"
+    }
+  },
+  "reduced": "번지지 않고 색만 잠깐 진해진다."
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "fx",
+  "title": "행성",
+  "summary": "하나의 천체를 크게 보여 준다. 바위 행성, 바다 행성, 가스 행성과 고리, 달, 태양. 그림 파일 없이 계산으로 그려 화면을 가득 채워도 가장자리가 또렷하다.",
+  "use": ["우주, 천문대, 과학관, 밤하늘을 다루는 첫 화면", "journey와 함께 스크롤로 다가가거나 돌아보는 장면", "달이나 해 하나로 계절, 시간, 고요함을 말할 때"],
+  "avoid": ["실제 천체의 지형을 정확히 보여야 할 때. 무늬는 지어낸 것이다", "여러 천체의 관계를 설명할 때는 solar", "한 화면에 두 개를 넘기지 않는다"],
+  "tags": ["3d", "space", "planet", "sun", "moon", "star", "saturn", "ring", "earth", "mars", "hero", "scroll"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 5, "step": 0.1, "desc": "스스로 도는 속도" },
+    "body": { "type": "enum", "default": "rocky", "options": ["rocky", "ocean", "gas", "moon", "sun"], "desc": "바위, 바다, 가스, 달, 태양" },
+    "ring": { "type": "bool", "default": false, "desc": "고리. 태양에는 없다. 고리가 들어가도록 몸은 작아진다" },
+    "zoom": { "type": "number", "default": 1, "min": 0.2, "max": 6, "step": 0.05, "desc": "크기. 1이면 자리 안에 다 들어온다" },
+    "x": { "type": "number", "default": 0, "min": -1.5, "max": 1.5, "step": 0.05, "desc": "가로 위치. 1이면 오른쪽 끝에 중심이 온다. 정사각형에 가깝거나 세로로 긴 자리에서는 옆 대신 위로 비켜나므로 글을 아래쪽에 둔다" },
+    "y": { "type": "number", "default": 0, "min": -2, "max": 2, "step": 0.05, "desc": "세로 위치. 1이면 위쪽 끝" },
+    "light": { "type": "number", "default": -52, "min": -180, "max": 180, "step": 1, "desc": "빛이 오는 방향(도). 0은 정면, -90은 왼쪽, 160이면 초승달처럼 가늘게 남는다" },
+    "turn": { "type": "number", "default": 0, "min": -720, "max": 720, "step": 1, "desc": "보이는 면(도). 스크롤로 돌릴 때" },
+    "tilt": { "type": "number", "default": 18, "min": -90, "max": 90, "step": 1, "desc": "축의 기울기(도)" },
+    "glow": { "type": "number", "default": 1, "min": 0, "max": 2, "step": 0.05, "desc": "대기와 태양 빛무리의 세기" },
+    "seed": { "type": "number", "default": 2, "min": 0, "max": 99, "step": 1, "desc": "지형의 씨앗. 숫자마다 다른 천체" }
+  },
+  "attrs": {
+    "colors": "테마의 효과 색 네 개를 쓴다. 천체다운 색으로 고정하려면 네 색을 준다: 태양 \"#ffb14a,#7a2c10,#ff7a1f,#ffe2a6\", 지구 \"#3c8f7a,#1c4f8f,#a9713f,#e3d3a4\", 화성 \"#8a5a44,#4a3a40,#c8603a,#e9c49a\", 토성 \"#8fa6a0,#5c6f86,#c4925a,#f0dcb0\"",
+    "transparent": "뒤 배경을 비운다. 천체 둘레는 늘 비어 있으므로 starfield나 galaxy 위에 겹칠 수 있다",
+    "자식 [data-fallback]": "WebGL이 없을 때 대신 보일 내용"
+  },
+  "a11y": "장식이면 그대로 둔다. 뜻이 있으면 role=\"img\"와 aria-label을 준다.",
+  "touch": "좌우로 끌면 돈다. 세로 스크롤은 막지 않는다.",
+  "reduced": "멈춘 한 장면. 끌거나 속성을 바꾸면 그 모습으로 바로 바뀐다."
+}

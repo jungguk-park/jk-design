@@ -1,0 +1,30 @@
+{
+  "kind": "css",
+  "title": "구역 경계",
+  "summary": "두 구역이 만나는 자리를 물결, 찢은 종이, 처마, 능선, 붓 자국 등 11가지 모양으로 잇는 띠.",
+  "use": [
+    "배경색이 다른 두 구역 사이",
+    "강조 띠의 위와 아래 (data-flip)"
+  ],
+  "avoid": [
+    "배경색이 같은 구역 사이",
+    "한 페이지에 세 종류 이상 섞지 않는다"
+  ],
+  "tags": [
+    "divider",
+    "section",
+    "wave",
+    "torn paper",
+    "edge",
+    "roof"
+  ],
+  "classes": {
+    "gy-dividers": "필수. 다음 구역 바로 앞에 놓는다",
+    "data-variant": "gyeol | mulgyeol | jjijin | sarak | banwol | topni | giwa | neungseon | gureum | but | gyedan",
+    "data-flip": "위아래를 뒤집는다. 색 구역의 끝에",
+    "data-mirror": "좌우를 뒤집는다",
+    "--gy-divider-color": "다음 구역의 배경색과 같게. 처마(giwa)만은 위에서 드리우므로 앞 구역의 색",
+    "--gy-divider-height": "높이"
+  },
+  "a11y": "장식이므로 aria-hidden=true를 붙인다. 의미 있는 구분은 제목이 맡는다."
+}

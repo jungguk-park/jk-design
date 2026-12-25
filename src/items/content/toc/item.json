@@ -1,0 +1,18 @@
+{
+  "kind": "element",
+  "title": "목차",
+  "summary": "본문 제목을 모아 목차를 만들고 읽는 위치를 표시한다. 좁은 자리에서는 접히는 막대가 된다.",
+  "use": ["제목이 네 개 이상인 글, 도움말, 보고서", "넓은 화면에서는 본문 옆, 좁은 화면에서는 본문 위"],
+  "avoid": ["짧은 글", "grid의 한 칸짜리 행 안(위에 붙지 않는다). 예제처럼 flex-wrap 배치를 쓴다"],
+  "tags": ["table-of-contents", "scrollspy", "navigation", "article", "sticky"],
+  "attrs": {
+    "for": "제목을 찾을 요소의 선택자. 없으면 가까운 article 또는 main",
+    "levels": "모을 제목 단계. 기본 2,3",
+    "label": "목차 이름. 기본 목차",
+    "mode": "auto(기본) | full | compact. auto는 본문과 함께 놓인 자리가 52rem보다 좁으면 compact"
+  },
+  "methods": { "refresh()": "본문이 바뀐 뒤 목차를 다시 만든다" },
+  "events": { "gy-change": "읽는 제목이 바뀜. detail: { id, text }" },
+  "a11y": "현재 위치는 aria-current=location. compact에서는 버튼으로 열고 Esc로 닫는다. 이동하면 초점도 제목으로 옮긴다.",
+  "reduced": "부드러운 스크롤 없이 바로 이동한다."
+}

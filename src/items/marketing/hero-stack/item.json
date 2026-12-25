@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "겹침 히어로",
+  "summary": "크기와 비율이 다른 사진 두세 장을 겹쳐 깊이를 만드는 첫 화면.",
+  "use": ["작업물, 여행지, 메뉴처럼 여러 장면을 한 번에 보여 줄 때"],
+  "avoid": ["사진이 한 장뿐이면 hero-split을 쓴다", "표나 글자가 들어간 이미지는 가려진다"],
+  "tags": ["hero", "collage", "overlap", "layers", "images"],
+  "classes": {
+    "gy-hero-stack": "바깥 section",
+    "gy-hero-stack-in": "안쪽 틀(필수)",
+    "gy-hero-stack-text": "제목, 설명, 버튼",
+    "gy-hero-stack-pile": "사진 figure 2~3장(fan은 3~5장)",
+    "data-layout": "collage(기본) | fan(제목 아래 펼쳐 놓은 사진)"
+  },
+  "a11y": "사진마다 alt를 쓴다. 겹쳐 가려지는 부분에 중요한 내용을 두지 않는다.",
+  "touch": "fan의 들어 올림 효과는 없고 펼쳐진 상태로 보인다."
+}

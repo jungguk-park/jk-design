@@ -1,0 +1,18 @@
+{
+  "kind": "css",
+  "title": "문의",
+  "summary": "문의 양식과 약도, 연락처를 한 구역에 담는다. 답을 언제 받는지 먼저 알린다.",
+  "use": ["가게, 공방, 병원처럼 찾아오는 곳", "문의를 양식으로 받는 서비스"],
+  "avoid": ["항목이 열 개 넘는 신청서"],
+  "tags": ["contact", "form", "map", "location", "address"],
+  "classes": {
+    "gy-contact": "바깥 section",
+    "gy-contact-form": "form",
+    "gy-contact-field": "label 하나. span(이름), 입력, small(오류 글)",
+    "gy-contact-choice": "문의 종류 fieldset. radio를 담은 label들",
+    "gy-contact-info": "주소, 시간, 전화 dl",
+    "gy-contact-map": "figure. 약도 svg나 지도 이미지, 지도 iframe",
+    "data-layout": "split(기본) | map(지도 위에 양식 판)"
+  },
+  "a11y": "필수 항목은 글자로 알린다. 오류는 칸을 벗어난 뒤에 글과 테두리로 함께 보인다. 약도에는 찾아오는 길을 글로도 적는다."
+}

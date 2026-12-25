@@ -1,0 +1,17 @@
+{
+  "kind": "element",
+  "title": "인증번호 입력",
+  "summary": "칸으로 나뉘어 보이지만 실제 입력칸은 하나라서 붙여넣기와 문자 자동 완성이 그대로 된다.",
+  "use": ["문자, 이메일 인증번호", "4~8자리 짧은 코드"],
+  "avoid": ["비밀번호나 카드번호", "9자리 넘는 번호는 일반 입력칸"],
+  "tags": ["form", "verification", "2fa", "sms", "pin", "code"],
+  "attrs": {
+    "group": "몇 자리마다 가운데 선을 넣을지",
+    "type": "digits(기본) | text. text는 영문 대문자와 숫자",
+    "input maxlength": "자릿수(기본 6)"
+  },
+  "events": { "gy-complete": "모든 자리를 채움. detail.value. 여기서 바로 확인 요청을 보낸다" },
+  "methods": { "fail()": "틀렸을 때 부른다. 흔들고 비운 뒤 다시 입력받는다", "value": "값을 읽거나 바꾼다" },
+  "a11y": "스크린리더에는 입력칸 하나로 읽힌다. 방향키로 칸을 옮기고 그 자리 숫자를 바꿀 수 있다.",
+  "touch": "autocomplete=one-time-code로 iOS와 안드로이드의 문자 번호 제안이 뜬다."
+}

@@ -1,0 +1,28 @@
+gy-bottom-sheet { display: contents; }
+gy-bottom-sheet > dialog { position: fixed; inset: auto 0 var(--_kb, 0px); width: min(100%, 32rem); max-width: none; max-height: calc(100dvh - var(--_kb, 0px) - 0.75rem - env(safe-area-inset-top, 0px)); margin: 0 auto; padding: 0; overflow: hidden; border: var(--gy-border) solid var(--gy-line); border-bottom: 0; border-radius: var(--gy-r-xl) var(--gy-r-xl) 0 0; background: var(--gy-overlay); color: var(--gy-text); box-shadow: var(--gy-shadow-3); -webkit-backdrop-filter: blur(var(--gy-blur, 0)); backdrop-filter: blur(var(--gy-blur, 0));
+  translate: 0 100%; transition: translate var(--gy-dur-3) var(--gy-ease), height var(--gy-dur-3) var(--gy-ease), overlay var(--gy-dur-3) allow-discrete, display var(--gy-dur-3) allow-discrete; }
+gy-bottom-sheet > dialog[open] { display: flex; flex-direction: column; translate: 0 var(--_drag, 0px); }
+@starting-style { gy-bottom-sheet > dialog[open] { translate: 0 100%; } }
+gy-bottom-sheet > dialog::backdrop { background: var(--gy-scrim); opacity: 0; transition: opacity var(--gy-dur-3), overlay var(--gy-dur-3) allow-discrete, display var(--gy-dur-3) allow-discrete; }
+gy-bottom-sheet > dialog[open]::backdrop { opacity: calc(1 - var(--_p, 0)); }
+@starting-style { gy-bottom-sheet > dialog[open]::backdrop { opacity: 0; } }
+gy-bottom-sheet[snaps] > dialog[open] { height: calc(var(--_f, 0.5) * 100dvh); }
+gy-bottom-sheet > dialog[data-dragging] { transition: none; user-select: none; }
+gy-bottom-sheet > dialog[data-dragging]::backdrop { transition: none; }
+.gy-bottom-sheet-grip { flex: none; display: grid; place-items: center; width: 100%; height: 1.75rem; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
+.gy-bottom-sheet-grip::before { content: ""; width: 2.5rem; height: 0.3125rem; border-radius: 99px; background: var(--gy-line-2); transition: width var(--gy-dur-2) var(--gy-spring); }
+.gy-bottom-sheet-grip:is(:hover, :active)::before { width: 3.25rem; }
+.gy-bottom-sheet-grip:focus-visible { outline: 0; }
+.gy-bottom-sheet-grip:focus-visible::before { width: 3.25rem; outline: 2px solid var(--gy-focus); outline-offset: 4px; }
+gy-bottom-sheet > dialog > header { flex: none; padding: 0.375rem 1.25rem 0.75rem; touch-action: none; }
+gy-bottom-sheet > dialog:not(:has(> .gy-bottom-sheet-grip)) > header { padding-top: 1.5rem; }
+gy-bottom-sheet > dialog > header > :where(h2, h3) { font-size: 1.3125rem; line-height: 1.4; }
+gy-bottom-sheet > dialog > header > p { margin-top: 0.25rem; color: var(--gy-text-2); font-size: 0.9375rem; line-height: 1.55; }
+.gy-bottom-sheet-body { flex: 1 1 auto; min-height: 0; padding: 0.25rem 1.25rem 1rem; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.gy-bottom-sheet-body:last-child { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+/* below 16px, iOS zooms the page when an input takes focus */
+.gy-bottom-sheet-body :is(input, select, textarea) { font-size: max(1rem, 16px); }
+gy-bottom-sheet > dialog > footer { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+gy-bottom-sheet > dialog[data-kb] > footer { padding-bottom: 0.75rem; }
+gy-bottom-sheet > dialog > footer > .gy-btn { min-height: 3.25rem; font-size: var(--gy-fs-md); }
+html:has(gy-bottom-sheet > dialog:modal) { overflow: hidden; }

@@ -1,0 +1,13 @@
+<!-- @example 시간 고르기 -->
+<div class="gy-field" style="max-width:16rem">
+  <label class="gy-field-label" for="tp-pick">상자 찾으러 오는 시간</label>
+  <gy-time-picker>
+    <input type="time" id="tp-pick" name="pickup" min="09:00" max="18:30" step="600" value="14:30" required aria-describedby="tp-pick-h">
+  </gy-time-picker>
+  <p class="gy-field-help" id="tp-pick-h">오전 9시부터 오후 6시 30분까지. '오후 3시 반'이라고 적어도 됩니다.</p>
+</div>
+<!-- @example 30분 간격, 비어 있음 -->
+<div class="gy-field" style="max-width:16rem">
+  <label class="gy-field-label" for="tp-call">통화하기 좋은 시간</label>
+  <gy-time-picker><input type="time" id="tp-call" name="call" step="1800"></gy-time-picker>
+</div>

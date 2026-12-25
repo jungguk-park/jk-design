@@ -1,0 +1,13 @@
+{
+  "kind": "element",
+  "title": "색 선택",
+  "summary": "OKLCH 기준이라 색상을 돌려도 밝기가 그대로인 색 고르기 도구.",
+  "use": ["분류 색, 브랜드 색, 편집 도구의 색 지정", "정해 둔 색이 있으면 swatches에 이름과 함께 넣는다"],
+  "avoid": ["몇 개 색 중에서만 고르면 radio로 충분하다"],
+  "tags": ["form", "color", "oklch", "swatch", "eyedropper"],
+  "attrs": { "data-size": "sm | md(기본) | lg. 옆에 놓는 gy-input, gy-btn과 같은 값을 준다", "swatches": "'#색코드 이름'을 쉼표로 나눈다", "input type=color": "value는 #rrggbb" },
+  "events": { "gy-change": "색이 바뀜. detail.value(#rrggbb), detail.oklch(CSS 글자)" },
+  "methods": { "value": "#rrggbb로 읽거나 바꾼다" },
+  "a11y": "색 판은 방향키로 1%, Shift와 함께 10%씩 움직인다. 밝기와 선명함을 글로 읽어 준다. 코드를 직접 적을 수도 있다.",
+  "touch": "손가락으로 끌어 고른다. 화면에서 색 뽑기는 지원하는 브라우저에서만 보인다."
+}

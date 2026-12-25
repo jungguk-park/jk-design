@@ -1,0 +1,40 @@
+<!-- @example 줄 번호와 강조 -->
+<gy-code-block lang="js" name="reserve.js" lines highlight="4-6">
+<pre><code>import { seats } from './class.js';
+
+// 남은 자리를 확인하고 예약한다
+export async function reserve(classId, people = 1) {
+  const left = await seats(classId);
+  if (left &lt; people) return { ok: false, left };
+
+  const res = await fetch(`/api/classes/${classId}/reserve`, {
+    method: 'POST',
+    body: JSON.stringify({ people }),
+  });
+  return res.json();
+}</code></pre>
+</gy-code-block>
+<!-- @example 바뀐 부분 -->
+<gy-code-block lang="css" name="card.css" diff>
+<pre><code> .card {
+   display: grid;
+-  padding: 20px;
+-  background: #fff;
++  padding: var(--gy-pad-card);
++  background: var(--gy-surface);
+   border-radius: var(--gy-r-card);
+ }</code></pre>
+</gy-code-block>
+<!-- @example 명령어와 자료 -->
+<div class="gy-grid" style="--gy-min:20rem">
+  <gy-code-block lang="bash"><pre><code># 표지 이미지를 줄여서 올린다
+for f in covers/*.png; do
+  cwebp -q 80 "$f" -o "out/$(basename "$f" .png).webp"
+done</code></pre></gy-code-block>
+  <gy-code-block lang="python" name="tally.py"><pre><code>def tally(rows: list[dict]) -&gt; dict:
+    """창고별 수량을 더한다"""
+    out = {}
+    for r in rows:
+        out[r["place"]] = out.get(r["place"], 0) + r["qty"]
+    return out</code></pre></gy-code-block>
+</div>

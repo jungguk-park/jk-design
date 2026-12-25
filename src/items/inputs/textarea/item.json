@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "여러 줄 입력",
+  "summary": "쓴 만큼 높이가 늘어나는 여러 줄 입력칸.",
+  "use": ["메모, 후기, 문의 내용", "댓글이나 채팅 작성 상자는 gy-textarea-box로 도구를 붙인다"],
+  "avoid": ["한 줄이면 gy-input", "서식이 필요한 긴 글은 전용 편집기를 쓴다"],
+  "tags": ["form", "multiline", "autosize", "composer", "comment"],
+  "classes": {
+    "gy-textarea": "textarea에 직접 붙인다",
+    "--gy-lines": "최소 줄 수(기본 3)",
+    "--gy-max-h": "자동으로 늘어나는 한계 높이(기본 24rem)",
+    "gy-textarea-box": "textarea와 아래쪽 도구 줄(div)을 한 테두리로 묶는다"
+  },
+  "a11y": "label을 잇고 글자 수 제한은 도움말에 적는다. field-sizing이 없는 브라우저에서는 최소 높이로 보이고 모서리를 끌어 늘릴 수 있다."
+}

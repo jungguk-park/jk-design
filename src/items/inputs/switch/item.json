@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "스위치",
+  "summary": "누르는 즉시 켜지고 꺼지는 설정.",
+  "use": ["알림, 표시 방식처럼 바로 적용되는 설정", "설정 목록은 data-row로 오른쪽 끝에 놓는다"],
+  "avoid": ["저장 버튼을 눌러야 적용되는 값은 checkbox", "라벨을 '켬/끔'으로 바꾸지 말고 무엇을 켜는지 적는다"],
+  "tags": ["form", "toggle", "setting", "on-off"],
+  "classes": {
+    "gy-switch": "label에 붙인다. 안에 input type=checkbox role=switch와 span을 둔다",
+    "data-size": "sm | md(기본)",
+    "data-row": "글이 왼쪽, 스위치가 오른쪽 끝인 설정 줄"
+  },
+  "a11y": "role=switch로 켜짐/꺼짐이 읽힌다. 켜지면 색과 함께 손잡이 위치와 체크 표시가 바뀐다.",
+  "touch": "줄 높이가 44px로 커진다."
+}

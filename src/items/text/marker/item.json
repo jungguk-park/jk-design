@@ -1,0 +1,59 @@
+{
+  "kind": "behavior",
+  "title": "손으로 그은 표시",
+  "summary": "형광펜, 밑줄, 동그라미를 펜으로 긋듯 그린다. 여러 줄에 걸쳐도 줄마다 그어진다.",
+  "use": [
+    "보고서와 학습 글의 핵심 구절",
+    "제목 속 한 낱말"
+  ],
+  "avoid": [
+    "한 문단에 세 곳 이상",
+    "링크 표시 대신 쓰기"
+  ],
+  "tags": [
+    "highlight",
+    "underline",
+    "circle",
+    "handdrawn",
+    "emphasis",
+    "svg"
+  ],
+  "params": {
+    "type": {
+      "type": "enum",
+      "options": [
+        "highlight",
+        "underline",
+        "double",
+        "circle",
+        "box",
+        "strike"
+      ],
+      "default": "highlight",
+      "desc": "표시 모양"
+    },
+    "color": {
+      "type": "color",
+      "default": "",
+      "desc": "색 토큰 이름. 비우면 형광펜은 fx-4, 나머지는 accent"
+    },
+    "duration": {
+      "type": "number",
+      "default": 700,
+      "min": 200,
+      "max": 3000,
+      "step": 50,
+      "desc": "한 줄 긋는 시간(ms)"
+    },
+    "delay": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 3000,
+      "step": 50,
+      "desc": "시작 지연(ms)"
+    }
+  },
+  "reduced": "이미 그어진 모습으로 보인다.",
+  "a11y": "뜻이 있는 강조에는 mark나 strong 요소에 붙인다."
+}

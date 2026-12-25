@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "목록 묶음",
+  "summary": "제목, 목록, 안내문을 하나로 묶는다. 이어지는 묶음은 굵은 띠로 나누고, 설정 화면에는 카드형을 쓴다.",
+  "use": ["한 화면에 성격이 다른 목록이 둘 이상일 때", "설정 화면은 data-variant=card와 data-lines"],
+  "avoid": ["목록이 하나뿐이면 list-row만 쓴다", "카드 안에 카드를 넣지 않는다"],
+  "tags": ["list", "group", "section", "settings", "mobile"],
+  "classes": {
+    "gy-list-section": "section에 붙인다. 안에 header, ul, footer(선택)",
+    "data-variant": "card: 둥근 면 위에 모은다",
+    "data-lines": "줄 사이 선. --gy-line-inset으로 시작 위치를 맞춘다",
+    "gy-list-section-more": "제목 옆 이동 링크"
+  },
+  "a11y": "header 안에 제목 요소(h2, h3)를 둔다. 줄은 ul의 li로 감싼다."
+}

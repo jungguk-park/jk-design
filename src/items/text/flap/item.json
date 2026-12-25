@@ -1,0 +1,57 @@
+{
+  "kind": "element",
+  "title": "플립 안내판",
+  "summary": "터미널 안내판처럼 글자판이 넘어가며 바뀐다. 한글도 음절을 거쳐 넘어간다.",
+  "use": [
+    "출발 안내, 대기 번호, 오늘의 메뉴"
+  ],
+  "avoid": [
+    "긴 문장",
+    "자주 바뀌는 값"
+  ],
+  "tags": [
+    "split-flap",
+    "board",
+    "departure",
+    "text",
+    "hangul"
+  ],
+  "params": {
+    "value": {
+      "type": "string",
+      "default": "",
+      "desc": "보여줄 글. 바꾸면 넘어간다. 생략하면 안쪽 글을 쓴다"
+    },
+    "length": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "desc": "칸 수. 0이면 글 길이에 맞춘다"
+    },
+    "align": {
+      "type": "enum",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "left",
+      "desc": "남는 칸의 위치"
+    },
+    "speed": {
+      "type": "number",
+      "default": 95,
+      "min": 40,
+      "max": 250,
+      "step": 5,
+      "desc": "한 장 넘기는 시간(ms)"
+    }
+  },
+  "reduced": "넘어가지 않고 바로 바뀐다.",
+  "a11y": "최종 글만 읽힌다. 바뀐 값을 알려야 하면 바깥에 aria-live를 둔다.",
+  "attrs": {
+    "내용": "value와 같은 글을 넣어 둔다. JS가 없을 때 보인다",
+    "크기": "크기는 font-size로 정하고 칸이 많으면 줄이 바뀐다"
+  }
+}

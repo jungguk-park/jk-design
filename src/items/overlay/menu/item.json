@@ -1,0 +1,25 @@
+{
+  "kind": "element",
+  "title": "메뉴",
+  "summary": "버튼을 누르면 열리는 동작 목록. 방향키와 첫 글자(한글 초성 포함)로 이동하고, 체크와 하나 고르기 항목을 담을 수 있다.",
+  "use": ["한 대상에 할 수 있는 동작이 셋 이상일 때", "보기 방식처럼 자주 바꾸지 않는 선택"],
+  "avoid": ["페이지 이동 메뉴는 navbar나 mega-menu", "값 하나를 고르는 폼 입력은 select", "가장 중요한 동작을 메뉴 안에 숨기지 않는다"],
+  "tags": ["menu", "dropdown", "actions", "checkbox", "radio", "typeahead"],
+  "attrs": {
+    "side": "bottom(기본) | top | left | right",
+    "align": "start(기본) | center | end"
+  },
+  "classes": {
+    "role=menuitemcheckbox + aria-checked": "켜고 끄는 항목. 눌러도 메뉴가 닫히지 않는다",
+    "role=menuitemradio + aria-checked": "role=group 안에서 하나만 고르는 항목",
+    "data-value": "gy-select로 전달할 값. 없으면 글자 그대로",
+    "data-tone=danger": "지우기 같은 위험한 항목",
+    "small": "묶음 제목",
+    "hr": "구분선"
+  },
+  "events": { "gy-select": "{ value, checked, item } 항목을 골랐을 때" },
+  "methods": { "open()": "연다", "close()": "닫는다" },
+  "a11y": "첫 자식은 버튼, 둘째 자식은 popover 패널이다. 역할은 자동으로 붙는다. 버튼에서 아래 방향키로 열 수 있고 Esc, Tab으로 닫히며 포커스가 버튼으로 돌아온다.",
+  "touch": "항목 높이가 44px로 커진다.",
+  "reduced": "움직임 없이 바로 나타난다."
+}

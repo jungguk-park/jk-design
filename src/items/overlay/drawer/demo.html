@@ -1,0 +1,44 @@
+<!-- @example 오른쪽 상세 패널 -->
+<button type="button" class="gy-btn" commandfor="drw-order" command="show-modal">3월 14일 배송 보기</button>
+<dialog class="gy-drawer" id="drw-order" aria-labelledby="drw-order-t" closedby="any">
+  <header class="gy-drawer-head">
+    <h2 id="drw-order-t">성주 참외 5kg</h2>
+    <button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="닫기" commandfor="drw-order" command="close"><gy-icon name="x"></gy-icon></button>
+  </header>
+  <div class="gy-drawer-body gy-stack">
+    <img src="{{media}}/still.webp" alt="나무 탁자 위에 놓인 과일" loading="lazy" style="border-radius:var(--gy-r-md);aspect-ratio:16/9;object-fit:cover;width:100%">
+    <dl style="display:grid;grid-template-columns:auto 1fr;gap:.75rem 1.5rem">
+      <dt class="gy-subtle">받는 분</dt><dd style="margin:0">이정민, 전주시 완산구</dd>
+      <dt class="gy-subtle">출발</dt><dd style="margin:0">3월 14일 금요일 오전 6시</dd>
+      <dt class="gy-subtle">도착 예정</dt><dd style="margin:0">3월 15일 토요일 오전</dd>
+      <dt class="gy-subtle">메모</dt><dd style="margin:0">문 앞에 두고 문자 주세요</dd>
+    </dl>
+  </div>
+  <footer class="gy-drawer-foot">
+    <button type="button" class="gy-btn">송장 인쇄</button>
+    <button type="button" class="gy-btn" data-variant="primary">출고 처리</button>
+  </footer>
+</dialog>
+<!-- @example 아래에서 올라오는 시트 -->
+<button type="button" class="gy-btn" commandfor="drw-sort" command="show-modal">정렬 기준 바꾸기</button>
+<dialog class="gy-drawer" id="drw-sort" data-side="bottom" aria-labelledby="drw-sort-t" closedby="any">
+  <header class="gy-drawer-head"><h2 id="drw-sort-t">정렬 기준</h2></header>
+  <form class="gy-drawer-body gy-stack" method="dialog" style="--gy-gap:.5rem">
+    <button class="gy-btn gy-full" data-variant="soft" value="near" autofocus>가까운 산지부터</button>
+    <button class="gy-btn gy-full" value="price">낮은 가격부터</button>
+    <button class="gy-btn gy-full" value="date">빨리 받는 순서로</button>
+  </form>
+</dialog>
+<!-- @example 왼쪽과 위쪽 -->
+<div class="gy-row">
+  <button type="button" class="gy-btn" commandfor="drw-start" command="show-modal">왼쪽에서 열기</button>
+  <button type="button" class="gy-btn" commandfor="drw-top" command="show-modal">위에서 열기</button>
+</div>
+<dialog class="gy-drawer" id="drw-start" data-side="start" aria-label="구역 선택" closedby="any" style="--gy-drawer-size:20rem">
+  <header class="gy-drawer-head"><h2>구역 선택</h2><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="닫기" commandfor="drw-start" command="close"><gy-icon name="x"></gy-icon></button></header>
+  <div class="gy-drawer-body gy-stack"><a href="#east">동부 배송 구역</a><a href="#west">서부 배송 구역</a><a href="#island">도서 산간 구역</a></div>
+</dialog>
+<dialog class="gy-drawer" id="drw-top" data-side="top" aria-label="배송 지연 안내" closedby="any">
+  <header class="gy-drawer-head"><h2>폭설로 배송이 늦어집니다</h2><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="닫기" commandfor="drw-top" command="close"><gy-icon name="x"></gy-icon></button></header>
+  <div class="gy-drawer-body"><p>강원 영동 지역은 1월 9일까지 하루씩 늦게 도착합니다.</p></div>
+</dialog>

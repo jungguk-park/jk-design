@@ -1,0 +1,18 @@
+{
+  "kind": "element",
+  "title": "팝오버",
+  "summary": "버튼 옆에 붙어 뜨는 작은 패널. 화면 가장자리에서 방향을 바꾸고 화살표가 버튼을 계속 가리킨다.",
+  "use": ["화면을 가리지 않고 짧은 설정이나 설명을 보여 줄 때", "버튼 하나에 딸린 작은 폼"],
+  "avoid": ["동작 목록은 menu", "한 줄 설명은 tooltip", "반드시 답해야 하는 내용은 dialog"],
+  "tags": ["popover", "floating", "anchor", "arrow", "popup"],
+  "attrs": {
+    "side": "bottom(기본) | top | left | right. 자리가 없으면 반대쪽으로 뒤집힌다",
+    "align": "center(기본) | start | end",
+    "no-arrow": "화살표를 없앤다"
+  },
+  "events": { "gy-toggle": "{ open } 열리거나 닫힐 때" },
+  "methods": { "open()": "연다", "close()": "닫는다" },
+  "a11y": "첫 자식은 버튼, 둘째 자식은 popover 패널이다. popovertarget으로 이어 두면 JS 없이도 열린다. Esc와 바깥 누르기로 닫히고 포커스가 버튼으로 돌아온다. 패널에 aria-label이나 제목을 준다.",
+  "touch": "누르면 열리고 바깥을 누르면 닫힌다.",
+  "reduced": "움직임 없이 바로 나타난다."
+}

@@ -1,0 +1,7 @@
+:where(.gy-spotlight-card) { position: relative; }
+.gy-spotlight-light, .gy-spotlight-light::before, .gy-spotlight-light::after { position: absolute; inset: calc(-1 * var(--gy-border)); border-radius: inherit; pointer-events: none; }
+.gy-spotlight-light { opacity: 0; transition: opacity var(--gy-dur-3); --_at: var(--_x, -999px) var(--_y, -999px); }
+.gy-spotlight:hover > * > .gy-spotlight-light { opacity: 1; transition-duration: var(--gy-dur-2); }
+.gy-spotlight-light::before, .gy-spotlight-light::after { content: ""; inset: 0; }
+.gy-spotlight-light::before { padding: max(1.5px, var(--gy-border)); background: radial-gradient(circle var(--_size) at var(--_at), color-mix(in oklab, var(--gy-text) calc(85% * min(1, var(--_k))), transparent), transparent); mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box; }
+.gy-spotlight-light::after { background: radial-gradient(circle calc(var(--_size) * 1.5) at var(--_at), light-dark(color-mix(in oklab, var(--gy-text) calc(5% * var(--_k)), transparent), oklch(1 0 0 / calc(0.09 * var(--_k)))), transparent); }

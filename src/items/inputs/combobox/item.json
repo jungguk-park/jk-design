@@ -1,0 +1,22 @@
+{
+  "kind": "element",
+  "title": "검색 선택",
+  "summary": "적으면서 목록을 좁혀 하나를 고른다. ㄱㄹ처럼 초성만 적어도 찾는다.",
+  "use": ["항목이 15개를 넘는 선택", "거래처, 지역, 상품처럼 이름을 아는 항목 찾기", "서버에서 결과를 받아 오는 검색"],
+  "avoid": ["항목이 적으면 select", "여러 개를 적어 넣는 용도는 gy-tag-input", "목록에 없는 값도 받으려면 일반 입력칸"],
+  "tags": ["form", "autocomplete", "search", "async", "hangul", "chosung"],
+  "attrs": {
+    "data-size": "sm | md(기본) | lg. 옆에 놓는 gy-input, gy-btn과 같은 값을 준다",
+    "placeholder": "비어 있을 때 안내",
+    "empty": "맞는 항목이 없을 때 문구",
+    "option data-hint": "오른쪽에 보일 보조 글",
+    "option data-keywords": "이름 말고도 찾아질 말"
+  },
+  "events": { "gy-change": "고른 값이 바뀜. detail.value, detail.label" },
+  "methods": {
+    "source": "async (검색어, signal) => [{value, label, hint, disabled, group}]. 주면 서버 검색으로 바뀐다",
+    "value": "값을 읽거나 바꾼다"
+  },
+  "a11y": "ARIA combobox 형식. 위/아래로 고르고 Enter로 정하고 Esc로 닫는다. 찾은 개수를 읽어 준다. 한글 조합 중의 Enter는 무시한다. JS가 없으면 일반 select로 동작한다.",
+  "touch": "항목 높이 44px. 화면 자판이 올라오면 남은 자리에 맞춰 위아래로 옮긴다."
+}

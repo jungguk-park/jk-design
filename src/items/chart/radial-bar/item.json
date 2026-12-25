@@ -1,0 +1,14 @@
+{
+  "kind": "chart",
+  "title": "원형 막대",
+  "summary": "달성률처럼 상한이 있는 값을 동심원 막대로 보여 준다.",
+  "use": [ "항목 3~7개의 달성률", "좌우 폭이 좁은 카드" ],
+  "avoid": [ "정밀한 비교는 bar(바깥 고리가 길어 보인다)" ],
+  "tags": [ "radial bar", "progress", "ring", "goal" ],
+  "params": {
+    "max": { "type": "number", "default": 100, "desc": "한 바퀴(270도)의 값. 0이면 최댓값" },
+    "highlight": { "type": "string", "default": "", "desc": "강조할 항목" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "항목 열(앞 일곱 행만 그린다)", "y": "값 열" },
+  "a11y": "이름과 값이 글자로 표시되고 방향키로 옮겨 다닌다."
+}

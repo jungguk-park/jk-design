@@ -1,0 +1,14 @@
+{
+  "kind": "behavior",
+  "title": "기울기",
+  "summary": "포인터를 따라 카드가 입체로 기울고 표면에 빛이 스친다.",
+  "use": ["대표 카드나 이미지 한 장을 강조할 때"],
+  "avoid": ["목록의 모든 카드에 적용하지 않는다", "안에 입력 폼이 있는 영역"],
+  "tags": ["hover", "3d", "pointer", "card"],
+  "params": {
+    "max": { "type": "number", "default": 9, "min": 1, "max": 25, "step": 1, "desc": "최대 기울기 각도" },
+    "glare": { "type": "number", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "desc": "빛 반사 세기" }
+  },
+  "touch": "동작하지 않고 평평한 카드로 보인다.",
+  "reduced": "기울지 않는다."
+}

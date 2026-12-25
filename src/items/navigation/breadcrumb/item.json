@@ -1,0 +1,10 @@
+{
+  "kind": "css",
+  "title": "이동 경로",
+  "summary": "지금 화면이 어디에 속하는지 보여 준다. 좁은 자리에서는 가운데 단계를 줄여 처음, 바로 위, 현재만 남긴다.",
+  "use": ["단계가 셋 이상인 자료실, 상품 분류, 설정 화면"],
+  "avoid": ["한두 단계뿐인 사이트", "진행 순서를 나타내는 곳은 steps"],
+  "tags": ["breadcrumb", "path", "hierarchy", "navigation"],
+  "classes": { "gy-breadcrumb": "nav에 붙이는 필수 클래스. 안에 ol을 둔다" },
+  "a11y": "nav에 aria-label을 쓰고 마지막 링크에 aria-current=\"page\"를 준다. 구분 기호는 읽히지 않는다."
+}

@@ -1,0 +1,33 @@
+<!-- @example 기본 -->
+<div class="gy-field" style="max-width:22rem">
+  <label class="gy-field-label" for="sel-branch">대출할 도서관</label>
+  <select class="gy-select" id="sel-branch" name="branch" required>
+    <option value="">도서관을 고르세요</option>
+    <option value="central">중앙도서관</option>
+    <option value="river">강변 어린이도서관</option>
+    <option value="hill">언덕마을 작은도서관</option>
+    <option value="closed" disabled>시장길 분관 (수리 중)</option>
+  </select>
+</div>
+<!-- @example 묶음과 부가 설명 -->
+<div class="gy-field" style="max-width:22rem">
+  <label class="gy-field-label" for="sel-truck">배차 차량</label>
+  <select class="gy-select" id="sel-truck" name="truck">
+    <button><selectedcontent></selectedcontent></button>
+    <optgroup label="냉장">
+      <option value="c1">1톤 냉장 <small>잔여 2대</small></option>
+      <option value="c2" selected>2.5톤 냉장 <small>잔여 1대</small></option>
+    </optgroup>
+    <optgroup label="일반">
+      <option value="n1">1톤 카고 <small>잔여 5대</small></option>
+      <option value="n2">5톤 윙바디 <small>잔여 3대</small></option>
+    </optgroup>
+  </select>
+</div>
+<!-- @example 글줄 안, 크기, 상태 -->
+<div class="gy-row">
+  <select class="gy-select" data-inline aria-label="정렬"><option>최근 접수 순</option><option>출발 시각 순</option><option>거리 순</option></select>
+  <select class="gy-select" data-size="sm" aria-label="쪽당 개수" style="width:8rem"><option>20개씩</option><option>50개씩</option></select>
+  <select class="gy-select" aria-label="오류 예" aria-invalid="true" style="width:11rem"><option>시간대 선택</option></select>
+  <select class="gy-select" aria-label="사용할 수 없음" disabled style="width:11rem"><option>마감된 회차</option></select>
+</div>

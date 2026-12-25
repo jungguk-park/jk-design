@@ -1,0 +1,30 @@
+{
+  "kind": "fx",
+  "title": "은하",
+  "summary": "수만 개의 별이 나선팔을 이루어 천천히 도는 은하. 가까운 별은 크게 번지고 먼 별은 점으로 남아, 다가가면 안으로 들어가는 깊이가 있다. 밝은 화면에서는 종이에 찍은 잉크 점으로 바뀐다.",
+  "use": ["우주, 천문대, 과학관, 밤하늘 행사 첫 화면", "journey와 함께 멀리서 안쪽까지 다가가는 장면", "수많은 것이 모여 하나의 모양이 된다는 이야기"],
+  "avoid": ["실제 별의 위치를 보여야 할 때. 별자리는 지어낸 것이다", "글이 중심에 겹치는 배치. x로 옆으로 비킨다"],
+  "tags": ["3d", "three", "space", "galaxy", "stars", "spiral", "particles", "universe", "hero", "scroll"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 5, "step": 0.1, "desc": "도는 속도" },
+    "arms": { "type": "number", "default": 2, "min": 1, "max": 6, "step": 1, "desc": "나선팔의 수" },
+    "wind": { "type": "number", "default": 3.4, "min": 0.5, "max": 5, "step": 0.1, "desc": "팔이 감긴 정도" },
+    "tilt": { "type": "number", "default": 34, "min": -88, "max": 88, "step": 1, "desc": "내려다보는 각도(도). 0은 옆모습, 88은 정면" },
+    "roll": { "type": "number", "default": -14, "min": -90, "max": 90, "step": 1, "desc": "화면 안에서 기운 정도(도)" },
+    "turn": { "type": "number", "default": 0, "min": -720, "max": 720, "step": 1, "desc": "돌아간 각도(도). 스크롤로 돌릴 때" },
+    "zoom": { "type": "number", "default": 1, "min": 0.3, "max": 8, "step": 0.05, "desc": "1이면 전체가 들어온다. 4를 넘으면 별 사이로 들어간다" },
+    "x": { "type": "number", "default": 0, "min": -1.5, "max": 1.5, "step": 0.05, "desc": "가로 위치. 1이면 오른쪽 끝이 중심. 정사각형에 가깝거나 세로로 긴 자리에서는 옆 대신 위로 비켜나므로 글을 아래쪽에 둔다" },
+    "y": { "type": "number", "default": 0, "min": -1.5, "max": 1.5, "step": 0.05, "desc": "세로 위치. 1이면 위쪽 끝" },
+    "count": { "type": "number", "default": 42000, "min": 3000, "max": 120000, "step": 1000, "desc": "별의 수" },
+    "size": { "type": "number", "default": 1, "min": 0.4, "max": 3, "step": 0.1, "desc": "별 크기" },
+    "stars": { "type": "bool", "default": true, "desc": "뒤쪽의 먼 별" },
+    "seed": { "type": "number", "default": 1, "min": 0, "max": 99, "step": 1, "desc": "별이 놓이는 모양의 씨앗" }
+  },
+  "attrs": {
+    "colors": "별과 가스의 색 네 개(젊은 별, 가스, 성운, 중심). 비우면 테마 색",
+    "자식 [data-fallback]": "WebGL이 없을 때 대신 보일 내용"
+  },
+  "a11y": "장식이면 그대로 둔다. 뜻이 있으면 role=\"img\"와 aria-label을 준다.",
+  "touch": "좌우로 끌면 둘러본다. 세로 스크롤은 막지 않는다.",
+  "reduced": "멈춘 한 장면. 끌거나 속성을 바꾸면 그 모습으로 바로 바뀐다."
+}

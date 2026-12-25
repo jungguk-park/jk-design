@@ -1,0 +1,42 @@
+{
+  "kind": "behavior",
+  "title": "자리 바꿈",
+  "summary": "자식의 순서, 개수, 배치가 바뀌면 각자 새 자리로 미끄러져 간다. DOM만 바꾸면 자동으로 동작한다.",
+  "use": [
+    "정렬, 필터, 목록과 격자 전환",
+    "항목 추가와 삭제"
+  ],
+  "avoid": [
+    "자식이 200개를 넘는 목록"
+  ],
+  "tags": [
+    "layout",
+    "sort",
+    "filter",
+    "list",
+    "grid",
+    "auto-animate"
+  ],
+  "params": {
+    "duration": {
+      "type": "number",
+      "default": 520,
+      "min": 100,
+      "max": 1500,
+      "step": 20,
+      "desc": "이동 시간(ms)"
+    },
+    "stagger": {
+      "type": "number",
+      "default": 12,
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "desc": "항목 사이 간격(ms)"
+    }
+  },
+  "attrs": {
+    "구조": "자식을 추가, 삭제, 재배치하거나 hidden, class, style을 바꾼다. 컨테이너의 속성을 바꿔도 된다"
+  },
+  "reduced": "바로 새 자리에 놓인다."
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "behavior",
+  "title": "사진에서 색 뽑기",
+  "summary": "사진의 주된 색을 뽑아 그 구역의 효과 색과 강조색을 바꾼다. 색조만 가져오고 밝기는 체계를 따라 글자가 늘 읽힌다.",
+  "use": ["음반, 전시, 상품처럼 대표 이미지마다 분위기를 맞출 때"],
+  "avoid": ["브랜드 색을 지켜야 하는 화면", "다른 도메인의 이미지(CORS 허용이 없으면 읽지 못한다)"],
+  "tags": ["palette", "colour", "theme", "extract", "image"],
+  "events": {
+    "gy-palette": "색을 바꾼 뒤. detail.colors에 뽑은 색(CSS 문자열)"
+  },
+  "a11y": "밝기를 고정해 글자 대비가 유지된다.",
+  "touch": "그대로 동작한다.",
+  "reduced": "움직임이 없다.",
+  "params": {
+    "scope": { "type": "string", "default": "", "desc": "색을 바꿀 구역의 선택자. 비우면 가장 가까운 data-gy-scope, 없으면 자신" },
+    "brand": { "type": "bool", "default": true, "desc": "primary와 accent도 바꾼다" }
+  }
+}

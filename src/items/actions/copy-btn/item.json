@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "복사 버튼",
+  "summary": "정해 둔 값이나 화면의 글을 클립보드에 담고 그 자리에서 결과를 알린다.",
+  "use": ["계좌번호, 운송장 번호, 초대 링크, 코드 조각"],
+  "avoid": ["본문 전체를 복사하게 하는 용도", "토스트로 한 번 더 알리지 않는다"],
+  "tags": ["button", "clipboard", "copy", "share"],
+  "attrs": {
+    "value": "복사할 글. target보다 먼저 쓴다",
+    "target": "복사할 요소의 선택자. 입력칸이면 값을, 아니면 보이는 글을 복사한다",
+    "done": "복사 뒤 문구(기본 '복사했습니다')"
+  },
+  "classes": { "gy-copy-btn-line": "글과 복사 버튼을 한 줄 상자에 담는다" },
+  "events": { "gy-copy": "복사함. detail.text", "gy-error": "브라우저가 막아 복사하지 못함" },
+  "a11y": "결과를 role=status로 읽어 준다. 아이콘만 있으면 aria-label이 필요하다. 버튼 폭은 바뀌지 않는다."
+}

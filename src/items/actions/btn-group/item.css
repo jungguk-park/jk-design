@@ -1,0 +1,18 @@
+.gy-btn-group { display: inline-flex; max-width: 100%; isolation: isolate; }
+.gy-btn-group > * { flex: 0 1 auto; min-width: 0; }
+.gy-btn-group > .gy-btn:hover, .gy-btn-group > .gy-btn[aria-pressed="true"] { z-index: 1; }
+.gy-btn-group > .gy-btn:focus-visible { z-index: 2; }
+.gy-btn-group:not([data-orient="vertical"]) > * + * { margin-inline-start: calc(-1 * var(--gy-border)); border-start-start-radius: 0; border-end-start-radius: 0; }
+.gy-btn-group:not([data-orient="vertical"]) > :not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
+.gy-btn-group[data-orient="vertical"] { flex-direction: column; }
+.gy-btn-group[data-orient="vertical"] > * + * { margin-block-start: calc(-1 * var(--gy-border)); border-start-start-radius: 0; border-start-end-radius: 0; }
+.gy-btn-group[data-orient="vertical"] > :not(:last-child) { border-end-start-radius: 0; border-end-end-radius: 0; }
+/* filled buttons have no border of their own, so draw the seam */
+.gy-btn-group > .gy-btn:is([data-variant="primary"], [data-variant="accent"], [data-variant="danger"], [data-variant="soft"]) + .gy-btn::before { content: ""; position: absolute; background: currentColor; opacity: 0.32; inset-block: 22%; inset-inline-start: 0; width: 1px; }
+.gy-btn-group[data-orient="vertical"] > .gy-btn:is([data-variant="primary"], [data-variant="accent"], [data-variant="danger"], [data-variant="soft"]) + .gy-btn::before { inset-block: 0 auto; inset-inline: 14%; width: auto; height: 1px; }
+.gy-btn-group > .gy-btn[aria-pressed="true"] { --_bg: var(--gy-primary-soft); --_fg: var(--gy-primary-text); --_bd: var(--gy-primary-text); }
+.gy-btn-group[data-full] { display: flex; }
+.gy-btn-group[data-full] > * { flex: 1 1 0; padding-inline: var(--gy-sp-2); }
+.gy-btn-group > .gy-btn.gy-btn.gy-btn:active { translate: none; }
+[data-theme="block"] .gy-btn-group { border-radius: var(--gy-r-control); box-shadow: var(--gy-shadow-1); }
+[data-theme="block"] .gy-btn-group > .gy-btn.gy-btn.gy-btn { box-shadow: none; border-color: var(--gy-line); }

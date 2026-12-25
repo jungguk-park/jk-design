@@ -1,0 +1,32 @@
+<!-- @example 사진 | wide -->
+<section class="gy-hero-media">
+  <div class="gy-hero-media-bg"><img src="{{media}}/ridge.webp" alt="" width="1600" height="1000" fetchpriority="high"></div>
+  <div class="gy-hero-media-in">
+    <h1>지리산을 사흘 동안 천천히 넘습니다</h1>
+    <p>하루 12킬로미터, 짐은 다음 산장으로 먼저 보냅니다. 처음 종주하는 여덟 명이 함께 걷습니다.</p>
+    <div class="gy-row"><a href="#dates" class="gy-btn" data-variant="primary" data-size="lg">출발 날짜 고르기</a></div>
+  </div>
+  <p class="gy-hero-media-aside">성삼재에서 출발해<br>중산리로 내려옵니다</p>
+</section>
+<!-- @example 셰이더 배경 | wide -->
+<section class="gy-hero-media" data-layout="rise">
+  <div class="gy-hero-media-bg"><gy-fx name="contour" scale="0.5" lines="12"></gy-fx></div>
+  <div class="gy-hero-media-in">
+    <h1>땅의 높낮이를 소리로 옮긴 공연</h1>
+    <p>등고선을 악보로 삼은 첼로와 전자음악. 5월 9일 저녁 8시, 문화비축기지 T4.</p>
+    <div class="gy-row"><a href="#ticket" class="gy-btn" data-variant="primary" data-size="lg">좌석 고르기</a><a href="#listen" class="gy-btn" data-size="lg">미리 듣기</a></div>
+  </div>
+</section>
+<!-- @example 영상과 여백 | wide -->
+<section class="gy-hero-media" data-layout="frame">
+  <div class="gy-hero-media-bg">
+    <img src="{{media}}/still.webp" alt="" width="1600" height="1000">
+    <video src="{{media}}/loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  </div>
+  <div class="gy-hero-media-in">
+    <h1>오후 네 시의 빛으로 보는 청자</h1>
+    <p>조명을 끄고 창으로 드는 해만 씁니다. 하루 스무 명씩, 시간마다 색이 달라지는 전시입니다.</p>
+    <div class="gy-row"><a href="#visit" class="gy-btn" data-variant="primary" data-size="lg">관람 시간 고르기</a></div>
+  </div>
+  <button type="button" class="gy-hero-media-toggle" aria-pressed="false" onclick="const v=this.closest('section').querySelector('video'),stop=!v.paused;stop?v.pause():v.play();this.setAttribute('aria-pressed',stop)"><gy-icon name="pause"></gy-icon>배경 영상 멈춤</button>
+</section>

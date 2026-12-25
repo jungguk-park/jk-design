@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "시간 기록",
+  "summary": "시간 순서로 일어난 일을 세로 줄로 잇는다. 완료, 진행 중, 예정을 구분한다.",
+  "use": ["배송 추적, 처리 이력, 연혁", "앞으로의 일정까지 함께 보여줄 때"],
+  "avoid": ["사용자가 단계를 밟아 가는 입력 흐름은 단계 표시(steps)를 쓴다"],
+  "tags": ["history", "activity", "log", "steps", "tracking"],
+  "classes": {
+    "gy-timeline": "ol에 붙이는 필수 클래스",
+    "data-state": "li에: done(기본) | current | upcoming",
+    "data-tone": "li에: danger | warning | success",
+    "gy-timeline-dot": "점 대신 아이콘이나 아바타를 넣는 자리(선택)",
+    "data-split": "넓을 때 시각을 왼쪽 칸으로 뺀다"
+  },
+  "a11y": "ol과 time datetime을 쓴다. 진행 중인 항목에는 aria-current=step을 준다."
+}

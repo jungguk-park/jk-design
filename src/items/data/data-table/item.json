@@ -1,0 +1,42 @@
+{
+  "kind": "element",
+  "title": "데이터 표",
+  "summary": "평범한 table을 감싸면 정렬, 검색, 행 선택, 열 숨기기, 폭 조절, 쪽 나누기, CSV 내려받기가 생긴다. 수천 행도 현재 쪽만 그린다.",
+  "use": ["주문, 재고, 회원처럼 찾고 고르고 처리하는 업무 화면", "이미 있는 HTML 표를 그대로 강화할 때"],
+  "avoid": ["읽기만 하는 짧은 표는 table", "셀을 직접 고치는 스프레드시트 용도"],
+  "tags": ["datagrid", "sort", "filter", "pagination", "csv", "export", "select", "resize", "search"],
+  "attrs": {
+    "label": "표 이름(스크린리더와 CSV 파일 이름)",
+    "page-size": "한 쪽의 행 수. 기본 10, 0이면 쪽을 나누지 않고 아래에는 건수만 보인다",
+    "selectable": "행 선택 칸을 넣는다",
+    "resizable": "열 폭 조절. 경계선을 끌거나 포커스 후 좌우 화살표",
+    "sticky-first": "가로로 밀어도 첫 열이 남는다",
+    "columns": "열 보이기 메뉴를 넣는다",
+    "export": "CSV 내려받기 버튼을 넣는다",
+    "th data-type": "number | date | text. 정렬 방식. 없으면 text",
+    "th data-filter": "그 열의 값으로 고르는 상자를 만든다",
+    "th data-no-sort": "정렬하지 않는 열",
+    "td data-value": "정렬, 고르기 상자, CSV에 쓸 원래 값",
+    "tr data-id": "행을 가리키는 값. updateRow와 load의 keep이 이것으로 같은 행을 찾는다",
+    "[data-bulk]": "selectable일 때 선택한 행이 있으면 나타나는 동작 모음(table 앞의 자식 요소)"
+  },
+  "events": {
+    "gy-select": "{rows} 선택이 바뀜. rows는 tr 배열",
+    "gy-sort": "{index, dir} index는 0부터",
+    "gy-view": "{total, page} 검색, 정렬, 쪽 이동 뒤. page는 1부터"
+  },
+  "methods": {
+    "load(rows)": "행을 통째로 바꾸고 1쪽으로 간다. 행은 셀 배열 또는 {id, cells}. 셀은 글자 또는 {value, html}(html은 그대로 넣으므로 사용자 입력은 Gyeol.esc로 감싼다)",
+    "load(rows, {keep: true})": "지금 쪽, 정렬, 검색을 그대로 둔 채 새 자료로 바꾼다. id를 준 행은 선택과 포커스도 남는다. 저장이나 자동 새로고침 뒤에 쓴다",
+    "updateRow(id 또는 tr, cells)": "한 행만 고친다. cells에서 undefined인 칸은 그대로 둔다. 쪽과 선택이 유지되고 정렬, 검색, 고르기 상자에 바로 반영된다. 셀을 직접 고치지 말고 이것을 쓴다",
+    "row(id)": "data-id로 tr 찾기",
+    "reveal(id 또는 tr)": "그 행이 있는 쪽으로 넘기고 화면 안으로 옮겨 잠깐 칠해 보인다. 검색이나 고르기에 가려져 있으면 조건을 지운다. 새로 더한 행을 보여 줄 때: load(rows, {keep: true}) 다음에 reveal(id). tr을 돌려주고, 없으면 null",
+    "go(page)": "쪽 이동. 1부터",
+    "selected": "선택한 tr 배열(읽기)",
+    "clearSelection()": "선택 해제",
+    "removeRows(trs)": "행 삭제",
+    "sort(index, dir)": "dir은 'ascending' | 'descending' | 'none'",
+    "toCSV()": "현재 조건에 맞는 모든 행의 CSV 문자열"
+  },
+  "a11y": "제목 칸 버튼으로 정렬하고 aria-sort로 알린다. 결과 개수는 live 영역으로 읽힌다. 검색은 초성도 된다(예: ㅅㅈ → 성주). 행을 고르면 처리 줄이 검색 자리를 덮고, 한 쪽을 모두 고르면 나머지 쪽까지 고르는 버튼이 나온다. 행의 처리 버튼을 누른 뒤 다시 그려도 포커스가 남는다."
+}

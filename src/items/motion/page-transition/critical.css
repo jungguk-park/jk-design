@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+html[data-motion="off"]::view-transition-group(*), html[data-motion="off"]::view-transition-old(*), html[data-motion="off"]::view-transition-new(*) { animation: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(> body[data-gy-page-transition])::view-transition-old(root), html[data-gy-swap]::view-transition-old(gy-page) { animation: gy-page-out 260ms var(--gy-ease-in) both; }
+  html:has(> body[data-gy-page-transition])::view-transition-new(root), html[data-gy-swap]::view-transition-new(gy-page) { animation: gy-page-in 420ms var(--gy-ease) 120ms both; }
+  html:has(> body[data-gy-page-transition*="slide"])::view-transition-old(root), html[data-gy-swap="slide"]::view-transition-old(gy-page) { animation: gy-page-left 560ms var(--gy-ease-inout) both; }
+  html:has(> body[data-gy-page-transition*="slide"])::view-transition-new(root), html[data-gy-swap="slide"]::view-transition-new(gy-page) { animation: gy-page-right 560ms var(--gy-ease-inout) both; mix-blend-mode: normal; }
+  html:has(> body[data-gy-page-transition*="wipe"])::view-transition-old(root), html[data-gy-swap="wipe"]::view-transition-old(gy-page) { animation: gy-page-sink 760ms var(--gy-ease-inout) both; mix-blend-mode: normal; }
+  html:has(> body[data-gy-page-transition*="wipe"])::view-transition-new(root), html[data-gy-swap="wipe"]::view-transition-new(gy-page) { animation: gy-page-rise 760ms var(--gy-ease-inout) both; mix-blend-mode: normal; }
+  html[data-gy-swap]::view-transition-group(gy-page) { overflow: clip; border-radius: var(--gy-swap-r); animation-duration: 420ms; }
+}
+@keyframes gy-page-out { to { opacity: 0; } }
+@keyframes gy-page-in { from { opacity: 0; translate: 0 14px; } }
+@keyframes gy-page-left { to { translate: -28% 0; filter: brightness(0.7); } }
+@keyframes gy-page-right { from { translate: 100% 0; } }
+@keyframes gy-page-sink { to { translate: 0 -16%; filter: brightness(0.55); } }
+@keyframes gy-page-rise { from { clip-path: inset(100% 0 0 0); translate: 0 9%; } to { clip-path: inset(0); } }

@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "설정 행",
+  "summary": "왼쪽에 이름과 설명, 오른쪽에 스위치나 선택 상자를 놓는 설정 화면의 한 줄.",
+  "use": ["앱 설정, 알림 설정, 관리자 화면", "바로 적용되는 켜고 끄기"],
+  "avoid": ["여러 값을 채워 한 번에 제출하는 폼"],
+  "tags": ["settings", "preferences", "switch", "form", "danger"],
+  "classes": {
+    "gy-settings": "행 묶음(section). 안의 h2, h3은 묶음 제목",
+    "gy-settings-row": "한 줄. 스위치면 label, 버튼이나 select면 div",
+    "gy-settings-text": "이름(strong)과 설명(span)",
+    "gy-settings-switch": "input type=checkbox role=switch에 붙이는 스위치 모양",
+    "data-tone=danger": "묶음에 붙이는 되돌리기 어려운 동작 표시"
+  },
+  "a11y": "행 전체가 label이면 어디를 눌러도 스위치가 바뀐다. div 행의 select나 버튼에는 aria-labelledby로 이름을 잇는다."
+}

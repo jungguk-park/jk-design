@@ -1,0 +1,28 @@
+<!-- @example 배송지 -->
+<form style="max-width:28rem" action="#order">
+  <fieldset class="gy-field" data-required>
+    <legend class="gy-field-label" style="margin-bottom:.4rem">받는 곳</legend>
+    <gy-address-input id="ship">
+      <div class="gy-address-input-code">
+        <input class="gy-input" name="postcode" autocomplete="shipping postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="우편번호" aria-label="우편번호 다섯 자리" required>
+        <button type="button" class="gy-btn" data-find>주소 찾기</button>
+      </div>
+      <input class="gy-input" name="address" autocomplete="shipping address-line1" placeholder="도로명 주소" aria-label="도로명 주소" required>
+      <input class="gy-input" name="detail" autocomplete="shipping address-line2" placeholder="동, 호수" aria-label="상세 주소">
+    </gy-address-input>
+    <p class="gy-field-error">우편번호 다섯 자리와 도로명 주소를 적어 주세요</p>
+  </fieldset>
+</form>
+<script>
+/* 보기용 목록이다. 실제로는 이 자리에서 우편번호 서비스를 붙인다 */
+document.getElementById('ship').addEventListener('gy-find', (e) => {
+  e.preventDefault();
+  const found = [['02880', '서울 성북구 성북로31길 12', '성북동 126-20'], ['02880', '서울 성북구 성북로 102', '성북동 183-1'], ['03998', '서울 마포구 망원로 74', '망원동 414-21']];
+  const list = document.createElement('ul'); list.className = 'gy-address-input-list';
+  for (const [postcode, address, old] of found) {
+    const li = document.createElement('li'); li.innerHTML = `<button type="button"><b>${address}</b><small>${old}</small><span>${postcode}</span></button>`;
+    li.firstChild.onclick = () => e.detail.done({ postcode, address }); list.append(li);
+  }
+  e.detail.slot.append(list);
+});
+</script>

@@ -1,0 +1,20 @@
+{
+  "kind": "fx",
+  "title": "세포 무늬",
+  "summary": "두 물질이 서로 밀고 당기며 얼룩말 줄무늬나 산호 같은 무늬를 스스로 만든다. 포인터가 지나간 자리는 다시 자란다.",
+  "use": ["생명과학, 환경, 연구 기관", "천천히 자라는 무늬가 필요할 때"],
+  "avoid": ["빠르게 돌리지 않는다. 느릴수록 좋다", "한 화면에 하나만 둔다"],
+  "tags": ["background", "organic", "reaction-diffusion", "interactive", "simulation", "pattern"],
+  "params": {
+    "speed": {"type": "number", "default": 0.6, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "pattern": {"type": "enum", "default": "maze", "options": ["maze", "coral", "spots"], "desc": "maze 미로, coral 산호, spots 점"},
+    "size": {"type": "number", "default": 1, "min": 0.5, "max": 2.5, "step": 0.1, "desc": "무늬 하나의 크기"},
+    "relief": {"type": "number", "default": 0.6, "min": 0, "max": 1.5, "step": 0.05, "desc": "도톰한 정도"},
+    "contrast": {"type": "number", "default": 0.55, "min": 0.1, "max": 1, "step": 0.05, "desc": "바탕과의 색 차이"},
+    "drift": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "무늬가 곳에 따라 변하는 정도"},
+    "quiet": {"type": "number", "default": 0.9, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "touch": "손가락이 지나간 자리의 무늬가 다시 자란다.",
+  "a11y": "그래픽 가속(WebGL2)과 실수 텍스처가 없으면 테마 색 그라데이션만 보인다.",
+  "reduced": "다 자란 무늬에서 멈춘다."
+}

@@ -1,0 +1,1 @@
+.gy-expand > :first-child { position: sticky; top: 0; min-height: 100dvh; }

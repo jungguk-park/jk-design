@@ -1,0 +1,25 @@
+.gy-progress-map { --_n: 3.5rem; --_w: 3px; display: grid; max-width: 34rem; margin: 0; padding: 0; list-style: none; }
+.gy-progress-map > li { position: relative; display: grid; grid-template-columns: var(--_n) minmax(0, 1fr); gap: 1.15rem; padding-block-end: 2rem; break-inside: avoid; }
+.gy-progress-map > li:last-child { padding-block-end: 0; }
+.gy-progress-map > li { --_ln: dashed color-mix(in oklab, var(--gy-line-2) 65%, var(--gy-bg)); }
+.gy-progress-map > li[data-state="done"] { --_ln: solid var(--gy-primary-text); }
+.gy-progress-map > li:not(:last-child)::after { content: ""; position: absolute; inset: var(--_n) auto 0 calc(var(--_n) / 2 - var(--_w) / 2); border-inline-start: var(--_w) var(--_ln); }
+.gy-progress-map-node { position: relative; z-index: 1; display: grid; place-items: center; width: var(--_n); height: var(--_n); border: 2px solid var(--gy-line-2); border-radius: 50%; background: var(--gy-surface); color: var(--gy-text-2); font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-bold); font-variant-numeric: tabular-nums; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.gy-progress-map-node > gy-icon { width: 1.4rem; height: 1.4rem; }
+[data-state="done"] > .gy-progress-map-node { border-color: var(--gy-primary); background: var(--gy-primary); color: var(--gy-on-primary); }
+[data-state="now"] > .gy-progress-map-node { border-color: var(--gy-accent); background: var(--gy-accent); color: var(--gy-on-accent); box-shadow: 0 0 0 5px color-mix(in oklab, var(--gy-accent) 24%, transparent); }
+[data-state="locked"] > .gy-progress-map-node { border-style: dashed; background: var(--gy-surface-2); color: var(--gy-text-3); }
+.gy-progress-map-body { align-self: center; padding-block: 0.25rem; }
+.gy-progress-map-body :is(a, strong) { font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-bold); line-height: 1.4; letter-spacing: -0.015em; text-decoration: none; }
+.gy-progress-map-body a::before { content: ""; position: absolute; inset: 0 0 1rem; border-radius: var(--gy-r-md); }
+.gy-progress-map-body a:hover { text-decoration: underline; }
+.gy-progress-map-body a:focus-visible { outline: 0; }
+.gy-progress-map-body a:focus-visible::before { outline: 2px solid var(--gy-focus); outline-offset: 4px; }
+[data-state="locked"] > .gy-progress-map-body strong { color: var(--gy-text-3); }
+.gy-progress-map-body p { font-size: var(--gy-fs-sm); line-height: 1.6; color: var(--gy-text-3); }
+/* winding: nodes sit at 25% and 75%, an elbow runs from each node down to the next */
+.gy-progress-map[data-layout="winding"] { --_n: 4.25rem; }
+.gy-progress-map[data-layout="winding"] > li { grid-template-columns: 50%; justify-items: center; gap: 0.6rem; padding-block-end: 1.5rem; text-align: center; }
+.gy-progress-map[data-layout="winding"] > li:nth-child(even) { justify-content: end; }
+.gy-progress-map[data-layout="winding"] > li:not(:last-child)::after { inset: calc(var(--_n) / 2) calc(25% - var(--_w) / 2) 0 calc(25% + var(--_n) / 2); border: 0 var(--_ln); border-width: var(--_w) var(--_w) 0 0; border-start-end-radius: 2.75rem; }
+.gy-progress-map[data-layout="winding"] > li:nth-child(even):not(:last-child)::after { inset-inline: calc(25% - var(--_w) / 2) calc(25% + var(--_n) / 2); border-width: var(--_w) 0 0 var(--_w); border-radius: 2.75rem 0 0; }

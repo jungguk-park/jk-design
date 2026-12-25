@@ -1,0 +1,37 @@
+<!-- @example 물결처럼 뒤집기 -->
+<figure>
+  <gy-media fx="mosaic-slides" duration="1800" style="aspect-ratio:16/10;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/ridge.webp" alt="안개 낀 산줄기">
+    <img src="{{media}}/bloom.webp" alt="주홍색 꽃 한 송이">
+    <img src="{{media}}/city.webp" alt="불 켜진 아파트의 밤">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+<!-- @example 가운데부터, 줄마다 -->
+<div class="gy-grid" style="--gy-min:18rem">
+<figure>
+  <gy-media fx="mosaic-slides" order="center" tile="48" style="aspect-ratio:1;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/p1.webp" alt="단발머리 여성의 초상">
+    <img src="{{media}}/p2.webp" alt="안경을 쓴 노인의 초상">
+    <img src="{{media}}/p3.webp" alt="곱슬머리 청년의 초상">
+    <img src="{{media}}/p4.webp" alt="비녀를 꽂은 여성의 초상">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+<figure>
+  <gy-media fx="mosaic-slides" order="rows" tile="64" style="aspect-ratio:1;border-radius:var(--gy-r-card)">
+    <img src="{{media}}/still.webp" alt="창가의 청자와 감">
+    <img src="{{media}}/sea.webp" alt="해 뜨는 남쪽 바다와 섬">
+  </gy-media>
+  <div class="gy-row" style="margin-top:var(--gy-sp-3)">
+    <button type="button" class="gy-btn" data-icon aria-label="이전 사진" onclick="this.closest('figure').querySelector('gy-media').prev?.()"><gy-icon name="arrow-left"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="다음 사진" onclick="this.closest('figure').querySelector('gy-media').next?.()"><gy-icon name="arrow-right"></gy-icon></button>
+  </div>
+</figure>
+</div>

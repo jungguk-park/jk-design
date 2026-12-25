@@ -1,0 +1,18 @@
+.gy-badge {
+  --_c: var(--gy-text-2); --_fill: var(--gy-text); --_on: var(--gy-bg); --_soft: color-mix(in oklab, var(--gy-text) 8%, transparent);
+  display: inline-flex; align-items: center; gap: 0.35em; min-height: 1.5rem; padding: 0.1rem 0.55rem; border: 1px solid transparent; border-radius: var(--gy-r-sm);
+  background: var(--_soft); color: var(--_c); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: middle;
+}
+.gy-badge > gy-icon { width: 1.1em; height: 1.1em; }
+.gy-badge[data-tone="primary"] { --_c: var(--gy-primary-text); --_fill: var(--gy-primary); --_on: var(--gy-on-primary); --_soft: var(--gy-primary-soft); }
+.gy-badge[data-tone="accent"] { --_c: var(--gy-accent-text); --_fill: var(--gy-accent); --_on: var(--gy-on-accent); --_soft: var(--gy-accent-soft); }
+.gy-badge[data-tone="success"] { --_c: var(--gy-success-text); --_fill: var(--gy-success); --_on: var(--gy-on-success); --_soft: var(--gy-success-soft); }
+.gy-badge[data-tone="warning"] { --_c: var(--gy-warning-text); --_fill: var(--gy-warning); --_on: var(--gy-on-warning); --_soft: var(--gy-warning-soft); }
+.gy-badge[data-tone="danger"] { --_c: var(--gy-danger-text); --_fill: var(--gy-danger); --_on: var(--gy-on-danger); --_soft: var(--gy-danger-soft); }
+.gy-badge[data-tone="info"] { --_c: var(--gy-info-text); --_fill: var(--gy-info); --_on: var(--gy-on-info); --_soft: var(--gy-info-soft); }
+.gy-badge[data-variant="solid"] { background: var(--_fill); color: var(--_on); }
+.gy-badge[data-variant="outline"] { background: transparent; border-color: color-mix(in oklab, var(--_c) 55%, transparent); }
+.gy-badge[data-variant="text"] { padding-inline: 0; background: transparent; }
+[data-theme="block"] .gy-badge:not([data-variant="text"]) { border: 1.5px solid var(--gy-line); }
+.gy-badge[data-dot]::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; }
+.gy-badge[data-count] { justify-content: center; min-width: 1.35rem; min-height: 1.35rem; padding: 0 0.4rem; border-radius: 99px; font-size: var(--gy-fs-2xs); font-weight: var(--gy-fw-bold); }

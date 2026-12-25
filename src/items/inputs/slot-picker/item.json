@@ -1,0 +1,27 @@
+{
+  "kind": "element",
+  "title": "예약 시간 고르기",
+  "summary": "앞으로 며칠을 줄지은 큰 버튼으로 보이고, 고른 날의 시간을 아래에서 고른다. 마감, 휴무, 이미 지난 시간은 까닭과 함께 막힌다.",
+  "use": ["수거, 방문, 진료, 수업처럼 정해진 날과 시간 중 하나를 고르는 예약", "휴대폰에서 엄지로 고르는 큰 버튼"],
+  "avoid": ["두 주보다 먼 날까지 고르면 date-picker", "아무 시각이나 적으면 time-picker", "요일별 시간표를 보여 주기만 하면 schedule"],
+  "tags": ["form", "booking", "appointment", "reservation", "timeslot", "calendar", "radio"],
+  "attrs": {
+    "fieldset data-date": "하루. YYYY-MM-DD. 안에 legend(날짜)와 label들. 날짜순으로 적는다",
+    "input type=radio": "시간 하나. 모두 같은 name, value는 2026-12-26T10:00. 이 값이 폼으로 간다. 마감은 disabled",
+    "small": "남은 자리처럼 시간 아래에 두는 말. disabled인데 없으면 '마감'이 들어간다",
+    "data-closed": "쉬는 날 fieldset에 준다. 값은 까닭(정기 휴무). 시간 대신 p 하나를 넣는다",
+    "now": "지금 시각을 직접 정한다(2026-12-26T11:20). 서버 시각이나 미리 보기용. 없으면 한국 시각으로 1분마다 지난 시간을 막는다",
+    "name, required": "days로 넣을 때 만들어질 radio의 이름(기본 slot)과 필수 여부. HTML로 직접 적었으면 radio에 준다"
+  },
+  "events": {
+    "gy-change": "시간을 고름. detail.value(2026-12-26T14:00), detail.date, detail.time. 고른 시간이 그사이 지나거나 마감되면 빈 값으로 온다",
+    "gy-day": "보는 날을 바꿈. detail.date"
+  },
+  "methods": {
+    "days = [...]": "서버에서 받은 예약 현황으로 통째로 바꾼다. [{date: '2026-12-26', times: [{time: '10:00', left: 2}, {time: '11:00', full: true}]}, {date: '2026-12-28', closed: '정기 휴무'}]. 고른 시간이 아직 비어 있으면 남는다",
+    "value": "고른 시간을 읽거나 바꾼다. 없으면 빈 글",
+    "show(date)": "그 날의 시간을 보인다"
+  },
+  "a11y": "날과 시간 모두 진짜 radio라 방향키로 옮기고 폼으로 전송된다(날 버튼은 전송되지 않는다). 마감, 휴무, 지남은 글자로도 나온다. 고른 날과 시간은 아래에 글로 나오고 읽힌다. required인데 비었으면 고를 수 있는 날을 열어 준다. JS가 없으면 모든 날의 시간이 차례로 보인다.",
+  "touch": "날 버튼은 84px, 시간 버튼은 56px 높이다. 날이 많으면 옆으로 민다."
+}

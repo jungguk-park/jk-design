@@ -1,0 +1,1 @@
+@layer gy.components{@media(scripting:enabled)and (prefers-reduced-motion:no-preference){html:not([data-motion=off]) [data-gy-reveal]:not(.gy-ready){opacity:0;animation:gy-show 1ms linear 2.5s forwards}}@keyframes gy-show{to{opacity:1}}}

@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "진행 단계",
+  "summary": "순서가 정해진 절차에서 지금 어디인지 보여 준다. 현재 단계만 표시하면 앞 단계는 저절로 완료로 보인다.",
+  "use": ["신청서, 결제, 설치처럼 단계가 셋에서 여섯인 절차", "data-orient=\"vertical\"은 배송 추적처럼 단계마다 설명이 붙을 때"],
+  "avoid": ["순서가 없는 내용은 tabs", "두 단계뿐인 절차"],
+  "tags": ["steps", "stepper", "progress", "wizard", "timeline"],
+  "classes": {
+    "gy-steps": "ol에 붙이는 필수 클래스",
+    "li[aria-current=step]": "현재 단계. 앞의 li는 완료로 보인다",
+    "li[data-state=error]": "문제가 생긴 단계",
+    "li[data-state=done]": "완료를 직접 지정할 때(전부 끝났을 때)",
+    "small": "단계 설명",
+    "data-orient": "horizontal(기본, 좁으면 세로) | vertical"
+  },
+  "a11y": "ol에 aria-label을 쓴다. 완료와 오류는 모양으로도 구분되며, 스크린리더를 위해 gy-sr로 '완료'나 '오류'를 덧붙인다."
+}

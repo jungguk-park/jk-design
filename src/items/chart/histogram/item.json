@@ -1,0 +1,16 @@
+{
+  "kind": "chart",
+  "title": "히스토그램",
+  "summary": "한 수치가 어디에 몰려 있는지 구간별 개수로 보여 준다.",
+  "use": [ "응답 시간, 나이, 점수 같은 분포", "평균만으로는 가려지는 두 봉우리 확인" ],
+  "avoid": [ "항목별 비교는 bar", "표본이 20개 미만이면 beeswarm" ],
+  "tags": [ "histogram", "distribution", "density", "bins" ],
+  "params": {
+    "bins": { "type": "number", "default": 0, "min": 0, "max": 60, "step": 1, "desc": "구간 수. 0이면 자동" },
+    "density": { "type": "bool", "default": false, "desc": "매끄러운 밀도 곡선" },
+    "mark": { "type": "enum", "default": "median", "options": [ "median", "mean", "none" ], "desc": "기준선" },
+    "count": { "type": "string", "default": "개수", "desc": "툴팁의 개수 이름" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "y": "수치 열. 데이터는 [12, 15, ...]처럼 숫자 배열도 된다" },
+  "a11y": "방향키로 구간을 옮겨 다니며 개수와 비중을 읽는다."
+}

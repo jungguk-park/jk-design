@@ -1,0 +1,19 @@
+{
+  "kind": "element",
+  "title": "코드 블록",
+  "summary": "pre와 code를 감싸면 색 구분, 줄 번호, 강조 줄, 변경 비교, 복사 버튼이 붙는다. 외부 라이브러리가 없다.",
+  "use": ["개발 문서, 사용 안내, 변경 내역 설명"],
+  "avoid": ["수천 줄 파일 보기나 편집기 용도", "문장 속 짧은 코드는 code 태그"],
+  "tags": ["syntax", "highlight", "copy", "diff", "docs", "snippet", "developer"],
+  "attrs": {
+    "lang": "js | ts | html | css | json | bash | python. 없으면 색 구분 없음. 읽은 뒤 data-lang으로 옮겨 적는다(사람 말의 lang과 섞이지 않게)",
+    "name": "파일 이름이나 제목",
+    "lines": "줄 번호 표시. lines=12면 12번부터",
+    "highlight": "강조할 줄. 예: 2,4-6",
+    "diff": "줄 맨 앞의 +와 -를 추가와 삭제로 보인다. 복사하면 지운 줄은 빠진다",
+    "wrap": "긴 줄을 접는다"
+  },
+  "events": { "gy-copy": "{text}" },
+  "methods": { "code = '…'": "내용을 바꾼다. 읽으면 원문" },
+  "a11y": "가로로 넘치면 키보드로 스크롤된다. 추가와 삭제 줄은 기호와 숨은 글자로도 구분된다. HTML 안의 꺾쇠는 &lt;로 적는다."
+}

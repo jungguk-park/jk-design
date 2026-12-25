@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko" data-theme="mallow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>한짐 이사, 짐을 실어 보고 받는 견적</title>
+  <meta name="description" content="집 크기와 큰 짐만 고르면 필요한 차와 예상 금액을 바로 보여 드리는 이사 견적 신청.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/mobile.css">
+  <link rel="stylesheet" href="../../dist/packs/asset.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    .app { --scene-h: 12.5rem; position: relative; }
+    /* 짐차 장면: 모바일은 위에 붙고 넓으면 왼쪽 절반 */
+    .scene { position: relative; height: var(--scene-h); overflow: clip; background: var(--gy-fx-bg); }
+    .scene gy-scenes-svg { position: absolute; inset: 0; height: calc(100% - 1.75rem); aspect-ratio: auto; border-radius: 0; opacity: 0.55; }
+    .road { position: absolute; inset: auto 0 0; height: 1.75rem; background: var(--gy-surface-3); border-top: 2px solid var(--gy-line-2); }
+    .truck { position: absolute; left: 50%; bottom: 0.75rem; width: min(86%, 22rem); translate: -50% 0; }
+    .truck svg { width: 100%; overflow: visible; }
+    .load { position: absolute; left: 1.25rem; top: 0.875rem; font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); }
+    .load strong { font-weight: var(--gy-fw-bold); }
+    .copy { position: absolute; z-index: 1; left: 1.5rem; top: 1.25rem; right: 1.5rem; }
+    .copy h1 { margin-top: 0.5rem; font-size: var(--gy-fs-3xl); } .copy .load { display: none; }
+    @media (max-width: 59.99rem) { .app:not([data-view="start"]) .copy { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+    .app[data-view="start"] { --scene-h: 57dvh; }
+    .app[data-view="start"] .load { visibility: hidden; }
+    @media (max-width: 59.99rem) { .app:is([data-view="ask"], [data-view="budget"], [data-view="agree"]) .scene { position: sticky; top: 0; z-index: 3; } }
+    @media (max-width: 59.99rem) and (max-height: 47rem) { .app { --scene-h: 9.5rem; } .app:not([data-view="start"]) .truck { width: 14rem; bottom: 0.5rem; } .app[data-view="budget"] { --scene-h: 0rem; } .app[data-view="start"] { --scene-h: 42dvh; } }
+
+    .flow { position: relative; container-type: inline-size; }
+    gy-step-flow { --gy-step-h: calc(100dvh - var(--scene-h)); }
+    gy-step-flow .gy-step-flow-top { position: relative; }
+    @media (max-width: 59.99rem) { .flow > * { max-width: 36rem; margin-inline: auto; } }
+    .pane { display: flex; flex-direction: column; min-height: calc(100dvh - var(--scene-h)); }
+    .pane > .in { padding: 0.75rem 1.25rem 1.5rem; }
+    /* 소개는 그림 자리를 짐차 장면이 대신한다 */
+    gy-onboarding { --gy-onboarding-h: calc(100dvh - var(--scene-h)); position: static; min-height: 0; }
+    .gy-onboarding-text { padding-top: 2rem; }
+    .two { display: grid; gap: 0.5rem; }
+    .two label { margin-top: 1rem; font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    .two .gy-step-flow-input { margin-top: 0 !important; }
+    .gy-step-flow-step h2 { outline: 0; }
+    .items { grid-template-columns: 1fr 1fr; }
+    .items > :last-child { grid-column: 1 / -1; }
+    .items .gy-step-flow-choice { min-height: 3.5rem; }
+    .sum { display: grid; gap: 0.625rem; margin: 1.5rem 0 0; padding: 1.25rem; border-radius: var(--gy-r-card); background: var(--gy-surface); }
+    .sum div { display: flex; justify-content: space-between; gap: 1rem; } .sum dt { color: var(--gy-text-2); } .sum dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+    .sum .total { padding-top: 0.75rem; border-top: var(--gy-border) solid var(--gy-line); font-weight: var(--gy-fw-bold); } .sum .total dd { font-size: var(--gy-fs-xl); }
+    .fit { margin-top: 0.875rem; color: var(--gy-text-2); font-size: var(--gy-fs-sm); }
+    .sum:empty { display: none; } @media (scripting: none) { #done { display: none; } }
+    .done { padding: 0 1.25rem 3rem; }
+    .done .gy-receipt { max-width: 24rem; margin: 0.5rem auto 0; }
+
+    @media (min-width: 60rem) {
+      .app, .app[data-view] { --scene-h: 0rem; display: grid; grid-template-columns: 55fr 45fr; }
+      .scene { position: sticky; top: 0; height: 100dvh; }
+      .copy { left: 3rem; top: 2.5rem; right: 3rem; }
+      .copy h1 { margin-top: 3.5rem; max-width: 6em; font-size: var(--gy-fs-5xl); }
+      .copy .load { display: block; position: static; margin-top: 1rem; font-size: var(--gy-fs-lg); visibility: visible !important; }
+      .scene > .load { display: none; }
+      .road { height: 5.5rem; } .scene gy-scenes-svg { height: calc(100% - 5.5rem); }
+      .truck { bottom: 3.75rem; width: min(80%, 46rem); }
+      .flow { display: grid; justify-items: center; background: var(--gy-bg); }
+      .flow > * { width: min(100%, 30rem); }
+      .flow > :is(gy-step-flow, .pane) { min-height: min(100dvh, 48rem); align-self: center; }
+      gy-onboarding { justify-content: center; }
+      .gy-onboarding-pages { flex: none; }
+      .gy-onboarding-text > h2 { font-size: var(--gy-fs-3xl); }
+    }
+
+    /* 짐: 위에서 내려와 자리를 잡는다 */
+    .it { opacity: 0; transform: translateY(-7rem) rotate(-4deg); transform-box: fill-box; transform-origin: 50% 100%; transition: transform 620ms var(--gy-spring), opacity 160ms; }
+    .it.on { opacity: 1; transform: none; }
+    .it.on:nth-of-type(2n) { transition-delay: 90ms, 90ms; } .it.on:nth-of-type(3n) { transition-delay: 170ms, 170ms; }
+    .door { transform: scaleX(0); transform-origin: 14px 0; transition: transform 700ms var(--gy-ease); }
+    .door-name { opacity: 0; transition: opacity 300ms 500ms; font: var(--gy-fw-bold) 44px var(--gy-font-display); }
+    .shut .door { transform: none; } .shut .door-name { opacity: 1; }
+    .wheel { transform-box: fill-box; transform-origin: center; }
+    .go .truck { animation: depart 3.4s 0.8s both; }
+    .go .wheel { animation: roll 0.5s 0.8s linear 7; }
+    @keyframes depart { 0% { transform: none; animation-timing-function: ease-in; } 45% { transform: translateX(170%); visibility: visible; animation-timing-function: step-start; } 46% { transform: translateX(-170%); visibility: hidden; } 47% { transform: translateX(-170%); visibility: visible; animation-timing-function: var(--gy-ease); } 100% { transform: none; } }
+    @keyframes roll { to { rotate: 360deg; } }
+    @media (prefers-reduced-motion: reduce) { .it, .door, .door-name { transition: none; } .go .truck, .go .wheel { animation: none; } }
+  </style>
+</head>
+<body>
+<div class="app" id="app" data-view="start">
+  <section class="scene" id="scene" aria-label="짐차 미리 보기">
+    <gy-scenes-svg id="town" scene="city" time="day" seed="27"></gy-scenes-svg>
+    <div class="copy">
+      <p style="font-weight:var(--gy-fw-bold);font-size:var(--gy-fs-xl);letter-spacing:-.03em">한짐 이사</p>
+      <h1>실어 보고 부르는 이사</h1>
+      <p class="load" data-load>아직 빈 차예요</p>
+    </div>
+    <p class="load" data-load aria-live="polite">아직 빈 차예요</p>
+    <div class="road"></div>
+    <div class="truck" aria-hidden="true"><svg viewBox="0 0 480 236" fill="none">
+      <!-- 적재함 안쪽 -->
+      <path d="M12 26h322v168H12z" fill="var(--gy-surface)"/>
+      <path d="M12 60h322M12 94h322M12 128h322M12 162h322" stroke="var(--gy-surface-3)" stroke-width="2"/>
+      <g id="load">
+        <g class="it" data-it="bed"><rect x="18" y="62" width="26" height="126" rx="8" fill="var(--gy-fx-4)"/><path d="M27 72v106M36 72v106" stroke="var(--gy-fx-3)" stroke-width="2"/></g>
+        <g class="it" data-it="fridge"><rect x="48" y="68" width="48" height="120" rx="6" fill="var(--gy-fx-1)"/><path d="M48 112h48" stroke="var(--gy-surface)" stroke-width="3"/><path d="M56 92v12M56 120v22" stroke="var(--gy-fx-2)" stroke-width="4" stroke-linecap="round"/></g>
+        <g class="it" data-it="shelf"><rect x="100" y="78" width="46" height="110" rx="3" fill="var(--gy-fx-3)"/><path d="M106 86h34v26h-34zM106 118h34v28h-34zM106 152h34v28h-34z" fill="var(--gy-surface)" opacity=".55"/><path d="M110 112V94m6 18V90m6 22V96m7 50v-22m6 22v-18m-22 18v-20" stroke="var(--gy-fx-2)" stroke-width="4"/></g>
+        <g class="it" data-it="sofa"><path d="M156 142q0-8 8-8h68q8 0 8 8v24h-84z" fill="var(--gy-fx-2)"/><path d="M150 158q0-7 7-7t7 7v8h68v-8q0-7 7-7t7 7v24h-96z" fill="var(--gy-fx-1)"/><path d="M158 182v6m80-6v6" stroke="var(--gy-text)" stroke-width="4"/></g>
+        <g class="it" data-it="washer"><rect x="250" y="138" width="44" height="50" rx="5" fill="var(--gy-surface-3)" stroke="var(--gy-line-2)" stroke-width="2"/><circle cx="272" cy="166" r="14" fill="var(--gy-fx-1)" stroke="var(--gy-surface)" stroke-width="4"/><path d="M256 145h12" stroke="var(--gy-line-2)" stroke-width="3"/></g>
+        <g class="it" data-it="bike" stroke="var(--gy-accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(-10 -12)"><circle cx="174" cy="82" r="16" stroke="var(--gy-text)"/><circle cx="224" cy="82" r="16" stroke="var(--gy-text)"/><path d="m174 82 13-24h26l11 24M187 58l13 24h-26m26 0 13-24-4-8h8M183 52h9"/></g></g>
+        <g id="boxes"></g>
+        <g class="it" data-it="plant"><path d="M222 118h20l-3 18h-14z" fill="var(--gy-accent)"/><path d="M232 118q-2-16-14-20 2 14 14 20 0-18 10-24 4 16-10 24Z" fill="var(--gy-success)"/></g>
+      </g>
+      <!-- 옆문 -->
+      <path class="door" d="M14 28h318v164H14z" fill="var(--gy-primary)"/><text class="door-name" x="173" y="128" text-anchor="middle" fill="var(--gy-on-primary)">한짐</text>
+      <path d="M12 26h322v168H12z" stroke="var(--gy-text)" stroke-width="5" stroke-linejoin="round"/>
+      <!-- 운전석 -->
+      <path d="M338 194V74h58q8 0 12 7l28 50 24 8q8 3 8 11v44z" fill="var(--gy-primary)" stroke="var(--gy-text)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M356 90h36q4 0 6 4l19 36h-61z" fill="var(--gy-surface)" stroke="var(--gy-text)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M356 148h14" stroke="var(--gy-on-primary)" stroke-width="5" stroke-linecap="round"/><path d="M468 158h-10v14h10" fill="var(--gy-fx-4)" stroke="var(--gy-text)" stroke-width="4"/>
+      <path d="M6 196h468" stroke="var(--gy-text)" stroke-width="9" stroke-linecap="round"/>
+      <g class="wheel"><circle cx="86" cy="204" r="26" fill="var(--gy-text)"/><circle cx="86" cy="204" r="11" fill="var(--gy-surface-3)"/><path d="M86 196v16M78 204h16" stroke="var(--gy-text)" stroke-width="3"/></g>
+      <g class="wheel"><circle cx="400" cy="204" r="26" fill="var(--gy-text)"/><circle cx="400" cy="204" r="11" fill="var(--gy-surface-3)"/><path d="M400 196v16M392 204h16" stroke="var(--gy-text)" stroke-width="3"/></g>
+    </svg></div>
+  </section>
+
+  <main class="flow">
+    <!-- 1 소개 -->
+    <gy-onboarding id="start" data-pane label="한짐 이사 소개" done="짐 실어 보기">
+      <div class="gy-onboarding-pages">
+        <section><div class="gy-onboarding-text"><h2>방문 견적 없이<br>차 크기부터 알려 드려요</h2><p>집 크기와 큰 짐만 고르면 됩니다. 1분쯤 걸려요.</p></div></section>
+        <section><div class="gy-onboarding-text"><h2>고른 짐이<br>적재함에 쌓여요</h2><p>빠뜨린 짐이 있는지 눈으로 보면서 확인하세요.</p></div></section>
+        <section><div class="gy-onboarding-text"><h2>이사 날 부르는 값이<br>달라지지 않아요</h2><p>짐이 그대로라면 견적서에 적힌 금액만 받습니다.</p></div></section>
+      </div>
+    </gy-onboarding>
+
+    <!-- 2 질문 -->
+    <gy-step-flow id="ask" data-pane>
+      <form>
+        <div class="gy-step-flow-step">
+          <h2>어디에서 어디로 가세요?</h2>
+          <p>동 이름까지만 적어도 돼요.</p>
+          <div class="two">
+            <label for="from">지금 사는 곳</label><input class="gy-step-flow-input" id="from" name="from" autocomplete="address-level3" enterkeyhint="next" placeholder="예) 망원동" required data-error="지금 사는 동네를 적어 주세요">
+            <label for="to">이사 갈 곳</label><input class="gy-step-flow-input" id="to" name="to" enterkeyhint="next" placeholder="예) 행신동" required data-error="이사 갈 동네를 적어 주세요">
+          </div>
+        </div>
+        <fieldset class="gy-step-flow-step" data-auto data-error="날짜를 하나 골라 주세요">
+          <legend><span data-echo="to"></span>에는 언제 들어가세요?</legend>
+          <p>손 없는 날은 일찍 차요.</p>
+          <div class="gy-step-flow-choices">
+            <label class="gy-step-flow-choice"><input type="radio" name="day" value="2027-02-25" data-text="2월 25일 목요일" required><span>2월 25일 목요일<small>손 없는 날, 오전 한 자리 남음</small></span></label>
+            <label class="gy-step-flow-choice"><input type="radio" name="day" value="2027-02-26" data-text="2월 26일 금요일"><span>2월 26일 금요일<small>손 없는 날</small></span></label>
+            <label class="gy-step-flow-choice"><input type="radio" name="day" value="2027-02-27" data-text="2월 27일 토요일"><span>2월 27일 토요일<small>주말은 6만 원이 더 들어요</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="gy-step-flow-step" data-auto data-error="집 크기를 골라 주세요">
+          <legend>지금 집은 얼마나 큰가요?</legend>
+          <p>크기에 맞춰 상자를 먼저 실어 볼게요.</p>
+          <div class="gy-step-flow-choices">
+            <label class="gy-step-flow-choice"><input type="radio" name="size" value="3" data-text="원룸" required><span>원룸이나 오피스텔<small>상자 15개쯤</small></span></label>
+            <label class="gy-step-flow-choice"><input type="radio" name="size" value="6" data-text="방 두 개"><span>방 두 개<small>상자 35개쯤</small></span></label>
+            <label class="gy-step-flow-choice"><input type="radio" name="size" value="9" data-text="방 세 개"><span>방 세 개<small>상자 60개쯤</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="gy-step-flow-step" data-next="이만큼 실을게요">
+          <legend>큰 짐을 모두 골라 주세요</legend>
+          <p>버리고 갈 것은 빼 주세요.</p>
+          <div class="gy-step-flow-choices items">
+            <label class="gy-step-flow-choice"><input type="checkbox" name="item" value="bed"><span>침대</span></label>
+            <label class="gy-step-flow-choice"><input type="checkbox" name="item" value="fridge"><span>냉장고</span></label>
+            <label class="gy-step-flow-choice"><input type="checkbox" name="item" value="washer"><span>세탁기</span></label>
+            <label class="gy-step-flow-choice"><input type="checkbox" name="item" value="shelf"><span>책장</span></label>
+            <label class="gy-step-flow-choice"><input type="checkbox" name="item" value="sofa"><span>소파</span></label>
+            <label class="gy-step-flow-choice"><input type="checkbox" name="item" value="bike"><span>자전거</span></label>
+            <label class="gy-step-flow-choice"><input type="checkbox" name="item" value="plant"><span>큰 화분</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="gy-step-flow-step" data-error="짐을 내리는 길을 골라 주세요">
+          <legend>짐을 어떻게 내리나요?</legend>
+          <p>두 집 중 더 힘든 쪽으로 골라 주세요.</p>
+          <div class="gy-step-flow-choices">
+            <label class="gy-step-flow-choice"><input type="radio" name="way" value="lift" data-text="승강기" required><span>승강기로<small>관리실 예약은 직접 해 주세요</small></span></label>
+            <label class="gy-step-flow-choice"><input type="radio" name="way" value="stair" data-text="계단"><span>2층까지 계단으로</span></label>
+            <label class="gy-step-flow-choice"><input type="radio" name="way" value="ladder" data-text="사다리차"><span>3층부터는 사다리차로<small>9만 원이 더 들어요</small></span></label>
+          </div>
+        </fieldset>
+        <div class="gy-step-flow-foot"><button type="submit" class="gy-btn" data-variant="primary">예산 정하기</button></div>
+      </form>
+    </gy-step-flow>
+
+    <!-- 3 예산 -->
+    <section class="pane" id="budget" data-pane aria-label="예산">
+      <header class="gy-app-bar"><div class="gy-app-bar-start"><button type="button" class="gy-app-bar-btn" data-to="ask" aria-label="질문으로 돌아가기"><gy-icon name="chevron-left"></gy-icon></button></div></header>
+      <div class="in">
+        <gy-keypad>
+          <gy-amount-input id="amount" min="100000" min-message="10만 원부터 적어 주세요" max="5000000" max-message="500만 원까지 적을 수 있어요">
+            <label for="won">이사에 얼마까지 쓸 수 있나요?</label>
+            <div class="gy-amount-input-field"><input id="won" name="won" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">원</span></div>
+            <p class="gy-amount-input-hint">예산에 맞춰 줄일 방법도 함께 찾아 드려요</p>
+            <div class="gy-amount-input-quick" role="group" aria-label="빠른 금액"><button type="button" data-add="10000">+1만</button><button type="button" data-add="100000">+10만</button><button type="button" data-add="500000">+50만</button></div>
+          </gy-amount-input>
+        </gy-keypad>
+      </div>
+      <div class="gy-bottom-cta"><button type="button" class="gy-btn" data-variant="primary" id="to-agree">견적 보기</button></div>
+    </section>
+
+    <!-- 4 견적과 동의 -->
+    <section class="pane" id="agree" data-pane aria-label="견적과 동의">
+      <header class="gy-app-bar"><div class="gy-app-bar-start"><button type="button" class="gy-app-bar-btn" data-to="budget" aria-label="예산으로 돌아가기"><gy-icon name="chevron-left"></gy-icon></button></div></header>
+      <div class="in">
+        <h2 tabindex="-1" id="quote-title" style="font-size:1.5rem;line-height:1.4;outline:0">예상 견적</h2>
+        <p class="fit" id="fit"></p>
+        <dl class="sum" id="sum"></dl>
+        <gy-agreement submit="pay" style="margin-top:1.75rem">
+          <fieldset>
+            <legend>예약금을 내기 전에 확인해 주세요</legend>
+            <label class="gy-agreement-all"><input type="checkbox"><span>모두 동의하기<span>선택 항목도 함께 동의해요</span></span></label>
+            <ul>
+              <li><label><input type="checkbox" name="terms" required><small data-required>필수</small><span>이사 화물 표준 약관</span></label><button type="button" class="gy-agreement-view" aria-label="이사 화물 표준 약관 전문 보기" data-doc="terms"></button></li>
+              <li><label><input type="checkbox" name="privacy" required><small data-required>필수</small><span>주소와 연락처를 이사팀에 전달</span></label><button type="button" class="gy-agreement-view" aria-label="개인정보 전달 전문 보기" data-doc="privacy"></button></li>
+              <li><label><input type="checkbox" name="photo"><small>선택</small><span>파손 확인용 사진 보관 30일</span></label></li>
+            </ul>
+          </fieldset>
+        </gy-agreement>
+      </div>
+      <div class="gy-bottom-cta"><button type="button" class="gy-btn" data-variant="primary" id="pay">예약금 3만 원 내고 신청하기</button></div>
+    </section>
+
+    <!-- 5 결과 -->
+    <section class="done" id="done" data-pane aria-label="신청 결과">
+      <div class="gy-result" style="padding-bottom:1.5rem">
+        <div class="gy-result-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" pathLength="1"/><path d="M20 33.500 28.500 42 45 24.500" pathLength="1"/></svg></div>
+        <h2 tabindex="-1" id="done-title">이사를 예약했습니다</h2>
+        <p id="done-sub">전날 저녁 7시에 팀장이 전화드립니다.</p>
+      </div>
+      <article class="gy-receipt" aria-labelledby="rc"><div class="gy-receipt-paper">
+        <header><h3 id="rc">한짐 이사</h3><p id="rc-no">신청 번호 0225-0417</p><span class="gy-receipt-stamp">예약<br>접수</span></header>
+        <dl id="rc-lines"></dl>
+        <p class="gy-receipt-total">낸 예약금 <strong>30,000원</strong></p>
+        <dl><dt>이사 날 낼 금액</dt><dd id="rc-rest"></dd></dl>
+        <footer>사흘 전까지 취소하면 예약금을 모두 돌려드려요. 예시 화면이라 실제로 결제되지 않았습니다.</footer>
+      </div></article>
+      <div class="gy-row" style="justify-content:center;margin-top:1.5rem"><a class="gy-btn" data-variant="primary" id="ics" download="hanjim.ics" href="#done">내 달력에 넣기</a><button type="button" class="gy-btn" id="again">다른 짐으로 다시 받기</button></div>
+    </section>
+  </main>
+</div>
+
+<gy-bottom-sheet>
+  <dialog id="doc" aria-labelledby="doc-t">
+    <header><h2 id="doc-t"></h2></header>
+    <div class="gy-bottom-sheet-body"><p id="doc-b" class="gy-muted"></p></div>
+    <footer><button type="button" class="gy-btn" command="close" commandfor="doc">읽었어요</button></footer>
+  </dialog>
+</gy-bottom-sheet>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), app = $('#app'), scene = $('#scene'), form = $('#ask form'), order = ['start', 'ask', 'budget', 'agree', 'done'];
+  const won = (n) => n.toLocaleString('ko-KR') + '원';
+  /* 부피(㎥)와 요금은 예시 값이다. 실제 요금표로 바꿔 쓴다 */
+  const ROOM = { 3: 2.6, 6: 5, 9: 7.8 }, VOL = { bed: 1.2, fridge: 1.3, washer: 0.6, shelf: 0.8, sofa: 1.6, bike: 0.6, plant: 0.2 };
+  const TRUCKS = [{ name: '1톤 탑차', room: 6.5, fee: 380000 }, { name: '2.5톤 탑차', room: 15, fee: 720000 }];
+  /* 상자 아홉 개의 자리: 집이 클수록 앞에서부터 더 싣는다 */
+  $('#boxes').innerHTML = [[298, 160], [298, 132], [298, 104], [152, 106], [187, 106], [255, 110], [298, 76], [255, 82], [298, 48]].map(([x, y], i) => `<g class="it" data-box="${i}"><rect x="${x}" y="${y}" width="33" height="27" rx="2" fill="var(--gy-fx-${i % 3 === 1 ? 4 : 3})"/><path d="M${x + 13} ${y}h7v9h-7z" fill="var(--gy-surface)" opacity=".7"/></g>`).join('');
+
+  const put = (boxes, items) => {
+    document.querySelectorAll('[data-box]').forEach((b) => b.classList.toggle('on', +b.dataset.box < boxes));
+    document.querySelectorAll('[data-it]').forEach((g) => g.classList.toggle('on', items.includes(g.dataset.it)));
+  };
+  const quote = () => {
+    const d = new FormData(form), size = d.get('size'), items = d.getAll('item'), vol = (ROOM[size] || 0) + items.reduce((a, k) => a + VOL[k], 0), car = TRUCKS.find((t) => vol <= t.room) || TRUCKS[1];
+    const text = (n) => form.querySelector(`[name=${n}]:checked`)?.dataset.text || '';
+    const lines = [[`${car.name}와 두 사람`, car.fee]]; if (d.get('day') === '2027-02-27') lines.push(['주말', 60000]); if (d.get('way') === 'ladder') lines.push(['사다리차', 90000]);
+    return { d, size: +size || 0, items, vol, car, text, lines, total: lines.reduce((a, l) => a + l[1], 0) };
+  };
+  const load = () => {
+    const q = quote(); put(q.size, q.items);
+    const s = q.vol ? `<strong>${q.car.name}</strong>, ${Math.round((q.vol / q.car.room) * 100)}% 찼어요` : '아직 빈 차예요';
+    document.querySelectorAll('[data-load]').forEach((p) => (p.innerHTML = s));
+  };
+
+  const show = (v) => {
+    app.dataset.view = v; order.forEach((k) => ($('#' + k).hidden = k !== v)); scrollTo({ top: 0, behavior: 'instant' });
+    scene.classList.toggle('shut', v === 'done'); if (v === 'start') tour(0); else load();
+  };
+  const go = (v) => { show(v); history.pushState({ v }, '', '#' + v); };
+  addEventListener('popstate', (e) => show(e.state?.v || 'start'));
+
+  /* 소개를 넘기는 동안 차가 비고, 차고, 닫힌다 */
+  const tour = (i) => { put([0, 7, 9][i], [[], ['fridge', 'sofa', 'plant'], Object.keys(VOL)][i]); scene.classList.toggle('shut', i === 2); };
+  $('#start').addEventListener('gy-change', (e) => tour(e.detail.index));
+  $('#start').addEventListener('gy-complete', () => { go('ask'); $('#from').focus({ preventScroll: true }); });
+
+  form.addEventListener('input', load);
+  $('#ask').addEventListener('gy-submit', (e) => { e.preventDefault(); go('budget'); $('#won').focus({ preventScroll: true }); });
+  document.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => go(b.dataset.to)));
+
+  $('#to-agree').addEventListener('click', () => {
+    const box = $('#won'), have = $('#amount').value; if (!have || !box.checkValidity()) { box.focus(); box.reportValidity(); return; }
+    const q = quote(), left = have - q.total;
+    $('#quote-title').textContent = `${q.car.name} 한 대면 충분해요`;
+    $('#fit').textContent = left >= 0 ? `정한 예산에서 ${won(left)}이 남아요.` : `예산보다 ${won(-left)} 많아요. 예약한 뒤 팀장이 줄일 방법을 전화로 알려 드려요.`;
+    $('#sum').innerHTML = q.lines.map(([a, b]) => `<div><dt>${a}</dt><dd>${won(b)}</dd></div>`).join('') + `<div class="total"><dt>예상 금액</dt><dd>${won(q.total)}</dd></div>`;
+    go('agree'); $('#quote-title').focus({ preventScroll: true });
+  });
+
+  const DOCS = { terms: ['이사 화물 표준 약관', '이사 날 사흘 전까지 취소하면 예약금을 모두 돌려드립니다. 이틀 전부터는 예약금만 받고 더 청구하지 않습니다. 짐이 부서지면 이사 날부터 30일 안에 알려 주시고, 고치거나 같은 값으로 물어 드립니다. 이 글은 예시이며 실제 약관으로 바꿔 넣으세요.'], privacy: ['주소와 연락처 전달', '예약하신 날에 오는 이사팀 두 사람에게만 주소와 전화번호를 보여 줍니다. 이사가 끝나고 30일 뒤에 지웁니다. 동의하지 않으면 예약할 수 없습니다. 이 글은 예시이며 실제 고지문으로 바꿔 넣으세요.'] };
+  document.querySelectorAll('[data-doc]').forEach((b) => b.addEventListener('click', () => { [$('#doc-t').textContent, $('#doc-b').textContent] = DOCS[b.dataset.doc]; $('#doc').showModal(); }));
+
+  $('#pay').addEventListener('click', () => {
+    const q = quote(), day = q.d.get('day') || '2027-02-25', from = q.d.get('from'), to = q.d.get('to'), ymd = day.replaceAll('-', '');
+    $('#done-title').textContent = `${q.text('day')}, ${to}에서 만나요`;
+    $('#rc-no').textContent = `신청 번호 ${ymd.slice(4)}-0417`;
+    const dl = $('#rc-lines'); dl.replaceChildren();
+    for (const [a, b] of [['가는 길', `${from}에서 ${to}`], ['차', q.car.name], ['짐', `${q.text('size')}, 큰 짐 ${q.items.length}개`], ...q.lines.slice(1).map(([a, b]) => [a, won(b)]), ['예상 금액', won(q.total)]]) { const t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; dl.append(t, v); }
+    $('#rc-rest').textContent = won(q.total - 30000);
+    $('#ics').href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//hanjim//KO\r\nBEGIN:VEVENT\r\nUID:${ymd}-0417@hanjim.example\r\nDTSTAMP:${ymd}T000000Z\r\nDTSTART;TZID=Asia/Seoul:${ymd}T080000\r\nSUMMARY:이사, ${from}에서 ${to}\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' }));
+    go('done'); $('#done-title').focus({ preventScroll: true });
+    scene.classList.add('go'); document.querySelectorAll('[data-load]').forEach((p) => (p.textContent = '아침 8시에 출발해요'));
+    setTimeout(() => $('#town').setAttribute('time', 'dawn'), 900);
+  });
+  $('#again').addEventListener('click', () => { scene.classList.remove('go'); $('#town').setAttribute('time', 'day'); $('#ask').show(2); go('ask'); });
+
+  show('start');
+})();
+</script>
+</body>
+</html>

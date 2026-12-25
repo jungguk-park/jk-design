@@ -1,0 +1,17 @@
+{
+  "kind": "css",
+  "title": "소식 받기",
+  "summary": "문장 속 빈칸에 이메일을 적는 배치와, 실제 편지 한 통을 미리 보여 주는 배치.",
+  "use": ["정기 소식, 입고 알림, 모집 알림 신청"],
+  "avoid": ["이메일 말고 여러 값을 받아야 하면 contact를 쓴다", "페이지를 열자마자 덮는 창"],
+  "tags": ["newsletter", "subscribe", "email", "form"],
+  "classes": {
+    "gy-newsletter": "바깥 section",
+    "gy-newsletter-form": "form. 글과 입력을 함께 담는다",
+    "gy-newsletter-field": "label. 안에 input과 오류 글 small을 둔다",
+    "gy-newsletter-letter": "letter 배치의 편지 미리보기",
+    "gy-newsletter-note": "보내는 주기와 해지 방법",
+    "data-layout": "sentence(기본) | letter"
+  },
+  "a11y": "입력에는 이름(aria-label 또는 label 글자)이 있고, 형식이 틀리면 테두리와 글자로 함께 알린다. 광고성 메일이면 별도 동의 칸을 넣는다."
+}

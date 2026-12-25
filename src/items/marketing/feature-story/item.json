@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "고정 제목 이야기",
+  "summary": "제목은 제자리에 머물고 옆으로 장면이 차례로 지나간다. 읽은 만큼 선이 차오른다.",
+  "use": ["만드는 과정, 하루 일과처럼 순서가 있는 이야기", "그림 3~6장을 설명과 함께 읽힐 때"],
+  "avoid": ["장면이 두 개뿐이면 feature-rows를 쓴다", "안에서 따로 스크롤되는 상자 속"],
+  "tags": ["features", "sticky", "scrollytelling", "steps", "scroll-driven"],
+  "classes": {
+    "gy-feature-story": "바깥 section",
+    "gy-feature-story-head": "고정되는 제목 영역. 진행 선이 자동으로 붙는다",
+    "gy-feature-story-list": "장면 목록(ol 또는 div). 자식 하나가 장면 하나",
+    "data-layout": "aside(기본, 제목이 왼쪽에 고정) | cards(장면이 카드처럼 겹쳐 쌓임)"
+  },
+  "reduced": "겹침과 진행 선은 스크롤 위치를 그대로 따르며 스스로 움직이지 않는다."
+}

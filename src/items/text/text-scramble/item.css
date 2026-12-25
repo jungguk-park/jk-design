@@ -1,0 +1,2 @@
+.gy-scramble-c { text-align: center; white-space: nowrap; color: color-mix(in oklab, currentColor 42%, transparent); }
+.gy-scramble-c.is-near { color: var(--gy-accent-text); } .gy-scramble-c.is-set { color: inherit; }

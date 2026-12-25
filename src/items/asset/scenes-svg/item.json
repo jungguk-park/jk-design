@@ -1,0 +1,34 @@
+{
+  "kind": "element",
+  "tag": "gy-landscape",
+  "title": "풍경 만들기",
+  "summary": "씨앗 값 하나로 산, 바다, 도시, 들 풍경을 그리는 SVG. 새벽, 낮, 해 질 녘, 밤의 빛이 테마 색에서 나온다.",
+  "use": [
+    "사진이 없는 표지, 프로필 배경, 날씨와 여행 화면",
+    "글마다 다른 대표 그림 (seed에 글 번호나 제목)"
+  ],
+  "avoid": [
+    "실제 장소의 사진을 대신하지 않는다",
+    "한 화면에 열 개 넘게 그리지 않는다"
+  ],
+  "tags": [
+    "landscape",
+    "generative",
+    "svg",
+    "mountain",
+    "sea",
+    "city",
+    "background",
+    "parallax"
+  ],
+  "attrs": {
+    "scene": "mountain(기본) | sea | city | field",
+    "time": "dawn | day(기본) | dusk | night. 바꾸면 빛이 부드럽게 옮겨 간다",
+    "seed": "숫자나 글자. 같은 값이면 늘 같은 풍경",
+    "parallax": "포인터를 따라 겹이 조금씩 움직인다",
+    "label": "그림이 뜻을 전할 때 읽을 이름"
+  },
+  "a11y": "기본은 장식이다. 글자를 올릴 때는 새벽과 낮에는 어두운 글자, 해 질 녘과 밤에는 밝은 글자를 하늘 쪽에 둔다.",
+  "touch": "parallax는 스크롤을 따라 움직인다.",
+  "reduced": "겹이 움직이지 않고 시간은 바로 바뀐다."
+}

@@ -1,0 +1,30 @@
+<!-- @example 붙은 버튼 -->
+<div class="gy-btn-group" role="group" aria-label="배차표 날짜 이동">
+  <button type="button" class="gy-btn" data-icon aria-label="이전 날"><gy-icon name="chevron-left"></gy-icon></button>
+  <button type="button" class="gy-btn">오늘로 가기</button>
+  <button type="button" class="gy-btn" data-icon aria-label="다음 날"><gy-icon name="chevron-right"></gy-icon></button>
+</div>
+<!-- @example 켜고 끄는 버튼 -->
+<div class="gy-btn-group" role="group" aria-label="글자 서식" onclick="const b=event.target.closest('button');b&&b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')">
+  <button type="button" class="gy-btn" data-icon aria-label="굵게" aria-pressed="true"><gy-icon name="bold"></gy-icon></button>
+  <button type="button" class="gy-btn" data-icon aria-label="밑줄" aria-pressed="false"><gy-icon name="underline"></gy-icon></button>
+  <button type="button" class="gy-btn" data-icon aria-label="취소선" aria-pressed="false"><gy-icon name="strikethrough"></gy-icon></button>
+  <button type="button" class="gy-btn" data-icon aria-label="형광펜" aria-pressed="false"><gy-icon name="highlighter"></gy-icon></button>
+</div>
+<!-- @example 채운 버튼과 세로 -->
+<div class="gy-row" style="--gy-gap:var(--gy-sp-8);align-items:flex-start">
+  <div class="gy-btn-group" role="group" aria-label="운송장">
+    <button type="button" class="gy-btn" data-variant="primary"><gy-icon name="printer"></gy-icon>운송장 인쇄</button>
+    <button type="button" class="gy-btn" data-variant="primary">PDF로 저장</button>
+  </div>
+  <div class="gy-btn-group" data-orient="vertical" role="group" aria-label="지도 확대">
+    <button type="button" class="gy-btn" data-icon aria-label="확대"><gy-icon name="plus"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="축소"><gy-icon name="minus"></gy-icon></button>
+    <button type="button" class="gy-btn" data-icon aria-label="내 위치"><gy-icon name="locate"></gy-icon></button>
+  </div>
+</div>
+<!-- @example 폭 채우기 -->
+<div class="gy-btn-group" data-full role="group" aria-label="예약 처리" style="max-width:28rem">
+  <button type="button" class="gy-btn">일정 바꾸기</button>
+  <button type="button" class="gy-btn">안내 문자 보내기</button>
+</div>

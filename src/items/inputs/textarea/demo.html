@@ -1,0 +1,22 @@
+<!-- @example 내용만큼 늘어나는 입력 -->
+<div class="gy-field" style="max-width:32rem">
+  <label class="gy-field-label" for="ta-note">기사님께 전할 말</label>
+  <textarea class="gy-textarea" id="ta-note" name="note" maxlength="300" aria-describedby="ta-note-h">1층 상가 뒤편 하차장에 내려 주세요. 
+냉장 상자 세 개는 문 앞 스티로폼 위에 올려 주시면 됩니다.
+도착 10분 전에 전화 부탁드립니다.</textarea>
+  <p class="gy-field-help" id="ta-note-h">300자까지 적을 수 있습니다.</p>
+</div>
+<!-- @example 도구가 달린 작성 상자 -->
+<div class="gy-textarea-box" style="max-width:32rem">
+  <textarea class="gy-textarea" name="review" placeholder="수업은 어땠나요? 다음 수강생에게 도움이 될 점을 적어 주세요." aria-label="수업 후기" style="--gy-lines:2"></textarea>
+  <div>
+    <button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="사진 붙이기"><gy-icon name="image"></gy-icon></button>
+    <button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="사람 언급"><gy-icon name="at-sign"></gy-icon></button>
+    <button type="submit" class="gy-btn" data-variant="primary" data-size="sm" style="margin-inline-start:auto">후기 올리기</button>
+  </div>
+</div>
+<!-- @example 상태 -->
+<div class="gy-grid" style="max-width:44rem;--gy-gap:var(--gy-sp-4)">
+  <textarea class="gy-textarea" aria-label="오류 예" aria-invalid="true" style="--gy-lines:2">좋아요</textarea>
+  <textarea class="gy-textarea" aria-label="읽기 전용 예" readonly style="--gy-lines:2">담당자 확인이 끝나 고칠 수 없습니다.</textarea>
+</div>

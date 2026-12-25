@@ -1,0 +1,42 @@
+.gy-select {
+  --_h: var(--gy-control-md); --_c: var(--gy-text-2);
+  width: 100%; min-width: 0; min-height: var(--_h); padding: 0 2.4em 0 0.85em; appearance: none; border: var(--gy-border) solid var(--gy-line-2); border-radius: var(--gy-r-control); color: var(--gy-text); font-family: inherit; font-size: var(--gy-fs-sm); line-height: 1.4; text-overflow: ellipsis; cursor: pointer; transition: border-color var(--gy-dur-1);
+  background: linear-gradient(45deg, transparent 50%, var(--_c) 50%) right calc(1em + 4px) center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, var(--_c) 50%) right 1em center / 5px 5px no-repeat, var(--gy-surface);
+}
+.gy-select:hover { border-color: var(--gy-text-2); }
+.gy-select:focus-visible { outline: 2px solid var(--gy-focus); outline-offset: -1px; border-color: transparent; }
+.gy-select[data-size="sm"] { --_h: var(--gy-control-sm); font-size: var(--gy-fs-xs); }
+.gy-select[data-size="lg"] { --_h: var(--gy-control-lg); font-size: var(--gy-fs-md); }
+.gy-select[data-inline] { width: auto; border-color: transparent; background-color: transparent; font-weight: var(--gy-fw-medium); }
+.gy-select[data-inline]:hover { background-color: color-mix(in oklab, var(--gy-text) 7%, transparent); }
+.gy-select:is(:user-invalid, [aria-invalid="true"]) { border-color: var(--gy-danger); box-shadow: inset 0 0 0 1px var(--gy-danger); }
+.gy-select:disabled { background-color: var(--gy-surface-2); border-color: var(--gy-line); color: var(--gy-text-3); --_c: var(--gy-line-2); cursor: not-allowed; }
+.gy-select > option, .gy-select > optgroup { color: var(--gy-text); background-color: var(--gy-overlay); }
+@media (pointer: coarse) { .gy-select { min-height: max(var(--_h), 2.75rem); font-size: max(1rem, var(--gy-fs-sm)); } }
+
+/* browsers with a styleable native picker */
+@supports (appearance: base-select) {
+  .gy-select, .gy-select::picker(select) { appearance: base-select; }
+  .gy-select { display: inline-flex; align-items: center; gap: 0.6em; padding-inline-end: 0.75em; background: var(--gy-surface); }
+  .gy-select[data-inline] { background: transparent; }
+  .gy-select > button { display: contents; }
+  .gy-select selectedcontent { display: flex; align-items: center; gap: 0.5em; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .gy-select selectedcontent small { display: none; }
+  .gy-select::picker-icon { content: ""; flex: none; width: 1.05em; height: 1.05em; margin-inline-start: auto; background: var(--_c); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; transition: rotate var(--gy-dur-2) var(--gy-ease); }
+  .gy-select:open::picker-icon { rotate: 180deg; }
+  .gy-select::picker(select) {
+    min-width: anchor-size(self-inline); max-height: min(22rem, 60vh); margin-block: 0.35rem; padding: 0.3rem; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-control); background: var(--gy-overlay); backdrop-filter: blur(var(--gy-blur, 0)); color: var(--gy-text); box-shadow: var(--gy-shadow-2); scrollbar-width: thin;
+    opacity: 0; translate: 0 -4px; transition: opacity var(--gy-dur-1), translate var(--gy-dur-2) var(--gy-ease), overlay var(--gy-dur-2) allow-discrete, display var(--gy-dur-2) allow-discrete;
+  }
+  .gy-select::picker(select):popover-open { opacity: 1; translate: 0; }
+  @starting-style { .gy-select::picker(select):popover-open { opacity: 0; translate: 0 -4px; } }
+  .gy-select option { display: flex; align-items: center; gap: 0.6em; min-height: calc(var(--gy-control-md) - 0.25rem); padding: 0.35em 0.65em; border-radius: calc(var(--gy-r-control) - 0.25rem); background: none; line-height: 1.4; }
+  .gy-select option:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--gy-text) 8%, transparent); outline: none; }
+  .gy-select option:focus-visible { box-shadow: inset 0 0 0 2px var(--gy-focus); }
+  .gy-select option:checked { color: var(--gy-primary-text); font-weight: var(--gy-fw-medium); }
+  .gy-select option:disabled { color: var(--gy-text-3); opacity: 0.6; }
+  .gy-select option small { color: var(--gy-text-3); font-weight: var(--gy-fw-body); font-size: var(--gy-fs-xs); }
+  .gy-select option::checkmark { content: ""; order: 1; flex: none; width: 1.05em; height: 1.05em; margin-inline-start: auto; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .gy-select optgroup { padding-top: 0.6em; text-indent: 0.3em; background: none; font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); color: var(--gy-text-3); }
+  .gy-select optgroup > option { text-indent: 0; margin-top: 0.15em; font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-body); color: var(--gy-text); }
+}

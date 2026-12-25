@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "페이지 번호",
+  "summary": "여러 쪽으로 나뉜 목록을 오간다. 좁은 자리에서는 이전, '3 / 12', 다음으로 줄어든다.",
+  "use": ["결과 위치를 기억하고 다시 찾아가야 하는 표와 목록"],
+  "avoid": ["끝없이 훑어보는 사진 목록은 더 보기 버튼이 낫다"],
+  "tags": ["pagination", "pager", "list", "table"],
+  "classes": {
+    "gy-pagination": "nav에 붙이는 필수 클래스. 안에 ul을 둔다",
+    "a[rel=prev] / a[rel=next]": "이전과 다음. 갈 곳이 없으면 href를 빼고 aria-disabled=\"true\"",
+    "data-gap": "생략된 쪽을 나타내는 li",
+    "data-total": "현재 쪽 링크에 적는 전체 쪽수. 좁을 때 쓰인다"
+  },
+  "a11y": "nav에 aria-label, 현재 쪽에 aria-current=\"page\"를 쓴다. 이전과 다음은 글자나 aria-label로 이름을 준다."
+}

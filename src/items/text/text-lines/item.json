@@ -1,0 +1,68 @@
+{
+  "kind": "behavior",
+  "title": "줄 단위 등장",
+  "summary": "제목이 줄마다 가려진 틈에서 밀려 올라온다. 끝나면 원래 글로 되돌린다.",
+  "use": [
+    "첫 화면과 구획의 큰 제목"
+  ],
+  "avoid": [
+    "세 줄이 넘는 본문",
+    "한 화면에 두 곳 이상"
+  ],
+  "tags": [
+    "heading",
+    "mask",
+    "line",
+    "reveal",
+    "kinetic"
+  ],
+  "params": {
+    "by": {
+      "type": "enum",
+      "options": [
+        "line",
+        "word",
+        "char"
+      ],
+      "default": "line",
+      "desc": "한 번에 올라오는 단위. char는 짧은 제목에만"
+    },
+    "stagger": {
+      "type": "number",
+      "default": 110,
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "desc": "단위 사이 간격(ms). word와 char에서는 40~60이 알맞다"
+    },
+    "duration": {
+      "type": "number",
+      "default": 1100,
+      "min": 300,
+      "max": 2500,
+      "step": 50,
+      "desc": "한 단위의 시간(ms)"
+    },
+    "delay": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "desc": "시작 지연(ms)"
+    },
+    "turn": {
+      "type": "number",
+      "default": 3,
+      "min": 0,
+      "max": 12,
+      "step": 0.5,
+      "desc": "올라올 때 기울기"
+    }
+  },
+  "reduced": "처음부터 보인다.",
+  "a11y": "원문은 스크린리더에 한 번만 읽힌다.",
+  "attrs": {
+    "내용": "글과 strong, em, br 같은 인라인 태그. 줄바꿈은 원래 글과 같다"
+  }
+}

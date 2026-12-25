@@ -1,0 +1,15 @@
+gy-fab-menu { position: fixed; right: 1.25rem; bottom: calc(var(--gy-fab-bottom, 1.25rem) + var(--gy-safe-b, env(safe-area-inset-bottom, 0px))); z-index: var(--gy-z-float); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 0.75rem; pointer-events: none; }
+gy-fab-menu > * { pointer-events: auto; }
+gy-fab-menu > button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 3.5rem; height: 3.5rem; padding: 0 1rem; border: var(--gy-border) solid transparent; border-radius: var(--gy-r-xl); background: var(--gy-primary); color: var(--gy-on-primary); font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); box-shadow: var(--gy-shadow-2); -webkit-tap-highlight-color: transparent; transition: scale var(--gy-dur-2) var(--gy-spring), border-radius var(--gy-dur-2); }
+[data-theme="block"] gy-fab-menu > button { border-color: var(--gy-line); }
+gy-fab-menu > button:active { scale: 0.94; }
+gy-fab-menu > button > gy-icon { width: 1.5rem; height: 1.5rem; transition: rotate var(--gy-dur-3) var(--gy-spring); }
+gy-fab-menu[open] > button { border-radius: 1.875rem; }
+gy-fab-menu[open] > button > gy-icon:first-child { rotate: 135deg; }
+gy-fab-menu > ul { display: grid; gap: 0.5rem; justify-items: end; list-style: none; padding: 0; }
+gy-fab-menu li :is(a, button) { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0 1.125rem 0 1rem; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-lg); background: var(--gy-overlay); color: var(--gy-text); font-size: var(--gy-fs-md); font-weight: var(--gy-fw-medium); text-decoration: none; white-space: nowrap; box-shadow: var(--gy-shadow-2); -webkit-backdrop-filter: blur(var(--gy-blur, 0)); backdrop-filter: blur(var(--gy-blur, 0)); -webkit-tap-highlight-color: transparent; }
+gy-fab-menu li :is(a, button):hover { background: linear-gradient(color-mix(in oklab, var(--gy-text) 6%, transparent) 0 0), var(--gy-overlay); }
+gy-fab-menu li gy-icon { color: var(--gy-primary-text); }
+gy-fab-menu li { transform-origin: 100% 100%; transition: opacity var(--gy-dur-2), transform var(--gy-dur-3) var(--gy-ease); transition-delay: calc(var(--_k, 0) * 35ms * var(--gy-motion)); }
+gy-fab-menu[ready]:not([open]) > ul { visibility: hidden; transition: visibility var(--gy-dur-2); }
+gy-fab-menu[ready]:not([open]) li { opacity: 0; transform: translateY(1.25rem) scale(0.88); transition-delay: 0ms; }

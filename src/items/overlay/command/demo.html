@@ -1,0 +1,15 @@
+<!-- @example 업무 앱 빠른 실행 -->
+<button type="button" class="gy-btn" commandfor="cmd-studio" command="--open"><gy-icon name="search"></gy-icon> 메뉴와 동작 찾기</button>
+<gy-command id="cmd-studio" recent="studio" placeholder="무엇을 할까요? 초성으로도 찾습니다">
+  <section aria-label="이동">
+    <a href="#calendar" data-keywords="calendar schedule 일정"><gy-icon name="calendar"></gy-icon><span>예약 달력</span><kbd>G C</kbd></a>
+    <a href="#members" data-keywords="member 회원"><gy-icon name="user"></gy-icon><span>수강생 명단</span><kbd>G M</kbd></a>
+    <a href="#kiln" data-keywords="kiln 굽기"><gy-icon name="clock"></gy-icon><span>가마 일정</span></a>
+    <a href="#settings" data-keywords="settings 환경"><gy-icon name="settings"></gy-icon><span>공방 설정</span></a>
+  </section>
+  <section aria-label="동작">
+    <button type="button" data-value="new-class" data-keywords="add class 강좌"><gy-icon name="plus"></gy-icon><span>새 수업 열기</span><kbd>N</kbd></button>
+    <button type="button" data-value="notice" data-keywords="message sms 문자"><gy-icon name="bell"></gy-icon><span>수강생에게 알림 보내기</span></button>
+    <button type="button" data-value="dark" data-keywords="dark mode theme" onclick="Gyeol.theme({ mode: Gyeol.isDark() ? 'light' : 'dark', animate: true })"><gy-icon name="moon"></gy-icon><span>밝기 바꾸기</span></button>
+  </section>
+</gy-command>

@@ -1,0 +1,33 @@
+/* paper: long-form reading. Plain white stock, serif Hangul, blue-black ink, red pencil. */
+@layer gy.themes {
+  [data-theme="paper"] {
+    --gy-primary: light-dark(oklch(0.38 0.1 262), oklch(0.8 0.09 258));
+    --gy-accent: light-dark(oklch(0.54 0.19 25), oklch(0.74 0.15 24));
+    --gy-bg: light-dark(oklch(0.99 0.001 260), oklch(0.185 0.012 262));
+    --gy-surface: light-dark(oklch(1 0 0), oklch(0.215 0.014 262));
+    --gy-surface-2: light-dark(oklch(0.965 0.003 260), oklch(0.25 0.016 262));
+    --gy-surface-3: light-dark(oklch(0.93 0.005 260), oklch(0.3 0.018 262));
+    --gy-overlay: light-dark(oklch(1 0 0), oklch(0.24 0.015 262));
+    --gy-text: light-dark(oklch(0.23 0.03 262), oklch(0.93 0.008 260));
+    --gy-text-2: light-dark(oklch(0.41 0.025 262), oklch(0.78 0.012 260));
+    --gy-text-3: light-dark(oklch(0.515 0.02 262), oklch(0.68 0.014 260));
+    --gy-line: light-dark(oklch(0.89 0.006 260), oklch(0.33 0.017 262));
+    --gy-line-2: light-dark(oklch(0.62 0.014 262), oklch(0.56 0.018 262));
+    /* blue-led data order, validated in both modes */
+    --gy-c1: light-dark(#4b67cf, #6d86e6);
+    --gy-c3: light-dark(#0b8f78, #1f9f88);
+    --gy-fx-bg: light-dark(oklch(0.975 0.003 260), oklch(0.17 0.014 262));
+    --gy-fx-1: light-dark(oklch(0.62 0.1 258), oklch(0.62 0.1 258));
+    --gy-fx-2: light-dark(oklch(0.38 0.09 264), oklch(0.36 0.09 264));
+    --gy-fx-3: light-dark(oklch(0.62 0.18 25), oklch(0.62 0.17 25));
+    --gy-fx-4: light-dark(oklch(0.9 0.02 250), oklch(0.85 0.03 250));
+    --gy-font-display: var(--gy-font-serif);
+    --gy-fw-display: 620;
+    --gy-tracking-display: -0.035em;
+    --gy-lh-body: 1.8;
+    --gy-radius: 0.35;
+    --gy-r-full: 999px;
+    --gy-shadow-1: none;
+    --gy-shadow-2: 0 6px 20px -8px light-dark(oklch(0.23 0.03 262 / 0.18), oklch(0 0 0 / 0.5));
+  }
+}

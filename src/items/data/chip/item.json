@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "칩",
+  "summary": "누르거나 지울 수 있는 작은 조각. 조건 고르기, 적용된 조건, 추천어에 쓴다.",
+  "use": ["여러 개를 함께 켤 수 있는 조건 고르기", "적용된 조건을 하나씩 지울 때"],
+  "avoid": ["상태 표시만 하면 badge", "화면 전환은 탭을 쓴다"],
+  "tags": ["filter", "tag", "toggle", "removable", "checkbox", "radio"],
+  "classes": {
+    "gy-chips": "칩 묶음. data-scroll을 붙이면 한 줄 가로 스크롤",
+    "gy-chip": "label(안에 checkbox나 radio), button, span에 붙인다",
+    "gy-chip-x": "칩 안의 지우기 버튼 (aria-label 필수)",
+    "data-size=sm": "촘촘한 업무 화면용"
+  },
+  "a11y": "고르는 칩은 실제 checkbox나 radio라 키보드와 폼 전송이 그대로 된다. 켜지면 색과 함께 체크 표시가 나타난다. 묶음은 fieldset이나 role=group에 이름을 준다."
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "css",
+  "title": "일괄 처리 막대",
+  "summary": "목록에서 고른 항목이 생기면 아래에 떠오르는 동작 막대. 개수 세기까지 CSS만으로 된다.",
+  "use": ["사진, 파일, 문서 목록에서 여러 개를 골라 처리할 때"],
+  "avoid": ["data-table은 자체 일괄 처리 줄이 있다", "동작이 하나뿐이면 행마다 버튼을 둔다"],
+  "tags": ["selection", "actions", "floating", "batch", "sticky"],
+  "classes": {
+    "gy-bulk-scope": "목록과 막대를 함께 감싼다. 안의 input[data-pick]을 세고, 하나도 없으면 막대를 숨긴다",
+    "gy-bulk-bar": "떠 있는 막대. 반드시 목록 뒤에 놓는다",
+    "gy-bulk-bar-count": "비워 두면 '3개 선택'이 저절로 채워진다",
+    "data-tone=danger": "막대 안 버튼의 위험 표시"
+  },
+  "a11y": "막대에 role=group과 이름을 준다. CSS로 센 숫자를 읽지 않는 스크린리더가 있으므로 JS가 있는 화면에서는 role=status 문구도 함께 갱신한다. 선택 해제 버튼을 꼭 둔다. 처음부터 켜진 항목이 없으면 type=reset만으로 된다."
+}

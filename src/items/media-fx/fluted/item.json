@@ -1,0 +1,17 @@
+{
+  "kind": "media",
+  "title": "골유리",
+  "summary": "세로 골이 진 유리 너머로 보는 듯 사진이 띠마다 접히고 흐려진다. 포인터를 올리면 골이 펴진다.",
+  "use": ["제목 뒤의 배경 사진", "인물이나 공간을 은근하게 보일 때"],
+  "avoid": ["사진 내용이 꼭 전달돼야 하는 곳"],
+  "tags": ["glass", "fluted", "ribbed", "refraction", "hover", "video"],
+  "touch": "골유리 상태로 보인다.",
+  "reduced": "골유리 상태로 정지한다.",
+  "params": {
+    "rib": { "type": "number", "default": 38, "min": 10, "max": 120, "step": 2, "desc": "골의 폭(px)" },
+    "strength": { "type": "number", "default": 0.7, "min": 0, "max": 1.5, "step": 0.05, "desc": "굴절 세기" },
+    "blur": { "type": "number", "default": 0.4, "min": 0, "max": 1, "step": 0.05, "desc": "흐림" },
+    "angle": { "type": "number", "default": 0, "min": -90, "max": 90, "step": 5, "desc": "골의 각도" },
+    "shade": { "type": "number", "default": 0.6, "min": 0, "max": 1, "step": 0.05, "desc": "골의 음영" }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "css",
+  "title": "외곽선 글자",
+  "summary": "속을 비운 글자. 겹선, 어긋난 인쇄, 채워지기까지 네 가지다. 가변 한글 글꼴의 획 겹침이 비치지 않는다.",
+  "use": [
+    "큰 제목의 보조 줄",
+    "포스터식 표제"
+  ],
+  "avoid": [
+    "28px보다 작은 글자",
+    "사진 위(속이 바탕색으로 칠해진다)"
+  ],
+  "tags": [
+    "stroke",
+    "outline",
+    "heading",
+    "poster",
+    "hover"
+  ],
+  "classes": {
+    "gy-text-outline": "필수",
+    "data-variant": "line(기본) | echo 겹선 | print 어긋난 인쇄 | fill 포인터를 올리면 왼쪽부터 채워짐",
+    "data-text": "print와 fill에서 필수. 안쪽 글과 같은 글을 넣는다",
+    "--gy-print": "print에서 어긋난 판의 색, 기본 accent",
+    "--gy-stroke": "선 두께, 기본 0.022em",
+    "--gy-knock": "속 색. 바탕이 --gy-bg가 아니면 그 색을 준다"
+  },
+  "touch": "fill은 누르는 동안 채워진다.",
+  "reduced": "fill이 바로 채워진다."
+}

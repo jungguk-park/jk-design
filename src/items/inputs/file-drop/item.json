@@ -1,0 +1,24 @@
+{
+  "kind": "element",
+  "title": "파일 올리기",
+  "summary": "끌어다 놓거나 눌러서 파일을 고르고, 미리보기와 올리는 과정을 목록으로 보여준다.",
+  "use": ["사진, 서류 첨부"],
+  "avoid": ["프로필 사진 하나만 바꾸는 작은 자리", "형식과 크기 제한을 고른 뒤에야 알리지 않는다. small에 미리 적는다"],
+  "tags": ["form", "upload", "drag-drop", "preview", "progress"],
+  "attrs": {
+    "max-size": "파일 하나의 한계. 예: 10MB",
+    "max": "multiple일 때 개수 한계",
+    "input accept, multiple": "네이티브 속성 그대로"
+  },
+  "classes": { "gy-file-drop-zone": "label. 안에 gy-icon, strong, small, span(버튼 모양), input을 둔다" },
+  "events": { "gy-change": "목록이 바뀜. detail.files, detail.rejected([{file, why}])" },
+  "methods": {
+    "files": "지금 목록의 File 배열",
+    "progress(file, 0~1)": "올리는 중 표시",
+    "done(file)": "끝남 표시",
+    "fail(file, 이유)": "실패 표시",
+    "clear()": "모두 비우기"
+  },
+  "a11y": "실제 file input이라 Tab과 Space로 연다. 거절된 파일은 role=alert로 이유를 읽어 준다. 붙여넣기도 받는다.",
+  "touch": "누르면 사진 보관함과 카메라가 열린다."
+}

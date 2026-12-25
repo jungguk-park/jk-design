@@ -1,0 +1,28 @@
+<!-- @example 문서 동작 -->
+<gy-menu>
+  <button type="button" class="gy-btn" popovertarget="menu-doc">문서 <gy-icon name="chevron-down"></gy-icon></button>
+  <div popover id="menu-doc" aria-label="문서 동작">
+    <button type="button" data-value="copy"><gy-icon name="copy"></gy-icon><span>사본 만들기</span><kbd>Ctrl D</kbd></button>
+    <button type="button" data-value="share"><gy-icon name="external-link"></gy-icon><span>링크 공유</span></button>
+    <button type="button" data-value="schedule"><gy-icon name="clock"></gy-icon><span>예약 발행</span></button>
+    <button type="button" disabled><gy-icon name="upload"></gy-icon><span>새 버전 올리기</span></button>
+    <hr>
+    <button type="button" data-value="delete" data-tone="danger"><gy-icon name="trash-2"></gy-icon><span>휴지통으로 이동</span></button>
+  </div>
+</gy-menu>
+<!-- @example 보기 설정: 체크와 하나 고르기 -->
+<gy-menu>
+  <button type="button" class="gy-btn" popovertarget="menu-view"><gy-icon name="settings"></gy-icon> 보기</button>
+  <div popover id="menu-view" aria-label="보기 설정">
+    <small>표시할 열</small>
+    <button type="button" role="menuitemcheckbox" aria-checked="true" data-value="driver"><span>기사 이름</span></button>
+    <button type="button" role="menuitemcheckbox" aria-checked="true" data-value="eta"><span>도착 예정</span></button>
+    <button type="button" role="menuitemcheckbox" aria-checked="false" data-value="weight"><span>적재 무게</span></button>
+    <hr>
+    <div role="group" aria-label="정렬">
+      <small>정렬</small>
+      <button type="button" role="menuitemradio" aria-checked="true" data-value="time"><span>출발 시각</span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-value="region"><span>배송 지역</span></button>
+    </div>
+  </div>
+</gy-menu>

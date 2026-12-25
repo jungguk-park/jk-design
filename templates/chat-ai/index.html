@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko" data-theme="gyeol">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>물마루, 통영 앞바다 작업 도우미</title>
+  <meta name="description" content="물때, 수온, 작업 일정을 묻고 답을 받는 통영 연안 어민용 AI 대화 화면.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    .shell { display: flex; height: 100dvh; }
+    @container (max-width: 43.99rem) { gy-sidebar:not([data-mobile]) { display: none; } } /* 서랍으로 바뀌기 전 잠깐 보이는 것을 막는다 */
+    @media (scripting: none) { .shell { height: auto; flex-wrap: wrap; } gy-sidebar:not([data-mobile]) { display: flex; height: auto; } .shell > .room { flex: 1 1 24rem; overflow: visible; } .find, .top > button, .from button, .sea { display: none; } }
+    .room { flex: 1; min-width: 0; min-height: 0; position: relative; display: flex; flex-direction: column; isolation: isolate; overflow: clip; }
+    .room > gy-chat { flex: 1; }
+    .top { display: flex; align-items: center; gap: 0.5rem; min-height: 3.5rem; padding: 0.25rem 1rem 0.25rem 0.5rem; }
+    .top h1 { flex: 1; min-width: 0; font-size: var(--gy-fs-md); font-weight: var(--gy-fw-bold); letter-spacing: -0.01em; }
+    .find { color: var(--gy-text-2); }
+    @container (max-width: 44rem) { .find span, .find kbd { display: none; } }
+
+    /* 대화: 틀을 걷어 내고 읽기 좋은 폭으로 모은다 */
+    .room gy-chat { border: 0; border-radius: 0; background: none; backdrop-filter: none; --side: max(1rem, 50% - 22rem); }
+    .room gy-chat > ol { padding: 1rem var(--side) 1.5rem; gap: 1.75rem; }
+    .room .gy-chat-tips { padding-inline: var(--side); } .room .gy-chat-tips > button { background: var(--gy-bg); }
+    .room .gy-chat-form { margin: 0 var(--side) 0.375rem; border-radius: var(--gy-r-xl); padding: 0.4rem; }
+    .fine { width: fit-content; margin: 0 auto calc(0.5rem + env(safe-area-inset-bottom, 0px)); padding: 0 0.75rem; border-radius: var(--gy-r-sm); background: var(--gy-bg); text-align: center; font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+    .room.is-over::after { content: "여기에 놓으면 붙습니다"; position: absolute; inset: 0.75rem; z-index: 5; display: grid; place-items: center; border: 2px dashed var(--gy-primary); border-radius: var(--gy-r-card); background: color-mix(in oklab, var(--gy-bg) 88%, transparent); font-weight: var(--gy-fw-bold); }
+
+    /* 답변 본문 */
+    .room .gy-chat-body > .lead { font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-bold); line-height: 1.5; letter-spacing: -0.015em; }
+    .room .gy-chat-body > * + * { margin-top: 1rem; }
+    .room .gy-chat-body li + li { margin-top: 0.375rem; }
+    .room .gy-chat-body > gy-chart { padding: 1rem 0.25rem 0.5rem; border-block: var(--gy-border) solid var(--gy-line); }
+    .room .gy-chat-body > blockquote { margin-inline: 0; padding: 1rem 1.25rem; border-radius: var(--gy-r-card); background: var(--gy-surface-2); white-space: pre-line; }
+    .from { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: var(--gy-fs-xs); color: var(--gy-text-2); }
+    .from button { margin-inline-start: -0.5rem; }
+    .hello { text-align: start !important; max-width: none !important; width: 100%; align-self: stretch !important; color: var(--gy-text) !important; margin-block: auto !important; }
+    .hello h2 { font-size: var(--gy-fs-4xl); } .hello p { margin-top: 0.75rem; font-size: var(--gy-fs-md); color: var(--gy-text-2); max-width: 28em; }
+
+    /* 수면: 답을 쓰는 동안 차오르고, 끝나면 빠진다 */
+    .sea { position: absolute; z-index: -1; inset: auto 0 0; height: 17rem; translate: 0 9.5rem; opacity: 0.55; transition: translate 2.6s var(--gy-ease-inout), opacity 1.2s; mask: linear-gradient(transparent, oklch(0 0 0) 45%); pointer-events: none; }
+    .sea gy-fx { height: 100%; }
+    .room.is-busy .sea { translate: 0 3rem; opacity: 0.8; transition-duration: 1.6s, 0.6s; }
+    @media (prefers-reduced-motion: reduce) { .sea { transition: none; } }
+    gy-sidebar section a > span { overflow: hidden; text-overflow: ellipsis; }
+    gy-sidebar header svg { width: 1.75rem; color: var(--gy-primary-text); }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <gy-sidebar id="side" remember="mulmaru">
+    <header><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 13c5-9 9-9 13 0s8 9 13 0M3 22c5-6 9-6 13 0s8 6 13 0"/></svg><span>물마루</span></header>
+    <nav aria-label="지난 대화">
+      <section><a href="#new" id="new"><gy-icon name="square-pen"></gy-icon><span>새 대화 시작하기</span></a></section>
+      <section id="today">
+        <h3>오늘</h3>
+        <a href="#work" aria-current="page"><gy-icon name="waves"></gy-icon><span>내일 굴 작업 시간</span></a>
+        <a href="#text"><gy-icon name="message-square-text"></gy-icon><span>작업반에 보낼 문자</span></a>
+      </section>
+      <section>
+        <h3>지난주</h3>
+        <a href="#papers"><gy-icon name="file-text"></gy-icon><span>가리비 출하 서류</span></a>
+        <a href="#roller"><gy-icon name="wrench"></gy-icon><span>양승기 롤러 소음</span></a>
+      </section>
+    </nav>
+    <footer><a href="tel:122"><gy-icon name="life-buoy"></gy-icon><span>해양 사고 신고 122</span></a></footer>
+  </gy-sidebar>
+
+  <main class="room" id="room">
+    <header class="top">
+      <button type="button" class="gy-btn" data-variant="ghost" data-icon aria-label="대화 목록 접기, 펴기" commandfor="side" command="--toggle"><gy-icon name="panel-left"></gy-icon></button>
+      <h1 class="gy-truncate" id="title">내일 굴 작업 시간</h1>
+      <button type="button" class="gy-btn find" data-variant="ghost" commandfor="cmd" command="--open" aria-label="대화와 동작 찾기"><gy-icon name="search"></gy-icon><span>찾기</span><kbd class="gy-kbd">Ctrl K</kbd></button>
+    </header>
+
+    <gy-chat id="c-work" data-title="내일 굴 작업 시간" label="내일 굴 작업 시간 대화" variant="flat" attach=".csv,.txt,.pdf,image/*" placeholder="물때나 작업을 물어보세요">
+      <ol>
+        <li data-from="system">1월 22일 금요일</li>
+        <li data-from="me">물때표 파일에서 물이 60cm 아래로 빠지는 시간만 뽑고 싶은데, 매번 눈으로 찾기가 번거로워요.</li>
+        <li data-from="them">
+          <p class="lead">파일을 읽어 작업할 수 있는 시간대만 적어 주는 짧은 프로그램입니다.</p>
+          <gy-code-block lang="python" name="작업시간.py" highlight="3">
+<pre><code>import csv
+
+LIMIT = 60  # cm. 이보다 낮으면 걸어 들어갈 수 있다
+
+def windows(path, limit=LIMIT):
+    start = None
+    with open(path, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            low = int(row["높이"]) &lt; limit
+            if low and start is None:
+                start = row["시각"]
+            if not low and start is not None:
+                yield start, row["시각"]
+                start = None
+
+for a, b in windows("물때_통영_1월.csv"):
+    print(a, "부터", b, "까지")</code></pre>
+          </gy-code-block>
+          <p>파일에 ‘시각’과 ‘높이’ 칸이 있어야 합니다. 칸 이름이 다르면 두 군데만 바꿔 주세요.</p>
+        </li>
+        <li data-from="me">고마워요. 그럼 내일은 몇 시에 나가면 될까요? 수온도 같이 봐 주세요.<ul class="gy-chat-files" aria-label="붙인 파일"><li><gy-icon name="file-spreadsheet"></gy-icon><span>수온기록_1월.csv</span></li></ul></li>
+        <li data-from="them">
+          <p class="lead">오후 1시 40분에 들어가서 4시&nbsp;40분에는 나오세요.</p>
+          <gy-chart type="line" area curve="smooth" height="240" label="1월 23일 통영, 세 시간 동안 물이 60cm 아래로 빠진다" unit="cm" limit="작업 한계: 60" annotate="15시: 가장 낮은 물 26cm" data='[{"시각":"6시","물 높이":146},{"시각":"7시","물 높이":201},{"시각":"8시","물 높이":241},{"시각":"9시","물 높이":255},{"시각":"10시","물 높이":241},{"시각":"11시","물 높이":201},{"시각":"12시","물 높이":146},{"시각":"13시","물 높이":90},{"시각":"14시","물 높이":46},{"시각":"15시","물 높이":26},{"시각":"16시","물 높이":34},{"시각":"17시","물 높이":69},{"시각":"18시","물 높이":122},{"시각":"19시","물 높이":179},{"시각":"20시","물 높이":227}]'></gy-chart>
+          <ul>
+            <li>보름 바로 뒤라 물이 많이 빠지는 대신 4시부터 빠르게 차오릅니다.</li>
+            <li>올려 주신 기록에서 이번 주 수온은 평균 8.3도, 지난주보다 1.2도 낮습니다. 장갑은 두 겹이 낫겠습니다.</li>
+          </ul>
+          <div class="from"><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-copy><gy-icon name="copy"></gy-icon>답 복사하기</button><span>예시 답변. 물때_통영_1월.csv, 수온기록_1월.csv를 봤습니다</span></div>
+        </li>
+      </ol>
+    </gy-chat>
+
+    <gy-chat id="c-text" data-title="작업반에 보낼 문자" label="작업반 문자 대화" variant="flat" attach=".csv,.txt,.pdf,image/*" placeholder="고칠 곳을 말해 주세요">
+      <ol>
+        <li data-from="system">1월 22일 금요일</li>
+        <li data-from="me">설 앞두고 토요일마다 나와 달라는 문자를 부드럽게 써 주세요. 네 분이 받습니다.</li>
+        <li data-from="them">
+          <p class="lead">부탁하는 까닭과 끝나는 날을 앞에 적었습니다.</p>
+          <blockquote>안녕하세요, 동호수산 박말순입니다.
+설 물량 때문에 1월 30일까지 토요일 오후에도 굴을 까야 할 것 같습니다. 오후 1시부터 5시, 일당은 평일보다 2만 원 더 드립니다.
+어려우신 분은 편하게 말씀 주세요. 다른 날로 맞추겠습니다.</blockquote>
+          <div class="from"><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-copy><gy-icon name="copy"></gy-icon>답 복사하기</button><span>예시 답변</span></div>
+        </li>
+      </ol>
+    </gy-chat>
+
+    <gy-chat id="c-papers" data-title="가리비 출하 서류" label="가리비 출하 서류 대화" variant="flat" attach=".csv,.txt,.pdf,image/*" placeholder="서류나 절차를 물어보세요">
+      <ol>
+        <li data-from="system">1월 14일 목요일</li>
+        <li data-from="me">가리비를 서울 식당에 처음 직접 보내는데 상자에 뭘 적어야 하나요?</li>
+        <li data-from="them">
+          <p class="lead">상자 겉면에 네 가지가 보이면 됩니다.</p>
+          <ul><li>품목과 원산지: 가리비, 국산(경남 통영)</li><li>생산자 이름과 전화번호</li><li>무게와 잡은 날</li><li>보관 방법: 0도에서 5도 사이</li></ul>
+          <p>식당에서 거래 명세서를 따로 달라고 하는 경우가 많으니 한 장 같이 넣으세요. 바뀐 규정이 있는지는 수협 유통 창구에서 한 번 더 확인하시는 편이 안전합니다.</p>
+          <div class="from"><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-copy><gy-icon name="copy"></gy-icon>답 복사하기</button><span>예시 답변</span></div>
+        </li>
+      </ol>
+    </gy-chat>
+
+    <gy-chat id="c-roller" data-title="양승기 롤러 소음" label="양승기 롤러 소음 대화" variant="flat" attach=".csv,.txt,.pdf,image/*" placeholder="증상을 적어 주세요">
+      <ol>
+        <li data-from="system">1월 12일 화요일</li>
+        <li data-from="me">양승기 롤러가 돌 때마다 끽끽거립니다. 줄이 걸리면 더 심해요.</li>
+        <li data-from="them">
+          <p class="lead">줄이 걸릴 때 심해지면 축 베어링부터 보세요.</p>
+          <p>전원을 내리고 롤러를 손으로 돌려 봅니다. 모래 씹는 느낌이 나면 베어링에 바닷물이 들어간 것입니다. 부드럽게 돌아가면 옆판과 롤러 사이에 낀 줄 부스러기를 걷어 내고 구리스를 넣어 보세요.</p>
+          <div class="from"><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-copy><gy-icon name="copy"></gy-icon>답 복사하기</button><span>예시 답변</span></div>
+        </li>
+      </ol>
+    </gy-chat>
+
+    <p class="fine">예시 화면입니다. 나가기 전에 공식 물때표를 꼭 확인하세요.</p>
+    <div class="sea" aria-hidden="true"><gy-fx id="sea" name="lines-wave" transparent lines="30" height="0.22" focus="0.1" rough="0.35" weight="1" speed="0.25"></gy-fx></div>
+  </main>
+</div>
+
+<template id="blank"><gy-chat data-title="새 대화" label="새 대화" variant="flat" attach=".csv,.txt,.pdf,image/*" placeholder="물때나 작업을 물어보세요"><ol><li data-from="system" class="hello"><h2>오늘 물에 나가시나요?</h2><p>물때표나 작업 일지를 붙이고 물어보세요. 아래 질문을 눌러 시작해도 됩니다.</p></li></ol></gy-chat></template>
+
+<gy-command id="cmd" placeholder="대화나 동작, 초성으로 찾기" label="대화와 동작 찾기">
+  <section aria-label="동작">
+    <button type="button" data-do="new" data-keywords="new chat 시작"><gy-icon name="square-pen"></gy-icon><span>새 대화 시작하기</span></button>
+    <button type="button" data-do="file" data-keywords="attach file 첨부"><gy-icon name="paperclip"></gy-icon><span>파일 붙이기</span></button>
+    <button type="button" data-do="mode" data-keywords="dark light theme 다크"><gy-icon name="moon"></gy-icon><span>밝기 바꾸기</span></button>
+  </section>
+  <section aria-label="대화">
+    <a href="#work" data-keywords="굴 물때 tide"><gy-icon name="waves"></gy-icon><span>내일 굴 작업 시간</span></a>
+    <a href="#text" data-keywords="메시지 sms"><gy-icon name="message-square-text"></gy-icon><span>작업반에 보낼 문자</span></a>
+    <a href="#papers" data-keywords="원산지 라벨"><gy-icon name="file-text"></gy-icon><span>가리비 출하 서류</span></a>
+    <a href="#roller" data-keywords="고장 수리 기계"><gy-icon name="wrench"></gy-icon><span>양승기 롤러 소음</span></a>
+  </section>
+</gy-command>
+<gy-toast position="top"></gy-toast>
+
+<script>
+(() => {
+  const $ = (s, p = document) => p.querySelector(s), room = $('#room'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let now, made = 0;
+
+  /* 준비된 답. 실제로 쓸 때는 reply() 안에서 서버의 응답 조각을 받아 msg.html()로 넘긴다.
+     글자는 문단으로 흐르고 { html }은 한 번에 놓인다 */
+  const ANSWERS = [
+    [/바람|풍랑|날씨/, ['세 시까지는 괜찮고, 그 뒤로 북서풍이 조금 세집니다.', '오후 1시에 초속 4m, 3시에 6m, 5시에 9m로 봅니다. 배를 매어 둔 쪽이 북쪽이면 4시 전에 줄을 한 번 더 살펴 주세요.'], ['모레도 같은 시간인가요?', '작업반에 보낼 문자로 써 주세요']],
+    [/문자|작업반|보낼/, ['그대로 복사해 보내셔도 됩니다.', { html: '<blockquote>내일(23일 토) 굴 작업은 오후 1시 40분에 시작합니다.\n1시 20분까지 선착장으로 와 주세요. 물이 일찍 차서 4시 40분에는 모두 나옵니다.\n수온이 낮으니 장갑을 두 겹 챙겨 주세요.</blockquote>' }], ['조금 더 짧게 줄여 주세요', '바람은 괜찮을까요?']],
+    [/짧게|줄여/, ['두 줄로 줄였습니다.', { html: '<blockquote>내일 굴 작업 오후 1시 40분 시작, 4시 40분 끝.\n1시 20분까지 선착장으로, 장갑은 두 겹.</blockquote>' }], ['바람은 괜찮을까요?']],
+    [/모레|일요일|24일/, ['모레는 50분쯤 늦어집니다. 오후 2시 30분부터 5시 30분까지예요.', '가장 낮은 물은 4시 무렵 29cm입니다. 해가 5시 50분쯤 지니 마지막 30분은 어둑합니다. 머리에 쓰는 등을 챙기세요.'], ['바람은 괜찮을까요?', '작업반에 보낼 문자로 써 주세요']],
+    [/몇 시|물때|언제|내일/, ['내일은 오후 1시 40분부터 4시 40분까지 들어갈 수 있습니다.', '가장 낮은 물은 3시 10분쯤 25cm이고, 4시가 넘으면 물이 빠르게 찹니다. 나오는 시간을 먼저 정해 두고 들어가세요.'], ['바람은 괜찮을까요?', '모레도 같은 시간인가요?']],
+  ];
+  const OTHER = ['이 화면에는 준비된 예시 답만 들어 있습니다.', '실제 서비스에서는 이 자리에 모델의 답이 흐릅니다. 아래 추천 질문을 누르면 흐르는 답을 볼 수 있어요.'];
+  const STARTERS = ['내일은 몇 시에 나가면 될까요?', '바람은 괜찮을까요?', '작업반에 보낼 문자로 써 주세요'];
+
+  const tide = (on) => { room.classList.toggle('is-busy', on); $('#sea').setAttribute('speed', on ? 1.6 : 0.25); };
+  const foot = (note) => `<div class="from"><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-copy><gy-icon name="copy"></gy-icon>답 복사하기</button><span>${note}</span></div>`;
+
+  const reply = async (chat, text, files) => {
+    const [, parts, next] = ANSWERS.find(([re]) => re.test(text)) || [0, OTHER, STARTERS], wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    chat.busy = true; chat.halt = false; tide(true); chat.typing(true); await wait(900);
+    const msg = chat.stream(); let done = '';
+    if (files.length) done = `<p>${Gyeol.esc(files.map((f) => f.name).join(', '))} 파일을 받았습니다. 예시 화면이라 내용은 읽지 않았어요.</p>`;
+    for (const [k, p] of parts.entries()) {
+      if (chat.halt) break;
+      if (p.html) { done += p.html; msg.html(done); await wait(calm ? 0 : 350); continue; }
+      const step = calm ? p.length : 2; let i = 0, para = '';
+      while (i < p.length && !chat.halt) { i += step; para = `<p${k ? '' : ' class="lead"'}>${Gyeol.esc(p.slice(0, i))}</p>`; msg.html(done + para); await wait(26); }
+      done += para;
+    }
+    msg.html(done + foot(chat.halt ? '쓰다가 멈춘 예시 답변' : '예시 답변')); msg.done(); chat.suggest(next || STARTERS);
+    chat.busy = false; tide([...document.querySelectorAll('.room > gy-chat')].some((c) => c.busy));
+  };
+
+  const wire = async (chat) => {
+    chat.addEventListener('gy-stop', () => { chat.halt = true; });
+    chat.addEventListener('gy-send', (e) => {
+      if (chat.busy) return e.preventDefault(); // 답하는 중이면 보내지 않고 입력을 남겨 둔다
+      const { text, files } = e.detail;
+      if (chat.dataset.title === '새 대화') { chat.dataset.title = (text || files[0].name).slice(0, 24); $('#title').textContent = chat.dataset.title; const a = document.createElement('a'); a.href = '#' + chat.id.slice(2); a.innerHTML = '<gy-icon name="message-circle"></gy-icon><span></span>'; a.lastChild.textContent = chat.dataset.title; $('#today h3').after(a); mark(); }
+      reply(chat, text, files);
+    });
+    await customElements.whenDefined('gy-chat');
+    chat.suggest(chat.id === 'c-work' ? ['바람은 괜찮을까요?', '작업반에 보낼 문자로 써 주세요', '모레도 같은 시간인가요?'] : chat.id === 'c-text' ? ['조금 더 짧게 줄여 주세요'] : chat.dataset.title === '새 대화' ? STARTERS : []);
+  };
+
+  /* 화면 어디에나 끌어다 놓기: 놓은 파일을 대화창의 파일 칸에 넣는다 */
+  const picker = () => $('input[type=file]', now);
+  room.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); room.classList.add('is-over'); } });
+  room.addEventListener('dragleave', (e) => { if (!room.contains(e.relatedTarget)) room.classList.remove('is-over'); });
+  room.addEventListener('drop', (e) => { if (!e.dataTransfer.files.length) return; e.preventDefault(); room.classList.remove('is-over'); picker().files = e.dataTransfer.files; picker().dispatchEvent(new Event('change')); });
+
+  /* 대화 옮겨 가기: 주소의 #이름이 곧 대화다 */
+  const mark = () => document.querySelectorAll('#side nav a').forEach((a) => (a.hash === '#' + now.id.slice(2) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  const open = (chat) => { now = chat; document.querySelectorAll('.room > gy-chat').forEach((c) => (c.hidden = c !== chat)); $('#title').textContent = chat.dataset.title; mark(); };
+  const fresh = () => {
+    const empty = [...document.querySelectorAll('.room > gy-chat')].find((c) => c.dataset.title === '새 대화'), chat = empty || $('#blank').content.firstElementChild.cloneNode(true);
+    if (!empty) { chat.id = 'c-new' + ++made; $('.fine').before(chat); wire(chat); }
+    history.replaceState(null, '', '#' + chat.id.slice(2)); open(chat);
+  };
+  const route = () => { const k = location.hash.slice(1); if (k === 'new') return fresh(); open(document.getElementById('c-' + k) || $('#c-work')); };
+  document.querySelectorAll('.room > gy-chat').forEach(wire); route(); addEventListener('hashchange', route);
+
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-copy]'), d = e.target.closest('[data-do]')?.dataset.do;
+    if (c) { const t = [...c.closest('.from').parentNode.children].filter((x) => !x.matches('.from, gy-chart, .gy-sr')).map((x) => x.innerText).join('\n\n'); navigator.clipboard?.writeText(t).then(() => Gyeol.toast('답을 복사했습니다', { type: 'success' }), () => Gyeol.toast('브라우저가 복사를 막았습니다', { type: 'warning' })); }
+    if (d === 'new') fresh(); if (d === 'file') picker().click(); if (d === 'mode') Gyeol.theme({ mode: Gyeol.isDark() ? 'light' : 'dark', animate: true });
+  });
+})();
+</script>
+</body>
+</html>

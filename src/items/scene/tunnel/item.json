@@ -1,0 +1,20 @@
+{
+  "kind": "fx",
+  "title": "종이 터널",
+  "summary": "구멍 뚫린 색종이를 겹겹이 세운 길. 스크롤하면 한 장씩 지나 안쪽의 해에 닿는다.",
+  "use": ["이야기나 연혁을 스크롤로 풀어 가는 긴 구역", "전시, 여행, 축제 소개의 첫 화면"],
+  "avoid": ["글이 많은 구역의 바로 뒤", "한 페이지에 두 번 이상"],
+  "tags": ["3d", "three", "scroll", "tunnel", "fly-through", "papercut", "layers", "storytelling"],
+  "params": {
+    "speed": { "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1, "desc": "가만히 있을 때 흔들리는 속도" },
+    "shape": { "type": "enum", "default": "arch", "options": ["arch", "circle", "door", "cave"], "desc": "구멍의 모양. 홍예문, 보름달, 방문, 동굴" },
+    "layers": { "type": "number", "default": 14, "min": 4, "max": 24, "step": 1, "desc": "종이의 장수. 구역이 길수록 많게" },
+    "bend": { "type": "number", "default": 1, "min": 0, "max": 2, "step": 0.1, "desc": "길이 굽은 정도" },
+    "progress": { "type": "number", "default": -1, "min": -1, "max": 1, "step": 0.01, "desc": "직접 정하는 위치 0~1. -1이면 스크롤을 따른다" },
+    "seed": { "type": "number", "default": 3, "min": 0, "max": 99, "step": 1, "desc": "cave의 모양" }
+  },
+  "attrs": { "바깥 요소의 data-scene-track": "이 요소를 화면보다 길게(예: height:300vh) 만들고 그 안에 position:sticky 화면을 두면, 요소가 지나가는 동안 처음부터 끝까지 나아간다. 없으면 이 효과가 화면을 지나는 동안 움직인다" },
+  "a11y": "장식이다. 이야기는 HTML 글로 적는다. 글은 밝은 바탕의 gy-card나 바깥 구역에 둔다.",
+  "touch": "손가락 스크롤을 그대로 따른다.",
+  "reduced": "부드러운 따라오기와 흔들림 없이 스크롤 위치의 장면만 보인다."
+}

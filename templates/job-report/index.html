@@ -1,0 +1,155 @@
+<!doctype html>
+<!--
+  작업 요약 한 장. 쓰는 법
+  1. "채우기" 주석이 붙은 곳의 글을 바꾼다. 해당 없는 구역은 section째 지운다.
+  2. 결론부터 쓴다. 제목은 "무엇을 했다"가 아니라 "그래서 무엇이 좋아졌다".
+  3. 확인하지 않은 것은 확인했다고 적지 않는다. 못 한 확인은 남은 일에 적는다.
+  4. 지금 담긴 내용은 모두 예시다. 남기지 말고 바꾼다.
+  5. 한 파일로 만든다: node gyeol.mjs inline index.html -o job07_짧은-제목.html
+-->
+<html lang="ko" data-theme="gyeol">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <!-- 채우기: 메신저 미리보기와 파일 목록에 보이는 제목 -->
+  <title>숲길 안내 첫 화면, 햇빛 아래에서도 읽힙니다</title>
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/content.css">
+  <link rel="stylesheet" href="../../dist/packs/asset.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    main { --gy-w: 46rem; padding-bottom: max(var(--gy-sp-12), env(safe-area-inset-bottom)); }
+    .top { display: flex; justify-content: space-between; gap: var(--gy-sp-4); padding-block: var(--gy-sp-4); font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    .top strong { color: var(--gy-text); }
+    .head { position: relative; padding-block: var(--gy-sp-6) var(--gy-sp-8); border-top: 2px solid var(--gy-text); }
+    .head h1 { font-size: var(--gy-fs-4xl); line-height: 1.2; }
+    .head .gy-lead { margin-top: var(--gy-sp-4); font-size: var(--gy-fs-lg); }
+    .stamp { display: flex; align-items: center; gap: var(--gy-sp-5); margin-top: var(--gy-sp-6); font-size: var(--gy-fs-sm); line-height: 1.6; }
+    .stamp .gy-badges-seal { --gy-seal-size: 6.25rem; margin: var(--gy-sp-1); }
+    section { padding-block: var(--gy-sp-8); border-top: var(--gy-border) solid var(--gy-line); }
+    section > h2 { margin-bottom: var(--gy-sp-4); font-size: var(--gy-fs-xl); line-height: var(--gy-lh-snug); letter-spacing: -.02em; }
+    .why { display: grid; gap: var(--gy-sp-5); margin: 0; padding: 0; list-style: none; }
+    .why p { margin-top: var(--gy-sp-1); color: var(--gy-text-2); }
+    .shot { aspect-ratio: 4 / 3; }
+    .note { margin-top: var(--gy-sp-3); font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    gy-code-block { margin-top: var(--gy-sp-5); }
+    .checks gy-icon { color: var(--gy-success-text); }
+    .checks .no gy-icon { color: var(--gy-warning-text); }
+    @container (min-width: 44rem) {
+      .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gy-sp-10); align-items: end; }
+      .stamp { flex-direction: column; text-align: center; margin: 0; }
+      .stamp .gy-badges-seal { --gy-seal-size: 8rem; }
+    }
+  </style>
+</head>
+<body>
+<main class="gy-container">
+
+  <!-- 채우기: 프로젝트 이름, 작업 번호, 날짜 -->
+  <div class="top"><strong>숲길 안내</strong><span>작업 07, <time datetime="2026-12-24">12월 24일</time></span></div>
+
+  <header class="head">
+    <div>
+      <!-- 채우기: 한 줄 결론. 25자 안팎 -->
+      <h1>햇빛 아래에서도 첫&nbsp;화면 제목이 읽힙니다</h1>
+      <!-- 채우기: 무엇이 문제였고 어떻게 풀었는지 두 문장 -->
+      <p class="gy-lead">사진이 밝아 흰 제목이 묻히던 문제를 고쳤습니다. 사진 용량도 줄여 휴대전화에서 첫 화면이 1.2초 만에 뜹니다.</p>
+    </div>
+    <div class="stamp">
+      <!-- 채우기: 확인을 모두 마쳤을 때만 '확인 완료'. 남은 확인이 있으면 '검토 필요', --gy-seal-color:var(--gy-warning-text) -->
+      <span class="gy-badges-seal" data-variant="geomsu" data-press><span>확인 완료<time datetime="2026-12-24">2026.12.24</time>5건 통과</span></span>
+      <p><strong>바로 써도 됩니다.</strong><br>정할 일이 하나 남았습니다.</p>
+    </div>
+  </header>
+
+  <section style="border-top:0">
+    <h2>무엇이 바뀌었나</h2>
+    <!-- 채우기: 쓰는 사람이 느끼는 변화 순서로 1~4개 -->
+    <ol class="why">
+      <li><strong>사진의 밝은 곳을 눌렀습니다.</strong><p>숲의 색은 그대로 두고 밝기만 3분의&nbsp;1 낮췄습니다. 흰 제목이 어디에 놓여도 또렷합니다.</p></li>
+      <li><strong>첫 화면 사진을 새 형식으로 바꿨습니다.</strong><p>화질 차이는 눈으로 구분되지 않고 용량은 12분의 1입니다.</p></li>
+      <li><strong>작은 화면용 사진을 따로 보냅니다.</strong><p>휴대전화가 넓은 화면용 사진을 받던 낭비를 없앴습니다.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>고치기 전과 후</h2>
+    <!-- 채우기: 같은 크기로 찍은 화면 두 장. 가로 900px, 한 장 80KB 이하 webp. 화면 변화가 없으면 구역을 지운다 -->
+    <gy-before-after class="shot" before="고치기 전" after="고친 뒤" start="50">
+      <img src="../../dist/media/forest.webp" alt="고치기 전: 숲 사진이 밝아 글자 자리가 잘 보이지 않는 첫 화면" style="filter:brightness(1.55) contrast(.72)">
+      <img src="../../dist/media/forest.webp" alt="고친 뒤: 숲의 색은 그대로이고 전체가 차분하게 어두워진 첫 화면">
+    </gy-before-after>
+    <p class="note">가운데 손잡이를 좌우로 움직여 비교하세요.</p>
+  </section>
+
+  <section>
+    <h2>숫자로 보면</h2>
+    <!-- 채우기: 실제로 잰 값만. --v는 가장 큰 값을 100으로 한 길이. 추이나 비교가 많으면 막대 차트(show bar)로 바꿔도 된다. 차트를 넣으면 파일이 약 125KB 커진다 -->
+    <ul class="gy-meter-list" aria-label="첫 화면이 뜨는 시간과 사진 용량">
+      <li data-tone="muted"><span>뜨는 시간, 고치기 전</span><strong>4.1초</strong><span class="gy-meter-bar" style="--v:100" aria-hidden="true"></span></li>
+      <li><span>뜨는 시간, 고친 뒤</span><strong>1.2초</strong><span class="gy-meter-bar" style="--v:29" aria-hidden="true"></span></li>
+      <li data-tone="muted"><span>사진 용량, 고치기 전</span><strong>1,920KB</strong><span class="gy-meter-bar" style="--v:100" aria-hidden="true"></span></li>
+      <li><span>사진 용량, 고친 뒤</span><strong>164KB</strong><span class="gy-meter-bar" style="--v:8.5" aria-hidden="true"></span></li>
+    </ul>
+    <p class="note">중급 휴대전화, 4G 속도로 다섯 번 재서 가운데 값을 적었습니다.</p>
+  </section>
+
+  <section>
+    <h2>확인한 것</h2>
+    <!-- 채우기: 실제로 해 본 확인과 결과. 실패나 미확인은 class="no", 아이콘 triangle-alert -->
+    <ul class="gy-list checks">
+      <li><div class="gy-list-item"><span class="gy-list-lead"><gy-icon name="check" aria-label="통과"></gy-icon></span><span class="gy-list-main"><strong>제목과 배경의 대비 7.4:1</strong><span>기준은 4.5:1, 고치기 전은 2.1:1</span></span></div></li>
+      <li><div class="gy-list-item"><span class="gy-list-lead"><gy-icon name="check" aria-label="통과"></gy-icon></span><span class="gy-list-main"><strong>휴대전화 세 대에서 직접 봄</strong><span>갤럭시 S22, 아이폰 13, 갤럭시 탭 A8</span></span></div></li>
+      <li><div class="gy-list-item"><span class="gy-list-lead"><gy-icon name="check" aria-label="통과"></gy-icon></span><span class="gy-list-main"><strong>어두운 모드에서도 같은 밝기</strong><span>두 모드의 화면을 나란히 비교함</span></span></div></li>
+      <li><div class="gy-list-item"><span class="gy-list-lead"><gy-icon name="check" aria-label="통과"></gy-icon></span><span class="gy-list-main"><strong>사진을 못 받아도 제목이 읽힘</strong><span>네트워크를 끊고 새로 고침</span></span></div></li>
+      <li><div class="gy-list-item"><span class="gy-list-lead"><gy-icon name="check" aria-label="통과"></gy-icon></span><span class="gy-list-main"><strong>자동 검사 42개 통과</strong><span>npm test, 새로 추가한 검사 2개 포함</span></span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>남은 일</h2>
+    <!-- 채우기: 받는 사람이 정하거나 할 일을 먼저. 없으면 "남은 일이 없습니다." 한 줄 -->
+    <ul class="gy-list">
+      <li><div class="gy-list-item"><span class="gy-list-main"><strong>가을 사진으로 바꿀지 정해 주세요</strong><span>후보 세 장을 같은 방식으로 줄여 두었습니다. 파일 이름만 알려 주시면 5분이면 됩니다.</span></span><span class="gy-list-trail"><span class="gy-badge" data-tone="accent">답 필요</span></span></div></li>
+      <li><div class="gy-list-item"><span class="gy-list-main"><strong>코스 상세 화면의 사진 18장</strong><span>같은 방법을 쓰면 됩니다. 다음 작업으로 미뤘습니다.</span></span><span class="gy-list-trail"><span class="gy-badge">다음에</span></span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>바뀐 파일</h2>
+    <!-- 채우기: data-state는 add(추가) edit(수정) del(삭제). 여섯 개를 넘으면 폴더로 묶는다 -->
+    <ul class="gy-file-tree gy-mono">
+      <li><details open><summary><gy-icon name="folder"></gy-icon>trail-guide</summary>
+        <ul>
+          <li data-state="edit"><gy-icon name="file-code"></gy-icon>index.html</li>
+          <li data-state="edit"><gy-icon name="file-code"></gy-icon>styles/hero.css</li>
+          <li data-state="add"><gy-icon name="file-image"></gy-icon>img/hero-900.webp</li>
+          <li data-state="add"><gy-icon name="file-image"></gy-icon>img/hero-1800.webp</li>
+          <li data-state="del"><gy-icon name="file-image"></gy-icon>img/hero.jpg</li>
+        </ul></details></li>
+    </ul>
+    <!-- 채우기: 꼭 보여 줄 코드 한 조각, 12줄 이하. 없으면 지운다. lang은 js ts html css json bash python -->
+    <gy-code-block lang="css" name="styles/hero.css" diff wrap>
+<pre><code> .hero img {
+   width: 100%;
+-  opacity: .9;
++  filter: brightness(.66);
++  aspect-ratio: 16 / 10;
+ }
+-.hero h1 { opacity: .9; }</code></pre>
+    </gy-code-block>
+  </section>
+
+  <section>
+    <h2>되돌리거나 다시 보려면</h2>
+    <!-- 채우기: 다시 보는 방법과 되돌리는 명령. 배포 전이면 배포 방법도 -->
+    <dl class="gy-desc-list" style="--gy-term:5.5rem">
+      <div><dt>미리보기</dt><dd>내 컴퓨터에서 <code>npm run dev</code>, 주소는 localhost:4173</dd></div>
+      <div><dt>배포</dt><dd>아직 하지 않았습니다. 사진을 정하면 함께 올립니다.</dd></div>
+      <div><dt>되돌리기</dt><dd><span class="gy-copy-btn-line"><code id="undo">git revert 3f9c21a</code><gy-copy-btn target="#undo"><button type="button" class="gy-btn" data-variant="ghost" data-size="sm" data-icon aria-label="되돌리기 명령 복사"><gy-icon name="copy"></gy-icon></button></gy-copy-btn></span></dd></div>
+    </dl>
+  </section>
+
+</main>
+</body>
+</html>

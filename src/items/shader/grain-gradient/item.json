@@ -1,0 +1,17 @@
+{
+  "kind": "fx",
+  "title": "입자 그라데이션",
+  "summary": "서로 밀어내며 섞이는 색 구름에 인쇄 입자를 얹는다. 색은 지각 균등 공간에서 섞여 탁해지지 않는다.",
+  "use": ["표지, 카드 머리, 음악·전시 안내", "단색이 심심하고 사진은 과할 때"],
+  "avoid": ["본문 구역에는 amount를 0.4 아래로 낮춘다"],
+  "tags": ["background", "gradient", "grain", "mesh", "ambient"],
+  "params": {
+    "speed": {"type": "number", "default": 0.8, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "scale": {"type": "number", "default": 0.4, "min": 0.2, "max": 2, "step": 0.05, "desc": "무늬 크기 (클수록 촘촘)"},
+    "warp": {"type": "number", "default": 0.75, "min": 0, "max": 2, "step": 0.05, "desc": "색이 휘어 섞이는 정도"},
+    "amount": {"type": "number", "default": 0.7, "min": 0, "max": 1, "step": 0.05, "desc": "색의 양 (낮을수록 바탕색에 가깝다)"},
+    "grain": {"type": "number", "default": 0.45, "min": 0, "max": 1, "step": 0.05, "desc": "입자의 세기"},
+    "seed": {"type": "number", "default": 3, "min": 0, "max": 50, "step": 1, "desc": "다른 배치"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

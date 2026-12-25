@@ -1,0 +1,29 @@
+{
+  "kind": "css",
+  "title": "로딩 표시",
+  "summary": "결, 먹 번짐, 맷돌, 부채, 장단, 돌탑처럼 이야기가 있는 로딩 표시 12가지. 요소 하나와 CSS만 쓴다.",
+  "use": [
+    "1초 넘게 걸리는 화면 전환이나 자료 처리",
+    "무엇을 기다리는지 한 줄 문구와 함께"
+  ],
+  "avoid": [
+    "버튼 안의 짧은 대기 (gy-btn의 aria-busy)",
+    "진행률을 아는 작업 (진행 막대)",
+    "한 화면에 둘 이상"
+  ],
+  "tags": [
+    "loader",
+    "spinner",
+    "loading",
+    "progress",
+    "animation"
+  ],
+  "classes": {
+    "gy-loaders": "필수",
+    "data-variant": "gyeol | meok | dal | maetdol | buchae | jangdan | jogak | doltap | mul | baneul | jeopgi | gwedo",
+    "--gy-loader-size": "크기 (기본 3rem)",
+    "--gy-loader-color": "색 (기본 --gy-primary-text)"
+  },
+  "a11y": "감싸는 요소에 role=status와 눈에 보이는 문구를 두고 로딩 표시에는 aria-hidden=true를 붙인다. 문구가 없으면 role=img와 aria-label.",
+  "reduced": "멈춘 그림이 아주 천천히 밝아졌다 어두워진다."
+}

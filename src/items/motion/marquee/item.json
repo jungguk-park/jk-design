@@ -1,0 +1,62 @@
+{
+  "kind": "behavior",
+  "title": "흐르는 띠",
+  "summary": "내용이 끊김 없이 옆으로 흐르고, 스크롤을 빨리 하면 함께 빨라진다.",
+  "use": [
+    "참여 기관, 품목, 행사 일정처럼 훑어보는 내용"
+  ],
+  "avoid": [
+    "꼭 읽어야 하는 공지",
+    "빈 공간 채우기"
+  ],
+  "tags": [
+    "loop",
+    "ticker",
+    "scroll",
+    "velocity",
+    "band"
+  ],
+  "params": {
+    "speed": {
+      "type": "number",
+      "default": 60,
+      "min": 10,
+      "max": 300,
+      "step": 5,
+      "desc": "초당 이동(px)"
+    },
+    "direction": {
+      "type": "enum",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "left",
+      "desc": "흐르는 방향"
+    },
+    "boost": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "desc": "스크롤 속도에 반응하는 정도"
+    },
+    "fade": {
+      "type": "bool",
+      "default": true,
+      "desc": "양 끝을 흐리게"
+    },
+    "button": {
+      "type": "bool",
+      "default": true,
+      "desc": "멈춤 버튼 표시. 끄면 다른 멈춤 수단을 직접 둔다"
+    }
+  },
+  "touch": "눌러도 멈추지 않으므로 멈춤 버튼을 쓴다.",
+  "reduced": "흐르지 않고 옆으로 넘기는 줄이 된다. 방향키로도 넘어간다.",
+  "a11y": "복제한 내용은 스크린리더와 초점에서 제외된다. 포인터를 올리거나 안쪽에 초점이 가면 멈춘다.",
+  "attrs": {
+    "구조": "div에 쓴다. 자식이 한 줄로 놓이므로 ul에는 쓰지 않는다. 간격은 --gy-gap, 흐린 끝의 색은 --gy-marquee-bg(기본 --gy-bg)"
+  }
+}

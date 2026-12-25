@@ -1,0 +1,14 @@
+.gy-skeleton { position: relative; display: block; overflow: hidden; width: 100%; height: 0.875rem; border-radius: var(--gy-r-xs); background: color-mix(in oklab, var(--gy-text) 9%, transparent); }
+.gy-skeleton[data-shape="title"] { height: 1.375rem; }
+.gy-skeleton[data-shape="circle"] { width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.gy-skeleton[data-shape="media"] { height: auto; aspect-ratio: 16 / 10; border-radius: var(--gy-r-md); }
+.gy-skeleton[data-shape="button"] { width: 7rem; height: var(--gy-control-md); border-radius: var(--gy-r-control); }
+.gy-skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--gy-surface) 75%, transparent) 50%, transparent 80%); translate: -100% 0; animation: gy-skeleton-wave 1900ms var(--gy-ease-inout) infinite; }
+/* neighbours start a little later, so the light reads as one wave */
+.gy-skeleton:nth-child(2)::after { animation-delay: 90ms; }
+.gy-skeleton:nth-child(3)::after { animation-delay: 180ms; }
+.gy-skeleton:nth-child(n + 4)::after { animation-delay: 270ms; }
+:nth-child(2) > .gy-skeleton::after { animation-delay: 130ms; }
+:nth-child(3) > .gy-skeleton::after { animation-delay: 260ms; }
+@keyframes gy-skeleton-wave { 65%, 100% { translate: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .gy-skeleton::after { display: none; } }

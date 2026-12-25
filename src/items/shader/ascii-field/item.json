@@ -1,0 +1,18 @@
+{
+  "kind": "fx",
+  "title": "글자 밭",
+  "summary": "흐르는 농담을 글자의 빽빽함으로 옮긴다. 한글 자모, 음절, 숫자, 기호를 고를 수 있다.",
+  "use": ["개발 도구, 타이포그래피, 한글을 다루는 서비스", "고정폭 글꼴과 함께 쓰는 화면"],
+  "avoid": ["읽을 글로 오해하지 않게 의미 있는 문장을 넣지 않는다"],
+  "tags": ["background", "ascii", "hangul", "glyph", "type", "technical"],
+  "params": {
+    "speed": {"type": "number", "default": 0.7, "min": 0, "max": 3, "step": 0.05, "desc": "흐르는 속도 (0이면 정지)"},
+    "set": {"type": "enum", "default": "jamo", "options": ["jamo", "syllable", "symbol", "digit"], "desc": "jamo 자모, syllable 음절, symbol 기호, digit 숫자"},
+    "cell": {"type": "number", "default": 15, "min": 8, "max": 36, "step": 1, "desc": "글자 한 칸(px)"},
+    "scale": {"type": "number", "default": 0.8, "min": 0.3, "max": 3, "step": 0.05, "desc": "무늬 크기 (클수록 촘촘)"},
+    "contrast": {"type": "number", "default": 0.55, "min": 0.1, "max": 1, "step": 0.05, "desc": "글자의 진하기"},
+    "flicker": {"type": "number", "default": 0.3, "min": 0, "max": 1, "step": 0.05, "desc": "글자가 바뀌는 잦기"},
+    "quiet": {"type": "number", "default": 0.85, "min": 0, "max": 1, "step": 0.05, "desc": "글자 자리를 비우는 정도 (넓으면 왼쪽, 좁으면 아래쪽)"}
+  },
+  "reduced": "움직이지 않는 한 장면으로 보인다."
+}

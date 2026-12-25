@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "가격표, 메뉴판",
+  "summary": "카페 메뉴판이나 서비스 요금을 묶음별로 적는다. 따뜻하게·차갑게 같은 여러 값, 품절, 덧붙이는 값, 사진을 담는다.",
+  "use": ["카페, 식당, 빵집의 메뉴와 음식 가격", "미용실, 세탁소, 수선집처럼 항목이 많은 서비스 요금"],
+  "avoid": ["요금제 두세 개를 비교해 고르게 하면 pricing", "담아서 사는 상품은 product-card"],
+  "tags": ["menu", "price", "cafe", "restaurant", "coffee", "service", "rates", "sold-out"],
+  "classes": {
+    "gy-price-list": "바깥 section. h2와 한 줄 설명 p는 선택",
+    "gy-price-list-groups": "묶음들. 넓으면 두 단",
+    "gy-price-list-group": "h3(묶음 이름), ul, 그리고 p(원두 추가 500원 같은 덧붙이는 말)",
+    "li": "strong(이름), data value=\"숫자\"(값), p(설명), img(사진, 맨 앞). 설명이나 사진은 빼도 된다",
+    "li > dl": "값이 여럿일 때 data 대신. div마다 dt(따뜻하게)와 dd(5,000원)",
+    "li data-soldout": "품절. 흐려지고 값에 줄이 그어진다. strong 안에 gy-price-list-tag로 '오늘 품절'을 꼭 적는다",
+    "gy-price-list-tag": "strong 안에 두는 짧은 표시. 품절, 겨울만",
+    "data-layout": "list(기본) | board(벽에 거는 메뉴판처럼 반전된 바탕, 넓으면 세 단)"
+  },
+  "a11y": "품절은 줄과 흐림만으로 알리지 않고 글자로 적는다. 값에는 '원'까지 적는다. 가격은 부가세가 든 값으로 적고 아니면 밝힌다."
+}

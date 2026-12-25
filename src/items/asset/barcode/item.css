@@ -1,0 +1,4 @@
+/* one module is a whole number of pixels, so bars never blur. Dark on light in both modes. */
+gy-barcode { display: inline-block; max-width: 100%; padding: 0.75rem 0 0.5rem; background: light-dark(oklch(from var(--gy-overlay) max(l, 0.96) c h), oklch(from var(--gy-text) max(l, 0.94) c h)); color: light-dark(var(--gy-text), oklch(from var(--gy-bg) min(l, 0.24) c h)); border-radius: var(--gy-r-xs); }
+gy-barcode > svg { width: calc(var(--_n) * var(--gy-barcode-module, 2px)); height: var(--gy-barcode-height, 4rem); fill: currentColor; }
+gy-barcode > span { display: block; margin-top: 0.35rem; font-family: var(--gy-font-mono); font-size: var(--gy-fs-sm); line-height: 1.4; letter-spacing: 0.12em; text-align: center; font-variant-numeric: tabular-nums; }

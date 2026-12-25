@@ -1,0 +1,35 @@
+{
+  "kind": "behavior",
+  "title": "시차",
+  "summary": "스크롤할 때 요소가 배경보다 느리거나 빠르게 움직여 깊이를 만든다.",
+  "use": [
+    "이미지 틀 안의 사진(frame)",
+    "편집형 화면에서 사진과 글의 층 분리"
+  ],
+  "avoid": [
+    "본문 문단",
+    "한 화면에서 네 개 넘게 쓰지 않는다"
+  ],
+  "tags": [
+    "scroll",
+    "depth",
+    "image",
+    "layer"
+  ],
+  "params": {
+    "depth": {
+      "type": "number",
+      "default": 0.12,
+      "min": -0.6,
+      "max": 0.6,
+      "step": 0.02,
+      "desc": "자기 높이에 대한 이동 비율. 양수는 멀리, 음수는 가까이"
+    },
+    "frame": {
+      "type": "bool",
+      "default": false,
+      "desc": "부모 틀 안을 채우는 이미지일 때 켠다. 빈틈이 생기지 않게 확대한다"
+    }
+  },
+  "reduced": "제자리에 고정된다."
+}

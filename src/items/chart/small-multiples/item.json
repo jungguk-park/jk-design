@@ -1,0 +1,16 @@
+{
+  "kind": "chart",
+  "title": "작은 차트 묶음",
+  "summary": "계열마다 같은 척도의 작은 차트를 나란히 놓는다. 다른 계열은 회색 배경으로 깔린다.",
+  "use": [ "계열이 5개 이상일 때", "단위가 다른 지표를 나란히(shared=\"false\")" ],
+  "avoid": [ "계열 3개 이하는 line" ],
+  "tags": [ "small multiples", "facet", "trellis", "grid" ],
+  "params": {
+    "mode": { "type": "enum", "default": "line", "options": [ "line", "area", "bar" ], "desc": "칸마다 그릴 모양" },
+    "shared": { "type": "bool", "default": true, "desc": "모든 칸이 같은 세로축을 쓴다" },
+    "context": { "type": "bool", "default": true, "desc": "다른 계열을 회색으로 깐다(line, area)" },
+    "columns": { "type": "number", "default": 0, "min": 0, "max": 6, "step": 1, "desc": "최대 열 수. 0이면 4열까지 자동" }
+  },
+  "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "height": "묶음 전체 높이(px). 칸마다 그림은 최소 48px. 생략하면 칸마다 96px", "table": "표로 보기 추가", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "시간 열", "y": "값 열들" },
+  "a11y": "칸마다 포커스 후 좌우 방향키로 시점을 옮긴다. 같은 시점이 모든 칸에 표시된다."
+}

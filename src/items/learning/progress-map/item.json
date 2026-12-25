@@ -1,0 +1,16 @@
+{
+  "kind": "css",
+  "title": "학습 지도",
+  "summary": "단원들을 길로 이어 어디까지 왔고 다음이 무엇인지 보여 준다.",
+  "use": ["강의, 튜토리얼, 신입 교육의 전체 과정", "앞 단원을 마쳐야 다음이 열리는 구조"],
+  "avoid": ["순서가 없는 자료 목록", "한 화면 안의 짧은 절차는 steps를 쓴다"],
+  "tags": ["learning-path", "roadmap", "course", "progress", "nodes"],
+  "classes": {
+    "gy-progress-map": "필수 기본 클래스(ol)",
+    "data-layout": "path(기본, 세로 길) | winding(좌우로 굽은 길)",
+    "data-state": "li에 쓴다. done | now | todo(기본) | locked",
+    "gy-progress-map-node": "동그란 마디. 안에 gy-icon이나 숫자",
+    "gy-progress-map-body": "제목과 설명"
+  },
+  "a11y": "ol이라 순서가 읽힌다. 상태는 gy-sr 글로 함께 적고, 지금 단원의 링크에 aria-current=step을 쓴다. 잠긴 단원은 링크로 만들지 않는다."
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "element",
+  "title": "하단 탭 바",
+  "summary": "모바일 앱의 최상위 화면을 오가는 하단 탭. 선택 표시가 미끄러지며 옮겨 가고 홈 표시줄 여백을 스스로 확보한다.",
+  "use": ["최상위 화면이 3~5개인 앱과 웹뷰", "항상 다시 돌아와야 하는 화면 사이의 이동"],
+  "avoid": ["한 화면 안의 내용 전환에는 탭을 쓴다", "6개 이상이면 마지막을 더보기로 묶는다"],
+  "tags": ["navigation", "bottom", "tabs", "badge", "safe-area"],
+  "classes": {
+    "aria-current=page": "현재 화면. 처음 HTML에 넣어 둔다",
+    "gy-tab-bar-badge": "숫자 배지. data-dot이면 점만 보인다. 의미는 gy-sr로 함께 적는다"
+  },
+  "events": { "gy-change": "{index, value, again}. again은 현재 탭을 다시 누른 경우(맨 위로 스크롤 등에 쓴다). preventDefault하면 선택이 바뀌지 않는다" },
+  "methods": { "select(i)": "i번째 탭을 고른다" },
+  "a11y": "nav와 링크로 만들어 Tab과 Enter로 이동한다. 짧은 화면에서도 바닥에 붙도록 부모를 min-height 100dvh의 세로 flex로 둔다.",
+  "reduced": "선택 표시가 바로 옮겨진다."
+}

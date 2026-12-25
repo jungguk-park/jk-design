@@ -1,0 +1,7 @@
+gy-phone-input { position: relative; display: block; }
+gy-phone-input > input { font-variant-numeric: tabular-nums; }
+gy-phone-input[data-valid] > input { padding-inline-end: 2.5em; }
+/* a finished number gets a check, so nobody has to count digits */
+gy-phone-input[data-valid]::after { content: ""; position: absolute; inset: 0 0.85em 0 auto; width: 1.15rem; background: var(--gy-success-text); pointer-events: none; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5 9.5-10'/%3E%3C/svg%3E") center / contain no-repeat; animation: gy-phone-input-in var(--gy-dur-2) var(--gy-ease); }
+gy-phone-input:has(> input:disabled)::after { opacity: 0.5; }
+@keyframes gy-phone-input-in { from { opacity: 0; scale: 0.6; } }

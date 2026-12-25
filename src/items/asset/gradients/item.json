@@ -1,0 +1,29 @@
+{
+  "kind": "css",
+  "title": "그라데이션",
+  "summary": "새벽, 노을, 비단, 달무리처럼 빛의 장면으로 만든 14가지 색면. 모두 --gy-fx 색만 써서 테마를 따라 바뀐다.",
+  "use": [
+    "표지나 구역 하나의 배경",
+    "사진이 아직 없는 자리의 임시 대표 이미지"
+  ],
+  "avoid": [
+    "카드마다 다른 그라데이션을 깔지 않는다",
+    "본문 글자에 data-text를 쓰지 않는다. 큰 제목 한 줄에만"
+  ],
+  "tags": [
+    "gradient",
+    "mesh",
+    "background",
+    "color",
+    "oklab"
+  ],
+  "classes": {
+    "gy-gradients": "필수",
+    "data-variant": "saebyeok | noeul | mulan | maehwa | sup | dancheong | bidan | jureum | onggi | dal | gyeoul | padojip | buljjang | hanji",
+    "data-text": "글자 안을 채운다",
+    "data-drift": "아주 천천히 움직인다 (움직임 줄이기에서 멈춤)",
+    "--gy-gradient": "만들어진 배경 값. 다른 곳에서 읽어 쓸 수 있다"
+  },
+  "a11y": "글자를 올릴 때: saebyeok, noeul, sup, onggi, dal, buljjang은 어두운 면이라 글자색을 스스로 바꾼다. 나머지는 가장자리의 옅은 쪽에 기본 글자색을 둔다.",
+  "reduced": "data-drift가 멈춘다."
+}

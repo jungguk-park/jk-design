@@ -1,0 +1,7 @@
+{
+  "title": "로그인과 가입",
+  "summary": "1년 뒤에 닿는 편지를 맡아 주는 '느린우체통'의 로그인, 가입, 인증번호 확인을 한 화면에서 잇는다. 옆에 놓인 편지 봉투가 주연이다. 적는 이름이 봉투에 옮겨 적히고, 인증번호 여섯 자리는 옛 우편번호 칸에 들어가며, 확인이 끝나면 우표 위에 소인이 찍힌다. 비밀번호 안전도, 약관 전문 보기, 틀린 번호와 다시 받기, 비밀번호 찾기까지 갖췄다. 서비스와 약관 문구는 예시 내용이다.",
+  "theme": "gyeol",
+  "tags": ["auth", "login", "signup", "otp", "password", "agreement", "onboarding", "로그인", "회원가입", "인증번호", "약관"],
+  "uses": ["field", "password", "agreement", "otp", "form-summary", "alert", "checkbox", "dialog", "frames", "badges-seal", "result", "toast"]
+}

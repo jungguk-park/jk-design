@@ -1,0 +1,19 @@
+{
+  "kind": "css",
+  "title": "지표",
+  "summary": "숫자 하나와 이름, 증감, 작은 추이 그래프를 묶어 보여준다. 여러 개를 띠로 이어 붙일 수 있다.",
+  "use": ["업무 화면 맨 위의 핵심 수치 3~5개", "보고서에서 숫자 하나를 크게 보여줄 때"],
+  "avoid": ["근거나 기준 시점 없는 홍보용 숫자", "여섯 개 이상은 표가 낫다"],
+  "tags": ["kpi", "metric", "number", "delta", "sparkline", "dashboard"],
+  "classes": {
+    "gy-stats": "지표 여러 개를 구분선으로 잇는 띠. 칸 최소 폭은 --gy-min",
+    "gy-stat": "지표 하나",
+    "gy-stat-label": "이름",
+    "gy-stat-value": "값. 단위는 small로 감싼다",
+    "gy-stat-delta": "증감. data-trend=up|down|flat 이 화살표를, data-tone=good|bad 가 색을 정한다",
+    "gy-stat-note": "비교 기준",
+    "gy-stat-spark": "추이 그래프 자리(svg나 gy-chart)",
+    "data-size=lg": "큰 숫자"
+  },
+  "a11y": "증감은 화살표만으로 전하지 않는다. gy-sr 문구로 '증가', '감소'를 함께 넣는다. 추이 svg에는 aria-label이나 aria-hidden을 준다."
+}

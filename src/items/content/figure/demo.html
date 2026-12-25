@@ -1,0 +1,30 @@
+<!-- @example 설명, 출처, 확대 -->
+<figure class="gy-figure gy-body" data-ratio="video">
+  <button type="button" class="gy-figure-zoom" popovertarget="fig-ridge" aria-label="능선 사진 크게 보기">
+    <img src="{{media}}/ridge.webp" alt="겹겹이 이어진 산 능선" width="1600" height="1000" loading="lazy">
+    <gy-icon name="maximize-2"></gy-icon>
+  </button>
+  <figcaption><span>해발 900미터 쉼터에서 본 북쪽 능선. 맑은 날에는 일곱 겹까지 보입니다.</span><cite class="gy-figure-source">사진: 산림 기록팀, 10월 촬영</cite></figcaption>
+  <div class="gy-figure-full" id="fig-ridge" popover aria-label="능선 사진">
+    <img src="{{media}}/ridge.webp" alt="겹겹이 이어진 산 능선" loading="lazy">
+    <button type="button" popovertarget="fig-ridge" popovertargetaction="hide" aria-label="닫기"><gy-icon name="x"></gy-icon></button>
+  </div>
+</figure>
+<!-- @example 두 장 나란히 -->
+<figure class="gy-figure" data-cols="2" data-ratio="video" style="max-width:56rem">
+  <img src="{{media}}/still.webp" alt="창가 탁자의 청자 병" loading="lazy">
+  <img src="{{media}}/bloom.webp" alt="주황색 종이꽃" loading="lazy">
+  <figcaption><span>왼쪽은 도예반의 청자 병, 오른쪽은 종이반의 꽃입니다. 두 작품은 1층 전시실에 있습니다.</span><cite class="gy-figure-source">사진: 전시 기록팀</cite></figcaption>
+</figure>
+<!-- @example 도표 틀 -->
+<figure class="gy-figure gy-body" data-frame>
+  <div>
+    <svg viewBox="0 0 400 190" role="img" aria-label="월별 감귤 출하량. 12월이 48톤으로 가장 많다" style="width:100%;height:auto">
+      <g fill="var(--gy-surface-3)"><rect x="14" y="116" width="68" height="44"/><rect x="90" y="74" width="68" height="86"/><rect x="242" y="52" width="68" height="108"/><rect x="318" y="98" width="68" height="62"/></g>
+      <rect x="166" y="26" width="68" height="134" fill="var(--gy-c1)"/>
+      <g fill="var(--gy-text-2)" font-size="14" text-anchor="middle"><text x="48" y="182">10월</text><text x="124" y="182">11월</text><text x="200" y="182">12월</text><text x="276" y="182">1월</text><text x="352" y="182">2월</text></g>
+      <text x="200" y="18" fill="var(--gy-text)" font-size="14" font-weight="600" text-anchor="middle">48톤</text>
+    </svg>
+  </div>
+  <figcaption><span>감귤 직판 출하량은 12월에 가장 많고, 2월에는 절반 아래로 줄어듭니다.</span><cite class="gy-figure-source">자료: 서귀포 작목반 출하 기록</cite></figcaption>
+</figure>

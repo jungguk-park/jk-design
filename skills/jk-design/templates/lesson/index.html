@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko" data-theme="mallow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>소리에 소리를 더하면 왜 조용해질까 | 한숲과학관 온라인 교실</title>
+  <meta name="description" content="스피커 두 대와 귀를 직접 옮기며 파동의 간섭을 배우는 20분 수업입니다.">
+  <link rel="stylesheet" href="../../dist/gyeol.css">
+  <link rel="stylesheet" href="../../dist/packs/content.css">
+  <script src="../../dist/gyeol.js" defer></script>
+  <style>
+    body { --gy-w: 70rem; }
+    .bar { position: sticky; top: 0; z-index: var(--gy-z-sticky); background: var(--gy-bg); border-bottom: var(--gy-border) solid var(--gy-line); }
+    .bar > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--gy-sp-1) var(--gy-sp-6); padding-block: var(--gy-sp-3); }
+    .bar a { font-weight: var(--gy-fw-bold); text-decoration: none; }
+    .bar output { font-size: var(--gy-fs-sm); font-variant-numeric: tabular-nums; }
+    .bar progress { grid-column: 1 / -1; width: 100%; }
+
+    .intro { padding-block: var(--gy-sp-10) var(--gy-sp-6); }
+    .intro h1 { line-height: 1.16; }
+
+    /* 소리 지도 */
+    .tank { position: relative; height: clamp(24rem, 46cqi, 37rem); border-radius: var(--gy-r-xl); overflow: hidden; background: var(--gy-surface-3); touch-action: pan-y; }
+    .tank canvas { width: 100%; height: 100%; }
+    .grab { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; padding: 0; border: 3px solid var(--gy-bg); border-radius: 50%; background: var(--gy-text); color: var(--gy-bg); touch-action: none; cursor: grab; box-shadow: var(--gy-shadow-2); }
+    .grab:active { cursor: grabbing; }
+    .grab gy-icon { width: 1.6rem; height: 1.6rem; }
+    #ear { width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; background: var(--gy-accent); color: var(--gy-on-accent); }
+    .grab:focus-visible { outline: 3px solid var(--gy-focus); outline-offset: 3px; }
+    .spot { position: absolute; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border: 3px solid var(--gy-accent-text); border-radius: 50%; background: var(--gy-bg); pointer-events: none; }
+    .tools { position: absolute; inset: auto var(--gy-sp-3) var(--gy-sp-3) auto; display: flex; gap: var(--gy-sp-2); }
+    .read { display: grid; gap: var(--gy-sp-6) var(--gy-sp-12); margin-top: var(--gy-sp-6); }
+    .read strong { font-size: var(--gy-fs-2xl); line-height: 1.35; letter-spacing: -.02em; }
+    @container (min-width: 52rem) { .read { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+
+    .step { padding-top: var(--gy-section); }
+    .step > h2 + * { margin-top: var(--gy-sp-5); }
+    .step gy-playground, .step > gy-quiz { margin-top: var(--gy-sp-8); }
+    .waves { display: grid; gap: var(--gy-sp-2); }
+    .waves p { font-size: var(--gy-fs-sm); color: var(--gy-text-2); }
+    .where { margin: var(--gy-sp-8) 0 0; }
+    .where > div { display: grid; gap: var(--gy-sp-2) var(--gy-sp-12); padding-block: var(--gy-sp-6); border-top: var(--gy-border) solid var(--gy-line-2); }
+    .where dt { font-family: var(--gy-font-display); font-size: var(--gy-fs-2xl); font-weight: var(--gy-fw-display); line-height: 1.3; letter-spacing: -.025em; }
+    .where dd { margin: 0; max-width: var(--gy-measure); }
+    @container (min-width: 44rem) { .where > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } }
+    .end { margin-top: var(--gy-section); padding-block: var(--gy-section); background: var(--gy-surface-2); }
+  </style>
+</head>
+<body>
+<header class="bar"><div class="gy-container">
+  <a href="#top">한숲과학관 온라인&nbsp;교실</a>
+  <output id="done-text" for="done">활동 4개 중 0개 마침</output>
+  <progress class="gy-progress" id="done" data-size="sm" max="4" value="0" aria-label="이번 수업 진도"></progress>
+</div></header>
+
+<main id="top">
+  <section class="gy-container intro gy-split" style="--gy-cols:minmax(0,1.5fr) minmax(0,1fr);--gy-gap:var(--gy-sp-6) var(--gy-sp-12)">
+    <h1>소리에 소리를 더하면 왜 조용해질까</h1>
+    <p>스피커 두 대가 똑같은 소리를 내고 있습니다. <strong>귀를 끌어서 소리가 사라지는 자리를 세 곳 찾아보세요.</strong> 20분이면 그 까닭까지 설명할 수 있게 됩니다.</p>
+  </section>
+
+  <section class="gy-container" aria-label="소리 지도">
+    <div class="tank" id="tank">
+      <canvas role="img" aria-label="두 스피커에서 퍼진 둥근 물결이 겹치는 모습. 무늬가 뚜렷한 띠와 거의 평평한 띠가 부채꼴로 번갈아 놓인다"></canvas>
+      <button type="button" class="grab" id="s1" style="left:36%;top:17%" aria-label="왼쪽 스피커, 방향키로 옮기기"><gy-icon name="volume-2"></gy-icon></button>
+      <button type="button" class="grab" id="s2" style="left:64%;top:17%" aria-label="오른쪽 스피커, 방향키로 옮기기"><gy-icon name="volume-2"></gy-icon></button>
+      <button type="button" class="grab" id="ear" style="left:50%;top:70%" aria-label="귀, 방향키로 옮기기" aria-describedby="heard"><gy-icon name="ear"></gy-icon></button>
+      <div class="tools">
+        <button type="button" class="gy-btn" id="hear" aria-pressed="false"><gy-icon name="headphones"></gy-icon><span>소리로 듣기</span></button>
+        <button type="button" class="gy-btn" id="hold" aria-pressed="false"><gy-icon name="pause"></gy-icon><span>물결 멈추기</span></button>
+      </div>
+    </div>
+    <noscript><p class="gy-small gy-muted" style="margin-top:var(--gy-sp-4)">움직이는 소리 지도와 그래프는 자바스크립트를 켜면 보입니다. 아래 설명은 그대로 읽을 수 있습니다.</p></noscript>
+    <div class="read">
+      <div class="gy-stack" style="--gy-gap:var(--gy-sp-3)">
+        <strong id="heard" aria-live="polite">귀의 자리에서 크게 들립니다</strong>
+        <p id="why">두 스피커까지 거리가 같습니다. 물결이 나란히 도착해 두 배로 커집니다.</p>
+        <progress class="gy-progress" id="loud" data-size="lg" max="100" value="100" aria-label="귀에 들리는 소리 크기"></progress>
+        <p class="gy-small gy-muted" id="found">조용한 자리 3곳 가운데 0곳을 찾았습니다.</p>
+      </div>
+      <div class="gy-field">
+        <label class="gy-field-label" for="len">물결 하나의 길이 <output id="len-text" for="len">1.0m, 340Hz</output></label>
+        <gy-slider unit="m"><input type="range" id="len" min="0.6" max="1.8" step="0.1" value="1"></gy-slider>
+        <p class="gy-field-help">길수록 낮은 소리입니다. 길이를 바꾸면 조용한 자리도 옮겨 갑니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gy-container step">
+    <h2>물결은 만나면 더해진다</h2>
+    <div class="gy-prose"><p>소리는 공기가 빽빽해졌다 성겨지기를 되풀이하는 물결입니다. 두 물결이 한자리에 오면 서로 튕겨 내지 않고 <strong>그 순간의 높이를 그대로 더합니다.</strong> 이것을 <span style="white-space:nowrap"><gy-glossary def="둘 이상의 파동이 겹쳐 새로운 모양의 파동이 되는 현상. 지나간 뒤에는 원래 모양으로 돌아간다.">간섭</gy-glossary>이라고</span> 부릅니다.</p><p>둘째 물결을 조금씩 늦춰 보세요. 정확히 반 물결 늦을 때 마루가 골을 메웁니다.</p></div>
+    <gy-playground id="sum">
+      <div class="gy-playground-controls">
+        <label>둘째 물결이 늦는 정도 <input type="range" name="late" min="0" max="1" step="0.05" value="0.2" data-format="0.00" data-unit=" 물결"></label>
+        <button type="reset">처음 값으로</button>
+      </div>
+      <div class="gy-playground-view waves">
+        <p>첫째 물결과 <span class="gy-text-accent">둘째 물결</span></p>
+        <svg viewBox="0 0 600 96" role="img" aria-label="나란히 그린 두 물결">
+          <path d="M0 48H600" stroke="var(--gy-line)"/>
+          <path data-bind="one" data-domain="0 3 -1.15 1.15" fill="none" stroke="var(--gy-primary-text)" stroke-width="4"/>
+          <path data-bind="two" data-domain="0 3 -1.15 1.15" fill="none" stroke="var(--gy-accent-text)" stroke-width="4" stroke-dasharray="10 7"/>
+        </svg>
+        <p>더한 물결, 우리 귀에 닿는 소리</p>
+        <svg viewBox="0 0 600 170" role="img" aria-label="두 물결을 더한 모양">
+          <path d="M0 85H600" stroke="var(--gy-line)"/>
+          <path data-bind="both" data-domain="0 3 -2.1 2.1" fill="none" stroke="var(--gy-text)" stroke-width="6" stroke-linejoin="round"/>
+        </svg>
+        <output class="gy-playground-value"><span data-bind="size" data-format="0.0">1.6</span><small>배 크기, <span data-bind="say">커집니다</span></small></output>
+      </div>
+    </gy-playground>
+    <gy-quiz id="q1" label="더해지는 물결 확인">
+      <fieldset>
+        <legend>크기가 같은 두 물결 가운데 하나가 물결 한 개만큼 통째로 늦으면 어떻게 들릴까요?</legend>
+        <label><input type="radio" name="a"> 완전히 사라진다</label>
+        <label><input type="radio" name="a" data-correct> 두 배로 커진다</label>
+        <label><input type="radio" name="a"> 음이 한 옥타브 올라간다</label>
+        <p data-explain>한 물결만큼 늦으면 마루와 마루가 다시 나란해집니다. 위 손잡이를 끝까지 밀어 1.00에 맞춰 보세요.</p>
+      </fieldset>
+    </gy-quiz>
+  </section>
+
+  <section class="gy-container step">
+    <div class="gy-split" style="--gy-cols:minmax(0,1fr) minmax(0,1.1fr)">
+      <div>
+        <h2>늦는 정도는 거리가 정한다</h2>
+        <div class="gy-prose" style="margin-top:var(--gy-sp-5)"><p>두 스피커가 동시에 소리를 내도, 먼 쪽 소리는 그만큼 늦게 도착합니다. 귀에서 두 스피커까지의 거리를 재서 빼면 얼마나 늦는지 알 수 있습니다.</p><p>거리 차가 반 물결이면 조용하고, 한 물결이면 다시 커집니다. 한 물결 반이면 또 조용해집니다. <strong>그래서 조용한 자리는 하나가 아니라 부채꼴로 여러 줄 생깁니다.</strong></p><p><a href="#tank">소리 지도로 돌아가</a> 둘째 줄도 찾아보세요. 거리 차가 1.5m쯤 되는 곳입니다.</p></div>
+      </div>
+      <div class="gy-formula" data-frame>
+        <math display="block"><mrow><mo>|</mo><msub><mi data-c="1">r</mi><mn>1</mn></msub><mo>&#8722;</mo><msub><mi data-c="1">r</mi><mn>2</mn></msub><mo>|</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi data-c="2">m</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mi data-c="3">&#955;</mi></math>
+        <dl class="gy-formula-where">
+          <div><dt data-c="1">r</dt><dd>귀에서 각 스피커까지의 거리(m)</dd></div>
+          <div><dt data-c="2">m</dt><dd>0, 1, 2처럼 세는 수. 조용한 줄의 순서</dd></div>
+          <div><dt data-c="3">&#955;</dt><dd>물결 하나의 길이, 파장(m)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="gy-container step">
+    <h2>이미 우리 곁에서 일하고 있다</h2>
+    <dl class="where">
+      <div><dt>소음을 지우는 이어폰</dt><dd>바깥 소리를 마이크로 듣고, 반 물결 늦은 소리를 만들어 함께 들려줍니다. 비행기 엔진처럼 고르게 이어지는 소리는 잘 지우지만 갑자기 부르는 목소리는 미처 따라가지 못합니다.</dd></div>
+      <div><dt>공연장의 이상한 자리</dt><dd>벽에 부딪힌 소리가 무대의 소리와 반 물결 어긋나면 어떤 음만 비어 들립니다. 공연장 벽이 울퉁불퉁한 까닭은 되돌아오는 소리를 여러 방향으로 흩기 위해서입니다.</dd></div>
+      <div><dt>비눗방울의 무지개</dt><dd>빛도 물결입니다. 얇은 막의 앞면과 뒷면에서 되돌아온 빛이 만나 어떤 색은 지워지고 어떤 색은 짙어집니다. 막이 얇아지면 색도 바뀝니다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="gy-container step">
+    <h2>배운 것을 꺼내 보기</h2>
+    <div class="gy-split" style="--gy-cols:minmax(0,1.35fr) minmax(0,1fr);align-items:start;--gy-gap:var(--gy-sp-10)">
+      <gy-quiz id="q2" label="간섭 마무리 문제" paged>
+        <fieldset>
+          <legend>파장이 1m인 소리입니다. 거리 차가 얼마일 때 가장 조용할까요?</legend>
+          <label><input type="radio" name="b"> 1m</label>
+          <label><input type="radio" name="b" data-correct> 1.5m</label>
+          <label><input type="radio" name="b"> 2m</label>
+          <p data-explain>1.5m는 한 물결 반입니다. 마루가 골과 만나 서로 지웁니다.</p>
+        </fieldset>
+        <fieldset>
+          <legend>소음을 지우는 이어폰이 어려워하는 소리를 모두 고르세요.</legend>
+          <label><input type="checkbox"> 냉장고가 도는 소리</label>
+          <label><input type="checkbox" data-correct> 갑자기 울린 자동차 경적</label>
+          <label><input type="checkbox" data-correct> 옆 사람이 부르는 소리</label>
+          <p data-explain>고르게 이어지는 소리는 다음 물결을 미리 알 수 있지만, 갑작스러운 소리는 그럴 수 없습니다.</p>
+        </fieldset>
+        <fieldset>
+          <legend>두 파동이 겹쳐 커지거나 작아지는 현상을 무엇이라고 할까요?</legend>
+          <input type="text" aria-label="현상의 이름" data-answer="간섭|파동의 간섭|간섭 현상">
+          <p data-explain>커지면 보강 간섭, 작아지면 상쇄 간섭이라고 나누어 부릅니다.</p>
+        </fieldset>
+      </gy-quiz>
+      <gy-flashcard id="cards" label="간섭 낱말 다섯 장">
+        <dl>
+          <div><dt>파장</dt><dd>마루에서 다음 마루까지의 거리. 소리에서는 길수록 낮은 음이다</dd></div>
+          <div><dt>진동수</dt><dd>1초에 지나가는 물결의 수. 단위는 헤르츠(Hz)</dd></div>
+          <div><dt>보강 간섭</dt><dd>마루와 마루가 만나 더 커지는 것. 거리 차가 0, 1, 2 물결일 때</dd></div>
+          <div><dt>상쇄 간섭</dt><dd>마루와 골이 만나 지워지는 것. 거리 차가 반, 한 물결 반일 때</dd></div>
+          <div><dt>위상차</dt><dd>두 물결이 어긋난 정도. 반 물결이면 180도</dd></div>
+        </dl>
+      </gy-flashcard>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="gy-container gy-split" style="--gy-cols:minmax(0,1.2fr) minmax(0,1fr);align-items:start">
+      <div class="gy-stack" style="--gy-gap:var(--gy-sp-8)">
+        <h2>오늘 가져갈 세 문장</h2>
+        <section class="gy-takeaway" data-variant="fill" aria-label="수업 요약" style="grid-template-columns:1fr">
+          <ol style="grid-column:1">
+            <li>물결은 만나면 높이를 그대로 더한다.</li>
+            <li>거리 차가 반 물결이면 지워지고, 한 물결이면 커진다.</li>
+            <li>소리로 소리를 지울 수 있지만, 자리가 바뀌면 다시 들린다.</li>
+          </ol>
+        </section>
+        <div class="gy-row"><a class="gy-btn" data-variant="primary" data-size="lg" href="#next">다음 수업, 기타 줄의 비밀</a><a class="gy-btn" data-size="lg" href="#tank">소리 지도 다시 열기</a></div>
+      </div>
+      <nav aria-label="파동 과정">
+        <h3 style="margin-bottom:var(--gy-sp-5)">파동 다섯 시간</h3>
+        <ol class="gy-progress-map">
+          <li data-state="done"><span class="gy-progress-map-node"><gy-icon name="check"></gy-icon></span><div class="gy-progress-map-body"><a href="#u1">흔들리면 물결이 된다</a><p><span class="gy-sr">완료, </span>12월 9일에 마침</p></div></li>
+          <li data-state="done"><span class="gy-progress-map-node"><gy-icon name="check"></gy-icon></span><div class="gy-progress-map-body"><a href="#u2">높은 소리와 낮은 소리</a><p><span class="gy-sr">완료, </span>12월 16일에 마침</p></div></li>
+          <li data-state="now"><span class="gy-progress-map-node"><gy-icon name="play"></gy-icon></span><div class="gy-progress-map-body"><a href="#top" aria-current="step">소리로 소리 지우기</a><p>지금 배우는 수업</p></div></li>
+          <li id="next"><span class="gy-progress-map-node">4</span><div class="gy-progress-map-body"><a href="#u4">기타 줄의 비밀</a><p>25분, 고무줄 하나 준비</p></div></li>
+          <li><span class="gy-progress-map-node">5</span><div class="gy-progress-map-body"><a href="#u5">빛도 물결일까</a><p>20분</p></div></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+</main>
+<footer class="gy-container" style="padding-block:var(--gy-sp-8)"><p class="gy-small gy-muted">한숲과학관 온라인 교실, 중학교 2학년 과정. 기관과 과정은 양식을 보여 주기 위한 예시입니다.</p></footer>
+
+<script>
+document.addEventListener('gy:ready', () => {
+  const $ = (id) => document.getElementById(id), TAU = Math.PI * 2;
+
+  /* 진도: 활동 넷(소리 지도, 문제 둘, 카드) */
+  const done = new Set(), mark = (k) => { done.add(k); $('done').value = done.size; $('done-text').textContent = done.size === 4 ? '활동 4개를 모두 마쳤습니다' : `활동 4개 중 ${done.size}개 마침`; };
+  for (const id of ['q1', 'q2', 'cards']) $(id).addEventListener('gy-complete', () => mark(id));
+
+  /* 두 물결 더하기 */
+  const wave = (late) => Array.from({ length: 121 }, (_, i) => [i / 40, Math.sin(TAU * (i / 40 - late))]);
+  $('sum').formulas = {
+    one: () => wave(0), two: (v) => wave(v.late), both: (v) => v.one.map(([x, y], i) => [x, y + v.two[i][1]]),
+    size: (v) => 2 * Math.abs(Math.cos(Math.PI * v.late)),
+    say: (v) => v.size > 1.05 ? '커집니다' : v.size > 0.95 ? '하나일 때와 같습니다' : v.size > 0.05 ? '작아집니다' : '사라집니다',
+  };
+
+  /* 소리 지도: 세로 5m짜리 방을 위에서 본 그림. 좌표는 가운데 기준 m */
+  const tank = $('tank'), cv = tank.querySelector('canvas'), g = cv.getContext('2d'), H = 5;
+  const at = { s1: [-1.4, .85], s2: [1.4, .85], ear: [0, 3.5] }, spots = [], found = new Set();
+  let W = 10, len = 1, t = 0, last = 0, seen = false, held = Gyeol.reduced, img, d1, d2, amp, tone, pal;
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const colors = () => { pal = ['fx-2', 'fx-bg', 'fx-1'].map((n) => Gyeol.color(tank, n).map((c) => c * 255)); };
+  const field = () => {
+    const w = cv.width, h = cv.height; d1 = new Float32Array(w * h); d2 = new Float32Array(w * h); amp = new Float32Array(w * h);
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const p = [(x / w - .5) * W, y / h * H], a = dist(p, at.s1), b = dist(p, at.s2); d1[i] = a / len; d2[i] = b / len; amp[i] = .62 / (1 + (a + b) * .045); }
+  };
+  const paint = () => {
+    const px = img.data;
+    for (let i = 0, n = d1.length; i < n; i++) {
+      const v = (Math.cos(TAU * (d1[i] - t)) + Math.cos(TAU * (d2[i] - t))) * amp[i], c = v < 0 ? pal[0] : pal[2], k = Math.min(1, Math.abs(v)), m = pal[1], j = i * 4;
+      px[j] = m[0] + (c[0] - m[0]) * k; px[j + 1] = m[1] + (c[1] - m[1]) * k; px[j + 2] = m[2] + (c[2] - m[2]) * k; px[j + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  };
+  const place = () => { for (const k in at) { $(k).style.left = (at[k][0] / W + .5) * 100 + '%'; $(k).style.top = at[k][1] / H * 100 + '%'; } };
+  const put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+  const read = () => {
+    const diff = dist(at.ear, at.s1) - dist(at.ear, at.s2), n = Math.abs(diff) / len, loud = Math.abs(Math.cos(Math.PI * n));
+    $('loud').value = loud * 100;
+    put('heard', '귀의 자리에서 ' + (loud > .85 ? '크게 들립니다' : loud > .45 ? '조금 작게 들립니다' : loud > .14 ? '작게 들립니다' : '거의 들리지 않습니다'));
+    put('why', n < .04 ? '두 스피커까지 거리가 같습니다. 물결이 나란히 도착해 두 배로 커집니다.' : `두 스피커까지의 거리 차는 ${Math.abs(diff).toFixed(2)}m, 물결 ${n.toFixed(2)}개만큼입니다.`);
+    if (tone) tone.vol.gain.setTargetAtTime(loud * .12, tone.ctx.currentTime, .03);
+    const key = Math.sign(diff) * Math.ceil(n);
+    if (loud < .14 && !found.has(key)) {
+      found.add(key); const s = document.createElement('i'); s.className = 'spot'; s.style.left = $('ear').style.left; s.style.top = $('ear').style.top; tank.insertBefore(s, $('s1')); spots.push(s);
+      put('found', found.size < 3 ? `조용한 자리 3곳 가운데 ${found.size}곳을 찾았습니다.` : `조용한 자리를 ${found.size}곳 찾았습니다. 자리들이 어떤 모양으로 이어지는지 살펴보세요.`);
+      if (found.size === 3) mark('tank');
+    }
+  };
+  const moved = (k) => { if (k !== 'ear') { field(); spots.splice(0).forEach((s) => s.remove()); } place(); read(); if (held) paint(); };
+  const go = (k, x, y) => { const e = .35; at[k] = [Math.max(-W / 2 + e, Math.min(W / 2 - e, x)), Math.max(e, Math.min(H - e, y))]; moved(k); };
+  for (const k in at) {
+    const b = $(k);
+    b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); });
+    b.addEventListener('pointermove', (e) => { if (!b.hasPointerCapture(e.pointerId)) return; const r = tank.getBoundingClientRect(); go(k, ((e.clientX - r.left) / r.width - .5) * W, (e.clientY - r.top) / r.height * H); });
+    b.addEventListener('keydown', (e) => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m) return; e.preventDefault(); const s = e.shiftKey ? .3 : .06; go(k, at[k][0] + m[0] * s, at[k][1] + m[1] * s); });
+  }
+  const frame = (now) => { if (!seen || held) { last = 0; return; } t += last ? Math.min(.05, (now - last) / 1000) * .55 : 0; last = now; paint(); requestAnimationFrame(frame); };
+  const run = () => requestAnimationFrame(frame);
+  new ResizeObserver(() => {
+    const r = tank.getBoundingClientRect(); W = H * r.width / r.height; cv.height = 150; cv.width = Math.round(150 * W / H); img = g.createImageData(cv.width, cv.height);
+    colors(); field(); for (const k in at) go(k, ...at[k]); paint();
+  }).observe(tank);
+  document.addEventListener('gy:theme', () => { if (img) { colors(); paint(); } });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) run(); else if (tone) hush(); }).observe(tank);
+  const press = (b, on, icon, text) => { b.setAttribute('aria-pressed', on); b.querySelector('gy-icon').setAttribute('name', icon); b.querySelector('span').textContent = text; };
+  const hold = () => press($('hold'), held, held ? 'play' : 'pause', held ? '물결 움직이기' : '물결 멈추기');
+  $('hold').onclick = () => { held = !held; hold(); if (!held) run(); }; hold();
+  const hush = () => { tone.ctx.close(); tone = null; press($('hear'), false, 'headphones', '소리로 듣기'); };
+  $('hear').onclick = () => {
+    if (tone) return hush();
+    const ctx = new AudioContext(), osc = ctx.createOscillator(), vol = ctx.createGain(); osc.frequency.value = 340 / len; vol.gain.value = 0; osc.connect(vol).connect(ctx.destination); osc.start();
+    tone = { ctx, osc, vol }; press($('hear'), true, 'volume-x', '소리 끄기'); read();
+  };
+  $('len').oninput = (e) => { len = +e.target.value; $('len-text').textContent = `${len.toFixed(1)}m, ${Math.round(340 / len)}Hz`; if (tone) tone.osc.frequency.value = 340 / len; moved('len'); };
+});
+</script>
+</body>
+</html>

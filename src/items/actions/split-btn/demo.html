@@ -1,0 +1,21 @@
+<!-- @example 대표 동작과 다른 방법 -->
+<gy-split-btn>
+  <button type="button" class="gy-btn" data-variant="primary">배차 확정하기</button>
+  <button type="button" class="gy-btn" data-variant="primary" data-icon popovertarget="split-dispatch" aria-label="다른 확정 방법"><gy-icon name="chevron-down"></gy-icon></button>
+  <div id="split-dispatch" popover role="menu">
+    <button type="button" role="menuitem" value="notify"><gy-icon name="message-square"></gy-icon><span>확정하고 기사님께 문자 보내기</span></button>
+    <button type="button" role="menuitem" value="later"><gy-icon name="clock"></gy-icon><span>시간을 정해 확정하기<small>정한 시각에 자동으로 확정됩니다</small></span></button>
+    <hr>
+    <button type="button" role="menuitem" value="cancel" data-danger><gy-icon name="x"></gy-icon><span>이 배차 취소하기</span></button>
+  </div>
+</gy-split-btn>
+<!-- @example 테두리형 -->
+<gy-split-btn>
+  <button type="button" class="gy-btn"><gy-icon name="download"></gy-icon>엑셀로 받기</button>
+  <button type="button" class="gy-btn" data-icon popovertarget="split-dl" aria-label="다른 형식으로 받기"><gy-icon name="chevron-down"></gy-icon></button>
+  <div id="split-dl" popover role="menu">
+    <button type="button" role="menuitem" value="csv">CSV로 받기</button>
+    <button type="button" role="menuitem" value="pdf">PDF로 받기</button>
+    <button type="button" role="menuitem" value="print" disabled>인쇄하기 (프린터 없음)</button>
+  </div>
+</gy-split-btn>

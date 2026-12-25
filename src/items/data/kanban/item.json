@@ -1,0 +1,19 @@
+{
+  "kind": "element",
+  "title": "칸반 보드",
+  "summary": "열과 카드로 된 작업판. 마우스로 끌거나 손잡이를 키보드로 잡아 옮긴다.",
+  "use": ["접수부터 완료까지 단계가 있는 업무", "카드 수가 열마다 수십 개 이내일 때"],
+  "avoid": ["단계가 없고 정렬만 바꾸는 목록", "카드가 수백 개면 data-table에 상태 열을 둔다"],
+  "tags": ["board", "drag", "drop", "sortable", "columns", "workflow", "task"],
+  "attrs": {
+    "label": "보드 이름",
+    "section data-key": "열을 가리키는 값",
+    "section data-limit": "동시에 둘 수 있는 카드 수. 넘으면 제목 옆에 '초과'가 뜬다",
+    "li data-key": "카드를 가리키는 값",
+    "li data-locked": "옮길 수 없는 카드"
+  },
+  "events": { "gy-move": "{item, key, from, to, index} 놓은 직후. preventDefault()하면 원래 자리로 돌아간다" },
+  "methods": { "refresh()": "카드를 더하거나 뺀 뒤 손잡이와 개수를 다시 맞춘다" },
+  "a11y": "카드마다 손잡이 버튼이 있다. Space나 Enter로 잡고, 화살표로 위아래와 옆 열로 옮기고, Space로 놓고, Esc로 되돌린다. 위치는 live 영역으로 읽힌다.",
+  "touch": "손잡이를 끌면 옮겨지고, 카드의 나머지 부분은 평소처럼 스크롤된다."
+}
