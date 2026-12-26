@@ -58,3 +58,17 @@ document.getElementById('pickup').days = [
   { date: '2026-12-30', closed: '이날은 수거하지 않습니다' },
 ];
 </script>
+<!-- @example 무엇인지 적힌 시간 -->
+<gy-slot-picker now="2026-12-28T08:00" style="max-width:36rem">
+  <fieldset data-date="2026-12-29">
+    <legend>12월 29일 화요일</legend>
+    <label><input type="radio" name="class" value="2026-12-29T10:30"><time>10:30</time><strong>물레 입문</strong><small>한지수 선생님 · 2자리</small></label>
+    <label><input type="radio" name="class" value="2026-12-29T14:00"><time>14:00</time><strong>유약 바르기</strong><small>정도윤 선생님 · 4자리</small></label>
+    <label><input type="radio" name="class" value="2026-12-29T19:30" disabled><time>19:30</time><strong>퇴근 뒤 물레</strong><small>마감</small></label>
+  </fieldset>
+  <fieldset data-date="2026-12-30">
+    <legend>12월 30일 수요일</legend>
+    <label><input type="radio" name="class" value="2026-12-30T10:30"><time>10:30</time><strong>손으로 빚는 접시</strong><small>한지수 선생님 · 5자리</small></label>
+    <label><input type="radio" name="class" value="2026-12-30T19:30"><time>19:30</time><strong>퇴근 뒤 물레</strong><small>정도윤 선생님 · 1자리</small></label>
+  </fieldset>
+</gy-slot-picker>

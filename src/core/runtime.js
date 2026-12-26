@@ -129,7 +129,7 @@ G.load = (file) => files[file] ||= new Promise((ok, no) => {
   doc.head.appendChild(s);
 });
 const libs = {};
-G.need = (lib) => libs[lib] ||= G.load(`lib/${lib}.js`).then(() => G.lib[lib]);
+G.need = (lib) => libs[lib] ||= G.load(`lib/${lib}.js`).then(() => G.lib[lib], (e) => { delete libs[lib]; throw e; }); /* a failed download can be tried again */
 /* G.use('fx', 'aurora') -> definition. Loads libraries first, then the item. */
 G.use = async (kind, name) => {
   if (G.defs[kind][name]) return G.defs[kind][name];
@@ -274,12 +274,13 @@ const loadFonts = () => {
   const want = new Set(['Pretendard Variable']); let left = Object.keys(fonts).length - 1, n = 0;
   for (const el of [root, ...doc.querySelectorAll('body,[data-theme],h1,h2,h3,body *')]) {
     if (!left || ++n > 4000) break;
-    const m = /^"([^"]+)"/.exec(getComputedStyle(el).fontFamily); if (m && fonts[m[1]] && !want.has(m[1])) { want.add(m[1]); left--; }
+    const m = /^\s*"?([^",]+?)"?\s*(,|$)/.exec(getComputedStyle(el).fontFamily); /* Firefox and Safari drop the quotes */ if (m && fonts[m[1]] && !want.has(m[1])) { want.add(m[1]); left--; }
   }
   want.forEach((f) => { const href = `${base}fonts/${fonts[f]}.css`; if (!doc.querySelector(`link[href="${href}"]`)) doc.head.appendChild(G.h('link', { rel: 'stylesheet', href })); });
 };
 G.fonts = loadFonts;
 doc.addEventListener('gy:theme', loadFonts);
+win.addEventListener('load', loadFonts); /* Safari can run this script before the stylesheet has applied */
 
 /* ---------- imperative helpers work before their file is loaded ---------- */
 const later = (box, fn, kind, name) => { const stub = box()[fn] = (...a) => G.use(kind, name).then(() => { if (box()[fn] === stub) throw new Error(`Gyeol: "${name}" is not in this page. Add it with --with ${name}`); return box()[fn](...a); }).catch(warn); };
@@ -305,16 +306,20 @@ const boot = () => {
   fixedGuard(); root.classList.add('gy-js');
   scan(doc.body); loadFonts();
   new MutationObserver((ms) => {
+    let gone = false;
     for (const m of ms) {
       if (m.type === 'attributes') {
         const n = m.attributeName;
         if (n.startsWith('data-gy-')) { const b = n.slice(8); if (MAP[b] && MAP[b].k === 'behavior') { detach(m.target, b); if (m.target.hasAttribute(n)) attach(m.target, b); } }
+        else themeChanged(); /* a nested scope changed its theme or mode */
         continue;
       }
       m.addedNodes.forEach((n) => n.nodeType === 1 && scan(n));
-      m.removedNodes.forEach((n) => { if (n.nodeType !== 1 || !live.size) return; queueMicrotask(() => { if (n.isConnected) return; for (const el of [...live.keys()]) if (n === el || n.contains(el)) detach(el); }); });
+      if (m.removedNodes.length) gone = true;
     }
-  }).observe(doc.body, { subtree: true, childList: true, attributes: true, attributeFilter: behaviors.map((b) => 'data-gy-' + b) });
+    /* one pass for the whole batch, after moves have settled */
+    if (gone && live.size) queueMicrotask(() => { for (const el of [...live.keys()]) if (!el.isConnected) detach(el); });
+  }).observe(doc.body, { subtree: true, childList: true, attributes: true, attributeFilter: behaviors.map((b) => 'data-gy-' + b).concat('data-theme', 'data-mode') });
   new MutationObserver(themeChanged).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-mode', 'data-motion', 'data-density', 'style'] });
   /* have chart code at hand so printing before scrolling still works */
   if (doc.querySelector('gy-chart')) (win.requestIdleCallback || setTimeout)(() => G.renderAll && G.need('chart').then(() => new Set([...doc.querySelectorAll('gy-chart')].map((x) => x.getAttribute('type'))).forEach((t) => t && G.use('chart', t).catch(() => {}))).catch(warn));

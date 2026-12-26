@@ -14,7 +14,7 @@ jk-design의 CSS는 모두 레이어(`@layer gy.*`) 안에 있다. 레이어 밖
 ## 순서
 1. **지금 동작을 적어 둔다.** 폼 제출, 검증 문구, 필터, 메뉴, 스크립트가 찾는 id와 class. 고친 뒤 같은 목록을 다시 해 본다.
 2. `<html data-theme="..." data-mode="light">`로 시작한다. 기존 색을 토큰으로 다 옮기기 전에는 다크 모드를 켜지 않는다.
-3. 브랜드 색: `:root { --gy-primary: #0b6e4f; }`. 차트까지 맞추려면 `--gy-c1`도 함께.
+3. 브랜드 색: `:root { --gy-primary: #0b6e4f; }`. 차트까지 맞추려면 `--gy-c1`도, 배경 효과(`gy-fx`)까지 맞추려면 `--gy-fx-1`, `--gy-fx-2`도 함께.
 4. 기존 class와 id는 **지우지 말고** `gy-*`를 더한다. `class="btn btn-primary gy-btn" data-variant="primary"`.
 5. 큰 것부터: 글자와 여백(`gy-section`, `gy-container`, `gy-title`) → 폼 → 표 → 버튼 → 연출 하나.
 6. 다 옮겼으면 `data-mode`를 빼고 `shot`으로 어두운 화면을 본다.
@@ -28,7 +28,7 @@ jk-design의 CSS는 모두 레이어(`@layer gy.*`) 안에 있다. 레이어 밖
 | `.form-check` | `checkbox`, `radio` |
 | `.table`, `.table-responsive` | `gy-table`, `gy-table-wrap` |
 | `.card`, `.alert`, `.badge` | `gy-card`, `gy-alert`, `gy-badge` |
-| `.modal`, `.nav-tabs`, `.navbar` | `dialog`, `<gy-tabs>`, `gy-navbar` 또는 `gy-site-header` |
+| `.modal`, `.nav-tabs`, `.navbar` | `<dialog class="gy-dialog">`, `<gy-tabs>`, `<gy-navbar>` 또는 `gy-site-header` |
 
 정확한 구조는 `show`로 확인한다.
 

@@ -9,8 +9,9 @@
   .gy-gallery-grid > li > :is(:hover, :focus-visible) > span { opacity: 1; translate: 0 0; }
   .gy-gallery-grid > li > :is(:hover, :focus-visible) > img { scale: 1.03; }
 }
-.gy-gallery-grid[data-layout="columns"] { display: block; columns: 3 15rem; column-gap: var(--gy-gap, var(--gy-sp-3)); }
-.gy-gallery-grid[data-layout="columns"] > li { break-inside: avoid; margin-bottom: var(--gy-gap, var(--gy-sp-3)); }
+.gy-gallery-grid[data-layout="columns"] { display: block; columns: 3 15rem; column-gap: var(--gy-gap, var(--gy-sp-3)); margin-bottom: calc(-1 * var(--gy-gap, var(--gy-sp-3))); }
+/* padding, not margin: WebKit carries a bottom margin over to the top of the next column. The negative margin above takes back the last one */
+.gy-gallery-grid[data-layout="columns"] > li { break-inside: avoid; padding-bottom: var(--gy-gap, var(--gy-sp-3)); }
 @container (max-width: 33.99rem) { .gy-gallery-grid[data-layout="columns"] { columns: 2; } }
 .gy-gallery-grid[data-layout="feature"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gy-gallery-grid[data-layout="feature"] > li:first-child, .gy-gallery-grid[data-layout="feature"] > li:last-child:nth-child(even) { grid-column: 1 / -1; }

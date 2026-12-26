@@ -35,7 +35,7 @@ export const pass = (gl, frag) => {
     set(n, v) {
       gl.useProgram(pr);
       const l = n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(pr, n)); if (!l) return;
-      if (v && v.tex !== undefined) { gl.activeTexture(gl.TEXTURE0 + v.unit); gl.bindTexture(gl.TEXTURE_2D, v.tex); gl.uniform1i(l, v.unit); }
+      if (v && v.unit !== undefined) { gl.activeTexture(gl.TEXTURE0 + v.unit); gl.bindTexture(gl.TEXTURE_2D, v.tex || null); gl.uniform1i(l, v.unit); }
       else if (Array.isArray(v) || ArrayBuffer.isView(v)) gl['uniform' + v.length + 'fv'](l, v); else gl.uniform1f(l, +v);
     },
     draw(fbo = null) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); },
@@ -88,7 +88,7 @@ void main(){ vec2 p=(v_uv*2.-1.)*vec2(u_res.x/u_res.y,1.); vec4 c=effect(v_uv,p)
       opt.frame && opt.frame(ps, ctx, t);
       ps.draw();
     },
-    destroy() { const e = gl.getExtension('WEBGL_lose_context'); e && e.loseContext(); },
+    destroy() { const e = gl.getExtension('WEBGL_lose_context'); e && !gl.isContextLost() && e.loseContext(); },
   };
 };
 
@@ -124,7 +124,7 @@ void main(){ vec4 c=effect(v_uv); o_color=vec4(c.rgb*c.a,c.a); }`);
       opt.frame && opt.frame(ps, ctx, t, api);
       ps.draw();
     },
-    destroy() { const e = gl.getExtension('WEBGL_lose_context'); e && e.loseContext(); },
+    destroy() { const e = gl.getExtension('WEBGL_lose_context'); e && !gl.isContextLost() && e.loseContext(); },
   };
   return api;
 };

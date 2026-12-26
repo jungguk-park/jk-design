@@ -9,8 +9,7 @@
     "gy-stats-line": "바깥 section",
     "gy-stats-line-text": "문장형 p. b는 큰 수치, 단위까지 함께 넣는다",
     "gy-stats-line-list": "장부형 dl. div마다 dt(설명)와 dd(수치)",
-    "gy-stats-line-note": "기준일과 출처",
-    "data-layout": "prose(기본) | ledger"
+    "gy-stats-line-note": "기준일과 출처"
   },
   "a11y": "수치가 문장에 들어 있어 화면 읽기 프로그램이 뜻과 함께 읽는다."
 }

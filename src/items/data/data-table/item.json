@@ -11,6 +11,7 @@
     "selectable": "행 선택 칸을 넣는다",
     "resizable": "열 폭 조절. 경계선을 끌거나 포커스 후 좌우 화살표",
     "sticky-first": "가로로 밀어도 첫 열이 남는다",
+    "data-density": "compact를 표나 조상(html 등)에 주면 행 높이가 44~47px에서 35~37px로 줄어든다",
     "columns": "열 보이기 메뉴를 넣는다",
     "export": "CSV 내려받기 버튼을 넣는다",
     "th data-type": "number | date | text. 정렬 방식. 없으면 text",
@@ -38,5 +39,6 @@
     "sort(index, dir)": "dir은 'ascending' | 'descending' | 'none'",
     "toCSV()": "현재 조건에 맞는 모든 행의 CSV 문자열"
   },
+  "touch": "좁아서 열이 잘리면 표가 가로로 밀리고, 더 볼 열이 남은 쪽 가장자리에 그늘이 진다.",
   "a11y": "제목 칸 버튼으로 정렬하고 aria-sort로 알린다. 결과 개수는 live 영역으로 읽힌다. 검색은 초성도 된다(예: ㅅㅈ → 성주). 행을 고르면 처리 줄이 검색 자리를 덮고, 한 쪽을 모두 고르면 나머지 쪽까지 고르는 버튼이 나온다. 행의 처리 버튼을 누른 뒤 다시 그려도 포커스가 남는다."
 }

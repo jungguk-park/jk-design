@@ -59,7 +59,8 @@ gy-chat > ol > li[data-stream] > .gy-chat-body::after { content: ""; display: va
 .gy-chat-form :is([data-tools] > button, .gy-chat-attach):hover { background: color-mix(in oklab, var(--gy-text) 7%, transparent); color: var(--gy-text); }
 .gy-chat-form :is([data-tools], .gy-chat-attach) gy-icon { width: 1.2rem; height: 1.2rem; }
 .gy-chat-form > textarea { flex: 1 1 6rem; min-width: 0; max-height: 10rem; min-height: 2.5rem; padding: 0.55rem 0.7rem; border: 0; outline: 0; background: none; resize: none; font-size: var(--gy-fs-md); line-height: 1.5; field-sizing: content; scrollbar-width: thin; }
-.gy-chat-form > textarea::placeholder { color: var(--gy-text-3); opacity: 1; }
+/* one line: WebKit, and engines without field-sizing, do not grow the box for a wrapped placeholder */
+.gy-chat-form > textarea::placeholder { color: var(--gy-text-3); opacity: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gy-chat-send { position: relative; flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--gy-r-md); background: var(--gy-primary); color: var(--gy-on-primary); transition: background-color var(--gy-dur-1), color var(--gy-dur-1); }
 .gy-chat-send::after { content: ""; position: absolute; inset: -0.2rem; }
 .gy-chat-send > svg { width: 1.2rem; height: 1.2rem; }

@@ -33,7 +33,7 @@ WebGL이 없을 때 보일 내용은 `gy-fx`, `gy-media` 안에 `data-fallback` 
 ## 프레임워크
 - **React, Vue, Svelte**: `public/gyeol/`에 두고 `index.html`에 두 줄을 넣는다. 요소와 속성을 JSX에 그대로 쓴다. React 18 이하에서는 문자열 속성만 넘기고 객체는 `ref`로 넣는다. 이벤트는 `ref`에서 `addEventListener`. Vue는 `isCustomElement: t => t.startsWith('gy-')`.
 - 자식 구조를 바꾸는 요소(data-table, carousel 등) 안쪽은 프레임워크가 다시 그리지 않게 한 번만 렌더하거나 `key`를 바꿔 통째로 교체한다.
-- **Android/iOS 웹뷰**: 폴더를 assets에 넣고 연다. `gy-media`까지 쓰려면 WebViewAssetLoader처럼 https 출처로 연다.
+- **Android/iOS 웹뷰**: 폴더를 assets에 넣고 연다. 웹뷰 엔진이 Chrome 136, iOS 18.3 이상이어야 한다(오래된 기기의 시스템 웹뷰는 색이 깨진다). `gy-media`까지 쓰려면 WebViewAssetLoader처럼 https 출처로 연다.
 - **웹이 아닌 화면**: `dist/tokens.json`에 테마별 색(hex), 간격, 반경, 글자 크기가 계산돼 있다.
 
 ## 새 테마

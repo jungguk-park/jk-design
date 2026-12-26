@@ -1,4 +1,6 @@
 gy-keypad { display: block; }
+/* WebKit's own placeholder grey is 2.2:1 on a light page */
+gy-keypad input::placeholder { color: var(--gy-text-3); opacity: 1; }
 .gy-keypad-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; margin-top: 1rem; user-select: none; -webkit-user-select: none; }
 .gy-keypad-keys > button { position: relative; display: grid; place-items: center; min-height: calc(3.5rem * var(--gy-density)); padding: 0; border: 0; border-radius: var(--gy-r-lg); background: none; color: var(--gy-text); font-size: 1.625rem; font-weight: var(--gy-fw-medium); line-height: 1; font-variant-numeric: tabular-nums; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .gy-keypad-keys > button > * { position: relative; }

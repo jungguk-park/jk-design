@@ -66,7 +66,7 @@ ${Object.keys(params).map((k) => `uniform ${params[k].type === 'color' ? 'vec3' 
       viewer.set('u_ptr', [(q.x * 2 - 1) * ctx.width / ctx.height, 1 - q.y * 2, q.vx, q.vy]);
       viewer.draw();
     },
-    destroy() { const e = gl.getExtension('WEBGL_lose_context'); e && e.loseContext(); },
+    destroy() { const e = gl.getExtension('WEBGL_lose_context'); e && !gl.isContextLost() && e.loseContext(); },
   };
   return api;
 };

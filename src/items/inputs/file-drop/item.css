@@ -31,5 +31,5 @@ gy-file-drop[data-over] > .gy-file-drop-zone > gy-icon { translate: 0 -4px; }
 .gy-file-drop-list > li[data-state="fail"] small, .gy-file-drop-error { color: var(--gy-danger-text); }
 .gy-file-drop-error { margin: 0.5rem 0 0; font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); line-height: 1.55; }
 .gy-file-drop-error:empty { display: none; }
-@container (max-width: 26rem) { .gy-file-drop-zone { grid-template-columns: auto minmax(0, 1fr); } .gy-file-drop-zone > span { display: none; } }
+@container (max-width: 26rem) { .gy-file-drop-zone { grid-template-columns: auto minmax(0, 1fr); } .gy-file-drop-zone > span { grid-area: 3 / 2; justify-self: start; margin-top: 0.6rem; } }
 @media (pointer: coarse) { .gy-file-drop-list button { width: 2.75rem; height: 2.75rem; } }

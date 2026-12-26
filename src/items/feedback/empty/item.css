@@ -16,6 +16,6 @@
 .gy-empty[data-state="error"] .gy-empty-art::before { rotate: -20deg; translate: -1.75rem 0.375rem; }
 .gy-empty[data-state="error"] .gy-empty-art::after { rotate: 24deg; translate: 1.75rem 0.625rem; }
 .gy-empty[data-state="error"] .gy-empty-art { margin-bottom: 2.25rem; }
-.gy-empty[data-state="denied"] gy-icon { color: var(--gy-text-2); background: repeating-linear-gradient(-45deg, var(--gy-surface-2) 0 6px, var(--gy-surface-3) 6px 12px); }
+.gy-empty[data-state="denied"] gy-icon { color: var(--gy-text-2); background: repeating-linear-gradient(-45deg in srgb, var(--gy-surface-2) 0 6px, var(--gy-surface-3) 6px 12px); }
 .gy-empty[data-state="denied"] .gy-empty-art::before { rotate: 0deg; translate: -0.375rem 0.375rem; }
 .gy-empty[data-state="denied"] .gy-empty-art::after { rotate: 0deg; translate: 0.375rem -0.375rem; }

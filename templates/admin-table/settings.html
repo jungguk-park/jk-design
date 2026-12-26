@@ -17,6 +17,8 @@
     .result { align-self: start; }
     .result p { font-size: var(--gy-fs-2xl); line-height: 1.55; letter-spacing: -.02em; color: var(--gy-text-2); }
     .result p b { font-weight: var(--gy-fw-bold); color: var(--gy-primary-text); }
+    /* 날짜와 권수는 줄이 바뀌어도 한 덩어리로 */
+    .result p b, #sms-due { white-space: nowrap; }
     .sms { margin: var(--gy-sp-6) 0 0; padding-top: var(--gy-sp-5); border-top: 1px solid var(--gy-line); font-size: var(--gy-fs-sm); line-height: 1.7; }
     .sms[data-off] blockquote { color: var(--gy-text-3); }
     .sms blockquote { margin-top: var(--gy-sp-2); padding: var(--gy-sp-3) var(--gy-sp-4); border-radius: var(--gy-r-lg) var(--gy-r-lg) var(--gy-r-lg) var(--gy-r-xs); background: var(--gy-surface-3); width: fit-content; }

@@ -90,10 +90,13 @@ class Stage {
     try {
       if (this.kind === 'media') await this.collect();
       if (this.gone) return;
-      while (alive.size >= MAX) { const old = [...alive].find((s) => !s.visible) || alive.values().next().value; old.unmount(); }
+      if (this.still) this.unmount();
+      /* over the cap the oldest unseen one goes; when all are on screen the oldest stays as a still picture of its last frame */
+      while (alive.size >= MAX) { const old = [...alive].find((s) => !s.visible) || alive.values().next().value; old.visible ? old.freeze() : old.unmount(); }
       this.params = this.parse();
       this.canvas = G.h('canvas', { 'aria-hidden': 'true' }); this.el.appendChild(this.canvas);
-      this.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (this.live) this.unmount(); });
+      /* lost while showing (GPU reset, a browser's own context limit): come back shortly, and give the place to the fallback if it keeps happening */
+      const cv = this.canvas; cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!this.live || this.canvas !== cv) return; this.unmount(); this.lost = (this.lost || 0) + 1; if (this.lost > 3) this.fail(new Error('WebGL context lost')); else this.back = setTimeout(() => this.visible && this.wake(), 500); });
       this.measure();
       this.live = await this.def.setup(this.ctx());
       if (this.gone) { this.unmount(); return; }
@@ -148,16 +151,17 @@ class Stage {
     this.t += dt * (typeof sp === 'number' ? sp : 1);
     this.live.frame && this.live.frame(this.t + (this.def.start ?? 8), dt);
   }
-  unmount() { this.stop(); alive.delete(this); const l = this.live; this.live = null; this.el.classList.remove('is-live'); if (l && l.destroy) l.destroy(); this.canvas && this.canvas.remove(); this.canvas = null; }
-  dispose() { this.gone = true; clearTimeout(this.bye); clearInterval(this.auto); this.unmount(); this.io.disconnect(); this.ro.disconnect(); this.watch.disconnect(); this.offs.forEach((f) => f()); }
+  unmount() { this.stop(); alive.delete(this); const l = this.live; this.live = null; this.el.classList.remove('is-live'); if (l && l.destroy) l.destroy(); this.canvas && this.canvas.remove(); this.canvas = null; this.still && this.still.remove(); this.still = null; }
+  freeze() { this.draw(0); const c = this.canvas, s = G.h('canvas', { 'aria-hidden': 'true' }); s.width = c.width; s.height = c.height; s.getContext('2d').drawImage(c, 0, 0); this.unmount(); this.still = s; this.el.append(s); this.el.classList.add('is-live'); }
+  dispose() { this.gone = true; clearTimeout(this.bye); clearTimeout(this.back); clearInterval(this.auto); this.unmount(); this.io.disconnect(); this.ro.disconnect(); this.watch.disconnect(); this.offs.forEach((f) => f()); }
 
   /* ---- media only ---- */
   async collect() {
     const all = [...this.el.querySelectorAll('img,video')].filter((m) => !m.closest('[data-fallback]'));
     if (!all.length) throw new Error('gy-media needs an <img> or <video> child');
     this.all = all; this.index = this.index || 0;
-    await Promise.all(all.map((m) => { if (m.localName === 'img') { m.loading = 'eager'; return m.decode().catch(() => {}); } return m.readyState > 1 ? 0 : new Promise((r) => { m.addEventListener('loadeddata', r, { once: true }); m.addEventListener('error', r, { once: true }); }); }));
-    if (all[this.index].localName === 'img' && !all[this.index].naturalWidth) throw new Error('image did not load');
+    await Promise.all(all.map((m) => { if (m.localName === 'img') { m.loading = 'eager'; return m.decode().catch(() => {}); } return m.readyState > 1 || m.error ? 0 : new Promise((r) => { m.addEventListener('loadeddata', r, { once: true }); m.addEventListener('error', r, { once: true }); }); }));
+    if (all[this.index].localName === 'img' ? !all[this.index].naturalWidth : all[this.index].readyState < 2) throw new Error('image or video did not load');
     this.sources = [all[this.index], all[(this.index + 1) % all.length]];
     this.reveal = this.def.reveal ? 1 : undefined;
     if (this.def.reveal && !this.shown) this.progress = G.reduced ? 1 : 0;

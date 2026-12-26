@@ -15,14 +15,18 @@
     .view > .gy-list-section { margin-top: 1rem; }
     .side { display: none; }
     ul.plain { list-style: none; padding: 0; }
-    @media (min-width: 60rem) {
+    /* 태블릿: 전화기 화면을 늘이지 않고 가운데 한 단으로 둔다 */
+    @media (min-width: 36rem) {
       body { background: var(--gy-surface-3); }
+      .phone { max-width: 26rem; margin-inline: auto; box-shadow: 0 0 0 var(--gy-border) var(--gy-line); }
+      gy-bottom-sheet > dialog { width: 26rem; }
+    }
+    @media (min-width: 60rem) {
       .desk { display: grid; grid-template-columns: 1fr 26rem 1fr; }
-      .phone { grid-column: 2; box-shadow: 0 0 0 var(--gy-border) var(--gy-line); }
+      .phone { grid-column: 2; }
       .side { display: flex; flex-direction: column; justify-content: space-between; position: sticky; top: 0; height: 100dvh; padding: 2.5rem; }
       .side p { max-width: 17em; }
     }
-    @media (min-width: 60rem) { gy-bottom-sheet > dialog { width: 26rem; } }
     .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: var(--gy-fw-bold); font-size: var(--gy-fs-lg); letter-spacing: -0.02em; }
     .brand svg { width: 1.75rem; }
 

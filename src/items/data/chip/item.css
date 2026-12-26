@@ -1,5 +1,6 @@
 .gy-chips { display: flex; flex-wrap: wrap; gap: var(--gy-sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
-.gy-chips > legend { float: left; width: 100%; padding: 0; margin-bottom: var(--gy-sp-1); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); }
+/* not floated: WebKit drops the row gap below a floated legend */
+.gy-chips > legend { padding: 0; margin-bottom: var(--gy-sp-3); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); }
 .gy-chips[data-scroll] { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 3px; margin: -3px; mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); padding-inline-end: 2.5rem; }
 .gy-chip {
   --_h: calc(2.25rem * var(--gy-density));

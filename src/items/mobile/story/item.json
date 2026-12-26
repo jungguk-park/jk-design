@@ -12,7 +12,7 @@
     "loop": "끝나면 처음부터",
     "--gy-ratio": "비율 (기본 9 / 16)"
   },
-  "classes": { "article": "한 장. img나 video와 gy-story-text", "gy-story-text": "아래 글. 링크나 버튼을 하나 넣을 수 있다" },
+  "classes": { "article": "한 장. img나 video와 gy-story-text. video에는 poster를 준다(영상을 못 틀면 그 그림이 보인다)", "gy-story-text": "아래 글. 링크나 버튼을 하나 넣을 수 있다" },
   "events": { "gy-change": "{index}", "gy-end": "마지막 장이 끝났을 때", "gy-close": "닫기를 눌렀을 때", "gy-toggle": "{paused}" },
   "methods": { "go(i)": "i번째 장으로", "pause(on)": "멈추고 잇는다" },
   "a11y": "멈춤 버튼이 늘 보인다. 좌우 화살표로 넘긴다. 화면 밖이나 다른 탭에서는 멈춘다. JS가 없으면 옆으로 밀어 본다.",

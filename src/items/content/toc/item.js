@@ -17,8 +17,10 @@ G.element('gy-toc', class extends G.Element {
     for (const t of ['wheel', 'touchmove', 'keydown']) this.on(document, t, () => { this._pin = -1; }, { passive: true });
     this.off(G.onScroll(() => this.spy()));
     let box = this.parentElement; while (box && !box.contains(this._target)) box = box.parentElement;
-    const mode = this.str('mode', 'auto'), ro = new ResizeObserver(() => { this.toggleAttribute('data-compact', mode === 'compact' || (mode === 'auto' && box.clientWidth < 832)); this.spy(true); });
-    ro.observe(box || document.body); this.off(() => ro.disconnect());
+    /* switching layout changes the size of the observed box: done inside the observer callback that is a ResizeObserver loop error in WebKit, so it waits a frame */
+    const mode = this.str('mode', 'auto'), fit = () => { this.toggleAttribute('data-compact', mode === 'compact' || (mode === 'auto' && box.clientWidth < 832)); this.spy(true); };
+    let raf = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+    fit(); ro.observe(box || document.body); this.off(() => { ro.disconnect(); cancelAnimationFrame(raf); });
   }
   open(on) { this.toggleAttribute('data-open', on); this._btn.setAttribute('aria-expanded', on); }
   refresh() {

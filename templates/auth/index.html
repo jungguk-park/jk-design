@@ -19,7 +19,7 @@
     .slot { container-type: inline-size; width: min(100%, 40rem); }
     .envelope { position: relative; aspect-ratio: 1.62; border-radius: 3px; background: var(--gy-surface); color: var(--gy-text); font-family: var(--gy-font-serif); font-size: clamp(.75rem, 2.5cqi, 1rem); line-height: 1.6; box-shadow: var(--gy-shadow-3); rotate: -2.5deg; transition: rotate var(--gy-dur-4) var(--gy-spring); }
     .envelope[data-sent] { rotate: 1deg; }
-    .envelope::after { content: ""; position: absolute; inset: auto 0 0; height: 2.2%; background: repeating-linear-gradient(115deg, var(--gy-accent) 0 1.4em, transparent 1.4em 2.4em, var(--gy-primary) 2.4em 3.8em, transparent 3.8em 4.8em); border-radius: 0 0 3px 3px; }
+    .envelope::after { content: ""; position: absolute; inset: auto 0 0; height: 2.2%; background: repeating-linear-gradient(115deg in srgb, var(--gy-accent) 0 1.4em, transparent 1.4em 2.4em, var(--gy-primary) 2.4em 3.8em, transparent 3.8em 4.8em); border-radius: 0 0 3px 3px; }
     .envelope small { display: block; font-family: var(--gy-font-body); font-size: .8em; color: var(--gy-text-3); }
     .envelope b { display: block; font-size: 1.5em; font-weight: 600; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .envelope b:empty::before { content: ""; display: block; width: 5em; height: 1.4em; border-bottom: 1px dashed var(--gy-line-2); }

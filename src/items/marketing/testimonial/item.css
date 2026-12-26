@@ -22,8 +22,9 @@
   }
 }
 .gy-testimonial[data-layout="wall"] {
-  & .gy-testimonial-list { columns: 3 17rem; column-gap: var(--gy-sp-4); }
-  & .gy-testimonial-item { break-inside: avoid; display: grid; gap: var(--gy-sp-6); margin-bottom: var(--gy-sp-4); padding: var(--gy-pad-card); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); }
+  & .gy-testimonial-list { columns: 3 17rem; column-gap: var(--gy-sp-4); margin-bottom: calc(-1 * var(--gy-sp-4)); }
+  /* inline-grid: the gap below stays inside the card's line. As a block, WebKit carries a bottom margin that does not fit over to the top of the next column */
+  & .gy-testimonial-item { break-inside: avoid; display: inline-grid; width: 100%; vertical-align: top; gap: var(--gy-sp-6); margin-bottom: var(--gy-sp-4); padding: var(--gy-pad-card); border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); background: var(--gy-surface); }
   & [data-tone] { --_soft: currentColor; }
   & [data-tone="primary"] { background: var(--gy-primary); color: var(--gy-on-primary); }
   & [data-tone="primary"] blockquote { font-family: var(--gy-font-display); font-size: var(--gy-fs-2xl); font-weight: var(--gy-fw-display); line-height: 1.35; letter-spacing: var(--gy-tracking-display); }

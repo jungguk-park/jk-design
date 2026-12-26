@@ -33,7 +33,7 @@ export const scene = (build, { fov = 35, z = 6, alpha = true, antialias = true, 
     destroy() {
       item.destroy && item.destroy(); if (api._env) api._env.dispose();
       sc.traverse((o) => { if (o.geometry) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); } });
-      renderer.dispose(); renderer.forceContextLoss();
+      renderer.dispose(); if (!context.isContextLost()) renderer.forceContextLoss();
     },
   };
 };

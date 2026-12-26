@@ -3,7 +3,7 @@ import G from '@gyeol/core';
 import { d3, s } from '@gyeol/chart';
 
 /* black or white, whichever reads on that fill */
-export const ink = (col) => `lch(from ${col} calc((52 - l) * infinity) 0 0)`;
+export const ink = (col) => `lch(from ${col} calc((52 - l) * 9999) 0 0)`;
 export const tint = (col, pct) => `color-mix(in oklab, ${col} ${pct}%, var(--ground, var(--gy-surface)))`;
 export const uid = (() => { let n = 0; return () => 'gyc' + ++n; })();
 export const state = (c) => (c.el._chartState ||= {});
@@ -51,7 +51,7 @@ export const dodge = (items, gap, lo, hi) => {
 export const place = (c, pts, box, px = 12, taken = []) => {
   const used = pts.map((p) => [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]).concat(taken), hit = (a, own) => used.some((b, i) => i !== own && a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
   return pts.map((p, i) => { if (!p.text) return null; const w = c.measure(p.text, px) + 4, h = px + 3;
-    for (const [x, y, an] of [[p.x + p.r + 5, p.y, 'start'], [p.x - p.r - 5, p.y, 'end'], [p.x, p.y - p.r - 10, 'middle'], [p.x, p.y + p.r + 10, 'middle']]) { const x0 = an === 'start' ? x : an === 'end' ? x - w : x - w / 2, b = [x0, y - h / 2, x0 + w, y + h / 2]; if (b[0] < box[0] || b[2] > box[2] || b[1] < box[1] || b[3] > box[3] || hit(b, i)) continue; used.push(b); return { p, x, y: y + 4, an }; }
+    for (const [x, y, an] of [[p.x + p.r + 5, p.y, 'start'], [p.x - p.r - 5, p.y, 'end'], [p.x, p.y - p.r - 10, 'middle'], [p.x, p.y + p.r + 10, 'middle']]) { /* above and below, the name slides sideways to stay inside */ const x0 = an === 'start' ? x : an === 'end' ? x - w : G.clamp(x - w / 2, box[0], Math.max(box[0], box[2] - w)), b = [x0, y - h / 2, x0 + w, y + h / 2]; if (b[0] < box[0] || b[2] > box[2] || b[1] < box[1] || b[3] > box[3] || hit(b, i)) continue; used.push(b); return { p, x: an === 'middle' ? x0 + w / 2 : x, y: y + 4, an }; }
     return null; }).filter(Boolean);
 };
 
@@ -71,7 +71,8 @@ export const xScale = (c, names, x0, x1) => {
   const full = names[0].length === 7 ? (d) => `${d.getFullYear()}년 ${d.getMonth() + 1}월` : (d) => `${d.getMonth() + 1}월 ${d.getDate()}일`;
   return { t, pos: (i) => t(D[i]), name: (i) => full(D[i]), at: (v) => { const d = new Date(v.length === 7 ? v + '-01T00:00' : v + 'T00:00'); return isNaN(d) ? null : t(d); }, axis: (y) => axisX(c, D.length <= 16 ? dataTicks(D, t) : timeTicks(t, (x1 - x0) / 76), y) };
 };
-export const timeTicks = (t, n) => t.ticks(Math.max(2, Math.min(9, n))).map((d) => ({ x: t(d), t: d.getMonth() === 0 && d.getDate() === 1 ? d.getFullYear() + '년' : d.getDate() === 1 ? d.getMonth() + 1 + '월' : `${d.getMonth() + 1}/${d.getDate()}` }));
+/* a count that d3 answers with a single tick is raised until there are two */
+export const timeTicks = (t, n) => { let k = Math.max(2, Math.min(9, n)), a = t.ticks(k); while (a.length < 2 && k < 9) a = t.ticks(++k); return a.map((d) => ({ x: t(d), t: d.getMonth() === 0 && d.getDate() === 1 ? d.getFullYear() + '년' : d.getDate() === 1 ? d.getMonth() + 1 + '월' : `${d.getMonth() + 1}/${d.getDate()}` })); };
 /* with few rows every label is a date that is really in the data */
 const dataTicks = (D, t) => { const months = D.every((d) => d.getDate() === 1); return D.map((d) => ({ x: t(d), t: !months ? `${d.getMonth() + 1}/${d.getDate()}` : d.getMonth() ? d.getMonth() + 1 + '월' : d.getFullYear() + '년' })); };
 /* labels that keep clear of each other; the first and last stay inside the svg */
@@ -114,6 +115,8 @@ export const links = (c) => { const rows = Array.isArray(c.data) ? c.data : c.da
 
 G.css('chart-kit', `
 .gy-chart-svg .is-dim{opacity:.14}
+.gy-chart-svg .is-near{opacity:1}
+.gy-chart-svg .is-near .gy-ax{fill:var(--gy-text)}
 .gy-chart-svg [class],.gy-chart-svg path,.gy-chart-svg g{transition:opacity 160ms}
 .gy-ax.is-name{font-size:14px;fill:var(--gy-text)}
 .gy-ax.is-big{font-weight:var(--gy-fw-display);fill:var(--gy-text);font-variant-numeric:normal;letter-spacing:-.02em}
@@ -140,6 +143,10 @@ G.css('chart-kit', `
 .gy-ch-ctl button{display:grid;place-items:center;width:2.75rem;height:2.75rem;flex:none;border:var(--gy-border) solid var(--gy-line-2);border-radius:var(--gy-r-control);background:var(--gy-surface);color:var(--gy-text)}
 .gy-ch-ctl button:hover{background:var(--gy-surface-2)}
 .gy-ch-ctl button svg{width:1.1rem;height:1.1rem}
-.gy-ch-ctl input{flex:1;min-width:0;accent-color:var(--gy-primary);height:2.75rem;margin:0}
+.gy-ch-ctl input{flex:1;min-width:0;accent-color:var(--gy-primary);height:2.75rem;margin:0;background:none}
+/* Firefox paints its own track light in dark mode too */
+.gy-ch-ctl input::-moz-range-track{height:4px;border-radius:2px;background:color-mix(in oklab,var(--gy-text) 22%,transparent)}
+.gy-ch-ctl input::-moz-range-progress{height:4px;border-radius:2px;background:var(--gy-primary)}
+.gy-ch-ctl input::-moz-range-thumb{box-sizing:border-box;width:1rem;height:1rem;border:2px solid var(--gy-primary);border-radius:50%;background:var(--gy-overlay)}
 @media (prefers-reduced-motion:reduce){.gy-chart-svg [class],.gy-chart-svg path,.gy-chart-svg g{transition:none}}
 `);

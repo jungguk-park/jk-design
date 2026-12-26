@@ -1,10 +1,10 @@
-/* the outline is drawn by four shadows of the masked shape, so it follows the notches */
+/* the outline is drawn by four shadows of the masked shape, so it follows the notches. overflow: clip rounds the stub (Firefox does not round a mask to the radius), and the dashes are a tiled gradient because Firefox thins a repeating one to hairlines here */
 .gy-coupon { --_l: var(--gy-line); --_b: var(--gy-border); --_solid: linear-gradient(var(--gy-surface), var(--gy-surface)), var(--gy-bg); --_s: 5rem; --_r: 0.5625rem; container-type: inline-size;
   filter: drop-shadow(var(--_b) 0 0 var(--_l)) drop-shadow(calc(-1 * var(--_b)) 0 0 var(--_l)) drop-shadow(0 var(--_b) 0 var(--_l)) drop-shadow(0 calc(-1 * var(--_b)) 0 var(--_l)); margin: var(--_b); }
-.gy-coupon-paper { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--_s); min-height: 7.5rem; border-radius: var(--gy-r-card); background: var(--_solid);
+.gy-coupon-paper { position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) var(--_s); min-height: 7.5rem; border-radius: var(--gy-r-card); background: var(--_solid);
   -webkit-mask: radial-gradient(circle var(--_r) at calc(100% - var(--_s)) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--_r) at calc(100% - var(--_s)) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
   mask: radial-gradient(circle var(--_r) at calc(100% - var(--_s)) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--_r) at calc(100% - var(--_s)) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; }
-.gy-coupon-paper::after { content: ""; position: absolute; inset: 1.125rem calc(var(--_s) - 1px) 1.125rem auto; width: 2px; background: repeating-linear-gradient(var(--gy-line-2) 0 5px, transparent 5px 10px); }
+.gy-coupon-paper::after { content: ""; position: absolute; inset: 1.125rem calc(var(--_s) - 1px) 1.125rem auto; width: 2px; background: linear-gradient(var(--_d, var(--gy-line-2)) 50%, transparent 0) 0 0 / 10px 10px; }
 .gy-coupon-main { display: flex; flex-direction: column; padding: 1.125rem 1.25rem; }
 .gy-coupon-main > strong { font-size: 1.75rem; font-weight: var(--gy-fw-display); line-height: 1.15; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .gy-coupon-main > strong > small { font-size: 1.125rem; letter-spacing: -0.02em; }
@@ -20,7 +20,7 @@
 /* shade away from the ink, so the stub never loses contrast */
 .gy-coupon[data-tone="solid"] .gy-coupon-stub { background: lch(from var(--gy-on-primary) calc(100 - l) 0 0 / 0.13); }
 .gy-coupon[data-tone="solid"] :is(a, button).gy-coupon-stub:hover { background: lch(from var(--gy-on-primary) calc(100 - l) 0 0 / 0.22); }
-.gy-coupon[data-tone="solid"] .gy-coupon-paper::after { background: repeating-linear-gradient(color-mix(in oklab, var(--gy-on-primary) 65%, transparent) 0 5px, transparent 5px 10px); }
+.gy-coupon[data-tone="solid"] .gy-coupon-paper::after { --_d: color-mix(in oklab, var(--gy-on-primary) 65%, transparent); }
 .gy-coupon[data-tone="solid"]:not([data-state]) { --_l: transparent; }
 [data-theme="block"] .gy-coupon[data-tone="solid"]:not([data-state]) { --_l: var(--gy-line); }
 /* used and expired: flat, grey, and said in words */
@@ -32,6 +32,6 @@
 .gy-coupon[data-layout="tall"] .gy-coupon-paper { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr var(--_s);
   -webkit-mask: radial-gradient(circle var(--_r) at 0 calc(100% - var(--_s)), transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--_r) at 100% calc(100% - var(--_s)), transparent 97%, #000) right / 51% 100% no-repeat;
   mask: radial-gradient(circle var(--_r) at 0 calc(100% - var(--_s)), transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--_r) at 100% calc(100% - var(--_s)), transparent 97%, #000) right / 51% 100% no-repeat; }
-.gy-coupon[data-layout="tall"] .gy-coupon-paper::after { inset: auto 1.125rem calc(var(--_s) - 1px); width: auto; height: 2px; background: repeating-linear-gradient(to right, var(--gy-line-2) 0 5px, transparent 5px 10px); }
+.gy-coupon[data-layout="tall"] .gy-coupon-paper::after { inset: auto 1.125rem calc(var(--_s) - 1px); width: auto; height: 2px; background-image: linear-gradient(to right, var(--_d, var(--gy-line-2)) 50%, transparent 0); }
 .gy-coupon[data-layout="tall"] .gy-coupon-main { padding: 1.5rem 1.5rem 1.375rem; }
 .gy-coupon[data-layout="tall"] .gy-coupon-main > strong { font-size: 2.25rem; }

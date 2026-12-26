@@ -33,9 +33,10 @@ import 가능: `@gyeol/core`, `@gyeol/gl`, `@gyeol/three`(three의 모든 이름
 5. **JS 실패 시에도 내용이 보인다.** 숨긴 상태로 시작하지 않는다(reveal류는 critical.css의 안전장치 사용).
 6. **성능**: 레이아웃을 읽고 쓰기를 섞지 않는다. 애니메이션은 transform/opacity/clip-path 위주. 스크롤은 `G.onScroll/G.progress`. 화면 밖에서는 멈춘다. 타이머, 리스너, observer는 반드시 정리한다. WebGL 자원은 destroy에서 해제한다.
 7. **한국어**: 한글 조합 중 Enter(`e.isComposing`) 처리, `word-break: keep-all`, 한글에 이탤릭과 대문자 자간 금지. 텍스트 분해는 `Intl.Segmenter` 글자 단위, 원문은 스크린리더에 한 번만 읽힌다.
-8. **지원 하한**: Chrome 125, Safari 18.3, Firefox 129. anchor positioning, scroll-driven animation, view transition, base-select, corner-shape, field-sizing, sibling-index는 `@supports`나 JS 검사 뒤에 두고 대안을 준다. `if()`, `@function`, `calc-size()`, `interestfor`는 쓰지 않는다.
+8. **지원 하한**: Chrome 136, Safari 18.3, Firefox 133. 토큰이 `oklch(from light-dark(…) …)`처럼 `light-dark()`를 상대 색의 원본으로 쓰기 때문이다. 실제 브라우저로 확인한 것: Chrome 130 이하와 Firefox 132 이하는 이 값을 버려 `--gy-on-*`, `--gy-*-text`, `--gy-focus`가 글자색으로 떨어지고, Chrome 131은 `min()`이 든 같은 값에서 탭이 죽고, Chrome 132~135는 `calc((52 - l) * infinity)`를 늘 흰색으로 계산한다. Safari 18.3은 실기로 확인하지 못했다. 그래서 밝기로 흑백을 고르는 식에는 `infinity` 대신 `* 9999`를 쓴다(코어 토큰은 이미 그렇게 해서 Chrome 132부터 맞다). anchor positioning, scroll-driven animation, view transition, base-select, corner-shape, field-sizing, sibling-index는 `@supports`나 JS 검사 뒤에 두고 대안을 준다. `if()`, `@function`, `calc-size()`, `interestfor`는 쓰지 않는다.
 9. 컨테이너 쿼리(`@container`)로 반응한다. 화면 폭이 아니라 놓인 자리의 폭 기준. body가 inline-size 컨테이너다. 320px 폭에서도 가로 넘침이 없어야 한다.
-10. 간결하게. 요청되지 않은 옵션, 죽은 코드, 불가능한 경우의 처리 금지.
+10. 끊어지는 색 띠를 반복하는 `repeating-*-gradient`는 `in srgb`로 쓴다(예: `repeating-linear-gradient(45deg in srgb, …)`). 토큰 색(oklch)이면 Firefox가 무늬를 잃는다.
+11. 간결하게. 요청되지 않은 옵션, 죽은 코드, 불가능한 경우의 처리 금지.
 
 ## 취향
 - 기본값은 절제, 옵션으로 화려함. 기본값에서 피할 것: 보라-파랑 그라데이션, 무지개 글자, 모든 카드의 발광 테두리, 전부 같은 둥근 카드 격자, 아이콘+제목+설명 3단 카드, 제목 위 알약 배지, 카드 왼쪽 색 띠, 가운데 정렬 일변도, 이모지 아이콘, 대문자 소제목, 01/02/03 번호 장식, 의미 없는 통계 숫자.
@@ -44,4 +45,4 @@ import 가능: `@gyeol/core`, `@gyeol/gl`, `@gyeol/three`(three의 모든 이름
 - 데모 이미지는 `{{media}}/` 아래 dune, sea, ridge, paper, bloom, city, still, forest(.webp, 1600x1000), 인물 대용 p1~p4.webp(400x400), loop.mp4(6초), dune-depth.webp. 반드시 alt를 쓴다.
 
 ## 확인 방법
-`node tools/shot.mjs 이름,이름 --out <자기 스크래치 폴더> --theme gyeol,block --mode light,dark` 로 자기 폴더에 빌드하고 촬영한다. `--width 375`, `--hover`, `--click`, `--scroll`, `--eval`, `--reduced`, `--touch`, `--frames 3 --gap 400`도 있다. **PNG를 Read로 직접 보고** 고친다. 콘솔 오류 0, 넘침 0이 될 때까지 반복한다. `dist/`에는 빌드하지 않는다.
+`node tools/shot.mjs 이름,이름 --out <자기 스크래치 폴더> --theme gyeol,block --mode light,dark` 로 자기 폴더에 빌드하고 촬영한다. `--width 375`, `--hover`, `--click`, `--scroll`, `--eval`, `--reduced`, `--forced`(Windows 고대비: 배경색이 모두 사라지므로 채움만으로 보이던 막대, 선택 표시가 남는지 본다), `--touch`, `--frames 3 --gap 400`도 있다. 다른 엔진은 앞에 `GY_BROWSER=firefox`나 `GY_BROWSER=webkit`. **PNG를 Read로 직접 보고** 고친다. 콘솔 오류 0, 넘침 0이 될 때까지 반복한다. `dist/`에는 빌드하지 않는다.

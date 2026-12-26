@@ -1,5 +1,7 @@
 gy-quiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; max-width: 40rem; }
-gy-quiz > fieldset { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+gy-quiz > fieldset { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; margin: 0; padding: 0; border: 0; }
+/* margins, not gap: WebKit lays the legend out as a grid item, the others do not, so a gap would differ */
+gy-quiz > fieldset > :not(legend) ~ :not(legend) { margin-block-start: 0.6rem; }
 @media not print { gy-quiz > fieldset[data-off] { display: none; } }
 @media print { gy-quiz :is(.gy-quiz-btn, .gy-quiz-bar) { display: none; } gy-quiz > fieldset { break-inside: avoid; } }
 gy-quiz legend { overflow-wrap: anywhere; margin-block-end: 0.9rem; padding: 0; font-size: var(--gy-fs-lg); font-weight: var(--gy-fw-bold); line-height: 1.5; letter-spacing: -0.015em; }
@@ -27,10 +29,10 @@ gy-quiz [data-mark="wrong"] .gy-quiz-tag, .gy-quiz-result[data-ok="false"] .gy-q
 gy-quiz fieldset[data-done] label:not([data-mark]) { background: transparent; border-color: var(--gy-line); color: var(--gy-text-3); cursor: default; }
 gy-quiz[ready] fieldset:not([data-done]) [data-explain] { display: none; }
 gy-quiz [data-explain] { font-size: 0.9688rem; line-height: 1.7; color: var(--gy-text-2); }
-.gy-quiz-result { display: grid; gap: 0.3rem; margin-block-start: 0.4rem; }
+.gy-quiz-result { display: grid; gap: 0.3rem; margin-block-start: 1rem; }
 .gy-quiz-result:empty { display: none; }
 .gy-quiz-result .gy-quiz-tag { font-size: var(--gy-fs-md); }
-.gy-quiz-btn { justify-self: start; min-height: 2.75rem; margin-block-start: 0.5rem; padding: 0 1.3rem; border: 0; border-radius: var(--gy-r-control); background: var(--gy-primary); color: var(--gy-on-primary); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); transition: background-color var(--gy-dur-1); }
+.gy-quiz-btn { justify-self: start; min-height: 2.75rem; margin-block-start: 1.1rem; padding: 0 1.3rem; border: 0; border-radius: var(--gy-r-control); background: var(--gy-primary); color: var(--gy-on-primary); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); transition: background-color var(--gy-dur-1); }
 .gy-quiz-btn:hover { background: var(--gy-primary-hover); }
 .gy-quiz-btn:disabled { background: var(--gy-surface-3); color: var(--gy-text-3); cursor: default; }
 .gy-quiz-btn[hidden] { display: none; }

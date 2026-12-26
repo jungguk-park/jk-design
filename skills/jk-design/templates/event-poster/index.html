@@ -22,8 +22,10 @@
     .big { flex: 15 1 0; overflow: visible; container-type: size; padding: 0; justify-content: start; }
     .big b { font: 900 min(94cqi, 73cqb / var(--s))/1 var(--gy-font-body); letter-spacing: 0; margin-top: 4cqb; transform: scaleY(var(--s)); transform-origin: 50% 0; }
     .call { position: absolute; left: 50%; bottom: 4.5cqb; translate: -50% 0; min-width: 4.6em; padding: 0.4em 0.5em; border: var(--gy-border) solid var(--gy-text); background: var(--gy-surface); color: var(--gy-text); font: 600 clamp(0.6875rem, 7cqi, 1rem)/1.35 var(--gy-font-mono); text-align: center; }
-    .thin { writing-mode: vertical-rl; flex-direction: row; justify-content: space-between; font-weight: 760; font-size: clamp(0.95rem, 2cqi, 2.1rem); letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-    .thin small { font-size: 0.72em; font-weight: 550; } .thin i { font-style: normal; text-combine-upright: all; }
+    /* 세로쓰기(writing-mode)는 엔진마다 글자 간격이 달라(크롬 1.3em, 사파리 0.95em) 한 줄에 한 글자씩 쌓는다. b는 낱말, i는 눕히지 않을 숫자 */
+    .thin { font-weight: 760; font-size: clamp(0.95rem, min(2cqi, 4svh - 0.5rem), 2.1rem); letter-spacing: -0.02em; line-height: 1.2; }
+    .thin span, .thin small { width: 1.3em; text-align: center; word-break: break-all; } .thin b { display: block; font-weight: inherit; } .thin b + b { margin-top: 0.3em; }
+    .thin small { font-size: 0.72em; font-weight: 550; } .thin i { display: block; margin-inline: -1em; font-style: normal; white-space: nowrap; letter-spacing: -0.06em; }
     .lean { rotate: 6deg; margin-left: 1.2rem !important; margin-right: 3.6rem; }
     @media (prefers-reduced-motion: no-preference) { .book { animation: put 700ms var(--gy-spring) backwards; animation-delay: calc(var(--n) * 45ms); } @keyframes put { from { transform: translateY(-16%); } } }
 
@@ -71,7 +73,7 @@
     @container (max-width: 47.99rem) {
       .shelf { height: auto; display: grid; grid-template-columns: 5fr 1.6fr 5fr 1.6fr; grid-auto-rows: 15.5rem; row-gap: 1.25rem; padding: 1.5rem var(--gy-gutter) 0; background: linear-gradient(var(--gy-text), var(--gy-text)) 0 17rem / 100% 0.5rem no-repeat; border-bottom-width: 0.5rem; }
       .book:nth-of-type(n) { order: var(--o); } .wide-only { display: none !important; } .lean { rotate: 0deg; margin: 0 0 0 calc(var(--gy-border) * -1) !important; }
-      .thin { font-size: 1rem; } .fest { --h: 94% !important; font-size: 0.9rem; } .fest small { display: none; } .book::after { display: none; }
+      .thin { font-size: 1rem; padding-block: var(--gy-sp-3); } .thin.red { --h: 72% !important; } .lean { --h: 84% !important; } .fest { --h: 94% !important; font-size: 0.9rem; } .fest small { display: none; } .book::after { display: none; }
       .way svg text { font-size: 24px; } .way svg .num { font-size: 32px; }
     }
   </style>
@@ -93,18 +95,18 @@
   <main id="top">
     <section aria-label="행사 안내">
       <div class="shelf">
-        <a class="book thin fest" href="#plan" style="--n:0;--h:68%;--o:9" ><span>제6회 느티골목 책 축제</span><small>시간표</small></a>
+        <a class="book thin fest" href="#plan" style="--n:0;--h:78%;--o:9" ><span><b>제6회</b><b>느티골목</b><b>책</b><b>축제</b></span><small>시간표</small></a>
         <h1 aria-label="골목책장">
           <span class="book big blue" aria-hidden="true" style="--n:1;--h:93%;--s:1.8;--o:1"><b>골</b><span class="call">813.8<br>느888골</span></span>
           <span class="book big sun" aria-hidden="true" style="--n:3;--h:80%;--s:1.5;--o:3"><b>목</b><span class="call">981.1<br>느888목</span></span>
           <span class="book big red" aria-hidden="true" style="--n:5;--h:97%;--s:1.9;--o:5"><b>책</b><span class="call">020.7<br>느888책</span></span>
           <span class="book big" aria-hidden="true" style="--n:7;--h:84%;--s:1.6;--o:7"><b>장</b><span class="call">592.9<br>느888장</span></span>
         </h1>
-        <a class="book thin ink" href="#plan" style="--n:8;--h:91%;--w:3.4;--o:2"><span><i>4</i>월 <i>24</i>일 토, <i>25</i>일 일</span><small>2027</small></a>
-        <a class="book thin sun wide-only" href="#join" style="--n:9;--h:72%"><span>아침 <i>11</i>시 ~ 저녁 <i>7</i>시</span><small>무료</small></a>
-        <a class="book thin red" href="#way" style="--n:9;--h:64%;--o:4"><span>책방 다섯 곳</span><small>약도</small></a>
-        <a class="book thin blue wide-only" href="#way" style="--n:10;--h:78%"><span>작은 출판사 열한 곳</span><small>책상</small></a>
-        <a class="book thin lean" href="#rule" style="--n:11;--h:70%;--o:6"><span>헌책 한 권 들고</span><small>규칙</small></a>
+        <a class="book thin ink" href="#plan" style="--n:8;--h:91%;--w:3.4;--o:2"><span><b><i>4</i>월</b><b><i>24</i>일</b><b>토</b><b><i>25</i>일</b><b>일</b></span><small><i>2027</i></small></a>
+        <a class="book thin sun wide-only" href="#join" style="--n:9;--h:76%"><span><b>아침</b><b><i>11</i>시</b><b>부터</b><b>저녁</b><b><i>7</i>시</b></span><small>무료</small></a>
+        <a class="book thin red" href="#way" style="--n:9;--h:64%;--o:4"><span><b>책방</b><b>다섯</b><b>곳</b></span><small>약도</small></a>
+        <a class="book thin blue wide-only" href="#way" style="--n:10;--h:78%"><span><b>작은</b><b>출판사</b><b>열한</b><b>곳</b></span><small>책상</small></a>
+        <a class="book thin lean" href="#rule" style="--n:11;--h:70%;--o:6"><span><b>헌책</b><b>한</b><b>권</b><b>들고</b></span><small>규칙</small></a>
       </div>
       <div class="after">
         <p>차 없는 이틀, 느티나무 아래 골목에 책상 마흔 개를 폅니다. 다 읽은 책을 한 권 들고 오시면 누군가 다 읽은 책을 한 권 가져가실 수 있습니다.</p>

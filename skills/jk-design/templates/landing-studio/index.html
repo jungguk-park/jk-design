@@ -13,7 +13,8 @@
 
     /* 첫 화면: 항아리가 방 하나를 다 쓴다 */
     .hero { display: grid; }
-    .hero gy-fx { height: 27rem; }
+    /* 좁은 화면: 항아리, 제목, 첫 버튼이 한 화면에 들어오게 높이를 화면에 맞춘다 */
+    .hero gy-fx { height: clamp(15rem, 40svh, 27rem); }
     .hero-text { padding-block: var(--gy-sp-8) var(--gy-sp-10); display: grid; gap: var(--gy-sp-5); justify-items: start; }
     .hero h1 { font-size: var(--gy-fs-5xl); line-height: 1.14; }
     .hero-text > p { max-width: 25em; color: var(--gy-text-2); }
@@ -247,7 +248,7 @@
         <form class="gy-stack" style="--gy-gap:var(--gy-sp-8)" id="book" action="#reserve">
           <gy-form-summary></gy-form-summary>
           <fieldset class="gy-field">
-            <legend class="gy-field-label" style="margin-bottom:.5rem">무엇을 해 볼까요</legend>
+            <legend class="gy-field-label">무엇을 해 볼까요</legend>
             <div class="gy-grid" style="--gy-min:12rem;--gy-gap:var(--gy-sp-3)">
               <label class="gy-choice-card"><input type="radio" name="course" value="bowl" data-price="48000" data-title="반달 사발" checked><strong>반달 사발</strong><small>두 시간 동안 사발 하나를 빚습니다. 흙을 처음 만지는 분께 권합니다.</small><span data-meta>48,000원</span></label>
               <label class="gy-choice-card"><input type="radio" name="course" value="moon" data-price="160000" data-title="작은 달"><strong>작은 달</strong><small>한 주 간격으로 두 번 옵니다. 사발 둘을 맞붙여 한 뼘짜리 항아리를 만듭니다.</small><span data-meta>160,000원</span></label>

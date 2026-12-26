@@ -36,13 +36,15 @@ G.behavior('marker', {
   params,
   mount(el, o) {
     const sheet = svg('svg', { class: 'gy-marker-sheet', width: 1, height: 1, 'aria-hidden': 'true' }), my = seed++, id = 'gy-mk' + uid++; let drawn = G.reduced, anims = [], key = '';
-    el.classList.add('gy-marker'); el.dataset.marker = o.type; el.append(sheet);
+    el.classList.add('gy-marker'); el.dataset.marker = o.type;
+    /* Firefox paints a wrapped inline line by line: the sheet goes in the line that keeps it under the words (over them for strike) on every line */
+    const under = o.type !== 'strike'; under ? el.prepend(sheet) : el.append(sheet);
     const ink = `var(--gy-${o.color || (o.type === 'highlight' ? 'fx-4' : 'accent')})`;
     el.style.setProperty('--_ink', ink); sheet.style.color = o.type === 'highlight' ? `light-dark(${ink}, color-mix(in oklab, ${ink} 42%, transparent))` : ink;
     const lay = (play) => {
       const at = sheet.getBoundingClientRect(), em = parseFloat(getComputedStyle(el).fontSize), rows = [];
       // boxes on the same line join into one stroke
-      const range = document.createRange(); range.selectNodeContents(el); range.setEndBefore(sheet);
+      const range = document.createRange(); range.selectNodeContents(el); under ? range.setStartAfter(sheet) : range.setEndBefore(sheet);
       for (const b of range.getClientRects()) { if (b.width < 1) continue; const mid = b.top + b.height / 2, row = rows.find((q) => Math.abs(q.mid - mid) < b.height * 0.5); if (row) { row.l = Math.min(row.l, b.left); row.r = Math.max(row.r, b.right); } else rows.push({ mid, l: b.left, r: b.right }); }
       const next = rows.map((q) => [q.l - at.left, q.mid - at.top, q.r].map(Math.round)).join('|') + em; if (next === key && !play) return; key = next;
       anims.forEach((a) => a.cancel()); anims = []; const rnd = G.rand(my * 977), h = em * 1.22, easing = token(el, 'ease-inout'); let delay = o.delay;

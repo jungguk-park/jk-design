@@ -26,6 +26,8 @@
     .head .gy-lead { margin-top: var(--gy-sp-4); font-size: var(--gy-fs-lg); }
     .stamp { display: flex; align-items: center; gap: var(--gy-sp-5); margin-top: var(--gy-sp-6); font-size: var(--gy-fs-sm); line-height: 1.6; }
     .stamp .gy-badges-seal { --gy-seal-size: 6.25rem; margin: var(--gy-sp-1); }
+    /* 글 너비에 딱 맞는 상자에서 text-wrap: pretty는 WebKit이 마지막 낱말을 다음 줄로 내린다 */
+    .stamp p { text-wrap: wrap; }
     section { padding-block: var(--gy-sp-8); border-top: var(--gy-border) solid var(--gy-line); }
     section > h2 { margin-bottom: var(--gy-sp-4); font-size: var(--gy-fs-xl); line-height: var(--gy-lh-snug); letter-spacing: -.02em; }
     .why { display: grid; gap: var(--gy-sp-5); margin: 0; padding: 0; list-style: none; }

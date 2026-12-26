@@ -25,7 +25,7 @@ G.chart('tree-diagram', {
       if (list || org) {
         const w = list ? c.W - n.px : cw, x = list ? 0 : -cw / 2, h = list ? 44 : CH, lead = !n.depth;
         g.append(s('rect', { x, y: -h / 2, width: w, height: h, rx: 8, fill: lead ? top() : 'var(--gy-surface)', stroke: lead ? 'none' : 'var(--gy-line-2)', 'stroke-width': 1 }));
-        const f = lead ? `fill:lch(from ${top()} calc((52 - l) * infinity) 0 0)` : '', tx = list ? 14 : 0, an = list ? 'start' : 'middle', room = w - 20 - (list && kids ? 34 : 0);
+        const f = lead ? `fill:lch(from ${top()} calc((52 - l) * 9999) 0 0)` : '', tx = list ? 14 : 0, an = list ? 'start' : 'middle', room = w - 20 - (list && kids ? 34 : 0);
         g.append(c.text(tx, d ? (list ? -4 : -9) : 5, fit(c, name, room, 14), { 'text-anchor': an, class: 'gy-ax is-name is-strong', style: f })); if (d) g.append(c.text(tx, list ? 14 : 9, fit(c, d, room), { 'text-anchor': an, style: f && f + ';opacity:.85' }));
         if (kids) { const bx = list ? w - 22 : 0, by = list ? 0 : h / 2; g.append(s('circle', { cx: bx, cy: by, r: 11, fill: 'var(--gy-surface)', stroke: 'var(--gy-line-2)' }), s('path', { d: `M${bx - 4},${by}h8${n.hid ? `M${bx},${by - 4}v8` : ''}`, stroke: 'var(--gy-text)', 'stroke-width': 1.75, 'stroke-linecap': 'round' })); }
       } else {

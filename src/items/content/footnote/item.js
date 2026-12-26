@@ -23,6 +23,9 @@ G.element('gy-footnote', class extends G.Element {
     if (!ref) {
       note = G.h('span', { class: 'gy-footnote-note' }); note.append(...this.childNodes);
       this.append(ref = G.h('button', { type: 'button', class: 'gy-footnote-ref' }), note);
+      /* take the word before the number inside (nowrap), so the number never starts a line alone */
+      const t = this.previousSibling, m = t && t.nodeType === 3 && /\S+$/.exec(t.data);
+      if (m && m[0].length < 16) this.prepend(m.index ? t.splitText(m.index) : t);
     }
     pop(G, this, ref, note);
     number(this._root = this.closest('article, main') || document.body);

@@ -282,7 +282,7 @@ document.addEventListener('gy:ready', () => {
     if (!small) svg.append(...spot.slice(0, -1).map((s, i) => el('text', { x: s.x, y: s.y + 34 }, place[i][2] + 'm')));
     lay();
   };
-  new ResizeObserver(draw).observe(box);
+  let w0 = 0; new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w !== w0) { w0 = w; requestAnimationFrame(draw); } }).observe(box); /* draw changes the height of the box it watches */
   scrolly.addEventListener('gy-step', (e) => { step = e.detail.index; if (spot) lay(); });
 });
 </script>

@@ -22,6 +22,9 @@ G.element('gy-data-table', class extends G.Element {
     this.live = h('span', { class: 'gy-data-table-live', role: 'status' });
     this.buildHead(); this.buildBar(); this.buildFoot();
     this.on(this.body, 'click', (e) => { const b = e.target.closest('input[data-pick]'); if (b) this.pick(b, e.shiftKey); });
+    /* edge cue: mark the sides where columns are still out of view */
+    const edge = () => { const w = this.wrap, x = w.scrollLeft, m = w.scrollWidth - w.clientWidth; w.toggleAttribute('data-more-start', x > 1); w.toggleAttribute('data-more-end', x < m - 1); };
+    this.on(this.wrap, 'scroll', edge, { passive: true }); const ro = new ResizeObserver(edge); ro.observe(this.wrap); ro.observe(t); this.off(() => ro.disconnect());
     this.apply();
   }
   teardown() {

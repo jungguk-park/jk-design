@@ -6,7 +6,8 @@ gy-number[format="won"]:empty::before { content: attr(prefix) attr(value) "원" 
 .gy-number-view { display: inline-flex; align-items: baseline; }
 .gy-number-d { position: relative; display: inline-block; }
 .gy-number-d::before { content: "0"; visibility: hidden; }
-.gy-number-d > b { position: absolute; inset: 0; font-weight: inherit; clip-path: inset(0 -0.1em); mask-image: linear-gradient(transparent, #000 0.22lh, #000 calc(100% - 0.22lh), transparent); }
+/* overflow-y: the eleven-line reel must not lengthen the page while it rolls */
+.gy-number-d > b { position: absolute; inset: 0; overflow-y: clip; font-weight: inherit; clip-path: inset(0 -0.1em); mask-image: linear-gradient(transparent, #000 0.22lh, #000 calc(100% - 0.22lh), transparent); }
 .gy-number-d i { display: block; font-style: normal; text-align: center; will-change: transform; }
 .gy-number-d i::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0"; white-space: pre; }
 .gy-number-s { white-space: pre; }

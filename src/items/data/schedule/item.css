@@ -5,6 +5,9 @@
 .gy-schedule-day[data-today] > h3 { color: var(--gy-primary-text); }
 .gy-schedule-day > h3 > span { font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); }
 .gy-schedule-day > ol { display: grid; gap: var(--gy-sp-2); }
+/* closed day: the reason stands where the events would be */
+.gy-schedule-day[data-closed] > ol { display: none; }
+.gy-schedule-day[data-closed]::after { content: attr(data-closed); display: block; color: var(--gy-text-3); font-size: var(--gy-fs-sm); }
 .gy-schedule-day > ol > li {
   --_c: var(--gy-c1); display: flex; flex-direction: column; min-width: 0; padding: var(--gy-sp-2) var(--gy-sp-3); overflow: clip; border-radius: var(--gy-r-sm);
   background: linear-gradient(color-mix(in oklab, var(--_c) 18%, var(--gy-surface)) 0 0), var(--gy-bg); color: var(--gy-text);
@@ -23,8 +26,10 @@
   .gy-schedule-hours > li { height: var(--hour, 3.5rem); padding: 0.2rem var(--gy-sp-2) 0 0; text-align: end; }
   .gy-schedule-day { border-inline-start: 1px solid var(--gy-line); }
   .gy-schedule-day[data-today] { background: color-mix(in oklab, var(--gy-primary) 5%, transparent); }
+  .gy-schedule-day[data-closed] { background: var(--gy-surface-2); }
+  .gy-schedule-day[data-closed]::after { padding: var(--gy-sp-2) var(--gy-sp-3); border-top: 1px solid var(--gy-line); }
   .gy-schedule-day > h3 { height: var(--_hd); padding: 0 var(--gy-sp-3); line-height: var(--_hd); }
-  .gy-schedule-day > ol { position: relative; display: block; height: calc(var(--_n) * var(--hour, 3.5rem)); background: repeating-linear-gradient(var(--gy-line) 0 1px, transparent 1px var(--hour, 3.5rem)); }
+  .gy-schedule-day > ol { position: relative; display: block; height: calc(var(--_n) * var(--hour, 3.5rem)); background: linear-gradient(var(--gy-line) 0 1px, transparent 1px) 0 0 / 100% var(--hour, 3.5rem); }
   .gy-schedule-day > ol > li {
     position: absolute; top: calc((var(--from) - var(--start)) * var(--hour, 3.5rem) + 2px); height: calc((var(--to) - var(--from)) * var(--hour, 3.5rem) - 3px);
     left: calc(100% / var(--lanes, 1) * var(--lane, 0) + 3px); width: calc(100% / var(--lanes, 1) - 5px); padding: 0.35rem 0.5rem;

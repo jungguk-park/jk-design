@@ -54,7 +54,7 @@ G.fx('particles-morph', {
     const update = () => { const c = fxColors(), p = ctx.params; u.c1.value = c[0]; u.c2.value = c[1]; u.c3.value = c[2]; u.c4.value = c[3]; u.bg.value = c.bg; u.dark.value = ctx.dark ? 1 : 0; u.size.value = p.size; make(); };
     update(); let turn = 0, big = 1;
     return {
-      update, resize(w, h, d) { camera.position.z = fit(camera, 1.72, 1.45); big = Math.min(1.5 / 1.55 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z * w / h, 1.45); u.focus.value = camera.position.z - 0.35; u.px.value = ctx.canvas.height / (2 * Math.tan(camera.fov * Math.PI / 360)) * 2; },
+      update, resize(w, h, d) { camera.position.z = fit(camera, 1.72, 1.45); big = Math.min(0.94 / 1.55 * Math.tan(camera.fov * Math.PI / 360) * camera.position.z * w / h, 1.45); u.focus.value = camera.position.z - 0.35; u.px.value = ctx.canvas.height / (2 * Math.tan(camera.fov * Math.PI / 360)) * 2; },
       frame(t, dt) {
         const p = ctx.params, n = sets.length; u.t.value = t; let flat;
         const given = p.progress >= 0 ? p.progress : p.scroll ? scrollP : -1;

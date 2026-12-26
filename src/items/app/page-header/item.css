@@ -9,6 +9,14 @@
 .gy-page-header-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gy-sp-2) var(--gy-sp-3); }
 .gy-page-header-title > h1 { font-size: var(--gy-fs-2xl); line-height: 1.3; }
 .gy-page-header-meta { color: var(--gy-text-2); }
+/* gy-freshness in the meta line flows as part of the sentence, no taller than its line */
+.gy-page-header-meta gy-freshness { display: inline; min-height: 0; font-size: inherit; line-height: inherit; }
+.gy-page-header-meta gy-freshness[state="live"] { white-space: nowrap; }
+/* WebKit's text-wrap: pretty adds a line around the unbreakable run */
+.gy-page-header-meta:has(gy-freshness) { text-wrap: wrap; }
+.gy-page-header-meta gy-freshness > i { display: inline-grid; margin-inline-end: 0.35em; vertical-align: -0.15em; }
+.gy-page-header-meta gy-freshness > i:empty { margin-inline: 0.1em 0.4em; vertical-align: 0.05em; }
+.gy-page-header-meta gy-freshness > button { margin-inline-start: 0.5em; }
 .gy-page-header-actions { display: flex; flex-wrap: wrap; gap: var(--gy-sp-2); margin-top: var(--gy-sp-3); }
 .gy-page-header-tabs { display: flex; gap: var(--gy-sp-5); margin-top: var(--gy-sp-3); overflow-x: auto; scrollbar-width: none; }
 .gy-page-header-tabs > a { position: relative; flex: none; display: flex; align-items: center; gap: 0.4em; min-height: 2.75rem; color: var(--gy-text-2); font-weight: var(--gy-fw-medium); text-decoration: none; }

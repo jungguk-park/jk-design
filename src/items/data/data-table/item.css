@@ -3,6 +3,8 @@ gy-data-table:not([ready]) { overflow-x: auto; }
 gy-data-table:not([ready]) > [data-bulk] { display: none; }
 gy-data-table table { width: 100%; min-width: max-content; border-collapse: separate; border-spacing: 0; }
 gy-data-table :is(th, td) { padding: calc(0.7rem * var(--gy-density)) var(--gy-sp-4); text-align: start; border-bottom: 1px solid var(--gy-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* compact: about 34px rows instead of 44px */
+:is([data-density="compact"] gy-data-table, gy-data-table[data-density="compact"]) tbody > tr:not(.gy-data-table-empty) > :not(.gy-data-table-pick) { padding-block: 0.375rem; }
 gy-data-table thead th { position: relative; padding-block: 0; height: calc(2.5rem * var(--gy-density)); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-medium); color: var(--gy-text-2); border-bottom-width: var(--gy-border); background: linear-gradient(var(--gy-surface-2) 0 0), var(--gy-bg); }
 gy-data-table tbody tr:last-child > td { border-bottom: 0; }
 gy-data-table :is(th, td)[data-num] { text-align: end; font-variant-numeric: tabular-nums; }
@@ -12,7 +14,14 @@ gy-data-table tbody > tr[data-picked] { --_row: var(--gy-primary-soft); }
 gy-data-table tbody > tr[data-reveal] { scroll-margin-block: 6rem; animation: gy-data-table-reveal 2.4s var(--gy-ease-in); }
 @keyframes gy-data-table-reveal { from, 40% { background: var(--gy-primary-soft); } }
 
-.gy-data-table-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); }
+.gy-data-table-scroll { display: grid; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border: var(--gy-border) solid var(--gy-line); border-radius: var(--gy-r-card); }
+/* edge cue: a shade on the side where columns are still out of view. It shares the table's grid cell and sticks to the scroll edge */
+.gy-data-table-scroll > table, .gy-data-table-scroll::before, .gy-data-table-scroll::after { grid-area: 1 / 1; }
+.gy-data-table-scroll::before, .gy-data-table-scroll::after { content: ""; position: sticky; z-index: 3; width: 1.25rem; pointer-events: none; opacity: 0; transition: opacity var(--gy-dur-2); --_s: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5)); }
+.gy-data-table-scroll::before { left: 0; justify-self: start; background: linear-gradient(to right, var(--_s), transparent); }
+.gy-data-table-scroll::after { right: 0; justify-self: end; background: linear-gradient(to left, var(--_s), transparent); }
+.gy-data-table-scroll[data-more-start]::before, .gy-data-table-scroll[data-more-end]::after { opacity: 1; }
+gy-data-table[sticky-first] .gy-data-table-scroll::before { display: none; }
 .gy-data-table-sort { display: inline-flex; align-items: center; gap: 0.35rem; min-height: calc(2.5rem * var(--gy-density)); margin-inline: -0.5rem; padding: 0 0.5rem; border: 0; background: none; color: inherit; font-weight: inherit; }
 .gy-data-table-sort:hover { color: var(--gy-text); }
 .gy-data-table-sort:focus-visible { outline-offset: -3px; border-radius: var(--gy-r-sm); }
@@ -51,7 +60,7 @@ gy-data-table[sticky-first] tr > :is(.gy-data-table-pick + *, :first-child:not(.
 .gy-data-table-search > svg { position: absolute; left: 0.75rem; top: 50%; width: 1rem; height: 1rem; translate: 0 -50%; color: var(--gy-text-3); pointer-events: none; }
 .gy-data-table-search > input { width: 100%; padding: 0 0.6rem 0 2.2rem; }
 .gy-data-table-search > input::placeholder { color: var(--gy-text-3); opacity: 1; }
-.gy-data-table-bar > select { max-width: 11rem; text-overflow: ellipsis; appearance: none; padding: 0 1.9rem 0 0.8rem; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-position: right 1.05rem center, right 0.75rem center; background-size: 0.3rem 0.3rem; background-repeat: no-repeat; }
+.gy-data-table-bar > select { max-width: 11rem; text-overflow: ellipsis; appearance: none; padding: 0 1.9rem 0 0.8rem; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-position: right calc(0.75rem + 4px) center, right 0.75rem center; background-size: 5px 5px; background-repeat: no-repeat; }
 .gy-data-table-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0 0.85rem; font-weight: var(--gy-fw-medium); white-space: nowrap; }
 .gy-data-table-btn svg { width: 0.95rem; height: 0.95rem; }
 .gy-data-table-btn:hover { background: color-mix(in oklab, var(--gy-text) 6%, var(--gy-surface)); }

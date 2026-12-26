@@ -9,7 +9,7 @@
     "gy-page-header": "header에 붙이는 필수 클래스. data-sticky로 위에 붙인다",
     "gy-page-header-path": "상위 경로. nav 안에 ol",
     "gy-page-header-title": "h1과 배지 등을 담는 줄",
-    "gy-page-header-meta": "제목 아래 보조 정보",
+    "gy-page-header-meta": "제목 아래 보조 정보. 안에 gy-freshness를 넣으면 문장의 일부로 흐른다",
     "gy-page-header-actions": "동작 버튼. 좁으면 제목 아래로 내려간다",
     "gy-page-header-tabs": "하위 화면 이동 nav. aria-current=page"
   },

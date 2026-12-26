@@ -17,6 +17,7 @@
     "seed": { "type": "number", "default": 4, "min": 0, "max": 99, "step": 1, "desc": "data가 없을 때의 지형" }
   },
   "attrs": {
+    "colors, background": "효과 색 네 개와 바탕색. 기본은 테마 토큰 --gy-fx-1~4, --gy-fx-bg라서 --gy-primary만 바꿔서는 따라오지 않는다. 브랜드 색을 입히려면 colors=\"primary,#e9c46a\"처럼 토큰 이름이나 CSS 색을 1~4개 주거나(모자라면 돌려 쓴다) 그 토큰을 덮어쓴다. 효과가 뜨기 전과 투명한 3D 장면 뒤에 깔리는 옅은 바탕은 토큰만 따른다",
     "자식의 data-at": "\"가로,세로\" 위치 0~1. 0,0이 첫 줄 첫 값, 1,1이 마지막 값. 높이는 자료를 따라 정해진다",
     "role, aria-label, tabindex": "자료라면 role=\"group\"과 요점을 적은 aria-label을, 방향키로 돌리게 하려면 tabindex=\"0\"을 준다"
   },

@@ -4,7 +4,7 @@
 .gy-pass-card[data-tone="ink"] { --_bg: var(--gy-text); --_fg: var(--gy-bg); }
 .gy-pass-card[data-tone="paper"] { --_bg: linear-gradient(var(--gy-surface), var(--gy-surface)), var(--gy-bg); --_fg: var(--gy-text); border-color: var(--gy-line); }
 /* wood-grain rings, the signature of the library, kept faint */
-.gy-pass-card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-radial-gradient(ellipse 58% 82% at 104% -8%, transparent 0 15px, currentColor 16px 17px, transparent 18px 23px); opacity: 0.13; pointer-events: none; -webkit-mask: linear-gradient(245deg, #000, transparent 62%); mask: linear-gradient(245deg, #000, transparent 62%); }
+.gy-pass-card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-radial-gradient(ellipse 58% 82% at 104% -8% in srgb, transparent 0 15px, currentColor 16px 17px, transparent 18px 23px); opacity: 0.13; pointer-events: none; -webkit-mask: linear-gradient(245deg, #000, transparent 62%); mask: linear-gradient(245deg, #000, transparent 62%); }
 .gy-pass-card > :is(header, summary) { display: flex; align-items: center; gap: 0.625rem; min-height: 3.75rem; padding: 0.75rem 1.25rem; font-size: 1.0625rem; font-weight: var(--gy-fw-bold); line-height: 1.35; letter-spacing: -0.015em; }
 .gy-pass-card > summary { list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .gy-pass-card > summary::-webkit-details-marker { display: none; }

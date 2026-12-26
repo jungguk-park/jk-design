@@ -4,7 +4,7 @@
 .gy-reactions[aria-pressed="true"] { background: var(--gy-primary-soft); border-color: var(--gy-primary-text); box-shadow: inset 0 0 0 1px var(--gy-primary-text); font-weight: var(--gy-fw-bold); }
 .gy-reactions-art { position: relative; display: inline-block; flex: none; width: var(--gy-reaction-size, 1.75rem); height: var(--gy-reaction-size, 1.75rem); transform-origin: 50% 85%; }
 .gy-reactions-art::before, .gy-reactions-art::after { content: ""; position: absolute; inset: 0; }
-.gy-reactions-art::before { background: var(--_c); mask: var(--_f) 0 0 / 100% 100%; translate: 5% 4%; }
+.gy-reactions-art::before { background: light-dark(var(--_c), oklch(from var(--_c) min(l, 0.68) c h)); mask: var(--_f) 0 0 / 100% 100%; translate: 5% 4%; }
 .gy-reactions-art::after { background: light-dark(var(--gy-text), oklch(from var(--gy-text) 0.97 c h)); mask: var(--_l) 0 0 / 100% 100%; }
 :is(.gy-reactions:hover, .gy-reactions[aria-pressed="true"]) > .gy-reactions-art { animation: gy-reactions-pop 520ms var(--gy-ease) both; }
 @keyframes gy-reactions-pop { 25% { transform: scale(1.12, 0.84); } 55% { transform: translateY(-14%) scale(0.94, 1.1) rotate(-7deg); } 78% { transform: scale(1.05, 0.95) rotate(3deg); } }

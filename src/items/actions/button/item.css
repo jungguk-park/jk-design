@@ -22,6 +22,7 @@
 .gy-btn[data-icon] { width: var(--_h); padding: 0; }
 .gy-btn:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { opacity: 0.45; pointer-events: none; }
 .gy-btn[aria-busy="true"] { color: transparent; pointer-events: none; }
+@media (forced-colors: active) { .gy-btn[aria-busy="true"] { forced-color-adjust: none; background: ButtonFace; border-color: ButtonText; } .gy-btn[aria-busy="true"]::after { border-color: ButtonText; border-right-color: transparent; } }
 .gy-btn[aria-busy="true"] > * { visibility: hidden; }
 .gy-btn[aria-busy="true"]::after { content: ""; position: absolute; width: 1.15em; height: 1.15em; border: 2px solid var(--_fg); border-right-color: transparent; border-radius: 50%; animation: gy-btn-spin 700ms linear infinite; }
 @keyframes gy-btn-spin { to { rotate: 1turn; } }

@@ -11,7 +11,7 @@
     "tilt": { "type": "number", "default": 0.3, "min": -0.8, "max": 0.8, "step": 0.05, "desc": "궤도가 기운 정도" },
     "size": { "type": "number", "default": 1, "min": 0.5, "max": 1.6, "step": 0.05, "desc": "카드 크기" }
   },
-  "attrs": { "자식": "<a href><img alt><span>설명</span></a>를 카드 수만큼", "role, aria-label": "role=\"group\" aria-label=\"묶음 이름\"" },
+  "attrs": { "colors, background": "효과 색 네 개와 바탕색. 기본은 테마 토큰 --gy-fx-1~4, --gy-fx-bg라서 --gy-primary만 바꿔서는 따라오지 않는다. 브랜드 색을 입히려면 colors=\"primary,#e9c46a\"처럼 토큰 이름이나 CSS 색을 1~4개 주거나(모자라면 돌려 쓴다) 그 토큰을 덮어쓴다. 효과가 뜨기 전과 투명한 3D 장면 뒤에 깔리는 옅은 바탕은 토큰만 따른다", "자식": "<a href><img alt><span>설명</span></a>를 카드 수만큼", "role, aria-label": "role=\"group\" aria-label=\"묶음 이름\"" },
   "a11y": "Tab으로 옮기면 그 카드가 앞으로 나오고 궤도가 멈춘다. JS가 없으면 가로로 넘기는 사진 줄로 보인다.",
   "touch": "좌우로 끌면 궤도가 돈다. 앞쪽 카드는 눌러서 연다.",
   "reduced": "궤도가 멈춘 채로 보인다."

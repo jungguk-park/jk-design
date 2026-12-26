@@ -3,7 +3,8 @@ G.element('gy-story', class extends G.Element {
   setup() {
     this.pages = [...this.children].filter((c) => c.localName === 'article'); const n = this.pages.length; if (!n) return;
     this.setAttribute('role', 'region'); if (!this.hasAttribute('aria-label')) this.setAttribute('aria-label', this.str('label', '이야기'));
-    this.pages.forEach((p, i) => { p.setAttribute('aria-label', `${n}장 중 ${i + 1}장`); });
+    /* Firefox makes a video without controls a Tab stop */
+    this.pages.forEach((p, i) => { p.setAttribute('aria-label', `${n}장 중 ${i + 1}장`); p.querySelector('video')?.setAttribute('tabindex', '-1'); });
     const btn = (label, icon, fn) => G.h('button', { type: 'button', 'aria-label': label, html: G.svg(icon), onclick: fn });
     this.toggleBtn = btn('잠시 멈춤', 'pause', () => this.pause(!this.paused));
     const bars = G.h('div', { class: 'gy-story-bars', 'aria-hidden': 'true' }, this.pages.map(() => G.h('i', null, G.h('b')))); this.bars = [...bars.children];

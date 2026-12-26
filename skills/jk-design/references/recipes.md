@@ -30,7 +30,7 @@
 
 주연끼리 어울리는 예: 차분한 신뢰 `contour, silk, hanji` / 물성과 공예 `moon-jar, voronoi-crack, woodgrain, ink` / 기술과 데이터 `dither, globe, ascii-field, lines-wave` / 축제 `confetti, metaballs, halftone-waves`.
 
-사진이 제각각이면 `duotone`이나 `halftone`으로 묶는다. 사진이 없으면 가짜 상자 대신 `gy-illust`, `gy-landscape`, `patterns`, 3D 오브제를 쓴다.
+사진이 제각각이면 `duotone`이나 `halftone`으로 묶는다. 사진이 없으면 가짜 상자 대신 `<gy-illust>`, `<gy-scenes-svg>`(풍경), `patterns`, 3D 오브제를 쓴다.
 
 ## 질문에 맞는 차트
 | 묻는 것 | 차트 |

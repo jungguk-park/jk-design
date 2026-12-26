@@ -11,7 +11,7 @@
     "tilt": { "type": "number", "default": 0.12, "min": -0.4, "max": 0.5, "step": 0.02, "desc": "내려다보는 각도" },
     "view": { "type": "enum", "default": "outside", "options": ["outside", "inside"], "desc": "고리를 밖에서 보거나 안에서 둘러본다" }
   },
-  "attrs": { "자식": "<a href><img alt><span>설명</span></a>를 사진 수만큼. a 대신 figure도 된다", "role, aria-label": "role=\"group\" aria-label=\"갤러리 이름\"" },
+  "attrs": { "colors, background": "효과 색 네 개와 바탕색. 기본은 테마 토큰 --gy-fx-1~4, --gy-fx-bg라서 --gy-primary만 바꿔서는 따라오지 않는다. 브랜드 색을 입히려면 colors=\"primary,#e9c46a\"처럼 토큰 이름이나 CSS 색을 1~4개 주거나(모자라면 돌려 쓴다) 그 토큰을 덮어쓴다. 효과가 뜨기 전과 투명한 3D 장면 뒤에 깔리는 옅은 바탕은 토큰만 따른다", "자식": "<a href><img alt><span>설명</span></a>를 사진 수만큼. a 대신 figure도 된다", "role, aria-label": "role=\"group\" aria-label=\"갤러리 이름\"" },
   "a11y": "Tab으로 사진을 옮기면 그 사진이 앞으로 온다. 좌우 방향키로 이웃 사진으로 옮긴다. JS가 없으면 가로로 넘기는 사진 줄로 보인다.",
   "touch": "좌우로 끌면 돌고, 세로 스크롤은 막지 않는다.",
   "reduced": "스스로 돌지 않고, 옮길 때 바로 바뀐다."

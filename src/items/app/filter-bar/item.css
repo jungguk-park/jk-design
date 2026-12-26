@@ -9,7 +9,7 @@
 .gy-filter-bar-search > input { width: 100%; padding: 0 0.6rem 0 2.35rem; }
 .gy-filter-bar-field > span { flex: none; padding-inline-start: 0.85rem; color: var(--gy-text-3); pointer-events: none; }
 .gy-filter-bar-field > :is(input, select) { flex: 1; padding: 0 0.75rem 0 0.5rem; font-weight: var(--gy-fw-medium); cursor: pointer; }
-.gy-filter-bar-field > select { appearance: none; padding-inline-end: 1.9rem; background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 1.05rem center / 0.3rem 0.3rem no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) right 0.75rem center / 0.3rem 0.3rem no-repeat; text-overflow: ellipsis; }
+.gy-filter-bar-field > select { appearance: none; padding-inline-end: 1.9rem; background: linear-gradient(45deg, transparent 50%, currentColor 50%) right calc(0.75rem + 4px) center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) right 0.75rem center / 5px 5px no-repeat; text-overflow: ellipsis; }
 .gy-filter-bar-field option { background: var(--gy-overlay); color: var(--gy-text); }
 .gy-filter-bar > .gy-filter-bar-field[data-active] { border-color: var(--gy-primary); background: var(--gy-primary-soft); color: var(--gy-primary-text); }
 .gy-filter-bar-field[data-active] > span { color: inherit; }

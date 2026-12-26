@@ -11,11 +11,12 @@
 
 .gy-hero-product-board { padding: var(--gy-sp-3) var(--gy-sp-6) var(--gy-sp-4); --_c: repeat(10, minmax(0, 1fr)); }
 .gy-hero-product-hours { display: none; }
-.gy-hero-product-lane { display: grid; grid-template-columns: var(--_c); gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
+/* the legend floats so every engine lays it out as a plain grid item: WebKit puts a legend into the fieldset's grid and squeezed it into one column */
+.gy-hero-product-lane { display: grid; grid-template-columns: var(--_c); gap: 0 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .gy-hero-product-lane + .gy-hero-product-lane { margin-top: var(--gy-sp-3); }
-.gy-hero-product-lane > legend { padding: 0 0 var(--gy-sp-1); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); }
+.gy-hero-product-lane > legend { float: left; grid-column: 1 / -1; padding: 0 0 var(--gy-sp-1); font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-medium); }
 .gy-hero-product-lane small { color: var(--gy-text-3); font-size: var(--gy-fs-xs); font-weight: var(--gy-fw-body); margin-left: 0.25em; }
-.gy-hero-product-job, .gy-hero-product-slot { grid-column: var(--at) / span var(--len); grid-row: 1; min-width: 0; display: flex; align-items: center; min-height: 2.75rem; padding: 0 var(--gy-sp-3); border-radius: var(--gy-r-sm); font-size: var(--gy-fs-xs); line-height: 1.25; }
+.gy-hero-product-job, .gy-hero-product-slot { grid-column: var(--at) / span var(--len); grid-row: 2; min-width: 0; display: flex; align-items: center; min-height: 2.75rem; padding: 0 var(--gy-sp-3); border-radius: var(--gy-r-sm); font-size: var(--gy-fs-xs); line-height: 1.25; }
 .gy-hero-product-job { background: var(--gy-surface-3); color: var(--gy-text-2); }
 .gy-hero-product-slot { position: relative; border: var(--gy-border) dashed var(--gy-line-2); color: var(--gy-text-2); cursor: pointer; transition: background-color var(--gy-dur-2), color var(--gy-dur-2); }
 .gy-hero-product-slot > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -50,7 +51,7 @@
   .gy-hero-product-hours { display: grid; grid-template-columns: repeat(5, 1fr); margin-left: 10rem; padding-bottom: var(--gy-sp-2); font-size: var(--gy-fs-xs); color: var(--gy-text-3); font-variant-numeric: tabular-nums; }
   .gy-hero-product-lane { position: relative; padding: var(--gy-sp-3) 0 var(--gy-sp-3) 10rem; border-top: var(--gy-border) solid var(--gy-line); }
   .gy-hero-product-lane + .gy-hero-product-lane { margin-top: 0; }
-  .gy-hero-product-lane > legend { position: absolute; left: 0; top: var(--gy-sp-3); display: grid; line-height: 1.4; }
+  .gy-hero-product-lane > legend { position: absolute; grid-column: auto; left: 0; top: var(--gy-sp-3); display: grid; line-height: 1.4; }
   .gy-hero-product-lane small { margin: 0; }
   .gy-hero-product-job, .gy-hero-product-slot { font-size: var(--gy-fs-sm); }
   .gy-hero-product-result { padding: var(--gy-sp-4) var(--gy-sp-6); border-top: var(--gy-border) solid var(--gy-line); }

@@ -21,6 +21,8 @@ G.element('gy-context-menu', class extends G.Element {
       const key = e.button !== 2 && e.pointerType !== 'touch'; // keyboard-made events are not from the right button
       open(key ? e.target : { x: e.clientX, y: e.clientY }, e.target, key);
     });
+    /* Safari has no keyboard shortcut that sends contextmenu, so the two keys are handled here as well */
+    this.on(area, 'keydown', (e) => { if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { e.preventDefault(); open(e.target, e.target, true); } });
     /* iOS sends no contextmenu event, so a long press is timed here */
     this.on(area, 'touchstart', (e) => { const { clientX: x, clientY: y } = e.touches[0], el = e.target; clearTimeout(press); press = setTimeout(() => { if (!isOpen()) open({ x, y }, el); }, 500); }, { passive: true });
     for (const t of ['touchmove', 'touchend', 'touchcancel']) this.on(area, t, () => clearTimeout(press), { passive: true });

@@ -11,13 +11,13 @@
   background-size: 260% 260%; background-position: calc(var(--_x) * 100%) calc(var(--_y) * 100%);
   opacity: 0.62; mask-image: var(--_grain); mask-size: var(--_grain-size, auto);
 }
-/* 2 the engraving itself: fine relief lines that catch light */
+/* 2 the engraving itself: fine relief lines that catch light. The repeating ones are written in rgb(): Firefox loses hard-stop repeating gradients whose colours are oklch */
 .gy-foil-film > i:nth-child(2) { background: var(--_relief); background-size: var(--_relief-size, auto); mix-blend-mode: overlay; opacity: 0.7; mask-image: radial-gradient(circle at calc(var(--_x) * 100%) calc(var(--_y) * 100%), #000, transparent 78%); }
 /* 3 the lamp */
 .gy-foil-film > i:nth-child(3) { background: radial-gradient(farthest-corner circle at calc(var(--_x) * 100%) calc(var(--_y) * 100%), oklch(1 0 0 / 0.75), oklch(1 0 0 / 0.16) 22%, transparent 45%, oklch(0 0 0 / 0.22)); mix-blend-mode: soft-light; }
 .gy-foil-film[data-pattern="wave"] {
   --_grain: radial-gradient(120% 60% at 20% -10%, #000 20%, transparent 62%), radial-gradient(90% 70% at 105% 110%, #000 25%, transparent 70%), linear-gradient(calc(118deg + var(--_tilt)), rgb(0 0 0 / 0.2), #000 calc(var(--_x) * 100%), rgb(0 0 0 / 0.2));
-  --_relief: repeating-radial-gradient(ellipse 70% 120% at -10% 120%, oklch(1 0 0 / 0.55) 0 1px, transparent 1.6px 4px, oklch(0 0 0 / 0.5) 4.6px 5px, transparent 6px 9px), repeating-radial-gradient(ellipse 90% 80% at 115% -20%, oklch(1 0 0 / 0.5) 0 1px, transparent 1.6px 5px, oklch(0 0 0 / 0.4) 5.6px 6px, transparent 7px 11px);
+  --_relief: repeating-radial-gradient(ellipse 70% 120% at -10% 120%, rgb(255 255 255 / 0.55) 0 1px, transparent 1.6px 4px, rgb(0 0 0 / 0.5) 4.6px 5px, transparent 6px 9px), repeating-radial-gradient(ellipse 90% 80% at 115% -20%, rgb(255 255 255 / 0.5) 0 1px, transparent 1.6px 5px, rgb(0 0 0 / 0.4) 5.6px 6px, transparent 7px 11px);
 }
 .gy-foil-film[data-pattern="prism"] {
   --_grain: conic-gradient(from calc(30deg + var(--_tilt) * 3) at 50% 50%, #000 0 60deg, rgb(0 0 0 / 0.35) 0 120deg, rgb(0 0 0 / 0.75) 0 180deg, rgb(0 0 0 / 0.2) 0 240deg, #000 0 300deg, rgb(0 0 0 / 0.5) 0); --_grain-size: 44px 50.8px;
@@ -25,5 +25,5 @@
 }
 .gy-foil-film[data-pattern="brush"] {
   --_grain: linear-gradient(calc(100deg + var(--_tilt)), rgb(0 0 0 / 0.15), #000 calc(var(--_x) * 100%), rgb(0 0 0 / 0.15));
-  --_relief: repeating-linear-gradient(91deg, oklch(1 0 0 / 0.35) 0 0.6px, transparent 1px 2.3px), repeating-linear-gradient(89.4deg, oklch(0 0 0 / 0.35) 0 0.7px, transparent 1.2px 3.7px), repeating-linear-gradient(90.5deg, oklch(1 0 0 / 0.3) 0 1px, transparent 1.4px 7.1px);
+  --_relief: repeating-linear-gradient(91deg, rgb(255 255 255 / 0.35) 0 0.6px, transparent 1px 2.3px), repeating-linear-gradient(89.4deg, rgb(0 0 0 / 0.35) 0 0.7px, transparent 1.2px 3.7px), repeating-linear-gradient(90.5deg, rgb(255 255 255 / 0.3) 0 1px, transparent 1.4px 7.1px);
 }

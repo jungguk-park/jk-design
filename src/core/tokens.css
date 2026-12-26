@@ -103,13 +103,13 @@
 
   /* Derived tokens. Redeclared on every scope so nested themes and brands recompute. */
   :where(:root, [data-theme], [data-mode], [data-gy-scope]) {
-    /* ink on a fill flips to black or white by the fill's own lightness */
-    --gy-on-primary: lch(from var(--gy-primary) calc((52 - l) * infinity) 0 0);
-    --gy-on-accent: lch(from var(--gy-accent) calc((52 - l) * infinity) 0 0);
-    --gy-on-success: lch(from var(--gy-success) calc((52 - l) * infinity) 0 0);
-    --gy-on-warning: lch(from var(--gy-warning) calc((52 - l) * infinity) 0 0);
-    --gy-on-danger: lch(from var(--gy-danger) calc((52 - l) * infinity) 0 0);
-    --gy-on-info: lch(from var(--gy-info) calc((52 - l) * infinity) 0 0);
+    /* ink on a fill flips to black or white by the fill's own lightness. A large finite factor, not infinity: Chrome 132-135 turn infinity into white when the origin is light-dark() */
+    --gy-on-primary: lch(from var(--gy-primary) calc((52 - l) * 9999) 0 0);
+    --gy-on-accent: lch(from var(--gy-accent) calc((52 - l) * 9999) 0 0);
+    --gy-on-success: lch(from var(--gy-success) calc((52 - l) * 9999) 0 0);
+    --gy-on-warning: lch(from var(--gy-warning) calc((52 - l) * 9999) 0 0);
+    --gy-on-danger: lch(from var(--gy-danger) calc((52 - l) * 9999) 0 0);
+    --gy-on-info: lch(from var(--gy-info) calc((52 - l) * 9999) 0 0);
     --gy-primary-hover: color-mix(in oklab, var(--gy-primary) 86%, var(--gy-text));
     --gy-primary-soft: color-mix(in oklab, var(--gy-primary) 13%, var(--gy-surface));
     /* brand coloured text that stays readable on bg and on -soft */
@@ -151,6 +151,8 @@
 
   [data-mode="light"] { color-scheme: light; }
   [data-mode="dark"] { color-scheme: dark; }
+  /* paper is white and browsers leave backgrounds out: a dark page would print pale ink on nothing */
+  @media print { :root, [data-mode] { color-scheme: light; } }
   [data-density="compact"] { --gy-density: 0.86; }
   [data-density="roomy"] { --gy-density: 1.14; }
 
@@ -158,6 +160,6 @@
   [data-motion="off"] :is(*, ::before, ::after) { animation-iteration-count: 1 !important; animation-duration: 1ms !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(:root) { --gy-motion: 0; --gy-dur-1: 1ms; --gy-dur-2: 1ms; --gy-dur-3: 1ms; --gy-dur-4: 1ms; }
+    :where(:root:not([data-motion="on"])) { --gy-motion: 0; --gy-dur-1: 1ms; --gy-dur-2: 1ms; --gy-dur-3: 1ms; --gy-dur-4: 1ms; }
   }
 }

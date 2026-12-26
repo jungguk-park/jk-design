@@ -35,7 +35,7 @@
 .gy-patterns:is([data-variant="bojagi"], [data-variant="saekdong"])::before { --_m: linear-gradient(#000, #000); --_s: 100% 100%; opacity: var(--gy-pattern-strength, 0.85); }
 .gy-patterns[data-variant="saekdong"]::before {
   --_u: calc(1px * var(--gy-pattern-scale, 1)); --_lit: var(--gy-fx-bg);
-  background: repeating-linear-gradient(90deg, var(--gy-fx-3) 0 calc(14 * var(--_u)), var(--_lit) 0 calc(20 * var(--_u)), var(--gy-fx-4) 0 calc(40 * var(--_u)), var(--gy-fx-1) 0 calc(52 * var(--_u)), var(--gy-fx-2) 0 calc(76 * var(--_u)), var(--_lit) 0 calc(80 * var(--_u)), color-mix(in oklab, var(--gy-fx-3) 45%, var(--_lit)) 0 calc(98 * var(--_u)), var(--gy-fx-1) 0 calc(104 * var(--_u)), var(--gy-fx-4) 0 calc(112 * var(--_u)), color-mix(in oklab, var(--gy-fx-2) 40%, var(--_lit)) 0 calc(132 * var(--_u)));
+  background: repeating-linear-gradient(90deg in srgb, var(--gy-fx-3) 0 calc(14 * var(--_u)), var(--_lit) 0 calc(20 * var(--_u)), var(--gy-fx-4) 0 calc(40 * var(--_u)), var(--gy-fx-1) 0 calc(52 * var(--_u)), var(--gy-fx-2) 0 calc(76 * var(--_u)), var(--_lit) 0 calc(80 * var(--_u)), color-mix(in oklab, var(--gy-fx-3) 45%, var(--_lit)) 0 calc(98 * var(--_u)), var(--gy-fx-1) 0 calc(104 * var(--_u)), var(--gy-fx-4) 0 calc(112 * var(--_u)), color-mix(in oklab, var(--gy-fx-2) 40%, var(--_lit)) 0 calc(132 * var(--_u)));
 }
 /* jogakbo: painter's algorithm. Each patch is one conic quadrant with a 1.5px seam quadrant under it. */
 .gy-patterns[data-variant="bojagi"]::before {

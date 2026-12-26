@@ -14,7 +14,7 @@
 .gy-diff-view-code > [data-line="add"] { background: color-mix(in oklab, var(--gy-success) 14%, transparent); }
 .gy-diff-view-code > [data-line="del"]::before { content: counter(gy-dl) " \2212"; color: var(--gy-danger-text); }
 .gy-diff-view-code > [data-line="add"]::before { content: counter(gy-dl) " +"; color: var(--gy-success-text); }
-.gy-diff-view-code > [data-line="gap"] { counter-increment: none; background: repeating-linear-gradient(-45deg, var(--gy-surface-2) 0 4px, transparent 4px 8px); }
+.gy-diff-view-code > [data-line="gap"] { counter-increment: none; background: linear-gradient(-45deg, var(--gy-surface-2) 25%, transparent 25% 50%, var(--gy-surface-2) 50% 75%, transparent 75%) 0 0 / 0.5lh 0.5lh; } /* a tiled stripe: Firefox draws a repeating gradient this fine as a few stray strokes */
 .gy-diff-view-code > [data-line="gap"]::before { content: "\200B"; }
 @container (min-width: 48rem) {
   .gy-diff-view:not([data-stack]) { grid-template-columns: 1fr 1fr; }

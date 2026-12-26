@@ -43,17 +43,26 @@ addEventListener('beforeprint', () => { if (/Chrome\//.test(navigator.userAgent)
 addEventListener('afterprint', () => layout(false));
 matchMedia('print').addEventListener('change', (e) => { if (e.matches || paper) layout(e.matches); });
 
-let tip;
+let tip, again, gone;
+/* a tip opened by a tap or the keyboard outlives the pointer: it follows its mark when something scrolls, and closes on a press outside its chart */
+addEventListener('scroll', () => { if (tip && tip.matches(':popover-open')) again ? again() : tip.hidePopover(); }, { capture: true, passive: true });
+addEventListener('pointerdown', (e) => { if (tip && tip.parentNode && !tip.parentNode.contains(e.target) && tip.matches(':popover-open')) gone ? gone() : tip.hidePopover(); }, true);
 const tooltip = () => {
   if (!tip) tip = G.h('div', { class: 'gy-chart-tip', popover: 'manual', 'aria-hidden': 'true' });
   return {
     show(evt, html, host) {
       if (tip.parentNode !== host) host.appendChild(tip); /* inside the chart so overridden colours match */
       tip.innerHTML = html; if (!tip.matches(':popover-open')) tip.showPopover();
-      const src = evt.target && evt.target.getBoundingClientRect ? evt.target.getBoundingClientRect() : { left: 0, top: 0, width: 0 };
-      const x = evt.clientX ?? src.left + src.width / 2, y = evt.clientY ?? src.top, r = tip.getBoundingClientRect();
-      tip.style.left = G.clamp(x + (x + r.width + 24 > innerWidth ? -r.width - 14 : 14), 8, innerWidth - r.width - 8) + 'px';
-      tip.style.top = G.clamp(y - r.height - 12 < 8 ? y + 18 : y - r.height - 12, 8, innerHeight - r.height - 8) + 'px';
+      const place = () => {
+        const src = evt.target && evt.target.getBoundingClientRect ? evt.target.getBoundingClientRect() : { left: 0, top: 0, width: 0 };
+        const x = evt.clientX ?? src.left + src.width / 2, y = evt.clientY ?? src.top, r = tip.getBoundingClientRect(), bx = evt.box, w = r.width + 14;
+        /* beside a guide line and inside its plot, clear of the heading and the notes above; otherwise above the pointer */
+        const top = bx ? G.clamp(y - r.height / 2, bx[1], Math.max(bx[1], bx[3] - r.height)) : y - r.height - 12 < 8 ? y + 18 : y - r.height - 12, left = bx ? (bx[2] - x >= w || bx[2] - x >= x - bx[0] ? x + 14 : x - w) : x + (x + r.width + 24 > innerWidth ? -r.width - 14 : 14);
+        tip.style.left = G.clamp(left, 8, innerWidth - r.width - 8) + 'px';
+        /* a mark that is off the screen takes its tip with it */
+        tip.style.top = (again && ((src.bottom ?? y) < 0 || y > innerHeight) ? top : G.clamp(top, 8, innerHeight - r.height - 8)) + 'px';
+      };
+      again = evt.isTrusted ? null : place; gone = evt.off; place();
     },
     hide() { if (tip && tip.matches(':popover-open')) tip.hidePopover(); },
   };
@@ -106,17 +115,23 @@ export const host = (el) => {
       xAxis: (labels, pos, y, step) => { const g = s('g'), w = Math.max(...labels.map((l) => c.measure(String(l)))) + 10, k = Math.max(1, Math.ceil(w / (step || 60))); /* the first and last stay inside the chart */ labels.forEach((l, i) => { if (i % k) return; const half = c.measure(String(l)) / 2; g.append(c.text(G.clamp(pos(i), half, Math.max(half, W - half)), y, String(l))); }); svg.append(g); return g; },
       legend: (items, kind = 'square') => { if (items.length < 2 && !items.force) return; legendBox.append(...items.map((it) => G.h('span', { class: 'gy-chart-key' }, G.h('i', { class: 'is-' + (it.kind || kind), style: { '--k': it.color } }), it.label))); },
       /* tooltip rows: tip(evt, '제목', [{color,label,value}]) */
-      tip: (evt, title, rows = []) => tt.show(evt, `${title !== '' && title != null ? `<b>${G.esc(title)}</b>` : ''}${rows.map((r) => `<span>${r.color ? `<i style="background:${r.color}"></i>` : ''}<em>${G.esc(r.label ?? '')}</em><strong>${G.esc(typeof r.value === 'number' ? c.val(r.value) : r.value)}</strong></span>`).join('')}`, el),
+      tip: (evt, title, rows = []) => tt.show(evt, `${title !== '' && title != null ? `<b>${G.esc(title)}</b>` : ''}${rows.map((r) => `<span${r.on ? ' class="is-on"' : ''}>${r.color ? `<i style="background:${r.color}"></i>` : ''}<em>${G.esc(r.label ?? '')}</em><strong>${G.esc(typeof r.value === 'number' ? c.val(r.value) : r.value)}</strong></span>`).join('')}`, el),
       hideTip: () => tt.hide(),
       /* hover + keyboard for one mark. info() returns [title, rows] */
       inspect: (node, info) => { node.classList.add('gy-mark'); node.setAttribute('tabindex', '-1'); const show = (e) => c.tip(e, ...info()); node.addEventListener('pointerenter', show); node.addEventListener('pointermove', show); node.addEventListener('pointerleave', () => tt.hide()); node.addEventListener('focus', () => show({ target: node })); node.addEventListener('blur', () => tt.hide()); node.setAttribute('aria-label', ((i) => `${i[0] ?? ''} ${(i[1] || []).map((r) => `${r.label ?? ''} ${typeof r.value === 'number' ? c.val(r.value) : r.value}`).join(', ')}`)(info()).trim()); },
-      /* crosshair for x-indexed charts: snaps to the nearest index */
-      crosshair: ({ n, pos, x0, x1, y0, y1, info, dots }) => {
-        const ln = s('line', { y1: y0, y2: y1, class: 'gy-cross', visibility: 'hidden' }), mk = s('g', { 'pointer-events': 'none' }), hit = s('rect', { x: x0, y: y0, width: Math.max(0, x1 - x0), height: Math.max(0, y1 - y0), fill: 'transparent', tabindex: 0, role: 'slider', 'aria-label': label + ' 값 탐색', 'aria-valuemin': 0, 'aria-valuemax': n - 1, 'aria-valuenow': 0, class: 'gy-hit' });
-        let cur = -1; const at = (i, e) => { cur = i = G.clamp(i, 0, n - 1); const x = pos(i); ln.setAttribute('x1', x); ln.setAttribute('x2', x); ln.setAttribute('visibility', 'visible'); mk.textContent = ''; for (const d of (dots ? dots(i) : [])) mk.append(s('circle', { cx: x, cy: d.y, r: 4.5, fill: d.color, class: 'gy-dot' })); const inf = info(i), b = svg.getBoundingClientRect(); hit.setAttribute('aria-valuenow', i); hit.setAttribute('aria-valuetext', `${inf[0]}: ${inf[1].map((r) => `${r.label} ${typeof r.value === 'number' ? c.val(r.value) : r.value}`).join(', ')}`); c.tip(e && e.clientX != null ? e : { clientX: b.left + x * b.width / W, clientY: b.top + y0 + 40 }, ...inf); };
-        const off = () => { ln.setAttribute('visibility', 'hidden'); mk.textContent = ''; tt.hide(); };
+      /* crosshair for x-indexed charts: snaps to the nearest index. A dot with a label is matched to its tip row: the one nearest the pointer is marked, and near(dot) is told */
+      crosshair: ({ n, pos, x0, x1, y0, y1, info, dots, near: tell }) => {
+        const ln = s('line', { y1: y0, y2: y1, class: 'gy-cross', visibility: 'hidden' }), mk = s('g', { 'pointer-events': 'none' }), hit = s('rect', { x: x0, y: y0, width: Math.max(0, x1 - x0), height: Math.max(0, y1 - y0), fill: 'transparent', tabindex: 0, role: 'slider', 'aria-label': label + ' 값 탐색', 'aria-valuemin': 0, 'aria-valuemax': n - 1, 'aria-valuenow': 0, class: 'gy-hit' }), box = () => { const b = svg.getBoundingClientRect(); return [b.left, b.top, b.width / W]; };
+        let cur = -1, py = null; const at = (i, e) => {
+          cur = i = G.clamp(i, 0, n - 1); const x = pos(i), ds = dots ? dots(i) : []; if (e && e.clientY != null) { const [, t, k] = box(); py = (e.clientY - t) / k; }
+          const hot = py != null && ds.length > 1 && ds[0].label != null ? ds.reduce((a, d) => (Math.abs(d.y - py) < Math.abs(a.y - py) ? d : a)) : null; if (tell) tell(hot);
+          ln.setAttribute('x1', x); ln.setAttribute('x2', x); ln.setAttribute('visibility', 'visible'); mk.textContent = ''; for (const d of ds) mk.append(s('circle', { cx: x, cy: d.y, r: d === hot ? 6 : 4.5, fill: d.color, class: 'gy-dot' }));
+          const inf = info(i); hit.setAttribute('aria-valuenow', i); hit.setAttribute('aria-valuetext', `${inf[0]}: ${inf[1].map((r) => `${r.label} ${typeof r.value === 'number' ? c.val(r.value) : r.value}`).join(', ')}`);
+          c.tip({ off, isTrusted: !!(e && e.isTrusted && e.pointerType === 'mouse'), get clientX() { const [l, , k] = box(); return l + x * k; }, get clientY() { const [, t, k] = box(); return t + (py ?? y0) * k; }, get box() { const [l, t, k] = box(); return [l + x0 * k, t + y0 * k, l + x1 * k, t + y1 * k]; } }, inf[0], inf[1].map((r) => (hot && r.label === hot.label ? { ...r, on: true } : r)));
+        };
+        const off = () => { py = null; if (tell) tell(null); ln.setAttribute('visibility', 'hidden'); mk.textContent = ''; tt.hide(); };
         const near = (e) => { const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width; let k = 0, best = 1e9; for (let i = 0; i < n; i++) { const d = Math.abs(pos(i) - x); if (d < best) { best = d; k = i; } } at(k, e); };
-        hit.addEventListener('pointermove', near); hit.addEventListener('pointerdown', near); hit.addEventListener('pointerleave', off); hit.addEventListener('blur', off); hit.addEventListener('focus', () => at(cur < 0 ? n - 1 : cur));
+        hit.addEventListener('pointermove', near); hit.addEventListener('pointerdown', near); /* a finger leaves as it lifts: its tip stays until a press elsewhere */ hit.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && off()); hit.addEventListener('blur', off); hit.addEventListener('focus', () => at(cur < 0 ? n - 1 : cur));
         hit.addEventListener('keydown', (e) => { const m = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (m) { e.preventDefault(); at(cur + m); } else if (e.key === 'Home') at(0); else if (e.key === 'End') at(n - 1); else if (e.key === 'Escape') off(); });
         svg.append(ln, mk, hit);
       },
@@ -157,6 +172,8 @@ gy-chart{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 gy-chart>table.gy-sr{display:block}
 gy-chart>table:not(.gy-sr){display:block;max-width:100%;overflow-x:auto}
 .gy-chart-heading{margin:0;color:var(--gy-text);font-weight:var(--gy-fw-bold);line-height:var(--gy-lh-snug);text-wrap:pretty}
+/* beside a card title it is the same size */
+.gy-card .gy-chart-heading{font-family:var(--gy-font-display);font-size:var(--gy-fs-lg);font-weight:var(--gy-fw-display);letter-spacing:-.015em}
 .gy-chart-body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gy-sp-3)}
 .gy-chart-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--gy-font-body)}
 .gy-ax{font-size:12px;fill:var(--gy-text-3);font-variant-numeric:tabular-nums}
@@ -170,6 +187,9 @@ gy-chart>table:not(.gy-sr){display:block;max-width:100%;overflow-x:auto}
 .gy-mark{outline:none;transition:opacity 150ms,filter 150ms}
 .gy-mark:hover{filter:brightness(1.08) saturate(1.1)}
 .gy-mark:focus-visible{stroke:var(--gy-text);stroke-width:2}
+/* a group in focus outlines its shapes, also those with a stroke of their own, and leaves its words alone */
+:where(g.gy-mark:focus-visible)>:not(text,g){stroke:var(--gy-text);stroke-width:2}
+:where(.gy-mark:focus-visible) text{stroke:none}
 .gy-chart-legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:var(--gy-fs-sm);color:var(--gy-text-2)}
 .gy-chart-key{display:inline-flex;align-items:center;gap:.45rem}
 .gy-chart-key i{width:.7rem;height:.7rem;border-radius:3px;background:var(--k)}
@@ -182,6 +202,8 @@ gy-chart>table:not(.gy-sr){display:block;max-width:100%;overflow-x:auto}
 .gy-chart-tip span{display:flex;align-items:center;gap:.45rem}
 .gy-chart-tip span i{width:.55rem;height:.55rem;border-radius:2px;flex:none}
 .gy-chart-tip em{font-style:normal;color:var(--gy-text-2)}
+.gy-chart-tip .is-on em{color:var(--gy-text);font-weight:var(--gy-fw-bold)}
+.gy-chart-tip .is-on i{outline:2px solid var(--gy-text);outline-offset:1px}
 .gy-chart-tip strong{margin-inline-start:auto;padding-inline-start:.9rem;font-variant-numeric:tabular-nums;font-weight:var(--gy-fw-bold)}
 .gy-chart-table{font-size:var(--gy-fs-sm)}
 .gy-chart-table summary{cursor:pointer;color:var(--gy-text-2);width:max-content}

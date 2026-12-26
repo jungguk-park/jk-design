@@ -12,7 +12,8 @@ G.behavior('scroll-x', {
       // an item taller than the window would be cut off by the pinned stage: swipe the row instead
       el.classList.add('gy-scroll-pin');
       if (items.some((c) => c.offsetHeight > innerHeight)) { el.classList.remove('gy-scroll-pin'); el.style.height = ''; row.tabIndex = 0; max = 0; return; } row.removeAttribute('tabindex');
-      max = Math.max(0, row.scrollWidth - row.clientWidth);
+      // not scrollWidth: only Firefox counts the end padding of a clipped row, so elsewhere the last item stopped flush against the edge
+      const last = items.at(-1); max = last ? Math.max(0, Math.round(last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(row).paddingInlineEnd) - row.clientWidth)) : 0;
       el.style.height = `calc(100dvh + ${Math.round(max / o.speed)}px)`;
       offs = items.map((c) => scrub(c, { translate: ['0px', `${-max}px`] }, ['contain'], { subject: el }));
     };

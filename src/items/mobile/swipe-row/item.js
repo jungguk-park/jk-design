@@ -4,6 +4,8 @@ G.element('gy-swipe-row', class extends G.Element {
   setup() {
     this.acts = this.$('.gy-swipe-row-actions'); const row = this.firstElementChild; if (!this.acts || !row) return;
     const id = G.id(this.acts, 'gy-swipe');
+    /* Firefox puts every scroll container in the Tab order: the more button already does that job */
+    this.tabIndex = -1;
     this.more ||= G.h('button', { type: 'button', class: 'gy-swipe-row-more', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': (this.str('label') + ' 동작 보기').trim(), html: G.svg('ellipsis-vertical') });
     if (!this.more.isConnected) row.append(this.more);
     this.on(this.more, 'click', () => this.toggle(!this.open));

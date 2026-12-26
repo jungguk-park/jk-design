@@ -12,7 +12,8 @@ G.element('gy-carousel', class extends G.Element {
     this._bar = G.h('div', { class: 'gy-carousel-bar' }, this._dots, this._pp, this._prev, this._next); this.append(this._bar);
     this._i = 0; this._goal = null;
     let raf = 0; const sync = () => { raf ||= requestAnimationFrame(() => { raf = 0; this.sync(); }); };
-    this.on(track, 'scroll', sync, { passive: true }); this.on(track, 'scrollend', () => { this._goal = null; });
+    let end = 0; const settle = () => { this._goal = null; }; /* Safari has scrollend only from 26.2 */
+    this.on(track, 'scroll', () => { sync(); if (!('onscrollend' in window)) { clearTimeout(end); end = setTimeout(settle, 140); } }, { passive: true }); this.on(track, 'scrollend', settle); this.off(() => clearTimeout(end));
     this.on(track, 'keydown', (e) => {
       if (e.target !== track) return;
       const f = { ArrowLeft: () => this.prev(), ArrowRight: () => this.next(), Home: () => this.go(0), End: () => this.go(this._stops.length - 1) }[e.key];

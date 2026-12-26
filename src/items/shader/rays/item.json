@@ -14,5 +14,6 @@
     "soft": {"type": "number", "default": 0.5, "min": 0, "max": 1, "step": 0.05, "desc": "그림자 번짐"},
     "sway": {"type": "number", "default": 0.5, "min": 0, "max": 1.5, "step": 0.05, "desc": "잎이 흔들리는 정도"}
   },
+  "attrs": { "colors, background": "효과 색 네 개와 바탕색. 기본은 테마 토큰 --gy-fx-1~4, --gy-fx-bg라서 --gy-primary만 바꿔서는 따라오지 않는다. 브랜드 색을 입히려면 colors=\"primary,#e9c46a\"처럼 토큰 이름이나 CSS 색을 1~4개 주거나(모자라면 돌려 쓴다) 그 토큰을 덮어쓴다. 효과가 뜨기 전과 투명한 3D 장면 뒤에 깔리는 옅은 바탕은 토큰만 따른다" },
   "reduced": "움직이지 않는 한 장면으로 보인다."
 }

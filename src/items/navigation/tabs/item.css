@@ -24,3 +24,4 @@ gy-tabs[variant="pill"] .gy-tabs-ink { top: 0; bottom: auto; height: var(--_h); 
   gy-tabs[vertical] > :not(:first-child) { grid-column: 2; }
   gy-tabs[vertical] .gy-tabs-ink { top: 0; bottom: auto; left: calc(-1 * var(--gy-border)); width: max(2px, var(--gy-border)); height: var(--_h); translate: 0 var(--_y); }
 }
+@media (forced-colors: active) { gy-tabs > :first-child > a[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

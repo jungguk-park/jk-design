@@ -1,5 +1,5 @@
 /* Pressed marks. Text stays real text. Two or four syllables fill the square seals best. */
-.gy-badges-seal { --_c: var(--gy-seal-color, var(--gy-accent)); --_on: lch(from var(--_c) calc((58 - l) * infinity) 0 0); --_s: var(--gy-seal-size, 4.5rem); position: relative; display: inline-grid; place-items: center; flex: none; width: var(--_s); height: var(--_s); margin: 0; font-family: var(--gy-font-serif); font-weight: 700; font-size: calc(var(--_s) * 0.36); line-height: 1.08; letter-spacing: 0; color: var(--_c); }
+.gy-badges-seal { --_c: var(--gy-seal-color, var(--gy-accent)); --_on: lch(from var(--_c) calc((58 - l) * 9999) 0 0); --_s: var(--gy-seal-size, 4.5rem); position: relative; display: inline-grid; place-items: center; flex: none; width: var(--_s); height: var(--_s); margin: 0; font-family: var(--gy-font-serif); font-weight: 700; font-size: calc(var(--_s) * 0.36); line-height: 1.08; letter-spacing: 0; color: var(--_c); }
 /* drawn as lines on the page, so the colour has to be readable as text */
 .gy-badges-seal:is([data-variant="jumun"], [data-variant="taweon"], [data-variant="geomsu"]) { --_c: var(--gy-seal-color, var(--gy-accent-text)); }
 /* name seals: two columns, read top to bottom and right to left */

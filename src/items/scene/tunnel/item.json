@@ -13,7 +13,7 @@
     "progress": { "type": "number", "default": -1, "min": -1, "max": 1, "step": 0.01, "desc": "직접 정하는 위치 0~1. -1이면 스크롤을 따른다" },
     "seed": { "type": "number", "default": 3, "min": 0, "max": 99, "step": 1, "desc": "cave의 모양" }
   },
-  "attrs": { "바깥 요소의 data-scene-track": "이 요소를 화면보다 길게(예: height:300vh) 만들고 그 안에 position:sticky 화면을 두면, 요소가 지나가는 동안 처음부터 끝까지 나아간다. 없으면 이 효과가 화면을 지나는 동안 움직인다" },
+  "attrs": { "colors, background": "효과 색 네 개와 바탕색. 기본은 테마 토큰 --gy-fx-1~4, --gy-fx-bg라서 --gy-primary만 바꿔서는 따라오지 않는다. 브랜드 색을 입히려면 colors=\"primary,#e9c46a\"처럼 토큰 이름이나 CSS 색을 1~4개 주거나(모자라면 돌려 쓴다) 그 토큰을 덮어쓴다. 효과가 뜨기 전과 투명한 3D 장면 뒤에 깔리는 옅은 바탕은 토큰만 따른다", "바깥 요소의 data-scene-track": "이 요소를 화면보다 길게(예: height:300vh) 만들고 그 안에 position:sticky 화면을 두면, 요소가 지나가는 동안 처음부터 끝까지 나아간다. 없으면 이 효과가 화면을 지나는 동안 움직인다" },
   "a11y": "장식이다. 이야기는 HTML 글로 적는다. 글은 밝은 바탕의 gy-card나 바깥 구역에 둔다.",
   "touch": "손가락 스크롤을 그대로 따른다.",
   "reduced": "부드러운 따라오기와 흔들림 없이 스크롤 위치의 장면만 보인다."

@@ -6,7 +6,8 @@
 .gy-footer b { font-weight: var(--gy-fw-bold); }
 .gy-footer-lead { display: grid; gap: var(--gy-sp-3); justify-items: start; }
 .gy-footer-lead > h2 { font-size: var(--gy-fs-2xl); }
-.gy-footer-lead > p { color: var(--gy-text-2); }
+/* wrap, not pretty: WebKit's pretty breaks a <br> line that exactly fills a shrink-to-fit paragraph */
+.gy-footer-lead > p { color: var(--gy-text-2); text-wrap: wrap; }
 .gy-footer-lead > a { font-size: var(--gy-fs-xl); font-weight: var(--gy-fw-medium); font-variant-numeric: tabular-nums; }
 .gy-footer-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--gy-sp-6); }
 .gy-footer-nav h3 { font-size: var(--gy-fs-sm); font-weight: var(--gy-fw-bold); letter-spacing: 0; margin-bottom: var(--gy-sp-1); }

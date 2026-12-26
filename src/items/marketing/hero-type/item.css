@@ -14,7 +14,8 @@
 /* serif Hangul and monospaced blanks run wider than the default face */
 :where([data-theme="paper"], [data-theme="mono"]) .gy-hero-type { --gy-fit: 0.91; }
 .gy-hero-type-foot { display: grid; gap: var(--gy-sp-4); justify-items: start; padding-top: var(--gy-sp-4); border-top: max(2px, var(--gy-border)) solid currentColor; }
-.gy-hero-type-foot > p { max-width: 27em; }
+/* wrap, not pretty: WebKit's pretty breaks a line that exactly fills a shrink-to-fit paragraph */
+.gy-hero-type-foot > p { max-width: 27em; text-wrap: wrap; }
 .gy-hero-type[data-layout="stair"] .gy-hero-type-title > span { font-size: min(15.5cqi, 19svh); line-height: 1.12; }
 @container (min-width: 48rem) {
   .gy-hero-type-foot { display: flex; align-items: end; justify-content: space-between; gap: var(--gy-sp-8); }

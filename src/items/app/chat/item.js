@@ -12,7 +12,7 @@ G.element('gy-chat', class extends G.Element {
     this.log.after(this.jump);
     this.stick = true; this.top = 0; this.live = this.dots = null;
     /* late content such as charts, images and fonts, or a taller composer, must not lose the end */
-    this.ro = new ResizeObserver(() => this.keep()); this.ro.observe(this.log); this.off(() => this.ro.disconnect());
+    this.ro = new ResizeObserver(() => this.keep()); this.ro.observe(this.log); /* and each message (dress): a chart or font that arrives late grows the content, not the scroller */ this.off(() => this.ro.disconnect());
     [...this.log.children].forEach((li) => { li.removeAttribute('data-stream'); this.dress(li, true); }); this.group();
     this.on(this.log, 'scroll', () => { this.stick = this.log.scrollHeight - this.log.scrollTop - this.log.clientHeight < 48; if (this.stick) { this.jump.hidden = true; this.top = this.log.scrollTop; } }, { passive: true });
     if (!this.bool('readonly')) { this.composer(draft); if (this.hasAttribute('attach')) this.drop(); }

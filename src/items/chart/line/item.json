@@ -9,7 +9,7 @@
     "area": { "type": "bool", "default": false, "desc": "선 아래를 옅게 채운다(0부터 시작)" },
     "curve": { "type": "enum", "default": "straight", "options": [ "straight", "smooth", "step" ], "desc": "선 모양" },
     "base": { "type": "enum", "default": "auto", "options": [ "auto", "zero", "data" ], "desc": "세로축 시작점. data는 값 범위에 맞춘다" },
-    "highlight": { "type": "string", "default": "", "desc": "강조할 계열 이름. 나머지는 회색" },
+    "highlight": { "type": "string", "default": "", "desc": "강조할 계열 이름. 나머지는 회색. 계열이 많아 범례로 바뀌면 범례는 강조 계열과 '나머지 N개' 두 칸" },
     "dots": { "type": "bool", "default": false, "desc": "점 표시" }
   },
   "attrs": { "data": "JSON 배열. 또는 자식 <table>, <script type=application/json>", "label": "차트가 말하는 결론(필수). 화면에는 보이지 않고 스크린리더가 읽는다", "heading": "보이는 제목. 값 없이 쓰면 label 글, 값을 쓰면 그 글을 차트 위에 표시", "palette": "seq면 나이대, 만족도처럼 순서가 있는 계열을 브랜드 색 한 가지의 옅고 짙은 단계로 칠한다(6단계까지 권장). 이름만 다른 계열에는 쓰지 않는다", "unit": "값 뒤 단위", "format": "ko | comma | percent | d3-format", "table": "표로 보기 추가", "height": "높이(px)", "colors": "계열 색을 쉼표로 직접 지정. color-mix(...) 안의 쉼표는 나누지 않는다", "x": "시간 열. 2026-03 또는 2026-03-01 형식이면 실제 시간 간격으로 그린다. 행이 16개 이하면 눈금은 데이터에 있는 날짜에만 붙는다", "y": "값 열, 쉼표로 여러 개", "annotate": "\"6월: 신제품 출시; 9월: 태풍\"", "limit": "기준선 \"목표: 500; 최대: 900\". 이름은 선과 겹치지 않는 자리에 놓이고, 자리가 없으면 범례로 간다" },

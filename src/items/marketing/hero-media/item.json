@@ -7,7 +7,7 @@
   "tags": ["hero", "fullbleed", "video", "shader", "scrim", "cinematic"],
   "classes": {
     "gy-hero-media": "바깥 section. 안쪽은 항상 어두운 색 체계로 바뀐다",
-    "gy-hero-media-bg": "배경 틀. img, video, gy-fx를 넣는다. video 앞에 img를 두면 움직임 줄이기에서 그 이미지가 보인다",
+    "gy-hero-media-bg": "배경 틀. img, video, gy-fx를 넣는다. video 앞에 img를 두면 움직임 줄이기에서 그 이미지가 보인다. 배경 video에는 aria-hidden과 tabindex=-1을 준다(Firefox는 video에 Tab이 멈춘다)",
     "gy-hero-media-in": "글 영역",
     "gy-hero-media-aside": "반대편 보조 정보(선택)",
     "gy-hero-media-toggle": "영상 멈춤 버튼. 5초 넘는 영상에는 반드시 둔다",

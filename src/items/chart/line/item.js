@@ -12,7 +12,7 @@ G.chart('line', {
     const zero = P.area || P.base === 'zero' || (P.base === 'auto' && lo >= 0 && (hi - lo) / hi > 0.5), y = d3.scaleLinear([zero ? Math.min(0, lo) : lo, zero ? Math.max(0, hi) : hi], [0, 1]).nice(5);
     /* series are named at their ends while they fit; otherwise the legend takes over */
     const ends = ys.map((k, j) => { let i = n - 1; while (i >= 0 && num(rows[i][k]) == null) i--; return i < 0 ? null : { k, j, i, v: num(rows[i][k]), color: col(k, j) }; }).filter(Boolean);
-    const direct = ys.length <= (c.narrow ? 4 : 8), txt = (e) => (ys.length === 1 ? c.val(e.v) : c.narrow ? e.k : `${e.k} ${c.fmt(e.v)}`);
+    const direct = ys.length <= (c.narrow ? 4 : 8), fold = !direct && ys.includes(hl), txt = (e) => (ys.length === 1 ? c.val(e.v) : c.narrow ? e.k : `${e.k} ${c.fmt(e.v)}`);
     const R = direct ? Math.min(c.W * 0.34, Math.max(...ends.map((e) => c.measure(txt(e)))) * 1.06 + 20) : 10, top0 = notes.length ? 40 : 12,
       /* a limit near the top edge needs a line of its own for the name above it */
       top = top0 + (limits.some(([, v]) => (1 - y(v)) * (c.H - 28 - top0) < 18) ? 16 : 0);
@@ -38,12 +38,13 @@ G.chart('line', {
       const x0 = X.pos(e.i), x1 = c.W - R + 12, g = s('g', {}, s('circle', { cx: x0, cy: e.y, r: 4.5, fill: e.color, class: 'gy-ch-ring' }), Math.abs(e.ly - e.y) > 5 || e.i < n - 1 ? s('path', { d: `M${x0 + 6},${e.y}L${x1 - 2},${e.ly}`, class: 'gy-ch-lead' }) : null, c.text(x1, e.ly + 4, fit(c, txt(e), R - 12, 12.6), { 'text-anchor': 'start', class: on(e.k) ? 'gy-ax is-strong' : 'gy-ax' }));
       c.svg.append(g); c.fade(g, 800); sets[e.j].nodes.push(g);
     });
-    else c.legend(ys.map((k, j) => ({ label: k, color: col(k, j) })), 'line');
-    focus(c, sets);
+    /* a legend of look-alike grey keys says nothing: the muted series share one */
+    else c.legend(fold ? [{ label: hl, color: col(hl) }, { label: `나머지 ${ys.length - 1}개`, color: col('') }] : ys.map((k, j) => ({ label: k, color: col(k, j) })), 'line');
+    focus(c, fold ? [{ key: 1, nodes: sets[ys.indexOf(hl)].nodes }, { key: 0, nodes: sets.flatMap((x) => (on(x.key) ? [] : x.nodes)) }] : sets);
     /* the name of a limit goes where no line, note or other limit is; with no such place it moves to the legend */
     const hit = crosses(ys.map((k) => rows.map((d, i) => [X.pos(i), num(d[k])]).filter((p) => p[1] != null).map(([a, b]) => [a, y(b)]))), used = [], extra = [];
     limits.forEach(([t, v]) => { const str = `${t} ${c.val(v)}`, w = c.measure(str), at = clearSpot(L + 4, c.W - R, y(v), w, (a, p, b, q) => hit(a, p, b, q) || leads.some((x) => x > a && x < b) || used.some((u) => a < u[2] && b > u[0] && p < u[3] && q > u[1]) || limits.some(([, o]) => o !== v && y(o) > p && y(o) < q), 0, B); if (at) { used.push([at.x, at.y - 12, at.x + w, at.y + 4]); c.svg.append(c.text(at.x, at.y, str, { 'text-anchor': 'start', class: 'gy-ax is-2 gy-ch-halo' })); } else extra.push({ label: str, color: 'var(--gy-text-2)', kind: 'dash' }); });
     if (extra.length) c.legend(Object.assign(extra, { force: true }));
-    c.crosshair({ n, pos: X.pos, x0: L, x1: c.W, y0: top, y1: B, dots: (i) => ys.map((k, j) => ({ y: y(num(rows[i][k])), color: col(k, j), v: num(rows[i][k]) })).filter((d) => d.v != null), info: (i) => [X.name(i), ys.map((k, j) => ({ color: col(k, j), label: k, value: num(rows[i][k]) ?? '값 없음' }))] });
+    c.crosshair({ n, pos: X.pos, x0: L, x1: c.W, y0: top, y1: B, near: (d) => sets.forEach((x) => x.nodes.forEach((g) => g.classList.toggle('is-near', !!d && x.key === d.label))), dots: (i) => ys.map((k, j) => ({ y: y(num(rows[i][k])), color: col(k, j), v: num(rows[i][k]), label: k })).filter((d) => d.v != null), info: (i) => [X.name(i), ys.map((k, j) => ({ color: col(k, j), label: k, value: num(rows[i][k]) ?? '값 없음' }))] });
   },
 });

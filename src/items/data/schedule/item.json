@@ -9,6 +9,7 @@
     "gy-schedule": "필수. style에 --start, --end(시)를 준다. 한 시간 높이는 --hour (기본 3.5rem)",
     "gy-schedule-hours": "왼쪽 시각 눈금 ol (aria-hidden)",
     "gy-schedule-day": "요일 하나. h3와 ol을 담는다. data-today로 오늘 표시",
+    "gy-schedule-day data-closed": "쉬는 날. 값이 사유로 보인다. 예: data-closed=\"정기 휴무\". ol은 빼도 된다",
     "li --from --to": "시작과 끝. 9.5는 9시 30분",
     "li --lane --lanes": "겹치는 일정 나누기. 예: --lanes:2;--lane:1 (0부터)",
     "li data-color": "1~8"

@@ -46,7 +46,7 @@ G.element('gy-slot-picker', class extends G.Element {
         else if (x.disabled && !note) l.append(G.h('small', {}, '마감'));
         if (!x.disabled) left++;
       }
-      const c = this.cells[i], state = s.hasAttribute('data-closed') ? '휴무' : !left ? (s.dataset.date < now.slice(0, 10) ? '지남' : '마감') : left <= 2 ? `시간 ${left}개` : '';
+      const c = this.cells[i], state = s.hasAttribute('data-closed') ? '휴무' : !left ? (s.dataset.date < now.slice(0, 10) ? '지남' : '마감') : left <= 2 ? `${left}개 남음` : '';
       c.firstChild.disabled = !left; c.lastChild.textContent = state; if (s.dataset.closed) c.title = s.dataset.closed;
     });
     if (!this.at) { const on = this.input?.closest('[data-date]') || this.sets.find((s) => s.querySelector('input:enabled')) || this.sets[0]; this.show(on.dataset.date); }
@@ -57,18 +57,19 @@ G.element('gy-slot-picker', class extends G.Element {
     if (user) this.emit('gy-day', { date });
   }
   mark() {
-    const v = this.value, [d, t] = v.split('T'); this.out.textContent = v ? `고른 시간: ${long(d)} ${clock(t)}` : '';
+    const v = this.value, [d, t] = v.split('T'); this.out.textContent = v ? `고른 시간: ${long(d)} ${clock(t)}${this._title ? ', ' + this._title : ''}` : '';
     this.cells.forEach((c) => c.toggleAttribute('data-picked', c.firstChild.value === d));
   }
-  tell() { const v = this.value, [date = '', time = ''] = v.split('T'); this.emit('gy-change', { value: v, date, time }); }
+  tell() { const v = this.value, [date = '', time = ''] = v.split('T'); this.emit('gy-change', { value: v, date, time, title: this._title }); }
   get input() { return this.$('[data-date] input:checked'); }
+  get _title() { return this.input?.parentElement.querySelector('strong')?.textContent || ''; }
   get value() { return this.input?.value || ''; }
   set value(v) { const x = this.$$('[data-date] input').find((i) => i.value === v && !i.disabled); if (x) { x.checked = true; this.show(v.slice(0, 10)); } else if (this.input) this.input.checked = false; this.mark(); }
-  /* [{date, closed: '정기 휴무', times: [{time: '10:00', left: 3, full: true}]}] */
+  /* [{date, closed: '정기 휴무', times: [{time: '10:00', title: '물레 입문', left: 3, full: true}]}] */
   set days(list) {
     const was = this.value, at = this.at, name = this.str('name', 'slot');
     this.sets?.forEach((s) => s.remove()); this.$$('[data-date]').forEach((s) => s.remove());
-    this.append(...list.map((d) => G.h('fieldset', { 'data-date': d.date, 'data-closed': d.closed }, G.h('legend', {}, long(d.date)), d.closed ? G.h('p', {}, d.closed) : (d.times || []).map((t) => G.h('label', {}, G.h('input', { type: 'radio', name, value: `${d.date}T${t.time}`, disabled: !!t.full, required: this.bool('required') }), G.h('time', {}, t.time), t.full ? G.h('small', {}, '마감') : t.left != null && G.h('small', {}, `${t.left}자리`))))));
+    this.append(...list.map((d) => G.h('fieldset', { 'data-date': d.date, 'data-closed': d.closed }, G.h('legend', {}, long(d.date)), d.closed ? G.h('p', {}, d.closed) : (d.times || []).map((t) => G.h('label', {}, G.h('input', { type: 'radio', name, value: `${d.date}T${t.time}`, disabled: !!t.full, required: this.bool('required') }), G.h('time', {}, t.time), t.title && G.h('strong', {}, t.title), t.full ? G.h('small', {}, '마감') : t.left != null && G.h('small', {}, `${t.left}자리`))))));
     if (!this._ac) return; this.build();
     if (was) this.value = was; if (!this.value && list.some((d) => d.date === at)) this.show(at); if (was !== this.value) this.tell();
   }
